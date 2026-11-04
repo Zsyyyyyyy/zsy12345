@@ -78,10 +78,10 @@
         }
         .panel-title{
           font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;
-          margin-bottom:12px;display:flex;align-items:center;gap:8px;
+          margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:8px;
         }
         .panel-title::before{content:"›";color:var(--blue);font-weight:700}
-        .panel-title .right{margin-left:auto;text-transform:none;letter-spacing:0}
+        .panel-title .right{margin-left:auto;text-transform:none;letter-spacing:0;flex-wrap:wrap;row-gap:6px}
 
         /* ---------- inputs ---------- */
         .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 14px}
@@ -194,9 +194,11 @@
         ::-webkit-scrollbar-thumb:hover{background:#3a3a3a}
         @media(max-width:560px){
           .big .num{font-size:23px}
-          body{padding:12px 8px}
+          body{padding:12px 8px;overflow-x:hidden}
           .term-body{padding:14px 12px 18px}
           .panel{padding:12px}
+          .term-title{max-width:150px}
+          .tbl-scroll{max-height:340px}
         }
 </style>
 </head>
@@ -541,8 +543,11 @@
       ctx.moveTo(xi + .5, padT);
       ctx.lineTo(xi + .5, padT + ph);
       ctx.stroke();
-      ctx.fillStyle = '#666';
-      ctx.fillText(yy, xi, padT + ph + 7);
+      // 末尾刻度与右下角「年」字距离太近时不画标签，避免重叠
+      if (xi <= padL + pw - 16) {
+        ctx.fillStyle = '#666';
+        ctx.fillText(yy, xi, padT + ph + 7);
+      }
     }
     ctx.textAlign = 'right';
     ctx.fillStyle = '#666';

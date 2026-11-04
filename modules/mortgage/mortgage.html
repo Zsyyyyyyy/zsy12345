@@ -6,189 +6,215 @@
 <title>房贷计算器 · 等额本息 / 等额本金</title>
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <style>
-:root{
-  --bg:#0a0e13;
-  --panel:#0f151c;
-  --panel2:#131b24;
-  --line:#1e2833;
-  --line2:#2a3744;
-  --txt:#d7e0ea;
-  --dim:#7b8b9a;
-  --green:#3ddc97;
-  --amber:#f5a623;
-  --blue:#4cc9f0;
-  --red:#ff7b72;
-  --mono:"Maple Mono","Maple Mono CN","霞鹜文楷等宽","LXGW WenKai Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-*,*::before,*::after{font-family:var(--mono) !important}
-html,body{background:var(--bg)}
-body{
-  color:var(--txt);
-  font-family:var(--mono);
-  font-size:13px;
-  line-height:1.5;
-  padding:18px 14px 64px;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
-.wrap{max-width:1180px;margin:0 auto}
+        *, *::before, *::after { font-family: "Maple Mono","Maple Mono CN","霞鹜文楷等宽","LXGW WenKai Mono",monospace !important; }
 
-/* ---------- topbar ---------- */
-.topbar{
-  display:flex;align-items:baseline;justify-content:space-between;
-  gap:12px;flex-wrap:wrap;
-  padding-bottom:12px;margin-bottom:16px;
-  border-bottom:1px solid var(--line);
-}
-.brand{font-size:15px;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
-.brand .dot{width:8px;height:8px;border-radius:2px;background:var(--green);box-shadow:0 0 10px rgba(61,220,151,.7)}
-.brand .ver{font-size:10px;color:var(--dim);border:1px solid var(--line2);border-radius:3px;padding:1px 5px}
-.hint{color:var(--dim);font-size:11.5px}
-.back-link{
-  font-size:12px;color:#58a6ff;text-decoration:none;
-  border:1px solid #2a3a4a;padding:3px 9px;border-radius:5px;transition:all .15s;
-}
-.back-link:hover{background:#16202c}
+        :root{
+          --bg:#000;
+          --term:#0d0d0d;
+          --panel:#111;
+          --panel2:#0a0a0a;
+          --line:#262626;
+          --line2:#333;
+          --txt:#d4d4d4;
+          --dim:#888;
+          --green:#3fb950;
+          --amber:#f0883e;
+          --blue:#58a6ff;
+          --red:#ff7b72;
+        }
+        *{box-sizing:border-box;margin:0;padding:0}
 
-/* ---------- panel ---------- */
-.panel{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:6px;
-  padding:14px 16px;
-  margin-bottom:14px;
-}
-.panel-title{
-  font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;
-  margin-bottom:12px;display:flex;align-items:center;gap:8px;
-}
-.panel-title::before{content:"›";color:var(--green);font-weight:700}
-.panel-title .right{margin-left:auto;text-transform:none;letter-spacing:0}
+        body{
+          background:var(--bg);
+          color:var(--txt);
+          font-size:13px;
+          line-height:1.5;
+          min-height:100vh;
+          padding:20px 12px;
+          -webkit-font-smoothing:antialiased;
+          text-rendering:optimizeLegibility;
+        }
 
-/* ---------- inputs ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 14px}
-.field label{display:block;font-size:11px;color:var(--dim);margin-bottom:5px}
-.iw{display:flex;align-items:stretch;border:1px solid var(--line2);border-radius:4px;background:#080c11;overflow:hidden;transition:border-color .15s,box-shadow .15s}
-.iw:focus-within{border-color:var(--green);box-shadow:0 0 0 2px rgba(61,220,151,.12)}
-.iw input{
-  flex:1;min-width:0;background:transparent;border:0;outline:none;
-  color:var(--txt);font-family:var(--mono);font-size:14px;font-weight:600;
-  padding:7px 9px;
-  -moz-appearance:textfield;
-}
-.iw input::-webkit-outer-spin-button,.iw input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.iw .u{display:flex;align-items:center;padding:0 9px;font-size:11px;color:var(--dim);background:#0c1218;border-left:1px solid var(--line)}
+        /* ---------- 终端外壳 ---------- */
+        .term{
+          max-width:1180px;margin:0 auto;
+          background:var(--term);border:1px solid var(--line);border-radius:10px;
+          overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);
+        }
+        .term-bar{
+          display:flex;align-items:center;gap:8px;
+          padding:10px 16px;background:#151515;border-bottom:1px solid var(--line);
+        }
+        .term-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+        .term-dot.r{background:#ff5f56}
+        .term-dot.y{background:#ffbd2e}
+        .term-dot.g{background:#27c93f}
+        .term-title{
+          margin-left:6px;font-size:12px;color:#888;
+          white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+        }
+        .back-link{
+          margin-left:auto;flex-shrink:0;
+          font-size:12px;color:var(--blue);text-decoration:none;
+          border:1px solid #2a3a4a;padding:3px 9px;border-radius:5px;transition:all .15s;
+        }
+        .back-link:hover{background:#16202c}
+        .term-body{padding:18px 20px 22px}
 
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{
-  background:#0c1218;border:1px solid var(--line2);color:var(--dim);
-  font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:4px;cursor:pointer;
-  transition:.12s;
-}
-.chip:hover{color:var(--txt);border-color:#3b4c5c}
-.chip.on{background:rgba(61,220,151,.12);border-color:var(--green);color:var(--green)}
+        .header{
+          display:flex;align-items:baseline;justify-content:space-between;
+          gap:12px;flex-wrap:wrap;margin-bottom:16px;
+        }
+        .header h1{font-size:15px;font-weight:400;color:var(--txt);letter-spacing:.5px}
+        .header .subtitle{font-size:11.5px;color:#666}
 
-/* ---------- result cards ---------- */
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-@media(max-width:720px){.cards{grid-template-columns:1fr}}
-.card{
-  background:var(--panel);border:1px solid var(--line);border-radius:6px;
-  padding:14px 16px 12px;position:relative;overflow:hidden;
-}
-.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line2)}
-.card.ei::before{background:var(--green)}
-.card.ep::before{background:var(--amber)}
-.card-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.tag{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:3px}
-.card.ei .tag{color:var(--green);background:rgba(61,220,151,.12)}
-.card.ep .tag{color:var(--amber);background:rgba(245,166,35,.12)}
-.card-head .sub{font-size:11px;color:var(--dim)}
-.big{display:flex;align-items:baseline;gap:6px;margin-bottom:2px}
-.big .num{font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
-.card.ei .big .num{color:var(--green)}
-.card.ep .big .num{color:var(--amber)}
-.big em{font-style:normal;font-size:11px;color:var(--dim)}
-.big-sub{font-size:11px;color:var(--dim);margin-bottom:10px;min-height:16px}
-.rows{border-top:1px dashed var(--line);padding-top:9px;display:grid;gap:5px}
-.rows>div{display:flex;justify-content:space-between;align-items:baseline}
-.rows span{font-size:11.5px;color:var(--dim)}
-.rows b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
-.badge{position:absolute;right:12px;top:12px;font-size:10.5px;padding:2px 7px;border-radius:3px;
-  background:rgba(61,220,151,.14);color:var(--green);border:1px solid rgba(61,220,151,.3);display:none}
-.badge.show{display:block}
+        /* ---------- panel ---------- */
+        .panel{
+          background:var(--panel);
+          border:1px solid var(--line);
+          border-radius:8px;
+          padding:14px 16px;
+          margin-bottom:14px;
+        }
+        .panel-title{
+          font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;
+          margin-bottom:12px;display:flex;align-items:center;gap:8px;
+        }
+        .panel-title::before{content:"›";color:var(--blue);font-weight:700}
+        .panel-title .right{margin-left:auto;text-transform:none;letter-spacing:0}
 
-/* ---------- diff bar ---------- */
-.diffbar{
-  display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;
-  background:var(--panel2);border:1px solid var(--line);border-radius:6px;
-  padding:10px 16px;margin-bottom:14px;font-size:12px;
-}
-.diffbar .k{color:var(--dim)}
-.diffbar .v{color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
-.diffbar .v.warn{color:var(--amber)}
-.diffbar .sep{width:1px;height:14px;background:var(--line2)}
+        /* ---------- inputs ---------- */
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 14px}
+        .field label{display:block;font-size:11px;color:var(--dim);margin-bottom:5px}
+        .iw{display:flex;align-items:stretch;border:1px solid var(--line2);border-radius:6px;background:var(--panel2);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+        .iw:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(88,166,255,.15)}
+        .iw input{
+          flex:1;min-width:0;background:transparent;border:0;outline:none;
+          color:var(--txt);font-family:inherit;font-size:14px;font-weight:600;
+          padding:7px 9px;
+          -moz-appearance:textfield;
+        }
+        .iw input::-webkit-outer-spin-button,.iw input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+        .iw .u{display:flex;align-items:center;padding:0 9px;font-size:11px;color:#666;background:var(--panel2);border-left:1px solid var(--line)}
 
-/* ---------- chart ---------- */
-.chart-head{display:flex;align-items:center;gap:16px;margin-bottom:8px;flex-wrap:wrap}
-.legend{display:flex;gap:14px;font-size:11px;color:var(--dim)}
-.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px;border-radius:1px}
-.legend .l-ei i{background:var(--green)}
-.legend .l-ep i{background:var(--amber)}
-.chart-wrap{position:relative;height:250px;width:100%}
-#chart{width:100%;height:100%;display:block;cursor:crosshair}
-.tip{
-  position:absolute;pointer-events:none;z-index:5;display:none;
-  background:#060a0e;border:1px solid var(--line2);border-radius:4px;
-  padding:7px 9px;font-size:11px;line-height:1.6;white-space:nowrap;
-  box-shadow:0 6px 20px rgba(0,0,0,.6);
-}
-.tip b{font-weight:600}
-.tip .t-ei{color:var(--green)}
-.tip .t-ep{color:var(--amber)}
+        .chips{display:flex;gap:6px;flex-wrap:wrap}
+        .chip{
+          background:var(--panel2);border:1px solid var(--line2);color:var(--dim);
+          font-family:inherit;font-size:11.5px;padding:5px 10px;border-radius:6px;cursor:pointer;
+          transition:.12s;
+        }
+        .chip:hover{color:var(--txt);border-color:#444}
+        .chip.on{background:rgba(88,166,255,.12);border-color:var(--blue);color:var(--blue)}
 
-/* ---------- table ---------- */
-.tbtn{
-  background:#0c1218;border:1px solid var(--line2);color:var(--dim);
-  font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:3px;cursor:pointer;transition:.12s;
-}
-.tbtn:hover{color:var(--txt);border-color:#3b4c5c}
-.tbtn.on{background:rgba(76,201,240,.12);border-color:var(--blue);color:var(--blue)}
-.tbtn.act{background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.45);color:var(--green)}
-.tbl-scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:4px;margin-top:10px}
-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
-thead th{
-  position:sticky;top:0;z-index:2;background:#0c1218;color:var(--dim);
-  font-weight:500;font-size:10.5px;letter-spacing:.05em;text-align:right;
-  padding:7px 12px;border-bottom:1px solid var(--line2);white-space:nowrap;
-}
-thead th:first-child{text-align:left}
-tbody td{padding:6px 12px;text-align:right;border-bottom:1px solid rgba(30,40,51,.6);white-space:nowrap}
-tbody td:first-child{text-align:left;color:var(--dim)}
-tbody tr:hover{background:rgba(76,201,240,.05)}
-tbody td.p{color:var(--blue)}
-tbody td.i{color:var(--amber)}
-tbody td.b{color:var(--dim)}
-tbody td.pay{font-weight:600}
-.tbl-note{font-size:11px;color:var(--dim);margin-top:8px}
-::-webkit-scrollbar{width:9px;height:9px}
-::-webkit-scrollbar-track{background:#0a0e13}
-::-webkit-scrollbar-thumb{background:#233040;border-radius:5px;border:2px solid #0a0e13}
-::-webkit-scrollbar-thumb:hover{background:#2f4053}
-@media(max-width:560px){
-  .big .num{font-size:23px}
-  body{padding:14px 10px 50px}
-  .panel{padding:12px}
-}
+        /* ---------- result cards ---------- */
+        .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+        @media(max-width:720px){.cards{grid-template-columns:1fr}}
+        .card{
+          background:var(--panel);border:1px solid var(--line);border-radius:8px;
+          padding:14px 16px 12px;position:relative;overflow:hidden;
+        }
+        .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line2)}
+        .card.ei::before{background:var(--green)}
+        .card.ep::before{background:var(--amber)}
+        .card-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+        .tag{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:4px}
+        .card.ei .tag{color:var(--green);background:rgba(63,185,80,.12)}
+        .card.ep .tag{color:var(--amber);background:rgba(240,136,62,.12)}
+        .card-head .sub{font-size:11px;color:var(--dim)}
+        .big{display:flex;align-items:baseline;gap:6px;margin-bottom:2px}
+        .big .num{font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.15;font-variant-numeric:tabular-nums}
+        .card.ei .big .num{color:var(--green)}
+        .card.ep .big .num{color:var(--amber)}
+        .big em{font-style:normal;font-size:11px;color:var(--dim)}
+        .big-sub{font-size:11px;color:var(--dim);margin-bottom:10px;min-height:16px}
+        .rows{border-top:1px dashed var(--line);padding-top:9px;display:grid;gap:5px}
+        .rows>div{display:flex;justify-content:space-between;align-items:baseline}
+        .rows span{font-size:11.5px;color:var(--dim)}
+        .rows b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+        .badge{position:absolute;right:12px;top:12px;font-size:10.5px;padding:2px 7px;border-radius:4px;
+          background:rgba(63,185,80,.14);color:var(--green);border:1px solid rgba(63,185,80,.3);display:none}
+        .badge.show{display:block}
+
+        /* ---------- diff bar ---------- */
+        .diffbar{
+          display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;
+          background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+          padding:10px 16px;margin-bottom:14px;font-size:12px;
+        }
+        .diffbar .k{color:var(--dim)}
+        .diffbar .v{color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
+        .diffbar .v.warn{color:var(--amber)}
+        .diffbar .sep{width:1px;height:14px;background:var(--line2)}
+
+        /* ---------- chart ---------- */
+        .chart-head{display:flex;align-items:center;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+        .legend{display:flex;gap:14px;font-size:11px;color:var(--dim)}
+        .legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px;border-radius:1px}
+        .legend .l-ei i{background:var(--green)}
+        .legend .l-ep i{background:var(--amber)}
+        .chart-wrap{position:relative;height:250px;width:100%}
+        #chart{width:100%;height:100%;display:block;cursor:crosshair}
+        .tip{
+          position:absolute;pointer-events:none;z-index:5;display:none;
+          background:#0a0a0a;border:1px solid var(--line2);border-radius:6px;
+          padding:7px 9px;font-size:11px;line-height:1.6;white-space:nowrap;
+          box-shadow:0 6px 20px rgba(0,0,0,.6);
+        }
+        .tip b{font-weight:600}
+        .tip .t-ei{color:var(--green)}
+        .tip .t-ep{color:var(--amber)}
+
+        /* ---------- table ---------- */
+        .tbtn{
+          background:var(--panel2);border:1px solid var(--line2);color:var(--dim);
+          font-family:inherit;font-size:11px;padding:4px 9px;border-radius:5px;cursor:pointer;transition:.12s;
+        }
+        .tbtn:hover{color:var(--txt);border-color:#444}
+        .tbtn.on{background:rgba(88,166,255,.12);border-color:var(--blue);color:var(--blue)}
+        .tbtn.act{background:rgba(63,185,80,.1);border-color:rgba(63,185,80,.45);color:var(--green)}
+        .tbl-scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:6px;margin-top:10px}
+        table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+        thead th{
+          position:sticky;top:0;z-index:2;background:var(--panel2);color:var(--dim);
+          font-weight:500;font-size:10.5px;letter-spacing:.05em;text-align:right;
+          padding:7px 12px;border-bottom:1px solid var(--line);white-space:nowrap;
+        }
+        thead th:first-child{text-align:left}
+        tbody td{padding:6px 12px;text-align:right;border-bottom:1px solid rgba(38,38,38,.7);white-space:nowrap}
+        tbody td:first-child{text-align:left;color:var(--dim)}
+        tbody tr:hover{background:rgba(88,166,255,.05)}
+        tbody td.p{color:var(--blue)}
+        tbody td.i{color:var(--amber)}
+        tbody td.b{color:var(--dim)}
+        tbody td.pay{font-weight:600}
+        .tbl-note{font-size:11px;color:var(--dim);margin-top:8px}
+        ::-webkit-scrollbar{width:9px;height:9px}
+        ::-webkit-scrollbar-track{background:var(--term)}
+        ::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:5px;border:2px solid var(--term)}
+        ::-webkit-scrollbar-thumb:hover{background:#3a3a3a}
+        @media(max-width:560px){
+          .big .num{font-size:23px}
+          body{padding:12px 8px}
+          .term-body{padding:14px 12px 18px}
+          .panel{padding:12px}
+        }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <div class="topbar">
-    <div class="brand"><span class="dot"></span>房贷计算器<span class="ver">v1.0</span></div>
-    <div class="hint">等额本息 / 等额本金 · 实时对比 · 金额单位：元（CNY）</div>
+<div class="term">
+  <div class="term-bar">
+    <a class="term-dot r" href="../../index.html" aria-label="返回首页" title="关闭（返回首页）"></a>
+    <span class="term-dot y"></span>
+    <span class="term-dot g"></span>
+    <span class="term-title">zsy@macbook:~/tools$ ./mortgage</span>
     <a class="back-link" href="../../index.html">← cd ..</a>
+  </div>
+
+  <div class="term-body">
+
+  <div class="header">
+    <h1>$ mortgage-calculator</h1>
+    <div class="subtitle">等额本息 / 等额本金 · 金额单位：元（CNY）</div>
   </div>
 
   <!-- 参数 -->
@@ -283,6 +309,7 @@ tbody td.pay{font-weight:600}
     <div class="tbl-note" id="tblNote">--</div>
   </div>
 
+  </div>
 </div>
 
 <script>
@@ -493,12 +520,12 @@ tbody td.pay{font-weight:600}
       var val = P * g / steps;
       var y = yOf(val);
       ctx.beginPath();
-      ctx.strokeStyle = (g === 0) ? '#2a3744' : '#18212b';
+      ctx.strokeStyle = (g === 0) ? '#333' : '#1f1f1f';
       ctx.lineWidth = 1;
       ctx.moveTo(padL, y + .5);
       ctx.lineTo(padL + pw, y + .5);
       ctx.stroke();
-      ctx.fillStyle = '#6b7a88';
+      ctx.fillStyle = '#666';
       ctx.fillText(wan(val) + '万', padL - 8, y);
     }
 
@@ -510,15 +537,15 @@ tbody td.pay{font-weight:600}
     for (var yy = 0; yy <= totalYears; yy += stepY) {
       var xi = xOf(yy * 12);
       ctx.beginPath();
-      ctx.strokeStyle = '#18212b';
+      ctx.strokeStyle = '#1f1f1f';
       ctx.moveTo(xi + .5, padT);
       ctx.lineTo(xi + .5, padT + ph);
       ctx.stroke();
-      ctx.fillStyle = '#6b7a88';
+      ctx.fillStyle = '#666';
       ctx.fillText(yy, xi, padT + ph + 7);
     }
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#6b7a88';
+    ctx.fillStyle = '#666';
     ctx.fillText('年', padL + pw, padT + ph + 7);
 
     // 曲线
@@ -552,15 +579,15 @@ tbody td.pay{font-weight:600}
       ctx.stroke();
     }
 
-    drawLine(STATE.ep.rows, '#f5a623', 'rgba(245,166,35,.10)');
-    drawLine(STATE.ei.rows, '#3ddc97', 'rgba(61,220,151,.12)');
+    drawLine(STATE.ep.rows, '#f0883e', 'rgba(240,136,62,.10)');
+    drawLine(STATE.ei.rows, '#3fb950', 'rgba(63,185,80,.12)');
 
     // hover
     var hi = STATE.hover;
     if (hi >= 0 && hi <= n) {
       var hx = xOf(hi);
       ctx.beginPath();
-      ctx.strokeStyle = 'rgba(150,170,190,.45)';
+      ctx.strokeStyle = 'rgba(160,160,160,.45)';
       ctx.setLineDash([3, 3]);
       ctx.lineWidth = 1;
       ctx.moveTo(hx + .5, padT);
@@ -570,12 +597,12 @@ tbody td.pay{font-weight:600}
 
       var vEi = hi === 0 ? P : STATE.ei.rows[hi-1].balance;
       var vEp = hi === 0 ? P : STATE.ep.rows[hi-1].balance;
-      [[vEp, '#f5a623'], [vEi, '#3ddc97']].forEach(function(pair){
+      [[vEp, '#f0883e'], [vEi, '#3fb950']].forEach(function(pair){
         ctx.beginPath();
         ctx.arc(hx, yOf(pair[0]), 3.2, 0, Math.PI * 2);
         ctx.fillStyle = pair[1];
         ctx.fill();
-        ctx.strokeStyle = '#0a0e13';
+        ctx.strokeStyle = '#0d0d0d';
         ctx.lineWidth = 1.5;
         ctx.stroke();
       });
@@ -602,7 +629,7 @@ tbody td.pay{font-weight:600}
   function renderTable(){
     if (!STATE.ei || !STATE.ep) {
       els.theadRow.innerHTML = '<th>--</th>';
-      els.tbody.innerHTML = '<tr><td style="text-align:center;color:#7b8b9a;padding:18px">暂无数据</td></tr>';
+      els.tbody.innerHTML = '<tr><td style="text-align:center;color:#666;padding:18px">暂无数据</td></tr>';
       els.tblNote.textContent = '--';
       return;
     }
@@ -748,7 +775,7 @@ tbody td.pay{font-weight:600}
     var label = idx === 0 ? '起点' : ('第 ' + Math.ceil(idx/12) + ' 年 ' + (((idx-1) % 12) + 1) + ' 月 · 第 ' + idx + ' 期');
 
     els.tip.innerHTML =
-      '<div style="color:#7b8b9a;margin-bottom:3px">' + label + '</div>' +
+      '<div style="color:#666;margin-bottom:3px">' + label + '</div>' +
       '<div><b class="t-ei">本息</b> 剩余 ' + money(vEi) + '</div>' +
       '<div><b class="t-ep">本金</b> 剩余 ' + money(vEp) + '</div>';
     els.tip.style.display = 'block';

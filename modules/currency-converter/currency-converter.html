@@ -63,8 +63,6 @@
         .icon-cny { background: rgba(239,68,68,0.15); color: #ef4444; }
         .icon-usd { background: rgba(59,130,246,0.15); color: #3b82f6; }
         .icon-thb { background: rgba(34,197,94,0.15); color: #22c55e; }
-        .icon-twd { background: rgba(245,158,11,0.15); color: #f59e0b; }
-        .icon-rub { background: rgba(168,85,247,0.15); color: #a855f7; }
         .icon-jpy { background: rgba(239,68,68,0.15); color: #f87171; }
 
         #inputAmount {
@@ -112,7 +110,7 @@
         .res-card:active { transform: scale(0.985); }
         .res-card.copied { border-color: #3fb950; background: rgba(16,185,129,0.08); }
 
-        /* 币种数为奇数，首张跨两列做主结果，其余 2×2 —— 末行不留空位 */
+        /* 结果恒为 3 张卡片（4 币种剔除源币种），首张跨两列做主结果，其余 2 张并排 —— 末行不留空位 */
         .res-grid > .res-card:first-child { grid-column: span 2; }
         .res-card:first-child { padding: 13px 14px; }
         .res-card:first-child .card-icon { width: 40px; height: 40px; font-size: 17px; border-radius: 11px; }
@@ -188,15 +186,13 @@
 
             <div class="io-box">
                 <div class="io-main">
-                    <div class="currency-icon icon-twd" id="srcIcon">NT$</div>
+                    <div class="currency-icon icon-cny" id="srcIcon">¥</div>
                     <input type="number" id="inputAmount" placeholder="0.00" step="any" min="0" autocomplete="off">
                     <select class="cur-select" id="srcSelect">
-                        <option value="TWD" selected>TWD</option>
-                        <option value="CNY">CNY</option>
+                        <option value="CNY" selected>CNY</option>
                         <option value="USD">USD</option>
                         <option value="THB">THB</option>
                         <option value="JPY">JPY</option>
-                        <option value="RUB">RUB</option>
                     </select>
                 </div>
                 <div class="io-hint">
@@ -222,19 +218,19 @@
 <script>
 (function() {
     // 全部币种（向 API 取汇率、兜底赋值都用它）
-    var ALL = ['CNY','USD','TWD','THB','JPY','RUB'];
+    var ALL = ['CNY','USD','THB','JPY'];
     // 结果卡片展示顺序：人民币 / 美元排最前（最常用），源币种会被剔除
-    var OUT_ORDER = ['CNY','USD','THB','JPY','RUB','TWD'];
-    var rates = { USD: 1, CNY: null, TWD: null, THB: null, JPY: null, RUB: null };
-    // 0 位小数的币种（日元、台币都没有辅币单位）
-    var ZERO_DEC = ['JPY','TWD'];
+    var OUT_ORDER = ['CNY','USD','THB','JPY'];
+    var rates = { USD: 1, CNY: null, THB: null, JPY: null };
+    // 0 位小数的币种（日元没有辅币单位）
+    var ZERO_DEC = ['JPY'];
 
-    var names   = { CNY:'人民币', USD:'美元', TWD:'新台币', THB:'泰铢', JPY:'日元', RUB:'卢布' };
-    var symbols = { CNY:'¥', USD:'$', TWD:'NT$', THB:'฿', JPY:'¥', RUB:'₽' };
-    var icons   = { CNY:'¥', USD:'$', TWD:'NT$', THB:'฿', JPY:'¥', RUB:'₽' };
-    var iconCls = { CNY:'icon-cny', USD:'icon-usd', TWD:'icon-twd', THB:'icon-thb', JPY:'icon-jpy', RUB:'icon-rub' };
+    var names   = { CNY:'人民币', USD:'美元', THB:'泰铢', JPY:'日元' };
+    var symbols = { CNY:'¥', USD:'$', THB:'฿', JPY:'¥' };
+    var icons   = { CNY:'¥', USD:'$', THB:'฿', JPY:'¥' };
+    var iconCls = { CNY:'icon-cny', USD:'icon-usd', THB:'icon-thb', JPY:'icon-jpy' };
     // 汇率表小方块里放得下的两字母缩写
-    var abbr    = { CNY:'CN', USD:'US', TWD:'TW', THB:'TH', JPY:'JP', RUB:'RU' };
+    var abbr    = { CNY:'CN', USD:'US', THB:'TH', JPY:'JP' };
 
     var $ = function(id){ return document.getElementById(id); };
     var inputAmount = $('inputAmount'), srcSelect = $('srcSelect'), srcIcon = $('srcIcon');
@@ -381,7 +377,7 @@
             return true;
         } catch(e) {
             loading.classList.remove('show');
-            rates.CNY=7.10; rates.TWD=32.5; rates.THB=34.5; rates.JPY=151.0; rates.RUB=90.0;
+            rates.CNY=7.10; rates.THB=34.5; rates.JPY=151.0;
             updateTime.textContent = '离线估算';
             renderRateTable(); calculate();
             showError('⚠️ 实时汇率获取失败，当前使用估算值。');

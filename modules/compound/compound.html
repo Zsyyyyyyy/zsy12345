@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复利计算器 · 利滚利 vs 单利</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+        *, *::before, *::after { font-family: "Maple Mono","Maple Mono CN","霞鹜文楷等宽","LXGW WenKai Mono",monospace !important; }
+
+        :root{
+          --bg:#000;
+          --term:#0d0d0d;
+          --panel:#111;
+          --panel2:#0a0a0a;
+          --line:#262626;
+          --line2:#333;
+          --txt:#d4d4d4;
+          --dim:#888;
+          --green:#3fb950;
+          --amber:#f0883e;
+          --blue:#58a6ff;
+          --red:#ff7b72;
+        }
+        *{box-sizing:border-box;margin:0;padding:0}
+
+        body{
+          background:var(--bg);
+          color:var(--txt);
+          font-size:13px;
+          line-height:1.5;
+          min-height:100vh;
+          padding:20px 12px;
+          -webkit-font-smoothing:antialiased;
+          text-rendering:optimizeLegibility;
+        }
+
+        /* ---------- 终端外壳 ---------- */
+        .term{
+          max-width:1180px;margin:0 auto;
+          background:var(--term);border:1px solid var(--line);border-radius:10px;
+          overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);
+        }
+        .term-bar{
+          display:flex;align-items:center;gap:8px;
+          padding:10px 16px;background:#151515;border-bottom:1px solid var(--line);
+        }
+        .term-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+        .term-dot.r{background:#ff5f56}
+        .term-dot.y{background:#ffbd2e}
+        .term-dot.g{background:#27c93f}
+        .term-title{
+          margin-left:6px;font-size:12px;color:#888;
+          white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+        }
+        .back-link{
+          margin-left:auto;flex-shrink:0;
+          font-size:12px;color:var(--blue);text-decoration:none;
+          border:1px solid #2a3a4a;padding:3px 9px;border-radius:5px;transition:all .15s;
+        }
+        .back-link:hover{background:#16202c}
+        .term-body{padding:18px 20px 22px}
+
+        .header{
+          display:flex;align-items:baseline;justify-content:space-between;
+          gap:12px;flex-wrap:wrap;margin-bottom:16px;
+        }
+        .header h1{font-size:15px;font-weight:400;color:var(--txt);letter-spacing:.5px}
+        .header .subtitle{font-size:11.5px;color:#666}
+
+        /* ---------- panel ---------- */
+        .panel{
+          background:var(--panel);
+          border:1px solid var(--line);
+          border-radius:8px;
+          padding:14px 16px;
+          margin-bottom:14px;
+        }
+        .panel-title{
+          font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;
+          margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:8px;
+        }
+        .panel-title::before{content:"›";color:var(--blue);font-weight:700}
+        .panel-title .right{margin-left:auto;text-transform:none;letter-spacing:0;flex-wrap:wrap;row-gap:6px}
+
+        /* ---------- inputs ---------- */
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 14px}
+        .field label{display:block;font-size:11px;color:var(--dim);margin-bottom:5px}
+        .iw{display:flex;align-items:stretch;border:1px solid var(--line2);border-radius:6px;background:var(--panel2);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+        .iw:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(88,166,255,.15)}
+        .iw input{
+          flex:1;min-width:0;background:transparent;border:0;outline:none;
+          color:var(--txt);font-family:inherit;font-size:14px;font-weight:600;
+          padding:7px 9px;
+          -moz-appearance:textfield;
+        }
+        .iw input::-webkit-outer-spin-button,.iw input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+        .iw .u{display:flex;align-items:center;padding:0 9px;font-size:11px;color:#666;background:var(--panel2);border-left:1px solid var(--line)}
+
+        .chips{display:flex;gap:6px;flex-wrap:wrap}
+        .chip{
+          background:var(--panel2);border:1px solid var(--line2);color:var(--dim);
+          font-family:inherit;font-size:11.5px;padding:5px 10px;border-radius:6px;cursor:pointer;
+          transition:.12s;
+        }
+        .chip:hover{color:var(--txt);border-color:#444}
+        .chip.on{background:rgba(88,166,255,.12);border-color:var(--blue);color:var(--blue)}
+
+        /* ---------- result cards ---------- */
+        .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+        @media(max-width:720px){.cards{grid-template-columns:1fr}}
+        .card{
+          background:var(--panel);border:1px solid var(--line);border-radius:8px;
+          padding:14px 16px 12px;position:relative;overflow:hidden;
+        }
+        .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line2)}
+        .card.cp::before{background:var(--green)}
+        .card.sp::before{background:var(--amber)}
+        .card-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+        .tag{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:4px}
+        .card.cp .tag{color:var(--green);background:rgba(63,185,80,.12)}
+        .card.sp .tag{color:var(--amber);background:rgba(240,136,62,.12)}
+        .card-head .sub{font-size:11px;color:var(--dim)}
+        .big{display:flex;align-items:baseline;gap:6px;margin-bottom:2px}
+        .big .num{font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.15;font-variant-numeric:tabular-nums}
+        .card.cp .big .num{color:var(--green)}
+        .card.sp .big .num{color:var(--amber)}
+        .big em{font-style:normal;font-size:11px;color:var(--dim)}
+        .big-sub{font-size:11px;color:var(--dim);margin-bottom:10px;min-height:16px}
+        .rows{border-top:1px dashed var(--line);padding-top:9px;display:grid;gap:5px}
+        .rows>div{display:flex;justify-content:space-between;align-items:baseline}
+        .rows span{font-size:11.5px;color:var(--dim)}
+        .rows b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+        .badge{position:absolute;right:12px;top:12px;font-size:10.5px;padding:2px 7px;border-radius:4px;
+          background:rgba(88,166,255,.14);color:var(--blue);border:1px solid rgba(88,166,255,.3)}
+
+        /* ---------- diff bar ---------- */
+        .diffbar{
+          display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;
+          background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+          padding:10px 16px;margin-bottom:14px;font-size:12px;
+        }
+        .diffbar .k{color:var(--dim)}
+        .diffbar .v{color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
+        .diffbar .v.warn{color:var(--amber)}
+        .diffbar .sep{width:1px;height:14px;background:var(--line2)}
+
+        /* ---------- chart ---------- */
+        .chart-head{display:flex;align-items:center;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+        .legend{display:flex;gap:14px;font-size:11px;color:var(--dim)}
+        .legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px;border-radius:1px}
+        .legend .l-cp i{background:var(--green)}
+        .legend .l-sp i{background:var(--amber)}
+        .legend .l-p0 i{background:#555}
+        .chart-wrap{position:relative;height:250px;width:100%}
+        #chart{width:100%;height:100%;display:block;cursor:crosshair}
+        .tip{
+          position:absolute;pointer-events:none;z-index:5;display:none;
+          background:#0a0a0a;border:1px solid var(--line2);border-radius:6px;
+          padding:7px 9px;font-size:11px;line-height:1.6;white-space:nowrap;
+          box-shadow:0 6px 20px rgba(0,0,0,.6);
+        }
+        .tip b{font-weight:600}
+        .tip .t-cp{color:var(--green)}
+        .tip .t-sp{color:var(--amber)}
+
+        /* ---------- table ---------- */
+        .tbtn{
+          background:var(--panel2);border:1px solid var(--line2);color:var(--dim);
+          font-family:inherit;font-size:11px;padding:4px 9px;border-radius:5px;cursor:pointer;transition:.12s;
+        }
+        .tbtn:hover{color:var(--txt);border-color:#444}
+        .tbtn.act{background:rgba(63,185,80,.1);border-color:rgba(63,185,80,.45);color:var(--green)}
+        .tbl-scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:6px;margin-top:10px}
+        table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+        thead th{
+          position:sticky;top:0;z-index:2;background:var(--panel2);color:var(--dim);
+          font-weight:500;font-size:10.5px;letter-spacing:.05em;text-align:right;
+          padding:7px 12px;border-bottom:1px solid var(--line);white-space:nowrap;
+        }
+        thead th:first-child{text-align:left}
+        tbody td{padding:6px 12px;text-align:right;border-bottom:1px solid rgba(38,38,38,.7);white-space:nowrap}
+        tbody td:first-child{text-align:left;color:var(--dim)}
+        tbody tr:hover{background:rgba(88,166,255,.05)}
+        tbody td.cp{color:var(--green);font-weight:600}
+        tbody td.sp{color:var(--amber)}
+        tbody td.g{color:var(--blue)}
+        tbody td.b{color:var(--dim)}
+        .tbl-note{font-size:11px;color:var(--dim);margin-top:8px}
+        ::-webkit-scrollbar{width:9px;height:9px}
+        ::-webkit-scrollbar-track{background:var(--term)}
+        ::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:5px;border:2px solid var(--term)}
+        ::-webkit-scrollbar-thumb:hover{background:#3a3a3a}
+        @media(max-width:560px){
+          .big .num{font-size:23px}
+          body{padding:12px 8px;overflow-x:hidden}
+          .term-body{padding:14px 12px 18px}
+          .panel{padding:12px}
+          .term-title{max-width:150px}
+          .tbl-scroll{max-height:340px}
+        }
+</style>
+</head>
+<body>
+<div class="term">
+  <div class="term-bar">
+    <a class="term-dot r" href="../../index.html" aria-label="返回首页" title="关闭（返回首页）"></a>
+    <span class="term-dot y"></span>
+    <span class="term-dot g"></span>
+    <span class="term-title">zsy@macbook:~/tools$ ./compound</span>
+    <a class="back-link" href="../../index.html">← cd ..</a>
+  </div>
+
+  <div class="term-body">
+
+  <div class="header">
+    <h1>$ compound-interest</h1>
+    <div class="subtitle">复利（利滚利）/ 单利对比 · 金额单位：元（CNY）</div>
+  </div>
+
+  <!-- 参数 -->
+  <div class="panel">
+    <div class="panel-title">参数输入</div>
+    <div class="grid">
+      <div class="field">
+        <label for="amount">本金</label>
+        <div class="iw"><input id="amount" type="number" value="30" min="0.01" step="1"><span class="u">万元</span></div>
+      </div>
+      <div class="field">
+        <label for="rate">年化利率</label>
+        <div class="iw"><input id="rate" type="number" value="5" min="0" step="0.01"><span class="u">%</span></div>
+      </div>
+      <div class="field">
+        <label for="years">投资年限</label>
+        <div class="iw"><input id="years" type="number" value="30" min="1" max="60" step="1"><span class="u">年</span></div>
+      </div>
+      <div class="field">
+        <label for="infl">通胀率（可选，算实际购买力）</label>
+        <div class="iw"><input id="infl" type="number" value="0" min="0" step="0.1"><span class="u">%</span></div>
+      </div>
+      <div class="field">
+        <label>快捷年限</label>
+        <div class="chips" id="yearChips">
+          <button class="chip" data-y="10">10年</button>
+          <button class="chip" data-y="20">20年</button>
+          <button class="chip on" data-y="30">30年</button>
+          <button class="chip" data-y="40">40年</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>复利频率</label>
+        <div class="chips" id="freqChips">
+          <button class="chip on" data-m="1">按年</button>
+          <button class="chip" data-m="4">按季</button>
+          <button class="chip" data-m="12">按月</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结果卡片 -->
+  <div class="cards">
+    <div class="card cp">
+      <div class="badge" id="cpBadge">--</div>
+      <div class="card-head"><span class="tag">复利</span><span class="sub" id="cpSub0">利息计入本金，利滚利</span></div>
+      <div class="big"><span class="num" id="cpFinal">--</span><em>元 · 到期本息</em></div>
+      <div class="big-sub" id="cpSub">--</div>
+      <div class="rows">
+        <div><span>利息合计</span><b id="cpInterest" style="color:var(--green)">--</b></div>
+        <div><span>本金翻倍</span><b id="cpDouble">--</b></div>
+        <div id="cpRealRow" style="display:none"><span>实际购买力（折现）</span><b id="cpReal" style="color:var(--blue)">--</b></div>
+      </div>
+    </div>
+    <div class="card sp">
+      <div class="card-head"><span class="tag">单利</span><span class="sub">每年利息不计入本金</span></div>
+      <div class="big"><span class="num" id="spFinal">--</span><em>元 · 到期本息</em></div>
+      <div class="big-sub" id="spSub">--</div>
+      <div class="rows">
+        <div><span>利息合计</span><b id="spInterest" style="color:var(--amber)">--</b></div>
+        <div><span>每年利息（固定）</span><b id="spPerYear">--</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="diffbar" id="diffbar">
+    <span class="k">对比结果</span><span class="v">--</span>
+  </div>
+
+  <!-- 图表 -->
+  <div class="panel">
+    <div class="panel-title">资产增长走势
+      <span class="right legend">
+        <span class="l-cp"><i></i>复利</span>
+        <span class="l-sp"><i></i>单利</span>
+        <span class="l-p0"><i></i>本金</span>
+      </span>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="chart"></canvas>
+      <div class="tip" id="tip"></div>
+    </div>
+  </div>
+
+  <!-- 明细表 -->
+  <div class="panel">
+    <div class="panel-title">逐年明细
+      <span class="right" style="display:flex;gap:6px;align-items:center">
+        <button class="tbtn act" id="exportCsv">导出 CSV</button>
+      </span>
+    </div>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr>
+          <th style="width:90px">年末</th><th>当年利息（复利）</th><th>复利本息</th><th>单利本息</th><th>复利多赚</th><th style="width:80px">累计涨幅</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="tbl-note" id="tblNote">--</div>
+  </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var nf2 = new Intl.NumberFormat('zh-CN', {minimumFractionDigits:2, maximumFractionDigits:2});
+  var nf0 = new Intl.NumberFormat('zh-CN', {maximumFractionDigits:0});
+  function money(v){ return nf2.format(v); }
+  function wan(v){ return nf0.format(v/10000); }
+
+  var els = {
+    amount: document.getElementById('amount'),
+    rate: document.getElementById('rate'),
+    years: document.getElementById('years'),
+    infl: document.getElementById('infl'),
+    cpBadge: document.getElementById('cpBadge'),
+    cpFinal: document.getElementById('cpFinal'),
+    cpSub: document.getElementById('cpSub'),
+    cpSub0: document.getElementById('cpSub0'),
+    cpInterest: document.getElementById('cpInterest'),
+    cpDouble: document.getElementById('cpDouble'),
+    cpRealRow: document.getElementById('cpRealRow'),
+    cpReal: document.getElementById('cpReal'),
+    spFinal: document.getElementById('spFinal'),
+    spSub: document.getElementById('spSub'),
+    spInterest: document.getElementById('spInterest'),
+    spPerYear: document.getElementById('spPerYear'),
+    diffbar: document.getElementById('diffbar'),
+    chart: document.getElementById('chart'),
+    tip: document.getElementById('tip'),
+    tbody: document.getElementById('tbody'),
+    tblNote: document.getElementById('tblNote')
+  };
+
+  var STATE = {
+    P: 0, annual: 0, years: 0, m: 1, infl: 0,
+    rows: null,          // [{y, cpInterest, cpTotal, spTotal, gain}]
+    hover: -1
+  };
+
+  var FREQ_NAME = {1:'按年复利', 4:'按季复利', 12:'按月复利'};
+
+  /* ============ 核心计算 ============ */
+  // 复利：FV = P * (1 + r/m)^(m*y)；单利：FV = P * (1 + r*y)
+  function calc(P, annual, years, m){
+    var r = annual / 100;
+    var rows = [];
+    var prev = P;
+    for (var y = 1; y <= years; y++) {
+      var cp = P * Math.pow(1 + r / m, m * y);
+      var sp = P * (1 + r * y);
+      rows.push({
+        y: y,
+        cpInterest: cp - prev,   // 复利当年利息
+        cpTotal: cp,
+        spTotal: sp,
+        gain: cp - sp
+      });
+      prev = cp;
+    }
+    return rows;
+  }
+
+  /* ============ 读取输入 ============ */
+  function readInputs(){
+    var amountWan = parseFloat(els.amount.value);
+    var annual = parseFloat(els.rate.value);
+    var years = parseFloat(els.years.value);
+    var infl = parseFloat(els.infl.value);
+
+    if (!isFinite(amountWan) || amountWan <= 0) return false;
+    if (!isFinite(annual) || annual < 0) return false;
+    if (!isFinite(years) || years <= 0) return false;
+    if (!isFinite(infl) || infl < 0) infl = 0;
+
+    STATE.P = amountWan * 10000;
+    STATE.annual = annual;
+    STATE.years = Math.min(Math.round(years), 60);
+    STATE.infl = infl;
+    return true;
+  }
+
+  /* ============ 渲染结果 ============ */
+  function render(){
+    var ok = readInputs();
+    if (!ok) {
+      ['cpFinal','cpInterest','cpDouble','spFinal','spInterest','spPerYear'].forEach(function(id){ els[id].textContent = '--'; });
+      els.cpSub.textContent = '--';
+      els.spSub.textContent = '--';
+      els.cpBadge.textContent = '--';
+      els.cpRealRow.style.display = 'none';
+      els.diffbar.innerHTML = '<span class="k">对比结果</span><span class="v">请输入有效参数</span>';
+      STATE.rows = null;
+      drawChart();
+      renderTable();
+      return;
+    }
+
+    var P = STATE.P, annual = STATE.annual, years = STATE.years, m = STATE.m;
+    var rows = calc(P, annual, years, m);
+    STATE.rows = rows;
+
+    var cpFinal = rows[rows.length - 1].cpTotal;
+    var spFinal = rows[rows.length - 1].spTotal;
+    var cpInterest = cpFinal - P;
+    var spInterest = spFinal - P;
+    var gain = cpFinal - spFinal;
+
+    // 翻倍年限（72 法则精确版）：y = ln2 / (m * ln(1 + r/m))
+    var r = annual / 100;
+    var dblTxt = '--';
+    if (r > 0) {
+      var dbl = Math.log(2) / (m * Math.log(1 + r / m));
+      dblTxt = '约 ' + dbl.toFixed(1) + ' 年翻一倍';
+    }
+
+    els.cpBadge.textContent = '复利 ' + FREQ_NAME[m];
+    els.cpSub0.textContent = '利息计入本金，利滚利（' + FREQ_NAME[m] + '）';
+    els.cpFinal.textContent = money(cpFinal);
+    els.cpSub.textContent = years + ' 年后 · 是本金的 ' + (cpFinal / P).toFixed(2) + ' 倍';
+    els.cpInterest.textContent = money(cpInterest);
+    els.cpDouble.textContent = dblTxt;
+
+    if (STATE.infl > 0) {
+      els.cpRealRow.style.display = '';
+      els.cpReal.textContent = money(cpFinal / Math.pow(1 + STATE.infl / 100, years)) + ' 元';
+    } else {
+      els.cpRealRow.style.display = 'none';
+    }
+
+    els.spFinal.textContent = money(spFinal);
+    els.spSub.textContent = years + ' 年后 · 是本金的 ' + (spFinal / P).toFixed(2) + ' 倍';
+    els.spInterest.textContent = money(spInterest);
+    els.spPerYear.textContent = money(P * r) + ' 元 / 年';
+
+    var gainPct = spInterest > 0 ? gain / spInterest * 100 : 0;
+    els.diffbar.innerHTML =
+      '<span class="k">复利较单利</span>' +
+      '<span class="v">多赚 ' + money(gain) + ' 元（+' + gainPct.toFixed(1) + '%）</span>' +
+      '<span class="sep"></span>' +
+      '<span class="k">最后一年复利利息</span><span class="v warn">' + money(rows[rows.length-1].cpInterest) + ' 元</span>' +
+      '<span class="sep"></span>' +
+      '<span class="k">首年利息</span><span class="v">' + money(rows[0].cpInterest) + ' 元</span>' +
+      '<span class="sep"></span>' +
+      '<span class="k">结论：</span><span class="v warn">复利收益集中在后半段</span>';
+
+    drawChart();
+    renderTable();
+  }
+
+  /* ============ 图表 ============ */
+  function drawChart(){
+    var cv = els.chart;
+    var rect = cv.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    var dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(rect.width * dpr);
+    cv.height = Math.round(rect.height * dpr);
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var W = rect.width, H = rect.height;
+    ctx.clearRect(0, 0, W, H);
+
+    var padL = 56, padR = 14, padT = 12, padB = 26;
+    var pw = W - padL - padR, ph = H - padT - padB;
+
+    if (!STATE.rows || !STATE.P) return;
+
+    var rows = STATE.rows, n = rows.length, P = STATE.P;
+    var maxV = rows[n - 1].cpTotal;
+
+    function xOf(i){ return padL + (n <= 0 ? 0 : pw * i / n); }
+    function yOf(v){ return padT + ph * (1 - v / maxV); }
+
+    // 网格
+    var steps = 4;
+    ctx.font = '10px ' + getComputedStyle(document.body).fontFamily;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (var g = 0; g <= steps; g++) {
+      var val = maxV * g / steps;
+      var y = yOf(val);
+      ctx.beginPath();
+      ctx.strokeStyle = (g === 0) ? '#333' : '#1f1f1f';
+      ctx.lineWidth = 1;
+      ctx.moveTo(padL, y + .5);
+      ctx.lineTo(padL + pw, y + .5);
+      ctx.stroke();
+      ctx.fillStyle = '#666';
+      ctx.fillText(wan(val) + '万', padL - 8, y);
+    }
+
+    // X 轴刻度（年）
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    var stepY = n <= 12 ? 1 : (n <= 24 ? 2 : 5);
+    for (var yy = 0; yy <= n; yy += stepY) {
+      var xi = xOf(yy);
+      ctx.beginPath();
+      ctx.strokeStyle = '#1f1f1f';
+      ctx.moveTo(xi + .5, padT);
+      ctx.lineTo(xi + .5, padT + ph);
+      ctx.stroke();
+      if (xi <= padL + pw - 16) {
+        ctx.fillStyle = '#666';
+        ctx.fillText(yy, xi, padT + ph + 7);
+      }
+    }
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#666';
+    ctx.fillText('年', padL + pw, padT + ph + 7);
+
+    // 曲线
+    function drawLine(vals, color, fill){
+      var pts = [{x: xOf(0), y: yOf(vals[0])}];
+      for (var i = 1; i < vals.length; i++) pts.push({x: xOf(i), y: yOf(vals[i])});
+      if (fill) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (var a = 1; a < pts.length; a++) ctx.lineTo(pts[a].x, pts[a].y);
+        ctx.lineTo(pts[pts.length-1].x, padT + ph);
+        ctx.lineTo(pts[0].x, padT + ph);
+        ctx.closePath();
+        var grad = ctx.createLinearGradient(0, padT, 0, padT + ph);
+        grad.addColorStop(0, fill);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.8;
+      ctx.lineJoin = 'round';
+      for (var b = 0; b < pts.length; b++) {
+        if (b === 0) ctx.moveTo(pts[b].x, pts[b].y);
+        else ctx.lineTo(pts[b].x, pts[b].y);
+      }
+      ctx.stroke();
+    }
+
+    var cpVals = [P], spVals = [P], p0Vals = [P];
+    for (var k = 0; k < n; k++) {
+      cpVals.push(rows[k].cpTotal);
+      spVals.push(rows[k].spTotal);
+      p0Vals.push(P);
+    }
+
+    drawLine(p0Vals, '#555', null);
+    drawLine(spVals, '#f0883e', 'rgba(240,136,62,.08)');
+    drawLine(cpVals, '#3fb950', 'rgba(63,185,80,.12)');
+
+    // hover
+    var hi = STATE.hover;
+    if (hi >= 0 && hi <= n) {
+      var hx = xOf(hi);
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(160,160,160,.45)';
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1;
+      ctx.moveTo(hx + .5, padT);
+      ctx.lineTo(hx + .5, padT + ph);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      var vCp = hi === 0 ? P : rows[hi-1].cpTotal;
+      var vSp = hi === 0 ? P : rows[hi-1].spTotal;
+      [[vSp, '#f0883e'], [vCp, '#3fb950']].forEach(function(pair){
+        ctx.beginPath();
+        ctx.arc(hx, yOf(pair[0]), 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = pair[1];
+        ctx.fill();
+        ctx.strokeStyle = '#0d0d0d';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+    }
+  }
+
+  /* ============ 明细表 ============ */
+  function renderTable(){
+    if (!STATE.rows) {
+      els.tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#666;padding:18px">暂无数据</td></tr>';
+      els.tblNote.textContent = '--';
+      return;
+    }
+
+    var rows = STATE.rows, P = STATE.P;
+    var h = [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var pct = (r.cpTotal / P - 1) * 100;
+      h.push('<tr>' +
+        '<td>第 ' + r.y + ' 年</td>' +
+        '<td class="b">' + money(r.cpInterest) + '</td>' +
+        '<td class="cp">' + money(r.cpTotal) + '</td>' +
+        '<td class="sp">' + money(r.spTotal) + '</td>' +
+        '<td class="g">' + (r.gain >= 0 ? '+' : '') + money(r.gain) + '</td>' +
+        '<td class="b">+' + pct.toFixed(1) + '%</td>' +
+      '</tr>');
+    }
+    els.tbody.innerHTML = h.join('');
+
+    var last = rows[rows.length - 1];
+    els.tblNote.textContent = '共 ' + rows.length + ' 年 · 复利利息 ' + money(last.cpTotal - P) +
+      ' 元 · 单利利息 ' + money(last.spTotal - P) + ' 元 · 复利多赚 ' + money(last.gain) + ' 元';
+  }
+
+  /* ============ CSV 导出 ============ */
+  function exportCsv(){
+    if (!STATE.rows) return;
+    var lines = ['年末,当年利息(复利),复利本息,单利本息,复利多赚,累计涨幅%'];
+    STATE.rows.forEach(function(r){
+      var pct = ((r.cpTotal / STATE.P - 1) * 100).toFixed(2);
+      lines.push(['第' + r.y + '年', r.cpInterest.toFixed(2), r.cpTotal.toFixed(2), r.spTotal.toFixed(2), r.gain.toFixed(2), pct].join(','));
+    });
+
+    var csv = '\uFEFF' + lines.join('\r\n');
+    var blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    var a = document.createElement('a');
+    var d = new Date();
+    var stamp = d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+    a.href = URL.createObjectURL(blob);
+    a.download = '复利计算_' + (STATE.P/10000) + '万_' + STATE.annual + '%_' + STATE.years + '年_' + stamp + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  /* ============ 事件 ============ */
+  [els.amount, els.rate, els.years, els.infl].forEach(function(el){
+    el.addEventListener('input', render);
+  });
+
+  var yChips = document.querySelectorAll('#yearChips .chip');
+  yChips.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      yChips.forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      els.years.value = btn.getAttribute('data-y');
+      render();
+    });
+  });
+
+  var fChips = document.querySelectorAll('#freqChips .chip');
+  fChips.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      fChips.forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      STATE.m = parseInt(btn.getAttribute('data-m'), 10);
+      render();
+    });
+  });
+
+  document.getElementById('exportCsv').addEventListener('click', exportCsv);
+
+  // 图表交互
+  els.chart.addEventListener('mousemove', function(e){
+    if (!STATE.rows) return;
+    var rect = els.chart.getBoundingClientRect();
+    var padL = 56, padR = 14;
+    var pw = rect.width - padL - padR;
+    var x = e.clientX - rect.left;
+    var ratio = (x - padL) / pw;
+    var idx = Math.round(ratio * STATE.rows.length);
+    if (idx < 0) idx = 0;
+    if (idx > STATE.rows.length) idx = STATE.rows.length;
+    if (idx === STATE.hover) return;
+    STATE.hover = idx;
+    drawChart();
+
+    var vCp = idx === 0 ? STATE.P : STATE.rows[idx-1].cpTotal;
+    var vSp = idx === 0 ? STATE.P : STATE.rows[idx-1].spTotal;
+    var label = idx === 0 ? '起点' : ('第 ' + idx + ' 年末');
+
+    els.tip.innerHTML =
+      '<div style="color:#666;margin-bottom:3px">' + label + '</div>' +
+      '<div><b class="t-cp">复利</b> ' + money(vCp) + '</div>' +
+      '<div><b class="t-sp">单利</b> ' + money(vSp) + '</div>' +
+      '<div style="color:#58a6ff">多赚 ' + money(vCp - vSp) + '</div>';
+    els.tip.style.display = 'block';
+
+    var tw = els.tip.offsetWidth;
+    var left = x + 14;
+    if (left + tw > rect.width - 4) left = x - tw - 14;
+    if (left < 0) left = 4;
+    els.tip.style.left = left + 'px';
+    els.tip.style.top = '8px';
+  });
+  els.chart.addEventListener('mouseleave', function(){
+    STATE.hover = -1;
+    els.tip.style.display = 'none';
+    drawChart();
+  });
+
+  var rt;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(drawChart, 100);
+  });
+
+  /* ============ 初始化 ============ */
+  render();
+})();
+</script>
+</body>
+</html>

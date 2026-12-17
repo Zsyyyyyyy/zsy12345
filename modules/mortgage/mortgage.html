@@ -106,6 +106,17 @@
         .chip:hover{color:var(--txt);border-color:#444}
         .chip.on{background:rgba(88,166,255,.12);border-color:var(--blue);color:var(--blue)}
 
+        /* ---------- prepay ---------- */
+        .pp-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:var(--dim)}
+        .pp-row .iw{width:110px}
+        .pp-row .iw input{font-size:12.5px;padding:5px 8px}
+        .pp-del:hover{color:var(--red);border-color:rgba(255,123,114,.45)}
+        .pp-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:12px;color:var(--dim)}
+        .pp-tools .iw{width:84px}
+        .pp-tools .iw input{font-size:12.5px;padding:5px 8px}
+        .pp-tools .vsep{width:1px;height:14px;background:var(--line2)}
+        tbody td.x{color:var(--red)}
+
         /* ---------- result cards ---------- */
         .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
         @media(max-width:720px){.cards{grid-template-columns:1fr}}
@@ -145,24 +156,6 @@
         .diffbar .v{color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
         .diffbar .v.warn{color:var(--amber)}
         .diffbar .sep{width:1px;height:14px;background:var(--line2)}
-
-        /* ---------- chart ---------- */
-        .chart-head{display:flex;align-items:center;gap:16px;margin-bottom:8px;flex-wrap:wrap}
-        .legend{display:flex;gap:14px;font-size:11px;color:var(--dim)}
-        .legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px;border-radius:1px}
-        .legend .l-ei i{background:var(--green)}
-        .legend .l-ep i{background:var(--amber)}
-        .chart-wrap{position:relative;height:250px;width:100%}
-        #chart{width:100%;height:100%;display:block;cursor:crosshair}
-        .tip{
-          position:absolute;pointer-events:none;z-index:5;display:none;
-          background:#0a0a0a;border:1px solid var(--line2);border-radius:6px;
-          padding:7px 9px;font-size:11px;line-height:1.6;white-space:nowrap;
-          box-shadow:0 6px 20px rgba(0,0,0,.6);
-        }
-        .tip b{font-weight:600}
-        .tip .t-ei{color:var(--green)}
-        .tip .t-ep{color:var(--amber)}
 
         /* ---------- table ---------- */
         .tbtn{
@@ -247,6 +240,28 @@
     </div>
   </div>
 
+  <!-- 提前还款 -->
+  <div class="panel">
+    <div class="panel-title">提前还款
+      <span class="right" style="display:flex;gap:6px;align-items:center">
+        <button class="tbtn on" id="ppModeTerm">缩短期限 · 月供不变</button>
+        <button class="tbtn" id="ppModePay">减少月供 · 期限不变</button>
+      </span>
+    </div>
+    <div id="ppList"></div>
+    <div class="pp-tools">
+      <button class="tbtn act" id="ppAdd">＋ 添加一期</button>
+      <span class="vsep"></span>
+      <span>批量：第</span><span class="iw"><input id="ppFrom" type="number" value="1" min="1" step="1"></span><span>期至第</span>
+      <span class="iw"><input id="ppTo" type="number" value="12" min="1" step="1"></span><span>期，每期额外还</span>
+      <span class="iw"><input id="ppAmt" type="number" value="2000" min="0" step="500"></span><span>元</span>
+      <button class="tbtn" id="ppBatch">批量添加</button>
+      <span class="vsep"></span>
+      <button class="tbtn pp-del" id="ppClear">清空</button>
+    </div>
+    <div class="tbl-note" id="ppSummary">未设置提前还款 · 在第 N 期正常还款后额外偿还本金，自动重算下方计划</div>
+  </div>
+
   <!-- 结果卡片 -->
   <div class="cards">
     <div class="card ei">
@@ -273,20 +288,6 @@
 
   <div class="diffbar" id="diffbar">
     <span class="k">对比结果</span><span class="v">--</span>
-  </div>
-
-  <!-- 图表 -->
-  <div class="panel">
-    <div class="panel-title">剩余本金走势
-      <span class="right legend">
-        <span class="l-ei"><i></i>等额本息</span>
-        <span class="l-ep"><i></i>等额本金</span>
-      </span>
-    </div>
-    <div class="chart-wrap">
-      <canvas id="chart"></canvas>
-      <div class="tip" id="tip"></div>
-    </div>
   </div>
 
   <!-- 明细表 -->
@@ -338,8 +339,6 @@
     eiBadge: document.getElementById('eiBadge'),
     epBadge: document.getElementById('epBadge'),
     diffbar: document.getElementById('diffbar'),
-    chart: document.getElementById('chart'),
-    tip: document.getElementById('tip'),
     theadRow: document.getElementById('theadRow'),
     tbody: document.getElementById('tbody'),
     tblNote: document.getElementById('tblNote')
@@ -350,63 +349,80 @@
     ei: null, ep: null,
     plan: 'ei',
     granularity: 'year',
-    hover: -1
+    prepay: [],
+    prepayMode: 'term'   // term=缩短期限月供不变 / payment=减少月供期限不变
   };
 
   /* ============ 核心计算 ============ */
-  function calcEqualInstallment(P, r, n){
+  function pmt(bal, r, m){
+    if (m <= 0) return bal;
+    if (r === 0) return bal / m;
+    var f = Math.pow(1 + r, m);
+    return bal * r * f / (f - 1);
+  }
+
+  function calcEqualInstallment(P, r, n, pre, mode){
     // 等额本息：M = P * r * (1+r)^n / ((1+r)^n - 1)
-    var M;
-    if (r === 0) {
-      M = P / n;
-    } else {
-      var f = Math.pow(1 + r, n);
-      M = P * r * f / (f - 1);
-    }
-    var rows = [], bal = P, totalInterest = 0, totalPay = 0;
-    for (var k = 1; k <= n; k++) {
+    // pre[k] = 第 k 期正常还款后额外偿还的本金
+    var M = pmt(P, r, n);
+    var rows = [], bal = P, totalInterest = 0, totalPay = 0, totalExtra = 0;
+    for (var k = 1; k <= n && bal > 1e-6; k++) {
       var interest = bal * r;
-      var principal = (k === n) ? bal : (M - interest);
-      if (principal > bal) principal = bal;
+      var principal = Math.min(M - interest, bal);
       bal -= principal;
+      var extra = pre[k] || 0;
+      if (extra > bal) extra = bal;
+      bal -= extra;
       if (bal < 1e-6) bal = 0;
       totalInterest += interest;
-      totalPay += principal + interest;
-      rows.push({k:k, pay: principal + interest, principal: principal, interest: interest, balance: bal});
+      totalExtra += extra;
+      totalPay += principal + interest + extra;
+      rows.push({k:k, pay: principal + interest, principal: principal, interest: interest, extra: extra, balance: bal});
+      if (bal === 0) break;
+      if (mode === 'payment' && extra > 0) M = pmt(bal, r, n - k);
     }
     return {
       monthly: rows[0].pay,
       firstPay: rows[0].pay,
-      lastPay: rows[n-1].pay,
+      lastPay: rows[rows.length-1].pay,
       totalInterest: totalInterest,
       totalPay: totalPay,
+      totalExtra: totalExtra,
+      months: rows.length,
       rows: rows
     };
   }
 
-  function calcEqualPrincipal(P, r, n){
+  function calcEqualPrincipal(P, r, n, pre, mode){
     // 等额本金：每月本金固定 P/n，利息按剩余本金计
     var base = P / n;
-    var rows = [], bal = P, totalInterest = 0, totalPay = 0;
-    for (var k = 1; k <= n; k++) {
+    var rows = [], bal = P, totalInterest = 0, totalPay = 0, totalExtra = 0;
+    for (var k = 1; k <= n && bal > 1e-6; k++) {
       var interest = bal * r;
-      var principal = (k === n) ? bal : base;
-      if (principal > bal) principal = bal;
+      var principal = Math.min(base, bal);
       bal -= principal;
+      var extra = pre[k] || 0;
+      if (extra > bal) extra = bal;
+      bal -= extra;
       if (bal < 1e-6) bal = 0;
       totalInterest += interest;
-      totalPay += principal + interest;
-      rows.push({k:k, pay: principal + interest, principal: principal, interest: interest, balance: bal});
+      totalExtra += extra;
+      totalPay += principal + interest + extra;
+      rows.push({k:k, pay: principal + interest, principal: principal, interest: interest, extra: extra, balance: bal});
+      if (bal === 0) break;
+      if (mode === 'payment' && extra > 0 && k < n) base = bal / (n - k);
     }
     return {
       monthly: rows[0].pay,
       firstPay: rows[0].pay,
-      lastPay: rows[n-1].pay,
+      lastPay: rows[rows.length-1].pay,
       totalInterest: totalInterest,
       totalPay: totalPay,
+      totalExtra: totalExtra,
+      months: rows.length,
       rows: rows,
-      decrease: base * r,       // 每月递减额
-      basePrincipal: base
+      decrease: (P / n) * r,       // 每月递减额（无提前还款时）
+      basePrincipal: P / n
     };
   }
 
@@ -434,8 +450,8 @@
     if (!ok) {
       ['eiMonthly','eiInterest','eiTotal','epFirst','epInterest','epTotal'].forEach(function(id){ els[id].textContent = '--'; });
       els.diffbar.innerHTML = '<span class="k">对比结果</span><span class="v">请输入有效参数</span>';
+      document.getElementById('ppSummary').textContent = '未设置提前还款 · 在第 N 期正常还款后额外偿还本金，自动重算下方计划';
       STATE.ei = STATE.ep = null;
-      drawChart();
       renderTable();
       return;
     }
@@ -444,20 +460,51 @@
     var r = STATE.annual / 100 / 12;
     var n = STATE.n;
 
-    STATE.ei = calcEqualInstallment(P, r, n);
-    STATE.ep = calcEqualPrincipal(P, r, n);
+    var pre = {}, hasPre = false;
+    STATE.prepay.forEach(function(p){
+      var m = Math.round(p.m);
+      if (m >= 1 && m <= n && p.amt > 0) { pre[m] = (pre[m] || 0) + p.amt; hasPre = true; }
+    });
+
+    STATE.ei = calcEqualInstallment(P, r, n, pre, STATE.prepayMode);
+    STATE.ep = calcEqualPrincipal(P, r, n, pre, STATE.prepayMode);
 
     var ei = STATE.ei, ep = STATE.ep;
 
+    // 提前还款效果摘要（与不提前还款的基准对比）
+    if (hasPre) {
+      var bEi = calcEqualInstallment(P, r, n, {}, 'term');
+      var bEp = calcEqualPrincipal(P, r, n, {}, 'term');
+      var parts = ['提前还款合计 <b style="color:var(--red)">' + money(ei.totalExtra) + '</b> 元'];
+      [['等额本息', ei, bEi], ['等额本金', ep, bEp]].forEach(function(t){
+        var plan = t[1], base = t[2];
+        var saved = base.totalInterest - plan.totalInterest;
+        var s = t[0] + '：省息 ' + money(saved) + ' 元';
+        if (STATE.prepayMode === 'term') {
+          s += ' · 第 ' + plan.months + ' 期结清（提前 ' + (n - plan.months) + ' 期）';
+        } else {
+          s += ' · 末期月供 ' + money(plan.lastPay) + ' 元';
+        }
+        parts.push(s);
+      });
+      document.getElementById('ppSummary').innerHTML = parts.join(' ｜ ');
+    } else {
+      document.getElementById('ppSummary').textContent = '未设置提前还款 · 在第 N 期正常还款后额外偿还本金，自动重算下方计划';
+    }
+
     // 等额本息卡片
     els.eiMonthly.textContent = money(ei.monthly);
-    els.eiSub.textContent = '共 ' + n + ' 期 · 每期金额相同';
+    els.eiSub.textContent = hasPre
+      ? '实际 ' + ei.months + ' 期 · 含提前还款 ' + money(ei.totalExtra) + ' 元'
+      : '共 ' + n + ' 期 · 每期金额相同';
     els.eiInterest.textContent = money(ei.totalInterest);
     els.eiTotal.textContent = money(ei.totalPay);
 
     // 等额本金卡片
     els.epFirst.textContent = money(ep.firstPay);
-    els.epSub.textContent = '每月递减 ' + money(ep.decrease) + ' 元 · 末月 ' + money(ep.lastPay) + ' 元';
+    els.epSub.textContent = hasPre
+      ? '实际 ' + ep.months + ' 期 · 含提前还款 ' + money(ep.totalExtra) + ' 元'
+      : '每月递减 ' + money(ep.decrease) + ' 元 · 末月 ' + money(ep.lastPay) + ' 元';
     els.epInterest.textContent = money(ep.totalInterest);
     els.epTotal.textContent = money(ep.totalPay);
 
@@ -485,133 +532,7 @@
       '<span class="sep"></span>' +
       '<span class="k">总还款差额</span><span class="v">' + money(diff) + ' 元</span>';
 
-    drawChart();
     renderTable();
-  }
-
-  /* ============ 图表 ============ */
-  function drawChart(){
-    var cv = els.chart;
-    var rect = cv.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-
-    var dpr = window.devicePixelRatio || 1;
-    cv.width = Math.round(rect.width * dpr);
-    cv.height = Math.round(rect.height * dpr);
-    var ctx = cv.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    var W = rect.width, H = rect.height;
-    ctx.clearRect(0, 0, W, H);
-
-    var padL = 56, padR = 14, padT = 12, padB = 26;
-    var pw = W - padL - padR, ph = H - padT - padB;
-
-    var P = STATE.P, n = STATE.n;
-    if (!STATE.ei || !P || !n) return;
-
-    function xOf(i){ return padL + (n <= 0 ? 0 : pw * i / n); }
-    function yOf(v){ return padT + ph * (1 - v / P); }
-
-    // 网格
-    var steps = 4;
-    ctx.font = '10px ' + getComputedStyle(document.body).fontFamily;
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'middle';
-    for (var g = 0; g <= steps; g++) {
-      var val = P * g / steps;
-      var y = yOf(val);
-      ctx.beginPath();
-      ctx.strokeStyle = (g === 0) ? '#333' : '#1f1f1f';
-      ctx.lineWidth = 1;
-      ctx.moveTo(padL, y + .5);
-      ctx.lineTo(padL + pw, y + .5);
-      ctx.stroke();
-      ctx.fillStyle = '#666';
-      ctx.fillText(wan(val) + '万', padL - 8, y);
-    }
-
-    // X 轴刻度（按年）
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    var totalYears = Math.round(n / 12);
-    var stepY = totalYears <= 12 ? 1 : (totalYears <= 24 ? 2 : 5);
-    for (var yy = 0; yy <= totalYears; yy += stepY) {
-      var xi = xOf(yy * 12);
-      ctx.beginPath();
-      ctx.strokeStyle = '#1f1f1f';
-      ctx.moveTo(xi + .5, padT);
-      ctx.lineTo(xi + .5, padT + ph);
-      ctx.stroke();
-      // 末尾刻度与右下角「年」字距离太近时不画标签，避免重叠
-      if (xi <= padL + pw - 16) {
-        ctx.fillStyle = '#666';
-        ctx.fillText(yy, xi, padT + ph + 7);
-      }
-    }
-    ctx.textAlign = 'right';
-    ctx.fillStyle = '#666';
-    ctx.fillText('年', padL + pw, padT + ph + 7);
-
-    // 曲线
-    function drawLine(rows, color, fill){
-      var pts = [{x: xOf(0), y: yOf(P)}];
-      for (var i = 1; i <= n; i++) {
-        pts.push({x: xOf(i), y: yOf(rows[i-1].balance)});
-      }
-      // 面积填充
-      if (fill) {
-        ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y);
-        for (var a = 1; a < pts.length; a++) ctx.lineTo(pts[a].x, pts[a].y);
-        ctx.lineTo(pts[pts.length-1].x, padT + ph);
-        ctx.lineTo(pts[0].x, padT + ph);
-        ctx.closePath();
-        var grad = ctx.createLinearGradient(0, padT, 0, padT + ph);
-        grad.addColorStop(0, fill);
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = grad;
-        ctx.fill();
-      }
-      ctx.beginPath();
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1.8;
-      ctx.lineJoin = 'round';
-      for (var b = 0; b < pts.length; b++) {
-        if (b === 0) ctx.moveTo(pts[b].x, pts[b].y);
-        else ctx.lineTo(pts[b].x, pts[b].y);
-      }
-      ctx.stroke();
-    }
-
-    drawLine(STATE.ep.rows, '#f0883e', 'rgba(240,136,62,.10)');
-    drawLine(STATE.ei.rows, '#3fb950', 'rgba(63,185,80,.12)');
-
-    // hover
-    var hi = STATE.hover;
-    if (hi >= 0 && hi <= n) {
-      var hx = xOf(hi);
-      ctx.beginPath();
-      ctx.strokeStyle = 'rgba(160,160,160,.45)';
-      ctx.setLineDash([3, 3]);
-      ctx.lineWidth = 1;
-      ctx.moveTo(hx + .5, padT);
-      ctx.lineTo(hx + .5, padT + ph);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      var vEi = hi === 0 ? P : STATE.ei.rows[hi-1].balance;
-      var vEp = hi === 0 ? P : STATE.ep.rows[hi-1].balance;
-      [[vEp, '#f0883e'], [vEi, '#3fb950']].forEach(function(pair){
-        ctx.beginPath();
-        ctx.arc(hx, yOf(pair[0]), 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = pair[1];
-        ctx.fill();
-        ctx.strokeStyle = '#0d0d0d';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      });
-    }
   }
 
   /* ============ 明细表 ============ */
@@ -620,12 +541,12 @@
     var out = [], n = rows.length;
     for (var y = 0; y * 12 < n; y++) {
       var s = y * 12, e = Math.min(s + 12, n);
-      var pay = 0, pri = 0, itr = 0;
-      for (var i = s; i < e; i++) { pay += rows[i].pay; pri += rows[i].principal; itr += rows[i].interest; }
+      var pay = 0, pri = 0, itr = 0, ext = 0;
+      for (var i = s; i < e; i++) { pay += rows[i].pay; pri += rows[i].principal; itr += rows[i].interest; ext += rows[i].extra; }
       out.push({
         label: '第 ' + (y + 1) + ' 年',
         range: (s + 1) + '-' + e,
-        pay: pay, principal: pri, interest: itr, balance: rows[e-1].balance
+        pay: pay, principal: pri, interest: itr, extra: ext, balance: rows[e-1].balance
       });
     }
     return out;
@@ -642,10 +563,13 @@
     var plan = STATE.plan;
     var isYear = STATE.granularity === 'year';
     var data = plan === 'ei' ? STATE.ei : STATE.ep;
+    var hasExtra = data.totalExtra > 0;
+    var extraNote = hasExtra ? ' · 含提前还款 ' + money(data.totalExtra) + ' 元' : '';
 
     if (isYear) {
       els.theadRow.innerHTML =
-        '<th style="width:110px">年份</th><th>期数</th><th>年还款额</th><th>年还本金</th><th>年还利息</th><th>年末剩余本金</th>';
+        '<th style="width:110px">年份</th><th>期数</th><th>年还款额</th><th>年还本金</th><th>年还利息</th>' +
+        (hasExtra ? '<th>年提前还款</th>' : '') + '<th>年末剩余本金</th>';
       var yrs = buildYearRows(plan);
       var html = [];
       for (var i = 0; i < yrs.length; i++) {
@@ -653,18 +577,20 @@
         html.push('<tr>' +
           '<td>' + r.label + '</td>' +
           '<td class="b">' + r.range + '</td>' +
-          '<td class="pay">' + money(r.pay) + '</td>' +
+          '<td class="pay">' + money(r.pay + r.extra) + '</td>' +
           '<td class="p">' + money(r.principal) + '</td>' +
           '<td class="i">' + money(r.interest) + '</td>' +
+          (hasExtra ? '<td class="x">' + (r.extra > 0 ? money(r.extra) : '—') + '</td>' : '') +
           '<td class="b">' + money(r.balance) + '</td>' +
         '</tr>');
       }
       els.tbody.innerHTML = html.join('');
       els.tblNote.textContent = '共 ' + yrs.length + ' 年 · 合计利息 ' + money(data.totalInterest) +
-        ' 元 · 合计还款 ' + money(data.totalPay) + ' 元';
+        ' 元 · 合计还款 ' + money(data.totalPay) + ' 元' + extraNote;
     } else {
       els.theadRow.innerHTML =
-        '<th style="width:90px">期数</th><th>月供</th><th>本金</th><th>利息</th><th>剩余本金</th><th style="width:80px">进度</th>';
+        '<th style="width:90px">期数</th><th>月供</th><th>本金</th><th>利息</th>' +
+        (hasExtra ? '<th>提前还款</th>' : '') + '<th>剩余本金</th><th style="width:80px">进度</th>';
       var rows = data.rows;
       var h = [];
       for (var k = 0; k < rows.length; k++) {
@@ -675,13 +601,14 @@
           '<td class="pay">' + money(x.pay) + '</td>' +
           '<td class="p">' + money(x.principal) + '</td>' +
           '<td class="i">' + money(x.interest) + '</td>' +
+          (hasExtra ? '<td class="x">' + (x.extra > 0 ? money(x.extra) : '—') + '</td>' : '') +
           '<td class="b">' + money(x.balance) + '</td>' +
           '<td class="b">' + pct.toFixed(1) + '%</td>' +
         '</tr>');
       }
       els.tbody.innerHTML = h.join('');
       els.tblNote.textContent = '共 ' + rows.length + ' 期 · 合计利息 ' + money(data.totalInterest) +
-        ' 元 · 合计还款 ' + money(data.totalPay) + ' 元';
+        ' 元 · 合计还款 ' + money(data.totalPay) + ' 元' + extraNote;
     }
   }
 
@@ -693,16 +620,23 @@
     var name = plan === 'ei' ? '等额本息' : '等额本金';
     var lines = [];
     var isYear = STATE.granularity === 'year';
+    var hasExtra = data.totalExtra > 0;
 
     if (isYear) {
-      lines.push('年份,期数区间,年还款额,年还本金,年还利息,年末剩余本金');
+      lines.push('年份,期数区间,年还款额,年还本金,年还利息,' + (hasExtra ? '年提前还款,' : '') + '年末剩余本金');
       buildYearRows(plan).forEach(function(r){
-        lines.push([r.label, r.range, r.pay.toFixed(2), r.principal.toFixed(2), r.interest.toFixed(2), r.balance.toFixed(2)].join(','));
+        var row = [r.label, r.range, (r.pay + r.extra).toFixed(2), r.principal.toFixed(2), r.interest.toFixed(2)];
+        if (hasExtra) row.push(r.extra.toFixed(2));
+        row.push(r.balance.toFixed(2));
+        lines.push(row.join(','));
       });
     } else {
-      lines.push('期数,月供,本金,利息,剩余本金');
+      lines.push('期数,月供,本金,利息,' + (hasExtra ? '提前还款,' : '') + '剩余本金');
       data.rows.forEach(function(r){
-        lines.push([r.k, r.pay.toFixed(2), r.principal.toFixed(2), r.interest.toFixed(2), r.balance.toFixed(2)].join(','));
+        var row = [r.k, r.pay.toFixed(2), r.principal.toFixed(2), r.interest.toFixed(2)];
+        if (hasExtra) row.push(r.extra.toFixed(2));
+        row.push(r.balance.toFixed(2));
+        lines.push(row.join(','));
       });
     }
 
@@ -760,49 +694,78 @@
 
   document.getElementById('exportCsv').addEventListener('click', exportCsv);
 
-  // 图表交互
-  els.chart.addEventListener('mousemove', function(e){
-    if (!STATE.ei) return;
-    var rect = els.chart.getBoundingClientRect();
-    var padL = 56, padR = 14;
-    var pw = rect.width - padL - padR;
-    var x = e.clientX - rect.left;
-    var ratio = (x - padL) / pw;
-    var idx = Math.round(ratio * STATE.n);
-    if (idx < 0) idx = 0;
-    if (idx > STATE.n) idx = STATE.n;
-    if (idx === STATE.hover) return;
-    STATE.hover = idx;
-    drawChart();
+  /* ============ 提前还款交互 ============ */
+  var ppList = document.getElementById('ppList');
 
-    var vEi = idx === 0 ? STATE.P : STATE.ei.rows[idx-1].balance;
-    var vEp = idx === 0 ? STATE.P : STATE.ep.rows[idx-1].balance;
-    var label = idx === 0 ? '起点' : ('第 ' + Math.ceil(idx/12) + ' 年 ' + (((idx-1) % 12) + 1) + ' 月 · 第 ' + idx + ' 期');
+  function renderPrepayList(){
+    var h = [];
+    for (var i = 0; i < STATE.prepay.length; i++) {
+      var p = STATE.prepay[i];
+      h.push('<div class="pp-row">' +
+        '<span>第</span><span class="iw"><input type="number" class="pp-m" data-i="' + i + '" min="1" step="1" value="' + p.m + '"></span><span>期还款后，额外还</span>' +
+        '<span class="iw"><input type="number" class="pp-a" data-i="' + i + '" min="0" step="1000" value="' + p.amt + '"></span><span>元</span>' +
+        '<button class="tbtn pp-del" data-i="' + i + '">✕ 删除</button>' +
+      '</div>');
+    }
+    ppList.innerHTML = h.join('');
+  }
 
-    els.tip.innerHTML =
-      '<div style="color:#666;margin-bottom:3px">' + label + '</div>' +
-      '<div><b class="t-ei">本息</b> 剩余 ' + money(vEi) + '</div>' +
-      '<div><b class="t-ep">本金</b> 剩余 ' + money(vEp) + '</div>';
-    els.tip.style.display = 'block';
-
-    var tw = els.tip.offsetWidth;
-    var left = x + 14;
-    if (left + tw > rect.width - 4) left = x - tw - 14;
-    if (left < 0) left = 4;
-    els.tip.style.left = left + 'px';
-    els.tip.style.top = '8px';
-  });
-  els.chart.addEventListener('mouseleave', function(){
-    STATE.hover = -1;
-    els.tip.style.display = 'none';
-    drawChart();
+  ppList.addEventListener('input', function(e){
+    var i = parseInt(e.target.getAttribute('data-i'), 10);
+    if (isNaN(i) || !STATE.prepay[i]) return;
+    var v = parseFloat(e.target.value);
+    if (!isFinite(v) || v < 0) v = 0;
+    if (e.target.classList.contains('pp-m')) STATE.prepay[i].m = v;
+    else if (e.target.classList.contains('pp-a')) STATE.prepay[i].amt = v;
+    render();
   });
 
-  var rt;
-  window.addEventListener('resize', function(){
-    clearTimeout(rt);
-    rt = setTimeout(drawChart, 100);
+  ppList.addEventListener('click', function(e){
+    if (!e.target.classList.contains('pp-del')) return;
+    STATE.prepay.splice(parseInt(e.target.getAttribute('data-i'), 10), 1);
+    renderPrepayList();
+    render();
   });
+
+  document.getElementById('ppAdd').addEventListener('click', function(){
+    var last = STATE.prepay.length ? STATE.prepay[STATE.prepay.length-1].m : 0;
+    var m = Math.min(Math.max(Math.round(last) + 1, 1), Math.max(STATE.n, 1));
+    STATE.prepay.push({m: m, amt: 10000});
+    renderPrepayList();
+    render();
+  });
+
+  document.getElementById('ppBatch').addEventListener('click', function(){
+    var from = Math.round(parseFloat(document.getElementById('ppFrom').value));
+    var to = Math.round(parseFloat(document.getElementById('ppTo').value));
+    var amt = parseFloat(document.getElementById('ppAmt').value);
+    var n = Math.max(STATE.n, 1);
+    if (!isFinite(from) || !isFinite(to) || !isFinite(amt) || amt <= 0) return;
+    from = Math.max(1, from);
+    to = Math.min(to, n);
+    if (from > to) return;
+    for (var m = from; m <= to; m++) STATE.prepay.push({m: m, amt: amt});
+    STATE.prepay.sort(function(a, b){ return a.m - b.m; });
+    renderPrepayList();
+    render();
+  });
+
+  document.getElementById('ppClear').addEventListener('click', function(){
+    STATE.prepay = [];
+    renderPrepayList();
+    render();
+  });
+
+  var ppModeTerm = document.getElementById('ppModeTerm');
+  var ppModePay = document.getElementById('ppModePay');
+  function setPrepayMode(m){
+    STATE.prepayMode = m;
+    ppModeTerm.classList.toggle('on', m === 'term');
+    ppModePay.classList.toggle('on', m === 'payment');
+    render();
+  }
+  ppModeTerm.addEventListener('click', function(){ setPrepayMode('term'); });
+  ppModePay.addEventListener('click', function(){ setPrepayMode('payment'); });
 
   /* ============ 初始化 ============ */
   setPlan('ei');

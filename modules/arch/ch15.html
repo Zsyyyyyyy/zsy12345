@@ -470,7 +470,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         </div>
       </div>
       <div class="hero-stats">
-        <div class="hstat"><b>14</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>15</b><span>核心考点卡</span></div>
         <div class="hstat"><b>6</b><span>速记口诀</span></div>
         <div class="hstat"><b>12</b><span>自测真题式题</span></div>
       </div>
@@ -492,6 +492,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <button class="chip" data-go="c12"><b>15.9</b>注意的问题</button>
     <button class="chip" data-go="c13"><b>15.10</b>实施过程</button>
     <button class="chip" data-go="c14"><b>专题</b>SOA vs 微服务</button>
+    <button class="chip" data-go="c15"><b>专题</b>微服务六大挑战</button>
   </div>
 </header>
 
@@ -520,7 +521,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <button class="tbtn" id="expandBtn">展开全部易错点</button>
     <button class="tbtn" id="printBtn">打印 / 存PDF</button>
     <button class="tbtn warn" id="resetBtn">清空进度</button>
-    <span class="count-note" id="countNote">显示 14 / 14</span>
+    <span class="count-note" id="countNote">显示 15 / 15</span>
   </div>
 
   <div class="group-label" data-group="g1">PART A · 概念与演进（15.1 – 15.2）</div>
@@ -601,8 +602,11 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
           <tr><td><b>绿页 Green Pages</b></td><td>服务的<b>技术信息</b>：绑定信息、对 WSDL 等技术规范的引用</td><td>「怎么调用」说明书</td></tr>
         </tbody>
       </table></div>
+      <ul>
+        <li><b>四种核心数据结构</b>：<b>businessEntity</b>（企业信息 → 白页）、<b>businessService</b>（服务列表与分类 → 黄页）、<b>bindingTemplate</b>（技术绑定 / 访问入口）、<b>tModel</b>（对 WSDL 等技术规范的引用，「技术指纹」）——后两者共同构成<span class="hc">绿页</span>。</li>
+      </ul>
       <div class="kbox"><span class="kl">口诀</span><span>白页基本信息 · 黄页行业分类 · 绿页技术绑定（指向 WSDL）</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">没有「黑页 / 蓝页 / 红页」，干扰项常编造颜色页。UDDI 管<b>发现</b>，WSDL 管<b>描述</b>，SOAP 管<b>传输</b>——三者分工题几乎每年必考其一。</div></details>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">没有「黑页 / 蓝页 / 红页」，干扰项常编造颜色页。UDDI 管<b>发现</b>，WSDL 管<b>描述</b>，SOAP 管<b>传输</b>——三者分工题几乎每年必考其一。问「四种核心数据结构」答 businessEntity / businessService / bindingTemplate / tModel；tModel 不是一种「页」，而是可复用的技术规范引用。</div></details>
     </article>
 
     <article class="card reveal" id="c5" data-freq="3" data-type="mc case">
@@ -653,6 +657,9 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
       <p><b>REST</b>（表述性状态转移）：一种<b>架构风格</b>而非协议。核心思想：<span class="hc">一切皆资源</span>，用 <b>URI 标识资源</b>，用 <b>HTTP 动词</b>（GET / POST / PUT / DELETE）对资源进行统一接口操作，<b>无状态</b>通信，表述常用 JSON / XML，轻量高效。</p>
+      <ul>
+        <li><b>六大约束（Fielding）</b>：① 客户端-服务器（关注点分离）② 无状态 ③ 可缓存（响应须显式声明可否缓存）④ 统一接口 ⑤ 分层系统（客户端无法感知中间代理 / 网关层）⑥ 按需代码（<b>唯一可选项</b>：服务器可下发可执行代码扩展客户端功能）。</li>
+      </ul>
       <div class="tbl-scroll"><table>
         <thead><tr><th>维度</th><th>SOAP</th><th>REST</th></tr></thead>
         <tbody>
@@ -663,7 +670,8 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
           <tr><td><b>适用</b></td><td>企业级集成、强契约 / 事务 / 安全场景</td><td>互联网开放 API、移动端、微服务间通信</td></tr>
         </tbody>
       </table></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">「REST 是一种协议」为<b>错误</b>表述；「REST 必须用 XML」也错。微服务间轻量通信通常选 <b>REST / 轻量 RPC</b>，而不是 SOAP+ESB。</div></details>
+      <div class="kbox"><span class="kl">口诀</span><span>「客无缓统分，按需可选项」—— 客户端-服务器 / 无状态 / 可缓存 / 统一接口 / 分层系统；按需代码是唯一可选约束。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">「REST 是一种协议」为<b>错误</b>表述；「REST 必须用 XML」也错。微服务间轻量通信通常选 <b>REST / 轻量 RPC</b>，而不是 SOAP+ESB。「分层系统」「可缓存」是最易漏的两条约束；「REST 要求客户端了解服务器内部结构」错——分层系统恰恰要求中间层对客户端透明。</div></details>
     </article>
   </div>
 
@@ -748,8 +756,9 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
           <tr><td><b>交互模式支持</b></td><td>同步 / 异步、请求响应、发布订阅，以及服务编排</td></tr>
         </tbody>
       </table></div>
+      <p><b>API 网关 vs ESB</b>（微服务对 ESB 的轻量替代）：网关是系统的<b>统一入口</b>，承担路由转发、认证鉴权、限流熔断、请求聚合、灰度发布；遵循「<span class="hc">智能端点、哑管道</span>」，<span class="hl">不做业务流程编排与重量级消息格式转换</span>——后者正是 ESB 这类集中式集成中介的职责。</p>
       <div class="kbox"><span class="kl">口诀</span><span>ESB＝「路由 + 两个转换（协议/格式）+ 集成 + 安全监控」；它是<b>连接件</b>，不是业务架构风格。</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">① ESB <b>不实现业务逻辑</b>，业务逻辑在各服务内部——「ESB 负责实现服务业务功能」是经典错误选项；② 架构风格多选题里 ESB 常被混进来冒充「风格」，注意它是 SOA 的<b>实现手段 / 连接件</b>。</div></details>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① ESB <b>不实现业务逻辑</b>，业务逻辑在各服务内部——「ESB 负责实现服务业务功能」是经典错误选项；② 架构风格多选题里 ESB 常被混进来冒充「风格」，注意它是 SOA 的<b>实现手段 / 连接件</b>；③ API 网关与 ESB 别混：微服务「统一入口 + 认证限流」→ <b>API 网关</b>，「异构协议转换 + 流程编排」→ <b>ESB</b>。</div></details>
     </article>
 
     <article class="card reveal" id="c12" data-freq="3" data-type="case essay">
@@ -810,6 +819,29 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </table></div>
       <div class="kbox"><span class="kl">一句话背</span><span>SOA＝粗粒度 + ESB 集中总线 + 共享库 + 企业集成；微服务＝细粒度 + 去 ESB 轻量通信 + 独立库独立部署 + 业务敏捷。微服务是 SOA 的演进，不是对立。</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">① 「微服务彻底抛弃了 SOA 思想」错——是<b>继承与发展</b>；② 「微服务没有缺点」错——引入<b>分布式事务、数据一致性、服务治理与运维复杂度</b>；③ 判断题「SOA 服务间必须经过 ESB」在教材语境下成立，但微服务模式下不成立，注意题干问的是哪种架构。</div></details>
+    </article>
+
+    <article class="card wide reveal" id="c15" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">15</span>
+        <div class="card-title"><h3>微服务六大挑战（必背清单）</h3><span class="ref">15.2.3 / 15.8.3 · 案例常单独设问</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p>微服务用<b>分布式复杂性</b>换取敏捷性：复杂度并没有消失，只是<span class="hl">从服务内部转移到了服务之间（集成与运维）</span>。案例题常问「相比单体架构，微服务化引入了哪些新挑战」，需逐条列举并给出应对。</p>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>挑战</th><th>具体表现</th><th>应对思路（论文加分项）</th></tr></thead>
+        <tbody>
+          <tr><td><b>分布式系统复杂性高</b></td><td>网络延迟与不可靠通信、消息序列化开销、部分失败与级联故障</td><td>超时重试、熔断降级、异步消息削峰</td></tr>
+          <tr><td><b>服务划分难</b></td><td>划分过细→调用链爆炸、性能下降；过粗→退化为「分布式单体」</td><td>按业务能力 / DDD 限界上下文划分，单一职责</td></tr>
+          <tr><td><b>服务间通信</b></td><td>进程内调用变跨进程远程调用，性能开销大、接口兼容性难保证</td><td>轻量 REST / RPC，契约先行、接口版本管理</td></tr>
+          <tr><td><b>分布式事务与数据一致性</b></td><td>每服务独立数据库，跨库更新无法依赖本地 ACID 事务</td><td>BASE 最终一致性、Saga / TCC、事件驱动</td></tr>
+          <tr><td><b>测试复杂性</b></td><td>集成测试需拉起多个服务，故障定位与端到端验证困难</td><td>消费者驱动契约测试、分层自动化、Mock 隔离</td></tr>
+          <tr><td><b>部署与运维复杂性</b></td><td>几十上百个服务实例，发布、监控、日志追踪成本高</td><td>容器化 + 编排、DevOps / CI-CD、集中日志与链路追踪</td></tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">口诀</span><span>「分划通事测运」—— 分布式复杂性 · 服务划分 · 服务间通信 · 分布式事务（一致性）· 测试 · 部署运维</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① 「微服务消除了系统复杂性」错——复杂性是<b>转移</b>而非消失（从代码内部转到服务间的集成与运维）；② 独立数据库≠没有事务需求，而是放弃跨库 ACID 强事务、改用<b>最终一致性（BASE）</b>；③ 题干问「引入的新问题」时不要答成 SOA / 微服务的优点，先审题再默写六条。</div></details>
     </article>
   </div>
   <div class="empty-state" id="emptyState">没有匹配的考点。<b>试试清空搜索词或切换筛选条件。</b></div>

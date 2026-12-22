@@ -472,7 +472,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="hero-stats">
         <div class="hstat"><b>15</b><span>核心考点卡</span></div>
         <div class="hstat"><b>6</b><span>速记口诀</span></div>
-        <div class="hstat"><b>12</b><span>自测真题式题</span></div>
+        <div class="hstat"><b>12</b><span>考点仿真题</span></div>
       </div>
       <div class="hero-note">考法提示：选择题最爱考 <em>三协议分工</em>（UDDI 发现 / WSDL 描述 / SOAP 传输）与 <em>ESB 功能</em>；案例与论文最爱考 <em>SOA 与微服务对比</em>、<em>服务粒度与无状态设计</em>。</div>
     </div>
@@ -573,20 +573,30 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <span class="stars">★★<span class="off">★</span></span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
-      <p>典型的<b>以服务为中心的企业集成架构</b>，用「关注点分离」方法规划集成中的架构元素，从服务视角划分出<span class="hl">六大类服务</span>：</p>
+      <p>IBM WebSphere 业务集成参考架构是典型的<b>以服务为中心的企业集成架构</b>。它采用「关注点分离」规划企业集成中的架构元素，并从服务视角说明各元素提供什么能力、这些服务如何组合完成集成。六类服务不是业务调用的先后步骤，而是按职责划分的能力：</p>
       <ol>
-        <li><b>业务逻辑服务</b>：业务应用服务、业务伙伴服务、应用和信息资产。</li>
-        <li><b>控制服务</b>：实现<b>人、流程、信息</b>集成的服务及执行这些集成逻辑的能力。</li>
-        <li><b>连接服务</b>：通过<span class="hc">企业服务总线（ESB）</span>提供各架构元素中服务间的连接性。</li>
-        <li><b>业务创新和优化服务</b>：监控运行时业务性能，及时了解变化并采取措施适应市场。</li>
-        <li><b>开发服务</b>：贯穿整个开发生命周期的工具与建模支持。</li>
-        <li><b>IT 服务管理</b>：支撑业务系统的运维、安全、性能等管理服务。</li>
+        <li><b>业务逻辑服务（Business Logic Service）</b>：实现业务逻辑并执行相关能力。包括<b>业务应用服务</b>（封装企业内部应用功能）、<b>业务伙伴服务</b>（支持与外部业务伙伴交互），以及可复用的<b>应用和信息资产</b>（既有应用、数据及其可服务化能力）。重点是承载和暴露业务功能。</li>
+        <li><b>控制服务（Control Service）</b>：实现<b>人、流程、信息</b>集成，并执行这些集成逻辑。它协调业务活动及其参与者，常见职责包括流程编排、业务规则/决策控制和流程状态管理；负责“如何组织和控制集成”。</li>
+        <li><b>连接服务（Connectivity Service）</b>：通过<b>企业服务总线（ESB）</b>提供分布在不同架构元素中的服务间连接能力。ESB可屏蔽位置和协议差异，承担消息传递、路由、协议/格式转换及适配等连接工作；它提供通信集成能力，不等同于业务逻辑服务。</li>
+        <li><b>业务创新和优化服务（Business Innovation and Optimization Service）</b>：以业务性能管理为核心，支持业务事件的发布与收集、关键业务指标监控和运行时业务性能分析；根据监控结果发现变化并采取措施，帮助业务适应市场。</li>
+        <li><b>开发服务（Development Service）</b>：提供贯穿软件开发生命周期的平台和工具支持，覆盖需求分析、建模、设计、开发、测试与维护，帮助团队构建、组装和演进服务。</li>
+        <li><b>IT 服务管理（IT Service Management）</b>：支撑业务系统运行的基础设施管理能力，包括<b>安全服务、目录服务、系统管理和资源虚拟化</b>等，保障服务运行环境可管理、可用且安全。</li>
       </ol>
-      <div class="kbox"><span class="kl">口诀</span><span>「业务控制连接，创新发展管理」—— 两业务（逻辑 / 创新优化）+ 控制 + 连接 + 开发 + IT管理</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>题干线索</th><th>对应类别</th><th>辨析重点</th></tr></thead>
+        <tbody>
+          <tr><td>业务功能、业务伙伴、既有应用/信息资产</td><td><b>业务逻辑服务</b></td><td>提供“做业务”的能力</td></tr>
+          <tr><td>人员、流程、信息集成；流程编排与控制</td><td><b>控制服务</b></td><td>决定“怎样协调业务活动”</td></tr>
+          <tr><td>ESB、服务连接、路由、协议适配</td><td><b>连接服务</b></td><td>解决“服务之间怎样连通”</td></tr>
+          <tr><td>事件、业务指标、运行性能监控、市场响应</td><td><b>业务创新和优化服务</b></td><td>观察并改进业务表现</td></tr>
+          <tr><td>需求到维护的生命周期工具</td><td><b>开发服务</b></td><td>支撑服务的开发与演进</td></tr>
+          <tr><td>安全、目录、系统管理、虚拟化</td><td><b>IT 服务管理</b></td><td>支撑基础设施与运行管理</td></tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">口诀</span><span>「业务控制连接，创新发展管理」—— 业务逻辑、控制、连接、业务创新和优化、开发、IT 服务管理。记忆时用“做业务—控流程—连服务—看绩效—做开发—管IT”区分职责。</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">「通过 ESB 提供服务间连接」的是<b>连接服务</b>，不是控制服务；「人、流程、信息三集成」对应<b>控制服务</b>。这两处是选择题最爱挖的空。</div></details>
     </article>
-
-    <article class="card reveal" id="c4" data-freq="3" data-type="mc case">
+<article class="card reveal" id="c4" data-freq="3" data-type="mc case">
       <div class="card-top">
         <span class="card-no">04</span>
         <div class="card-title"><h3>UDDI 协议 — 注册与发现</h3><span class="ref">15.4.1</span></div>
@@ -971,7 +981,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 
 <!-- ================= 自测 ================= -->
 <section id="quiz">
-  <div class="sec-head"><span class="no">SEC.04</span><h2>考点自测 · 12 题</h2><span class="sub">真题式单选 · 即答即判 · 附解析</span></div>
+  <div class="sec-head"><span class="no">SEC.04</span><h2>考点自测 · 12 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
   <div class="sec-rule"></div>
   <div class="quiz-shell reveal">
     <div class="quiz-head">

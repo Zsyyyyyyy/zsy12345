@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第14章 · 云原生架构设计考点手册 — 系统架构设计师</title>
+<meta name="description" content="系统架构设计师第14章云原生架构设计：CNCF定义、七大原则、七大架构模式、三大反模式、容器/K8s/微服务/Serverless/服务网格，考点精讲、图解、口诀、真题式自测与论文模板。">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+:root{
+  --bg:#070d1a; --surface:#0c1526; --surface2:#101c33; --overlay:#152441;
+  --line:#1c3054; --line2:#27406e;
+  --ink:#dce8ff; --muted:#8ba1c9; --faint:#5c7099;
+  --blue:#3f8cff; --cyan:#2fd4f5; --amber:#ffb224; --magenta:#f46bcb;
+  --green:#3ddc97; --red:#ff6b6b; --violet:#8f7bff;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --nav-h:58px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.75; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 12% -6%, rgba(63,140,255,.16), transparent 60%),
+    radial-gradient(760px 460px at 92% 4%, rgba(47,212,245,.10), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(143,123,255,.10), transparent 62%),
+    var(--bg);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background:
+    repeating-linear-gradient(0deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px);
+  mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+  -webkit-mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+}
+::selection{background:rgba(63,140,255,.4)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--surface)}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--surface)}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+section{scroll-margin-top:calc(var(--nav-h) + 18px)}
+
+/* ---------- 顶部导航 ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:100;
+  display:flex; align-items:center; gap:14px; padding:0 20px;
+  background:rgba(9,15,29,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  font-family:var(--mono);font-weight:700;font-size:13px;color:#fff;
+  box-shadow:0 0 18px rgba(63,140,255,.45);
+}
+.brand-txt{font-weight:700;font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.brand-txt small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:400;letter-spacing:1.5px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  padding:6px 12px;border-radius:7px;font-size:13px;color:var(--muted);
+  white-space:nowrap;transition:.18s;border:1px solid transparent;
+}
+.nav-links a:hover{color:var(--ink);background:var(--overlay)}
+.nav-links a.active{color:var(--cyan);background:rgba(47,212,245,.1);border-color:rgba(47,212,245,.3)}
+.nav-progress{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-progress .bar{width:86px;height:6px;border-radius:3px;background:var(--overlay);overflow:hidden}
+.nav-progress .bar i{display:block;height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .4s}
+.nav-progress span{font-family:var(--mono);font-size:11px;color:var(--green);min-width:38px;text-align:right}
+.nav-back{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+  padding:6px 10px;border-radius:7px;border:1px solid var(--line);
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  background:transparent;transition:.18s;white-space:nowrap;
+}
+.nav-back:hover{color:var(--cyan);border-color:rgba(47,212,245,.5);background:rgba(47,212,245,.08)}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:64px 0 8px;flex-wrap:wrap}
+.sec-head .no{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:2px}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:1px}
+.sec-head .sub{font-size:13px;color:var(--muted)}
+.sec-rule{height:2px;margin-bottom:24px;border-radius:1px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan) 30%,var(--violet) 60%,transparent)}
+
+/* ---------- Hero ---------- */
+header.hero{padding:calc(var(--nav-h) + 54px) 0 10px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:36px;align-items:center}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--amber)}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.22;font-weight:900;letter-spacing:1px}
+h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{margin-top:16px;color:var(--muted);font-size:15px;max-width:56ch}
+.hero-desc b{color:var(--ink)}
+.hero-tags{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.htag{
+  padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid;
+  display:flex;align-items:center;gap:8px;
+}
+.htag .dot{width:7px;height:7px;border-radius:50%}
+.htag.mc{color:var(--cyan);border-color:rgba(47,212,245,.35);background:rgba(47,212,245,.07)}
+.htag.mc .dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.htag.case{color:var(--amber);border-color:rgba(255,178,36,.35);background:rgba(255,178,36,.07)}
+.htag.case .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.htag.essay{color:var(--magenta);border-color:rgba(244,107,203,.35);background:rgba(244,107,203,.07)}
+.htag.essay .dot{background:var(--magenta);box-shadow:0 0 8px var(--magenta)}
+.hero-panel{
+  background:linear-gradient(160deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:16px;padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+  position:relative;overflow:hidden;
+}
+.hero-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green))}
+.ring-row{display:flex;align-items:center;gap:20px}
+.ring-box{position:relative;width:104px;height:104px;flex-shrink:0}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-box .ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-txt b{font-family:var(--mono);font-size:22px;color:var(--green)}
+.ring-txt small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
+.ring-info h3{font-size:15px;margin-bottom:4px}
+.ring-info p{font-size:12.5px;color:var(--muted)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.hstat{background:var(--overlay);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.hstat b{font-family:var(--mono);font-size:20px;display:block}
+.hstat:nth-child(1) b{color:var(--cyan)} .hstat:nth-child(2) b{color:var(--amber)} .hstat:nth-child(3) b{color:var(--magenta)}
+.hstat span{font-size:11px;color:var(--muted)}
+.hero-note{margin-top:16px;font-size:12px;color:var(--faint);border-top:1px dashed var(--line2);padding-top:12px}
+.hero-note em{color:var(--amber);font-style:normal}
+
+/* 章节地图 */
+.chmap{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{
+  font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:99px;
+  border:1px solid var(--line2);color:var(--muted);background:var(--surface);
+  transition:.18s;cursor:pointer;
+}
+.chip:hover{border-color:var(--blue);color:var(--cyan);transform:translateY(-1px)}
+.chip b{color:var(--blue);margin-right:6px;font-weight:600}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  position:sticky;top:var(--nav-h);z-index:60;margin:26px 0 20px;
+  background:rgba(12,21,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line2);border-radius:12px;padding:12px 14px;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.search{
+  flex:1;min-width:180px;display:flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;
+}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,212,245,.12)}
+.search svg{flex-shrink:0;opacity:.6}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-size:13.5px;font-family:inherit;min-width:0}
+.search input::placeholder{color:var(--faint)}
+.fgroup{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px}
+.fbtn{border:none;background:none;color:var(--muted);font-size:12.5px;padding:5px 11px;border-radius:6px;transition:.15s;white-space:nowrap}
+.fbtn:hover{color:var(--ink)}
+.fbtn.on{background:var(--overlay);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(47,212,245,.35)}
+.fbtn.on.fa{color:var(--amber);box-shadow:inset 0 0 0 1px rgba(255,178,36,.35)}
+.tbtn{
+  border:1px solid var(--line2);background:var(--surface2);color:var(--muted);
+  font-size:12.5px;padding:7px 13px;border-radius:8px;transition:.15s;white-space:nowrap;
+}
+.tbtn:hover{color:var(--ink);border-color:var(--blue)}
+.tbtn.warn:hover{color:var(--red);border-color:var(--red)}
+.tbtn.armed{color:var(--red);border-color:var(--red);background:rgba(255,107,107,.1)}
+.count-note{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+
+/* ---------- 考点卡片 ---------- */
+.group-label{
+  display:flex;align-items:center;gap:12px;margin:30px 0 14px;
+  font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--violet);
+}
+.group-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));
+  border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+  transition:border-color .2s, transform .2s, box-shadow .2s;position:relative;overflow:hidden;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.card.wide{grid-column:1/-1}
+.card.mastered{border-color:rgba(61,220,151,.4)}
+.card.mastered::after{
+  content:"已掌握";position:absolute;top:14px;right:-34px;transform:rotate(38deg);
+  background:rgba(61,220,151,.16);color:var(--green);font-size:10.5px;font-family:var(--mono);
+  padding:2px 40px;border-top:1px solid rgba(61,220,151,.35);border-bottom:1px solid rgba(61,220,151,.35);
+  letter-spacing:2px;pointer-events:none;
+}
+.card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-no{
+  font-family:var(--mono);font-size:12px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:7px;padding:3px 8px;flex-shrink:0;margin-top:2px;
+}
+.card-title{flex:1;min-width:0}
+.card-title h3{font-size:17px;font-weight:800;letter-spacing:.5px}
+.card-title .ref{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:1px}
+.stars{font-size:12px;letter-spacing:2px;color:var(--amber);white-space:nowrap;margin-top:3px}
+.stars .off{color:var(--line2)}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tag{font-size:10.5px;font-family:var(--mono);padding:2px 9px;border-radius:99px;border:1px solid;letter-spacing:1px}
+.tag.mc{color:var(--cyan);border-color:rgba(47,212,245,.4)}
+.tag.case{color:var(--amber);border-color:rgba(255,178,36,.4)}
+.tag.essay{color:var(--magenta);border-color:rgba(244,107,203,.4)}
+.mbtn{
+  margin-left:auto;font-size:11.5px;padding:4px 12px;border-radius:99px;
+  border:1px solid var(--line2);background:none;color:var(--muted);transition:.18s;
+}
+.mbtn:hover{border-color:var(--green);color:var(--green)}
+.card.mastered .mbtn{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.5);color:var(--green)}
+.card p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.card p b,.card li b{color:var(--ink)}
+.card p .hl{color:var(--amber);font-weight:600}
+.card p .hc{color:var(--cyan);font-weight:600}
+.card ul,.card ol{margin:0 0 10px 2px;list-style:none}
+.card li{font-size:13.5px;color:var(--muted);padding:3px 0 3px 20px;position:relative}
+.card li::before{content:"▸";position:absolute;left:4px;color:var(--blue)}
+.card ol{counter-reset:oli}
+.card ol li{counter-increment:oli;padding-left:26px}
+.card ol li::before{content:counter(oli,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--cyan);left:0;top:6px}
+.kbox{
+  border-left:3px solid var(--amber);background:rgba(255,178,36,.06);
+  border-radius:0 9px 9px 0;padding:9px 14px;margin:12px 0;font-size:13px;
+}
+.kbox .kl{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:2px;display:block;margin-bottom:2px}
+.kbox span{color:var(--ink)}
+details.trap{border:1px dashed rgba(255,107,107,.35);border-radius:9px;margin-top:10px;background:rgba(255,107,107,.04)}
+details.trap summary{
+  cursor:pointer;list-style:none;padding:8px 14px;font-size:12.5px;color:var(--red);
+  display:flex;align-items:center;gap:8px;user-select:none;
+}
+details.trap summary::-webkit-details-marker{display:none}
+details.trap summary::before{content:"▸";transition:transform .2s;font-size:11px}
+details.trap[open] summary::before{transform:rotate(90deg)}
+details.trap .trap-body{padding:0 14px 10px;font-size:12.8px;color:var(--muted)}
+details.trap .trap-body b{color:var(--red)}
+.tbl-scroll{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:420px}
+th{
+  font-family:var(--mono);font-size:11px;letter-spacing:1px;text-align:left;
+  background:var(--overlay);color:var(--cyan);padding:9px 13px;border-bottom:1px solid var(--line2);white-space:nowrap;
+}
+td{padding:8px 13px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)} td .c{color:var(--cyan)} td .a{color:var(--amber)} td .m{color:var(--magenta)}
+tbody tr:hover td{background:rgba(63,140,255,.045)}
+.code-ish{
+  font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:12px 15px;margin:10px 0;color:var(--muted);overflow-x:auto;line-height:1.9;white-space:pre;
+}
+.code-ish .t{color:var(--cyan)} .code-ish .at{color:var(--amber)} .code-ish .cm{color:var(--faint)}
+.empty-state{
+  display:none;text-align:center;padding:56px 20px;color:var(--faint);
+  border:1px dashed var(--line2);border-radius:14px;font-size:14px;
+}
+.empty-state b{color:var(--muted)}
+
+/* ---------- 图解 ---------- */
+.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dpanel{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);
+  border-radius:14px;padding:20px 22px;
+}
+.dpanel.wide{grid-column:1/-1}
+.dpanel h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.dpanel .dsub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.dpanel svg{width:100%;height:auto;display:block}
+.svg-label{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.svg-small{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.svg-tiny{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+
+/* ---------- 口诀 ---------- */
+.mn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mn{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  transition:.2s;position:relative;overflow:hidden;
+}
+.mn:hover{border-color:rgba(255,178,36,.45);transform:translateY(-2px)}
+.mn::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--magenta))}
+.mn h4{font-size:13px;color:var(--amber);margin-bottom:6px;font-family:var(--mono);letter-spacing:1px}
+.mn .verse{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:1px;margin-bottom:6px}
+.mn p{font-size:12px;color:var(--muted)}
+
+/* ---------- 自测 ---------- */
+.quiz-shell{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line2);
+  border-radius:16px;padding:26px 28px;position:relative;overflow:hidden;
+}
+.quiz-shell::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--magenta),var(--violet),var(--blue))}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.quiz-head .qno{font-family:var(--mono);font-size:12px;color:var(--violet);letter-spacing:2px}
+.quiz-track{flex:1;min-width:120px;height:6px;background:var(--overlay);border-radius:3px;overflow:hidden}
+.quiz-track i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--magenta));transition:width .35s;border-radius:3px}
+.quiz-best{font-family:var(--mono);font-size:11.5px;color:var(--amber)}
+.q-text{font-size:16.5px;font-weight:700;margin-bottom:18px;line-height:1.7}
+.q-text .qtag{font-size:10.5px;font-family:var(--mono);color:var(--cyan);border:1px solid rgba(47,212,245,.4);border-radius:99px;padding:2px 9px;vertical-align:3px;margin-right:10px;letter-spacing:1px}
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:var(--bg);border:1px solid var(--line2);border-radius:10px;
+  padding:11px 15px;color:var(--muted);font-size:14px;transition:.16s;line-height:1.6;
+}
+.opt .ol{font-family:var(--mono);font-weight:700;color:var(--blue);flex-shrink:0}
+.opt:not(:disabled):hover{border-color:var(--cyan);color:var(--ink);transform:translateX(4px)}
+.opt:disabled{cursor:default;opacity:.75}
+.opt.correct{border-color:var(--green);background:rgba(61,220,151,.1);color:var(--ink);opacity:1}
+.opt.correct .ol{color:var(--green)}
+.opt.wrong{border-color:var(--red);background:rgba(255,107,107,.1);color:var(--ink);opacity:1}
+.opt.wrong .ol{color:var(--red)}
+.q-explain{
+  display:none;margin-top:16px;border-left:3px solid var(--violet);background:rgba(143,123,255,.07);
+  border-radius:0 10px 10px 0;padding:12px 16px;font-size:13.5px;color:var(--muted);
+}
+.q-explain.show{display:block;animation:fadeUp .3s ease}
+.q-explain b{color:var(--ink)}
+.q-explain .verdict{font-weight:800;margin-right:8px}
+.q-explain .verdict.ok{color:var(--green)} .q-explain .verdict.no{color:var(--red)}
+.q-next{
+  display:none;margin-top:16px;background:linear-gradient(100deg,var(--blue),var(--violet));
+  border:none;color:#fff;font-size:14px;font-weight:700;padding:10px 26px;border-radius:9px;
+  transition:.18s;letter-spacing:1px;
+}
+.q-next.show{display:inline-block;animation:fadeUp .3s ease}
+.q-next:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(63,140,255,.4)}
+.quiz-result{text-align:center;padding:14px 0}
+.quiz-result .score{font-family:var(--mono);font-size:56px;font-weight:800;line-height:1.1}
+.quiz-result .score small{font-size:20px;color:var(--faint)}
+.quiz-result .rmsg{font-size:15px;color:var(--muted);margin:10px 0 18px}
+.quiz-result .rmsg b{color:var(--ink)}
+.rwrong{text-align:left;max-width:640px;margin:0 auto 18px;display:grid;gap:8px}
+.rwrong .rw{
+  font-size:12.8px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:9px 14px;
+}
+.rwrong .rw b{color:var(--red)} .rwrong .rw .ca{color:var(--green)}
+
+/* ---------- 论文 ---------- */
+.essay-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.epanel{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.epanel h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.epanel h3 .eb{width:8px;height:8px;border-radius:2px;background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
+.epanel li{font-size:13.5px;color:var(--muted);padding:4px 0 4px 20px;position:relative;list-style:none}
+.epanel li::before{content:"◆";position:absolute;left:2px;color:var(--magenta);font-size:9px;top:9px}
+.epanel li b{color:var(--ink)}
+.essay-frame{counter-reset:ef}
+.essay-frame li{counter-increment:ef;padding-left:34px;margin-bottom:8px}
+.essay-frame li::before{
+  content:counter(ef);font-family:var(--mono);font-size:11px;color:var(--magenta);
+  border:1px solid rgba(244,107,203,.45);border-radius:6px;width:20px;height:20px;
+  display:grid;place-items:center;top:6px;left:0;
+}
+
+/* ---------- 页脚 / 其他 ---------- */
+footer{margin:70px 0 40px;text-align:center;color:var(--faint);font-size:12px;font-family:var(--mono);letter-spacing:1px}
+footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);z-index:200;
+  background:var(--overlay);border:1px solid var(--green);color:var(--green);
+  font-size:13px;padding:10px 22px;border-radius:99px;transition:transform .3s;pointer-events:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-grid>*{animation:fadeUp .7s ease backwards}
+.hero-grid>*:nth-child(2){animation-delay:.15s}
+.chmap{animation:fadeUp .7s .3s ease backwards}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-width:960px){
+  .hero-grid,.cards,.diagrams,.essay-grid{grid-template-columns:1fr}
+  .mn-grid{grid-template-columns:1fr 1fr}
+  .brand-txt small{display:none}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 14px}
+  .mn-grid{grid-template-columns:1fr}
+  .nav-progress .bar{width:52px}
+  .toolbar{position:static}
+  .count-note{margin-left:0;width:100%}
+  .card{padding:16px}
+  .quiz-shell{padding:18px 16px}
+}
+@media print{
+  body{background:#fff;color:#111;font-size:12px}
+  body::before,body::after,nav,.toolbar,.toast,.mbtn,.q-next,.quiz-shell,.hero-panel{display:none!important}
+  .card,.dpanel,.mn,.epanel{border:1px solid #bbb;background:#fff;break-inside:avoid;box-shadow:none}
+  .card p,.card li,td,.epanel li,.mn p{color:#333}
+  .card p b,.card li b,td b,h1,h2,h3,.mn .verse{color:#000}
+  h1 .grad{color:#000;-webkit-background-clip:initial;background:none}
+  .reveal{opacity:1;transform:none}
+  .cards,.diagrams,.essay-grid{grid-template-columns:1fr 1fr}
+  details.trap{border-color:#c66}
+  .hero-tags .htag{border-color:#999;color:#333}
+  a{color:#111}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="brand-mark">14</div>
+    <div class="brand-txt">云原生考点手册<small>SYSTEM ARCHITECT · CH.14</small></div>
+  </div>
+  <a class="nav-back" href="arch.html" title="返回章节列表">← 目录</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#overview" class="active">考情</a>
+    <a href="#points">考点精讲</a>
+    <a href="#diagrams">图解</a>
+    <a href="#mnemonics">口诀</a>
+    <a href="#quiz">自测</a>
+    <a href="#essay">论文</a>
+  </div>
+  <div class="nav-progress" title="考点掌握进度">
+    <div class="bar"><i id="navBar"></i></div>
+    <span id="navPct">0%</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 考情总览 ================= -->
+<header class="hero" id="overview">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
+      <h1>第14章<br><span class="grad">云原生架构设计</span><br>理论与实践 · 考点全解</h1>
+      <p class="hero-desc">本章围绕 <b>云原生架构（Cloud Native Architecture）</b>展开：从 CNCF 定义与代码三分，到 <b>服务化、弹性、可观测、韧性、自动化、零信任、持续演进</b>七大原则，再到服务化 / Mesh / Serverless / 存算分离 / 分布式事务 / 可观测 / EDA 七大模式，以及容器、微服务、无服务器、服务网格四大技术，并剖析三类典型反模式——是上午选择、下午案例与论文的<b>三栖高频章</b>。</p>
+      <div class="hero-tags">
+        <div class="htag mc"><span class="dot"></span>上午综合知识 · 约2~5分</div>
+        <div class="htag case"><span class="dot"></span>下午案例分析 · 常考</div>
+        <div class="htag essay"><span class="dot"></span>论文热门论题</div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="ring-row">
+        <div class="ring-box">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="45" fill="none" stroke="#152441" stroke-width="8"/>
+            <circle id="ringFg" cx="52" cy="52" r="45" fill="none" stroke="url(#ringGrad)" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#2fd4f5"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="ring-txt"><div><b id="ringPct">0%</b><small>已掌握</small></div></div>
+        </div>
+        <div class="ring-info">
+          <h3>复习进度</h3>
+          <p>点击每张考点卡右上角的「标记掌握」，进度自动保存在本机，下次打开继续。</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>19</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>6</b><span>速记口诀</span></div>
+        <div class="hstat"><b>12</b><span>自测真题式题</span></div>
+      </div>
+      <div class="hero-note">考法提示：选择题最爱考 <em>CNCF 代表技术、七原则归类、分布式事务方案</em>；案例题爱考 <em>单体硬拆等反模式、弹性与韧性改造</em>；论文可直接准备 <em>「论云原生架构及其应用」</em>。</div>
+    </div>
+  </div>
+  <div class="chmap" id="chmap">
+    <button class="chip" data-go="c1"><b>14.1</b>背景·CNCF</button>
+    <button class="chip" data-go="c2"><b>14.2.1</b>定义与优势</button>
+    <button class="chip" data-go="c3"><b>14.2.2</b>服务化·弹性</button>
+    <button class="chip" data-go="c4"><b>14.2.2</b>可观测原则</button>
+    <button class="chip" data-go="c5"><b>14.2.2</b>韧性原则</button>
+    <button class="chip" data-go="c6"><b>14.2.2</b>自动化原则</button>
+    <button class="chip" data-go="c7"><b>14.2.2</b>零信任·演进</button>
+    <button class="chip" data-go="c8"><b>14.2.3</b>服务化模式</button>
+    <button class="chip" data-go="c9"><b>14.2.3</b>Mesh化模式</button>
+    <button class="chip" data-go="c10"><b>14.2.3</b>Serverless模式</button>
+    <button class="chip" data-go="c11"><b>14.2.3</b>存算分离</button>
+    <button class="chip" data-go="c12"><b>14.2.3</b>分布式事务</button>
+    <button class="chip" data-go="c13"><b>14.2.3</b>可观测架构</button>
+    <button class="chip" data-go="c14"><b>14.2.3</b>EDA</button>
+    <button class="chip" data-go="c15"><b>14.2.4</b>三大反模式</button>
+    <button class="chip" data-go="c16"><b>14.3.1</b>容器·K8s</button>
+    <button class="chip" data-go="c17"><b>14.3.2</b>云原生微服务</button>
+    <button class="chip" data-go="c18"><b>14.3.3</b>无服务器技术</button>
+    <button class="chip" data-go="c19"><b>14.3.4</b>服务网格</button>
+    <button class="chip" data-go="c20"><b>14.4</b>案例综合</button>
+  </div>
+</header>
+
+<!-- ================= 考点精讲 ================= -->
+<section id="points">
+  <div class="sec-head"><span class="no">SEC.01</span><h2>考点精讲</h2><span class="sub">按教程 14.1 – 14.4 展开 · ★ 表示考察频度</span></div>
+  <div class="sec-rule"></div>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8ba1c9" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索考点，如：Service Mesh / 熔断 / TCC …">
+    </label>
+    <div class="fgroup" id="typeFilter">
+      <button class="fbtn on" data-v="all">全部题型</button>
+      <button class="fbtn" data-v="mc">选择题</button>
+      <button class="fbtn" data-v="case">案例</button>
+      <button class="fbtn" data-v="essay">论文</button>
+    </div>
+    <div class="fgroup" id="freqFilter">
+      <button class="fbtn on fa" data-v="all">全部</button>
+      <button class="fbtn fa" data-v="3">★★★</button>
+      <button class="fbtn fa" data-v="2">★★</button>
+    </div>
+    <button class="tbtn" id="unmasteredBtn">只看未掌握</button>
+    <button class="tbtn" id="expandBtn">展开全部易错点</button>
+    <button class="tbtn" id="printBtn">打印 / 存PDF</button>
+    <button class="tbtn warn" id="resetBtn">清空进度</button>
+    <span class="count-note" id="countNote">显示 19 / 19</span>
+  </div>
+
+  <div class="group-label" data-group="g1">PART A · 产生背景与架构内涵（14.1 – 14.2.1）</div>
+  <div class="cards">
+
+    <article class="card reveal" id="c1" data-freq="2" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">01</span>
+        <div class="card-title"><h3>云原生的产生背景与 CNCF 定义</h3><span class="ref">14.1 产生背景 · 14.2.1 定义</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <p><b>云原生（Cloud Native）</b>概念由 Pivotal 等公司推动（Matt Stine 较早系统阐述），核心是让应用<b>生于云、长于云</b>，充分利用云的弹性、分布式与托管服务能力。</p>
+      <ul>
+        <li><b>Pivotal 早期四特征</b>：DevOps、持续交付、微服务、容器。</li>
+        <li><b>CNCF（云原生计算基金会）官方定义</b>：云原生技术使组织能在<b>公有云、私有云、混合云</b>等动态环境中构建和运行可弹性扩展的应用；代表技术为<span class="hl">容器、服务网格、微服务、不可变基础设施、声明式 API</span>。</li>
+        <li>这些技术能构建<span class="hc">容错性好、易于管理、便于观察</span>的松耦合系统；结合可靠自动化，使工程师能频繁、可预测地做出重大变更，并形成与厂商解耦的开源生态。</li>
+      </ul>
+      <div class="kbox"><span class="kl">口诀</span><span>CNCF 五件套：「容器 + 网格 + 微服务 + 不可变基础设施 + 声明式 API」。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">选择题常把 <b>ESB、集中式总线、单体架构、重型商业中间件</b> 混入「云原生代表技术」作为干扰；注意 CNCF 强调的是<b>松耦合、容器化、声明式与开源开放</b>，云原生也<b>不是某一种编程语言或某个具体产品</b>。</div></details>
+    </article>
+
+    <article class="card reveal" id="c2" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">02</span>
+        <div class="card-title"><h3>云原生架构定义：把非业务代码剥离给云</h3><span class="ref">14.2.1 云原生架构定义</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p>从技术角度，云原生架构是<b>基于云原生技术的一组架构原则和设计模式的集合</b>，旨在将云应用中的<span class="hl">非业务代码部分最大化剥离</span>，让云设施接管弹性、韧性、安全、可观测性、灰度等大量<b>非功能特性</b>，使业务具备<b>轻量、敏捷、高度自动化</b>的特点。</p>
+      <ul>
+        <li>应用代码三部分：<b>业务代码</b>（真正产生业务价值）、<b>第三方依赖</b>（业务库 / 基础库）、<b>处理非功能特性的代码</b>；后两者本质上是「附属物」。</li>
+        <li>系统规模越大、非功能要求越复杂，自研非业务代码越多，迭代越慢、成本越高——因此要用可靠的云托管服务替代。</li>
+        <li>云原生优势：<b>存储服务化</b>（对象 / 块 / 文件存储）、<b>三方软硬件能力服务化</b>、<b>非功能特性平台化</b>（高可用、容灾、安全、可运维、可测试、灰度发布）、<b>高度自动化交付</b>；开发者不必精通存储、分布式、网络等底层技术。</li>
+      </ul>
+      <div class="kbox"><span class="kl">论文可用句式</span><span>「让专业的云平台承担弹性、容灾、安全与可观测，业务团队只聚焦产生价值的业务代码，从而在规模扩张时仍保持敏捷迭代。」</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">剥离的是<b>非业务代码与非功能需求的实现</b>，<b>不是业务逻辑本身</b>；「上了云就不需要架构设计 / 不需要考虑数据一致性」是错误表述，云托管降低的是底层实现负担，架构权衡仍然存在。</div></details>
+    </article>
+    <article class="card reveal" id="c20" data-freq="3" data-type="case essay">
+      <div class="card-top">
+        <span class="card-no">20</span>
+        <div class="card-title"><h3>云原生案例综合：旅行 / 汽车 / 快递 / 电商 / 体育用品</h3><span class="ref">14.4.1 – 14.4.5</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p>教材用不同行业案例说明云原生改造要从<b>业务痛点</b>出发，分阶段落地。答题按「现状/挑战 → 目标 → 架构措施 → 治理与迁移 → 效果验证」组织，技术名词要对应具体问题。</p>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>案例</th><th>主要问题 / 目标</th><th>可提炼的架构措施与考法</th></tr></thead>
+        <tbody>
+          <tr><td><b>旅行公司云原生改造</b><br>14.4.1</td><td>合并后技术体系需整合；节假日流量波动；集群规模扩大后稳定性挑战</td><td>先整合资源与平台、提升资源利用率；再构建弹性应用，结合容器、声明式 API、不可变基础设施、服务网格和自动恢复增强稳定性。体现分阶段改造。</td></tr>
+          <tr><td><b>汽车公司数字化转型</b><br>14.4.2</td><td>传统业务与 IT 需要协同转型，支撑数字化业务创新</td><td>围绕业务数字化目标规划云原生平台和应用改造，强调业务牵引、平台能力建设、应用现代化及持续迭代；不要只罗列容器技术。</td></tr>
+          <tr><td><b>快递公司核心系统改造</b><br>14.4.3</td><td>核心业务需应对订单/物流高峰、业务连续性与快速交付要求</td><td>分析核心链路和峰值负载，采用服务化、容器化、弹性伸缩、自动化交付和可观测/韧性治理；迁移需分批、验证容量与故障恢复，保障核心链路。</td></tr>
+          <tr><td><b>电商业务云原生改造</b><br>14.4.4</td><td>业务变化快、促销峰值明显，要求快速迭代并稳定承载流量</td><td>按业务边界拆分和治理服务，利用弹性伸缩及流量治理应对峰值，以自动化流水线和监控反馈支撑频繁发布；关注数据一致性与故障隔离。</td></tr>
+          <tr><td><b>体育用品公司业务中台</b><br>14.4.5</td><td>多业务/渠道存在能力重复和数据孤岛，希望沉淀共享能力并支持前台快速创新</td><td>将稳定、共性的业务能力沉淀为中台服务，前台面向场景组合调用；建设统一技术底座与服务治理。边界应由业务能力决定，避免把中台做成新的集中式大单体。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">案例答题骨架</span><span>先写业务痛点和质量属性，再写服务拆分/容器平台/弹性与韧性/自动化与可观测，最后写分阶段迁移、治理措施和可量化验证指标（峰值吞吐、资源利用率、恢复时间、发布周期）。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">案例介绍中提到某项技术，不代表所有场景都应照搬。答题要建立「痛点—措施—收益」因果关系；核心系统改造还需说明渐进迁移、兼容、回滚和数据一致性保障。上表是考点归纳，不替代教材案例中的企业专属实施细节。</div></details>
+    </article>
+  </div>
+
+  <div class="group-label" data-group="g2">PART B · 七大架构原则（14.2.2）</div>
+  <div class="cards">
+
+    <article class="card reveal" id="c3" data-freq="2" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">03</span>
+        <div class="card-title"><h3>原则一 · 服务化 与 原则二 · 弹性</h3><span class="ref">14.2.2（1）（2）</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p><b>服务化原则</b>：当代码规模超出小团队协作范围时进行服务化拆分（微服务 / 小服务 MiniService），把<b>不同生命周期</b>的模块分离、独立迭代，避免频繁变更模块被慢速模块拖慢；坚持<b>面向接口编程</b>，服务内部高内聚、公共能力复用，并基于服务流量做策略控制与治理。</p>
+      <p><b>弹性原则</b>：系统部署规模能随业务量变化<b>自动伸缩</b>，无须按峰值提前固定软硬件资源。</p>
+      <ul>
+        <li>缩短从采购到上线的周期，减少闲置资源成本；</li>
+        <li>面对海量突发流量时不因平时储备不足而「说不」，保障业务收益；</li>
+        <li>典型实现：容器化 + 编排（K8s HPA 按 CPU / 响应时间扩缩容）、Serverless 按量伸缩。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>服务化＝生命周期分离 + 面向接口 + 流量治理；弹性＝随负载自动扩缩、可缩容、应对突发、降闲置成本。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">弹性不只是「能扩容」，还包括负载回落后<b>自动缩容</b>以节省成本；案例中「按峰值采购大量服务器、平时利用率低」对应的改进正是<b>弹性伸缩 / 按需使用云资源</b>。</div></details>
+    </article>
+
+    <article class="card reveal" id="c4" data-freq="2" data-type="mc case">
+      <div class="card-top">
+        <span class="card-no">04</span>
+        <div class="card-title"><h3>原则三 · 可观测</h3><span class="ref">14.2.2（3）</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+      <p>分布式系统中一次请求会跨越多个主机与服务，需要主动通过<b>日志（Logging）、链路跟踪（Tracing）、度量（Metrics）</b>等手段，让一次点击背后多次服务调用的<span class="hc">耗时、返回值、参数</span>都清晰可见，甚至下钻到第三方调用、SQL 请求、节点拓扑与网络响应。</p>
+      <ul>
+        <li>使开发、运维、业务人员实时掌握运行状况；</li>
+        <li>结合多维指标做关联分析，对<b>业务健康度与用户体验</b>数字化衡量并持续优化。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>日志 + 链路追踪 + 指标度量；关联分析、快速定位故障、数字化衡量体验。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">可观测 ≠ 传统「监控告警」：监控多针对<b>预先知道的指标</b>设阈值，可观测强调从大量遥测数据中<b>主动探索未知问题</b>（高基数、维度下钻、链路关联）。</div></details>
+    </article>
+
+    <article class="card reveal" id="c5" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">05</span>
+        <div class="card-title"><h3>原则四 · 韧性（限流 / 降级 / 熔断 / 反压）</h3><span class="ref">14.2.2（4）· 案例高频</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p><b>韧性</b>指软件在所依赖的软硬件出现异常时表现出的<b>抵御与持续提供服务的能力</b>。异常包括硬件故障、资源瓶颈（CPU / 网卡耗尽）、流量超设计容量、机房级灾难、软件 Bug、黑客攻击等；核心目标是<b>降低 MTBF（平均无故障时间）</b>、提升可用性。</p>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>手段</th><th>触发与行为</th><th>目的</th></tr></thead>
+        <tbody>
+          <tr><td><b>重试 Retry</b></td><td>失败后按间隔自动重发（注意幂等与退避）</td><td>容忍瞬时抖动</td></tr>
+          <tr><td><b>限流</b></td><td>请求超过处理能力时<b>拒绝或排队</b>部分请求</td><td>防止被流量压垮</td></tr>
+          <tr><td><b>降级</b></td><td>暂时牺牲非核心功能 / 性能，保核心链路</td><td>弃车保帅、保障核心可用</td></tr>
+          <tr><td><b>熔断</b></td><td>下游故障 / 超时严重时<b>快速切断调用</b>，走兜底，半开探测恢复</td><td>防级联故障与雪崩</td></tr>
+          <tr><td><b>反压</b></td><td>消费跟不上生产时通知生产者降速 / 暂停</td><td>防数据积压与内存溢出</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>架构级韧性还包括：<b>异步化、主从模式、集群模式、可用区（AZ）内高可用、单元化、跨 Region 容灾、异地多活</b>。</li>
+      </ul>
+      <div class="kbox"><span class="kl">口诀</span><span>「重限降熔反压，主从集群多活」——重试、限流、降级、熔断、反压 + 主从/集群/AZ/单元化/跨区容灾/异地多活。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① <b>熔断 ≠ 降级</b>：熔断是「下游持续故障时切断调用并快速失败」的保护机制，降级是「主动关闭非核心功能保核心」的策略，熔断后常配合降级兜底；② <b>MTBF 越大越好</b>（平均无故障时间），MTTR 是平均修复时间、越小越好，别混；③ 无限重试会放大故障（重试风暴），需配合超时、退避与熔断。</div></details>
+    </article>
+
+    <article class="card reveal" id="c6" data-freq="2" data-type="mc essay">
+      <div class="card-top">
+        <span class="card-no">06</span>
+        <div class="card-title"><h3>原则五 · 所有过程自动化</h3><span class="ref">14.2.2（5）</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p>容器、微服务、DevOps 与大量第三方组件在降低分布式复杂度的同时，也增大了技术栈与组件规模，<b>只有在标准化基础上实现全流程自动化</b>，才能真正获得云原生收益。</p>
+      <ul>
+        <li><b>CI/CD 流水线</b>：自动构建、测试、扫描、发布与回滚。</li>
+        <li><b>IaC（基础设施即代码）</b>：用代码定义网络、主机与环境，可复现、可审计。</li>
+        <li><b>GitOps</b>：以 Git 仓库作为环境与配置的唯一事实来源，声明式同步。</li>
+        <li><b>OAM（开放应用模型）</b>、<b>Kubernetes Operator</b>：以声明式方式描述应用与有状态中间件的运维能力。</li>
+        <li>思想：<b>配置数据自描述、面向终态</b>交付，让工具理解目标状态与环境差异。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>先标准化、再自动化；IaC / GitOps / OAM / Operator / CI-CD；面向终态、声明式。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">「自动化」不是把人工操作写成一堆零散脚本即可；教材强调<b>先标准化交付过程，再在标准上自动化</b>，否则只会把混乱的流程更快地重复执行。</div></details>
+    </article>
+
+    <article class="card wide reveal" id="c7" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">07</span>
+        <div class="card-title"><h3>原则六 · 零信任 与 原则七 · 架构持续演进</h3><span class="ref">14.2.2（6）（7）</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p><b>零信任原则</b>：默认情况下<b>不信任网络内部和外部的任何人 / 设备 / 系统</b>，基于认证和授权重构访问控制的信任基础；<span class="hl">IP 地址、主机、地理位置、所处网络均不能作为可信凭证</span>。安全体系从「网络中心化」走向「身份中心化」，本质是以<b>身份为中心</b>进行访问控制（谁、在什么环境下、能访问哪个资源），身份及其策略也是资源 / 服务 / 环境隔离的基础。</p>
+      <p><b>架构持续演进原则</b>：云原生架构本身必须具备持续演进能力，而非封闭架构。技术与业务快速变化，决定了几乎不可能在一开始就定义出覆盖整个生命周期的架构；需要增量迭代、合理选取目标，并在组织层面建立<b>架构治理与风险控制</b>（如架构控制委员会），平衡架构、业务与实现。</p>
+      <ul>
+        <li><b>新建应用</b>：较容易直接按弹性、敏捷、成本维度选择云原生架构。</li>
+        <li><b>存量迁移</b>：需评估遗留应用的<b>迁出成本 / 风险</b>与到云上的<b>迁入成本 / 风险</b>；技术上借助微服务 / 应用网关、应用集成、适配器、服务网格、数据迁移、在线灰度等手段，对应用与流量做细粒度控制。</li>
+      </ul>
+      <div class="kbox"><span class="kl">口诀</span><span>七原则总诀：「<b>服、弹、观、韧、自动；零信任、持续演进</b>」——服务化 / 弹性 / 可观测 / 韧性 / 自动化 / 零信任 / 架构持续演进。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① 「内网默认可信、外网才需认证」是传统边界安全模型，恰是<b>零信任反对</b>的；② 持续演进不等于「不做架构设计、走一步看一步」，而是<b>增量迭代 + 架构治理</b>；③ 遗留系统上云案例要答出灰度、适配器 / 网关、数据迁移与可回滚，而非一次性割接。</div></details>
+    </article>
+  </div>
+
+  <div class="group-label" data-group="g3">PART C · 七大主要架构模式（14.2.3）</div>
+  <div class="cards">
+
+    <article class="card reveal" id="c8" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">08</span>
+        <div class="card-title"><h3>服务化架构模式（微服务 / 小服务）</h3><span class="ref">14.2.3（1）</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p>服务化是云时代构建云原生应用的<b>标准架构模式</b>：以应用模块为粒度划分软件，以<b>接口契约（如 IDL）</b>定义业务关系，以<b>标准协议（HTTP、gRPC 等）</b>互联互通，并结合 <b>DDD（领域驱动设计）、TDD（测试驱动开发）、容器化部署</b>提升接口质量与迭代速度。</p>
+      <ul>
+        <li><b>微服务</b>：细粒度、单一职责、独立部署。</li>
+        <li><b>小服务（MiniService）</b>：一组关系非常密切、<b>共享数据</b>的服务组合；适用于超大型系统，避免接口粒度过细带来的调用损耗、数据一致性成本与治理复杂度。</li>
+        <li>把<b>代码模块关系与部署关系分离</b>：每个接口可部署不同实例数、单独扩缩容、单独升级，部署更经济、迭代更快。</li>
+        <li>注意：拆分使模块数量增多，若缺乏自动化与服务治理能力，反而降低开发运维效率。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>IDL 契约 · HTTP/gRPC · DDD/TDD/容器；小服务＝高内聚且共享数据的服务簇，防止过度拆分。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">「小服务」不是比微服务更小的单个服务，而是<b>关系密切、可共享数据的一组服务组合</b>；案例中若调用链过长、一致性处理爆炸，可考虑把强相关微服务合并为小服务。</div></details>
+    </article>
+
+    <article class="card reveal" id="c9" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">09</span>
+        <div class="card-title"><h3>Mesh 化架构模式（能力下沉为 Sidecar）</h3><span class="ref">14.2.3（2）· 对接 14.3.4</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p>把<b>中间件框架（RPC、缓存、异步消息、数据库访问等 SDK）从业务进程中分离</b>：业务进程只保留很「薄」的 Client，通过标准协议与独立的 <b>Mesh 进程</b>通信；原先在 SDK 中实现的流量控制、安全等逻辑改由 Mesh 进程完成。</p>
+      <ul>
+        <li>大量分布式模式（<b>熔断、限流、降级、重试、反压、隔仓</b>）由 Mesh 统一实现，业务制品无需引入对应三方包。</li>
+        <li>中间件升级 / 迁移对业务进程透明，业务与基础设施解耦。</li>
+        <li>可获得零信任安全（mTLS、认证授权）、按流量动态环境隔离、流量染色、基于流量的冒烟 / 回归测试等能力。</li>
+      </ul>
+      <div class="kbox"><span class="kl">一句话</span><span>Mesh 化＝把「胖 SDK」变成与业务并排部署的独立代理（Sidecar），通信治理能力下沉到基础设施。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">Mesh 进程<b>不实现业务逻辑</b>，只处理服务间通信、流量与安全策略；它与服务网格（Service Mesh）是同一思想在架构模式与产品实现两个层面的表述。</div></details>
+    </article>
+
+    <article class="card reveal" id="c10" data-freq="3" data-type="mc case">
+      <div class="card-top">
+        <span class="card-no">10</span>
+        <div class="card-title"><h3>Serverless 模式（事件触发、用完即毁）</h3><span class="ref">14.2.3（3）· 对接 14.3.3</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+      <p>Serverless 把「部署」动作从运维中「收走」：开发者不关心应用运行地点、操作系统、网络配置与 CPU 性能；当<b>业务流量 / 事件到来时</b>，云启动或调度进程处理，处理完成后自动关闭 / 回收，应用整个运行委托给云。</p>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>适合</th><th>不适合</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="c">事件驱动的数据计算任务</td>
+            <td class="a">有状态服务（平台不做状态同步，调度可能丢上下文）</td>
+          </tr>
+          <tr>
+            <td class="c">计算时间短的请求 / 响应应用</td>
+            <td class="a">长时间后台运行的密集型计算任务</td>
+          </tr>
+          <tr>
+            <td class="c">没有复杂相互调用的长周期任务</td>
+            <td class="a">频繁外部 I/O（网络 / 存储 / 服务调用）、时延敏感场景</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">答题关键词</span><span>事件触发 · 自动弹性 · 按用量计费 · 免运维；状态外置、短任务、突发流量最契合。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">Serverless 不是「没有服务器」，而是<b>服务器由云平台管理</b>；有状态长连接、常驻高负载、重 I/O 任务强行上函数计算，会遇到冷启动、超时与成本问题。</div></details>
+    </article>
+
+    <article class="card reveal" id="c11" data-freq="1" data-type="mc case">
+      <div class="card-top">
+        <span class="card-no">11</span>
+        <div class="card-title"><h3>存储计算分离模式</h3><span class="ref">14.2.3（4）</span></div>
+        <span class="stars">★<span class="off">★★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+      <p>把各类<b>暂态数据（如 Session）</b>与结构化 / 非结构化<b>持久数据</b>都采用云存储服务保存，计算节点本身无状态化，从而独立扩缩容、故障快速漂移。</p>
+      <ul>
+        <li>计算与存储各自弹性扩展，避免「扩计算时被迫扩存储」。</li>
+        <li>典型载体：对象存储、分布式块 / 文件存储、云数据库、分布式缓存。</li>
+      </ul>
+      <div class="kbox"><span class="kl">权衡点</span><span>状态放到远端缓存 / 存储会增加网络访问，高频交易链路可能出现明显延迟，需本地缓存、连接池、读写优化等配合。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">存算分离不是「所有状态都走网络远端」；教材特别指出远端缓存可能造成<b>交易性能下降</b>，案例题要能答出这一代价与优化手段。</div></details>
+    </article>
+
+    <article class="card wide reveal" id="c12" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">12</span>
+        <div class="card-title"><h3>分布式事务模式：XA / TCC / SAGA / Seata AT（必背对比）</h3><span class="ref">14.2.3（5）· 案例高频</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p>微服务每服务独立数据库，跨库更新无法依赖单机 ACID。两条路线：<b>强一致性</b>（如 XA）与<b>最终一致性</b>（性能高但通用性有限，基于 <b>BASE</b>：基本可用、软状态、最终一致）。</p>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>方案</th><th>一致性</th><th>机制</th><th>优点</th><th>缺点</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>XA（2PC）</b></td><td class="a">强一致</td>
+            <td>事务分<b>准备阶段</b>与<b>提交阶段</b>，协调者统一决定提交 / 回滚</td>
+            <td>一致性好、对业务侵入小</td>
+            <td class="a">同步阻塞、性能差，协调者单点风险</td>
+          </tr>
+          <tr>
+            <td><b>TCC</b></td><td class="c">最终一致</td>
+            <td><b>Try</b> 检查并预留资源 → <b>Confirm</b> 确认提交 → <b>Cancel</b> 失败回滚释放</td>
+            <td>应用层控制、隔离性可控、较高效</td>
+            <td class="a">业务侵入强，设计 / 开发 / 维护成本高</td>
+          </tr>
+          <tr>
+            <td><b>SAGA</b></td><td class="c">最终一致</td>
+            <td>长事务拆为一系列本地事务，<b>每个正向事务对应一个补偿事务</b>，失败时反向补偿</td>
+            <td>适合长流程、无长时间资源锁定</td>
+            <td class="a">无隔离性，补偿逻辑开发维护成本高</td>
+          </tr>
+          <tr>
+            <td><b>Seata AT</b></td><td class="c">最终一致</td>
+            <td>框架自动记录前后镜像（undo log），一阶段提交本地事务，二阶段自动提交或<b>自动回滚</b>；Seata Server 为事务协调器</td>
+            <td>高性能、基本无业务代码侵入、自动回滚</td>
+            <td class="a">存在使用场景限制（如依赖关系型数据库与本地事务）</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">口诀</span><span>「XA 两阶段强一致性能差；TCC 预留-确认-取消，拆的是业务过程；SAGA 正向配补偿；AT 记日志自动回滚。」</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① TCC 拆分的是<b>业务处理过程</b>而不是数据库事务；② XA 是<b>强一致</b>、TCC/SAGA/AT 多为最终一致，别把 TCC 当强一致；③ SAGA 靠<b>补偿操作</b>回滚，不提供自动隔离；④ BASE 三词要能补全：基本可用、软状态、最终一致性。</div></details>
+    </article>
+
+    <article class="card reveal" id="c13" data-freq="2" data-type="mc case">
+      <div class="card-top">
+        <span class="card-no">13</span>
+        <div class="card-title"><h3>可观测架构（三大支柱）</h3><span class="ref">14.2.3（6）</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>支柱</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td><b>Logging 日志</b></td><td>多级别详细信息跟踪（verbose / debug / warning / error / fatal），由应用开发者主动提供</td></tr>
+          <tr><td><b>Tracing 链路追踪</b></td><td>提供一个请求跨越多个服务的完整调用链，分布式场景尤其有用</td></tr>
+          <tr><td><b>Metrics 度量</b></td><td>对系统进行可量化的多维度指标度量（QPS、延迟、错误率、资源利用率等）</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><b>OpenTracing</b>：分布式追踪的规范 / API 标准。</li>
+        <li><b>OpenTelemetry</b>：可观测性「大一统」框架，统一日志、指标与链路数据的采集与上报。</li>
+        <li>落地步骤：选择框架 → 规范上下文可观测数据 → 规划数据传播 → 保证分布式链路可快速关联分析。</li>
+      </ul>
+      <div class="kbox"><span class="kl">口诀</span><span>日志看细节、链路看路径、指标看趋势；OpenTelemetry 做统一采集。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">OpenTelemetry 不只是链路追踪，它融合了 <b>Logs / Metrics / Traces</b>；题干只给「完整调用链」时选 Tracing。</div></details>
+    </article>
+
+    <article class="card reveal" id="c14" data-freq="2" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">14</span>
+        <div class="card-title"><h3>事件驱动架构（EDA）与六大应用场景</h3><span class="ref">14.2.3（7）</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p>EDA 中<b>生产者</b>发布事件到主题 / 消息通道，<b>消费者</b>订阅并处理，服务间异步、松耦合。不仅用于微服务解耦，还可用于：</p>
+      <ol>
+        <li><b>增强服务韧性</b>：异步集成使下游失败不直接阻塞 / 影响上游。</li>
+        <li><b>CQRS（命令查询职责分离）</b>：改变状态的命令用事件发起，无副作用的查询走同步 API；需要重建状态时把事件重新「播放」一遍（事件溯源）。</li>
+        <li><b>数据变化通知</b>：如订单完成后通知积分、信用服务更新。</li>
+        <li><b>构建开放式接口</b>：事件提供者不关心有哪些订阅者，便于扩展。</li>
+        <li><b>事件流处理</b>：面向大量连续事件流的分析（如基于 Kafka 的日志处理）。</li>
+        <li><b>基于事件触发的响应</b>：IoT 传感器数据等无需同步等待返回的场景。</li>
+      </ol>
+      <div class="kbox"><span class="kl">答题关键词</span><span>异步解耦 · 削峰填谷 · 韧性；CQRS 命令/查询模型分离 + 事件重放。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">EDA 解耦的同时引入<b>消息丢失、重复、顺序与最终一致性</b>问题，需消息可靠投递、幂等消费等保障；CQRS 不等于简单的读写分库，核心是<b>命令模型与查询模型分离</b>。</div></details>
+    </article>
+  </div>
+
+  <div class="group-label" data-group="g4">PART D · 典型反模式与相关技术（14.2.4 – 14.3）</div>
+  <div class="cards">
+
+    <article class="card wide reveal" id="c15" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">15</span>
+        <div class="card-title"><h3>三大典型云原生反模式（案例题必背）</h3><span class="ref">14.2.4</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>反模式</th><th>典型问题</th><th>正确做法</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>① 庞大的单体应用</b></td>
+            <td>代码耦合导致责任不清；接口缺乏治理使变更影响扩散；模块间开发与发布节奏难协调；一个子模块不稳定拖慢整个应用；只能整体扩容、无法针对瓶颈模块扩容</td>
+            <td>按业务关系确定主要服务模块与<b>边界</b>，清晰定义模块接口，让<b>组织关系与架构关系匹配</b>（康威定律），逐步服务化拆分</td>
+          </tr>
+          <tr>
+            <td><b>② 单体应用「硬拆」为微服务</b></td>
+            <td><b>小规模强拆</b>：团队小、代码少却强行拆分，一次发布变多模块协同；<b>数据依赖</b>：拆后仍共享数据库；<b>性能下降</b>：本地调用变为跨进程分布式调用，链路延迟与故障点增加</td>
+            <td>按业务边界与团队规模理性拆分；强相关模块可用<b>小服务</b>聚合、共享数据；避免为微服务而微服务</td>
+          </tr>
+          <tr>
+            <td><b>③ 缺乏自动化能力的微服务</b></td>
+            <td>接口增多→测试用例增多→排队测试，发布周期变长；进程与实例增多使运维成本上升；缺乏自动维护，故障难以复现与恢复，风险提升</td>
+            <td>建设 CI/CD、自动化测试、容器编排、监控告警与自愈、IaC/GitOps 等自动化与治理能力</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">案例答题模板</span><span>「先判断是否真的需要拆（规模/团队/痛点）→ 按 DDD 边界拆分、避免共享库 → 同步建设容器化、CI/CD、可观测与服务治理，否则微服务只会把单体的复杂度放大。」</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">案例常给「小团队把小系统拆成几十个服务、共享一个库、调用链超时频发」的场景，对应<b>硬拆反模式</b>；不要答成「继续增加服务数量」，而应合并过细服务、理顺数据边界、补自动化。</div></details>
+    </article>
+
+    <article class="card reveal" id="c16" data-freq="3" data-type="mc case">
+      <div class="card-top">
+        <span class="card-no">16</span>
+        <div class="card-title"><h3>容器技术 与 Kubernetes 编排能力</h3><span class="ref">14.3.1</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+      <p><b>容器</b>是标准化软件单元，把应用及其全部依赖 / 配置打包成<b>镜像</b>，在不同计算环境间快速、可靠、一致地运行；共享宿主机内核，相比虚拟机更轻量、启动更快、资源占用更低，实现进程级隔离。</p>
+      <p><b>Kubernetes（K8s）</b>已成为容器编排的事实标准，是基于容器的分布式架构解决方案，核心能力：</p>
+      <ol>
+        <li><b>资源调度</b>：按 CPU / 内存 / GPU 等请求选择合适节点运行。</li>
+        <li><b>应用部署与管理</b>：自动发布与回滚、配置管理、存储卷编排（生命周期关联）。</li>
+        <li><b>自动修复（自愈）</b>：节点 / OS 故障时健康检查并迁移应用、重启异常容器。</li>
+        <li><b>服务发现与负载均衡</b>：<b>Service</b> 抽象一组功能相同的 Pod 并提供统一入口，支持零宕机升级。</li>
+        <li><b>弹性伸缩</b>：按 CPU 利用率、响应时间等负载指标自动扩缩实例。</li>
+      </ol>
+      <div class="kbox"><span class="kl">补充术语</span><span>Pod 是最小调度单位；Deployment 管理副本与发布；Ingress 管理集群外 HTTP 路由入口。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① 容器<b>不是轻量虚拟机</b>：容器共享宿主内核、隔离级别更低；② Service 不是某个具体微服务进程，而是<b>一组 Pod 的稳定访问抽象与负载均衡入口</b>；③ 自愈 / 迁移的前提是应用无状态、健康检查与副本配置正确。</div></details>
+    </article>
+
+    <article class="card reveal" id="c17" data-freq="2" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">17</span>
+        <div class="card-title"><h3>云原生微服务 与 主流框架</h3><span class="ref">14.3.2</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <p>微服务把单体应用划分为一组小服务，互相协作共同实现业务；特征：服务范围小、专注一类职责；独立进程、独立部署；采用 HTTP / REST / RPC 等轻量通信；低耦合，无严格启动顺序依赖。</p>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>维度</th><th>SOA</th><th>微服务</th></tr></thead>
+        <tbody>
+          <tr><td><b>治理</b></td><td>庞大服务集合，<b>集中式</b>管理（ESB）</td><td class="c">小服务 / 共享组件，<b>去中心化</b>管理</td></tr>
+          <tr><td><b>通信</b></td><td>多种协议、ESB 中介</td><td class="c">HTTP / REST / 轻量 RPC，简单消息传递</td></tr>
+          <tr><td><b>数据</b></td><td>常共享数据库</td><td class="c">每服务独立数据存储</td></tr>
+          <tr><td><b>容器</b></td><td>容器使用较少</td><td class="c">与容器 / K8s 契合度高</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><b>Apache Dubbo</b>：高性能轻量 RPC 框架，提供面向接口代理的高性能调用、智能容错与负载均衡、服务自动注册发现、高可扩展、运行期流量调度、可视化治理运维。</li>
+        <li><b>Spring Cloud</b>：分布式系统全家桶，涵盖服务发现注册、配置中心、消息总线、负载均衡、断路器、数据监控等。</li>
+      </ul>
+      <div class="kbox"><span class="kl">真题结论</span><span>「微服务采用去中心化管理，SOA 采用集中式管理」为正确表述；微服务可视为细粒度的 SOA 组件演进。</span></div>
+    </article>
+
+    <article class="card reveal" id="c18" data-freq="2" data-type="mc case">
+      <div class="card-top">
+        <span class="card-no">18</span>
+        <div class="card-title"><h3>无服务器技术（FaaS + BaaS）</h3><span class="ref">14.3.3</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+      <p>Serverless 通常由两部分构成：<b>FaaS（函数即服务）</b>承载事件驱动的业务函数，<b>BaaS（后端即服务）</b>提供对象存储、数据库、消息、鉴权等托管后端能力。</p>
+      <ul>
+        <li><b>优点</b>：无需管理服务器与运行时；自动弹性、可缩容到 0；按调用次数与执行时长付费；上线快、运维成本低。</li>
+        <li><b>局限</b>：冷启动延迟；厂商绑定与可移植性弱；不适合长驻进程、密集计算、复杂服务互调与强状态场景；本地调试与链路可观测较困难。</li>
+      </ul>
+      <div class="kbox"><span class="kl">选型判断</span><span>突发 / 周期性 / 事件触发的短任务优先考虑；稳定高负载的常驻服务需对比长期成本与延迟。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">「Serverless 一定更便宜」不成立：长时间高负载下按执行时长计费可能高于常驻实例；冷启动与状态外置是案例常见追问。</div></details>
+    </article>
+
+    <article class="card reveal" id="c19" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">19</span>
+        <div class="card-title"><h3>服务网格 Service Mesh（数据面 / 控制面）</h3><span class="ref">14.3.4</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p>Service Mesh 是专门处理<b>服务间通信</b>的基础设施层：在复杂服务拓扑下可靠传送请求；实践中是一组与应用服务部署在一起、对应用透明的轻量网络代理（<b>Sidecar 边车</b>）。它把 SDK 中的通信与管控能力剥离下沉，使业务与治理完全解耦。</p>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>平面</th><th>组成与职责</th></tr></thead>
+        <tbody>
+          <tr><td><b>数据平面<br>Data Plane</b></td><td>与业务成对部署的 Sidecar 代理（如 <b>Envoy</b>），直接处理出入站数据包：转发、路由、健康检查、负载均衡、认证鉴权，并产生监控数据</td></tr>
+          <tr><td><b>控制平面<br>Control Plane</b></td><td>管理代理并下发策略 / 配置。典型实现 <b>Istio</b>：Pilot（流量管理与配置下发）、Citadel（证书与安全）、Galley（配置校验）等（早期版本另含 Mixer 负责策略与遥测）</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>业务无侵入获得：灰度 / 流量治理、熔断限流、mTLS 加密与身份认证、统一指标 / 日志 / 链路。</li>
+      </ul>
+      <div class="kbox"><span class="kl">口诀</span><span>「数据面干活（Envoy 转发），控制面发令（Istio 管策略）；Sidecar 与业务同生共死。」</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① Sidecar 与业务容器在同一 Pod 中；② 业务代码不感知网格，不能把业务逻辑写进 Envoy；③ Istio 是 Service Mesh 的一种<b>实现</b>，不是唯一标准，数据面 / 控制面的分工才是通用考点。</div></details>
+    </article>
+  </div>
+
+  <div class="empty-state" id="emptyState">没有匹配的考点。<b>试试清空搜索词或切换筛选条件。</b></div>
+</section>
+
+<!-- ================= 图解 ================= -->
+<section id="diagrams">
+  <div class="sec-head"><span class="no">SEC.02</span><h2>两张必考图</h2><span class="sub">非功能能力下沉模型 · Service Mesh 数据面/控制面</span></div>
+  <div class="sec-rule"></div>
+  <div class="diagrams">
+
+    <div class="dpanel reveal">
+      <h3>非业务代码下沉给云平台</h3>
+      <p class="dsub">业务团队只聚焦产生价值的业务代码，弹性 / 韧性 / 安全等交给云设施</p>
+      <svg viewBox="0 0 460 330" role="img" aria-label="非功能能力下沉云平台示意图">
+        <defs>
+          <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2fd4f5"/></marker>
+        </defs>
+        <rect x="40" y="20" width="380" height="72" rx="12" fill="#152441" stroke="#3ddc97" stroke-width="1.6"/>
+        <text x="230" y="42" text-anchor="middle" class="svg-label" font-weight="700" fill="#3ddc97">业务代码（真正产生业务价值）</text>
+        <rect x="60" y="54" width="100" height="26" rx="6" fill="#101c33" stroke="#3f8cff"/>
+        <text x="110" y="71" text-anchor="middle" class="svg-tiny">订单域服务</text>
+        <rect x="180" y="54" width="100" height="26" rx="6" fill="#101c33" stroke="#3f8cff"/>
+        <text x="230" y="71" text-anchor="middle" class="svg-tiny">支付域服务</text>
+        <rect x="300" y="54" width="100" height="26" rx="6" fill="#101c33" stroke="#3f8cff"/>
+        <text x="350" y="71" text-anchor="middle" class="svg-tiny">用户域服务</text>
+
+        <line x1="230" y1="96" x2="230" y2="128" stroke="#2fd4f5" stroke-width="2" marker-end="url(#arrC)"/>
+        <text x="244" y="116" class="svg-tiny" fill="#2fd4f5">非功能特性 / 非业务代码下沉</text>
+
+        <rect x="28" y="134" width="404" height="150" rx="12" fill="rgba(63,140,255,.07)" stroke="#3f8cff" stroke-width="1.6"/>
+        <text x="230" y="157" text-anchor="middle" class="svg-label" font-weight="700" fill="#79c0ff">云原生平台与托管服务</text>
+        <g>
+          <rect x="46" y="170" width="112" height="40" rx="8" fill="#101c33" stroke="#27406e"/>
+          <text x="102" y="187" text-anchor="middle" class="svg-tiny" fill="#ffb224">弹性伸缩</text>
+          <text x="102" y="202" text-anchor="middle" class="svg-small">HPA / Serverless</text>
+
+          <rect x="174" y="170" width="112" height="40" rx="8" fill="#101c33" stroke="#27406e"/>
+          <text x="230" y="187" text-anchor="middle" class="svg-tiny" fill="#ffb224">韧性容错</text>
+          <text x="230" y="202" text-anchor="middle" class="svg-small">熔断限流降级</text>
+
+          <rect x="302" y="170" width="112" height="40" rx="8" fill="#101c33" stroke="#27406e"/>
+          <text x="358" y="187" text-anchor="middle" class="svg-tiny" fill="#f46bcb">零信任安全</text>
+          <text x="358" y="202" text-anchor="middle" class="svg-small">身份 / mTLS</text>
+
+          <rect x="110" y="222" width="112" height="40" rx="8" fill="#101c33" stroke="#27406e"/>
+          <text x="166" y="239" text-anchor="middle" class="svg-tiny" fill="#8f7bff">可观测</text>
+          <text x="166" y="254" text-anchor="middle" class="svg-small">日志/链路/指标</text>
+
+          <rect x="238" y="222" width="112" height="40" rx="8" fill="#101c33" stroke="#27406e"/>
+          <text x="294" y="239" text-anchor="middle" class="svg-tiny" fill="#3ddc97">灰度与交付</text>
+          <text x="294" y="254" text-anchor="middle" class="svg-small">CI/CD · GitOps</text>
+        </g>
+        <text x="230" y="306" text-anchor="middle" class="svg-small">轻量 · 敏捷 · 高度自动化；业务不再被非功能需求拖累</text>
+      </svg>
+    </div>
+
+    <div class="dpanel reveal">
+      <h3>Service Mesh 数据面 / 控制面</h3>
+      <p class="dsub">Sidecar 接管出入流量，控制面统一下发策略 —— 选择题常考分工</p>
+      <svg viewBox="0 0 460 330" role="img" aria-label="服务网格数据面与控制面架构图">
+        <defs>
+          <marker id="arrM2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f46bcb"/></marker>
+          <marker id="arrC2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8f7bff"/></marker>
+        </defs>
+
+        <rect x="140" y="14" width="180" height="46" rx="10" fill="rgba(143,123,255,.14)" stroke="#8f7bff" stroke-width="1.6"/>
+        <text x="230" y="34" text-anchor="middle" class="svg-label" font-weight="700" fill="#c3b8ff">控制平面 Control Plane</text>
+        <text x="230" y="51" text-anchor="middle" class="svg-small">Istio：路由策略 · 证书 · 配置</text>
+
+        <rect x="28" y="118" width="186" height="158" rx="12" fill="#101c33" stroke="#27406e"/>
+        <text x="121" y="138" text-anchor="middle" class="svg-small">Pod / 服务 A</text>
+        <rect x="44" y="148" width="154" height="52" rx="8" fill="#152441" stroke="#3f8cff"/>
+        <text x="121" y="170" text-anchor="middle" class="svg-tiny">业务容器</text>
+        <text x="121" y="187" text-anchor="middle" class="svg-small">只保留薄 Client</text>
+        <rect x="44" y="212" width="154" height="48" rx="8" fill="rgba(47,212,245,.12)" stroke="#2fd4f5" stroke-width="1.6"/>
+        <text x="121" y="232" text-anchor="middle" class="svg-tiny" fill="#2fd4f5" font-weight="700">Envoy Sidecar</text>
+        <text x="121" y="249" text-anchor="middle" class="svg-small">路由/限流/mTLS/指标</text>
+
+        <rect x="246" y="118" width="186" height="158" rx="12" fill="#101c33" stroke="#27406e"/>
+        <text x="339" y="138" text-anchor="middle" class="svg-small">Pod / 服务 B</text>
+        <rect x="262" y="148" width="154" height="52" rx="8" fill="#152441" stroke="#3f8cff"/>
+        <text x="339" y="170" text-anchor="middle" class="svg-tiny">业务容器</text>
+        <text x="339" y="187" text-anchor="middle" class="svg-small">不感知网格逻辑</text>
+        <rect x="262" y="212" width="154" height="48" rx="8" fill="rgba(47,212,245,.12)" stroke="#2fd4f5" stroke-width="1.6"/>
+        <text x="339" y="232" text-anchor="middle" class="svg-tiny" fill="#2fd4f5" font-weight="700">Envoy Sidecar</text>
+        <text x="339" y="249" text-anchor="middle" class="svg-small">路由/限流/mTLS/指标</text>
+
+        <line x1="214" y1="236" x2="260" y2="236" stroke="#f46bcb" stroke-width="2" marker-end="url(#arrM2)"/>
+        <line x1="260" y1="246" x2="214" y2="246" stroke="#f46bcb" stroke-width="2" marker-end="url(#arrM2)"/>
+        <text x="237" y="222" text-anchor="middle" class="svg-small" fill="#f46bcb">mTLS</text>
+
+        <line x1="190" y1="60" x2="130" y2="210" stroke="#8f7bff" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrC2)"/>
+        <line x1="270" y1="60" x2="330" y2="210" stroke="#8f7bff" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrC2)"/>
+        <text x="230" y="300" text-anchor="middle" class="svg-small">数据面处理流量 · 控制面下发策略，业务代码零侵入</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 口诀 ================= -->
+<section id="mnemonics">
+  <div class="sec-head"><span class="no">SEC.03</span><h2>考前口诀速记</h2><span class="sub">进考场前 3 分钟扫一遍</span></div>
+  <div class="sec-rule"></div>
+  <div class="mn-grid">
+    <div class="mn reveal"><h4>CNCF 五技术</h4><div class="verse">容器网格微服务，不可变加声明式</div><p>容器、服务网格、微服务、不可变基础设施、声明式 API；松耦合、可弹性、可观测。</p></div>
+    <div class="mn reveal"><h4>七大原则</h4><div class="verse">服弹观韧自动，零信持续演进</div><p>服务化、弹性、可观测、韧性、所有过程自动化、零信任、架构持续演进。</p></div>
+    <div class="mn reveal"><h4>韧性手段</h4><div class="verse">重限降熔反压，主从集群多活</div><p>重试、限流、降级、熔断、反压；主从、集群、AZ 高可用、单元化、跨区容灾、异地多活。</p></div>
+    <div class="mn reveal"><h4>分布式事务</h4><div class="verse">XA 两阶段，TCC 预确取，Saga 配补偿，AT 自动滚</div><p>XA 强一致性能差；TCC 预留/确认/取消；SAGA 正向事务配补偿；Seata AT 记日志自动回滚。</p></div>
+    <div class="mn reveal"><h4>可观测三支柱</h4><div class="verse">日志 · 链路 · 指标</div><p>Logging 看细节、Tracing 看调用链、Metrics 看趋势；OpenTelemetry 统一采集。</p></div>
+    <div class="mn reveal"><h4>三大反模式</h4><div class="verse">大单体 · 硬拆分 · 缺自动</div><p>庞大单体、单体硬拆为微服务、缺乏自动化能力的微服务；拆分前先看边界、数据与工具链。</p></div>
+  </div>
+</section>
+
+<!-- ================= 自测 ================= -->
+<section id="quiz">
+  <div class="sec-head"><span class="no">SEC.04</span><h2>考点自测 · 12 题</h2><span class="sub">真题式单选 · 即答即判 · 附解析</span></div>
+  <div class="sec-rule"></div>
+  <div class="quiz-shell reveal">
+    <div class="quiz-head">
+      <span class="qno" id="quizNo">QUESTION 01 / 12</span>
+      <div class="quiz-track"><i id="quizTrack"></i></div>
+      <span class="quiz-best" id="quizBest"></span>
+    </div>
+    <div id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ================= 论文 ================= -->
+<section id="essay">
+  <div class="sec-head"><span class="no">SEC.05</span><h2>论文专题备考</h2><span class="sub">论题方向：「论云原生架构及其应用」</span></div>
+  <div class="sec-rule"></div>
+  <div class="essay-grid">
+    <div class="epanel reveal">
+      <h3><span class="eb"></span>典型三问结构（历年真题套路）</h3>
+      <ul class="essay-frame">
+        <li><b>概要叙述</b>你参与的项目背景、行业与规模、要解决的问题（如资源利用率低、发布慢、峰值扩容难），以及你担任的<b>系统架构设计师</b>角色与主要工作。</li>
+        <li><b>说明云原生架构的内涵、原则与关键技术</b>：非业务能力下沉的定义，服务化 / 弹性 / 可观测 / 韧性 / 自动化 / 零信任 / 持续演进七原则，以及容器与 K8s、微服务、服务网格、Serverless、DevOps 等如何支撑。</li>
+        <li><b>结合项目阐述落地过程与效果</b>：可按「容器化与资源池化降本 → 弹性韧性与可观测保稳定 → 微服务 / 网格 / CI-CD 与跨云治理提效能」分阶段推进，给出资源利用率、扩容时间、发布频率、可用性 / MTTR 等<b>量化结果</b>，并反思分布式事务、拆分粒度、迁移风险等不足。</li>
+      </ul>
+    </div>
+    <div class="epanel reveal">
+      <h3><span class="eb"></span>写作提分要点</h3>
+      <ul>
+        <li><b>项目要具体</b>：给出行业（旅行 / 金融 / 快递 / 电商 / 制造等）、规模与真实痛点，避免通篇概念没有项目。</li>
+        <li><b>技术要「动作 + 对象」</b>：如「用 K8s 编排 XX 服务并配置 HPA 按 CPU 自动扩缩」「通过 Sidecar 统一实施 mTLS 与熔断降级」，而不是只罗列名词。</li>
+        <li><b>体现架构权衡</b>：写清微服务 / 小服务的粒度取舍、TCC / SAGA / 最终一致的选型理由、Serverless 与存算分离的适用边界。</li>
+        <li><b>主动回应反模式</b>：说明没有盲目硬拆，而是先容器化与自动化、按 DDD 边界拆分、数据逐步解耦，展示判断力。</li>
+        <li><b>量化 + 反思</b>：给出可信数字（部署时长、发布频次、资源成本、故障恢复时间），并坦承 1~2 点不足与演进方向（如多云容灾、GitOps、FinOps）。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="frule"></div>
+  CH.14 · CLOUD NATIVE ARCHITECTURE · 依据《系统架构设计师教程（第2版）》第14章整理 · 单文件离线可用 · 进度保存在本机浏览器
+</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* ---------- 掌握进度 ---------- */
+var LS_KEY="arch14-mastered", LS_BEST="arch14-quiz-best";
+function loadSet(){try{return new Set(JSON.parse(localStorage.getItem(LS_KEY)||"[]"))}catch(e){return new Set()}}
+var mastered=loadSet();
+var cards=$$(".card");
+function saveMastered(){try{localStorage.setItem(LS_KEY,JSON.stringify(Array.from(mastered)))}catch(e){}}
+function refreshProgress(){
+  var n=mastered.size,total=cards.length,pct=total?Math.round(n/total*100):0;
+  $("#navBar").style.width=pct+"%";
+  $("#navPct").textContent=pct+"%";
+  $("#ringPct").textContent=pct+"%";
+  $("#ringFg").style.strokeDashoffset=(282.7*(1-pct/100)).toFixed(1);
+}
+function syncCard(card){
+  var on=mastered.has(card.id);
+  card.classList.toggle("mastered",on);
+  var btn=card.querySelector(".mbtn");
+  if(btn)btn.textContent=on?"✓ 已掌握":"标记掌握";
+}
+cards.forEach(function(card){
+  syncCard(card);
+  var btn=card.querySelector(".mbtn");
+  if(btn) btn.addEventListener("click",function(){
+    if(mastered.has(card.id)){mastered.delete(card.id)}
+    else{mastered.add(card.id);toast("已标记掌握："+card.querySelector("h3").textContent)}
+    saveMastered();syncCard(card);refreshProgress();applyFilters();
+  });
+});
+refreshProgress();
+
+/* ---------- Toast ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200);
+}
+
+/* ---------- 筛选 / 搜索 ---------- */
+var state={type:"all",freq:"all",q:"",unmastered:false};
+function applyFilters(){
+  var shown=0;
+  cards.forEach(function(c){
+    var ok=true;
+    if(state.type!=="all"&&c.dataset.type.indexOf(state.type)<0)ok=false;
+    if(ok&&state.freq!=="all"&&c.dataset.freq!==state.freq)ok=false;
+    if(ok&&state.unmastered&&mastered.has(c.id))ok=false;
+    if(ok&&state.q&&c.textContent.toLowerCase().indexOf(state.q)<0)ok=false;
+    c.style.display=ok?"":"none";
+    if(ok)shown++;
+  });
+  $$(".group-label").forEach(function(g){
+    var next=g.nextElementSibling,any=false;
+    if(next&&next.classList.contains("cards")){
+      any=Array.prototype.some.call(next.children,function(c){return c.style.display!=="none"});
+    }
+    g.style.display=any?"":"none";
+  });
+  $("#countNote").textContent="显示 "+shown+" / "+cards.length;
+  $("#emptyState").style.display=shown?"none":"block";
+}
+$("#searchInput").addEventListener("input",function(e){
+  state.q=e.target.value.trim().toLowerCase();applyFilters();
+});
+function bindFilter(id,key){
+  $("#"+id).addEventListener("click",function(e){
+    var b=e.target.closest(".fbtn");if(!b)return;
+    state[key]=b.dataset.v;
+    $$("#"+id+" .fbtn").forEach(function(x){x.classList.toggle("on",x===b)});
+    applyFilters();
+  });
+}
+bindFilter("typeFilter","type");bindFilter("freqFilter","freq");
+$("#unmasteredBtn").addEventListener("click",function(){
+  state.unmastered=!state.unmastered;
+  this.classList.toggle("armed",false);
+  this.style.color=state.unmastered?"var(--cyan)":"";
+  this.style.borderColor=state.unmastered?"var(--cyan)":"";
+  this.textContent=state.unmastered?"✓ 只看未掌握":"只看未掌握";
+  applyFilters();
+});
+
+/* ---------- 展开/收起易错点 ---------- */
+var expanded=false;
+$("#expandBtn").addEventListener("click",function(){
+  expanded=!expanded;
+  $$("details.trap").forEach(function(d){d.open=expanded});
+  this.textContent=expanded?"收起全部易错点":"展开全部易错点";
+});
+
+/* ---------- 清空进度（两步确认） ---------- */
+var resetArmed=false,resetTimer=null;
+$("#resetBtn").addEventListener("click",function(){
+  var b=this;
+  if(!resetArmed){
+    resetArmed=true;b.classList.add("armed");b.textContent="确认清空？";
+    resetTimer=setTimeout(function(){resetArmed=false;b.classList.remove("armed");b.textContent="清空进度"},2600);
+    return;
+  }
+  clearTimeout(resetTimer);resetArmed=false;b.classList.remove("armed");b.textContent="清空进度";
+  mastered.clear();saveMastered();cards.forEach(syncCard);refreshProgress();applyFilters();
+  toast("复习进度已清空");
+});
+
+/* ---------- 打印 ---------- */
+var printOpenState=[];
+window.addEventListener("beforeprint",function(){
+  printOpenState=$$("details.trap").map(function(d){return d.open});
+  $$("details.trap").forEach(function(d){d.open=true});
+});
+window.addEventListener("afterprint",function(){
+  $$("details.trap").forEach(function(d,i){d.open=!!printOpenState[i]});
+});
+$("#printBtn").addEventListener("click",function(){window.print()});
+
+/* ---------- 章节地图跳转 ---------- */
+$("#chmap").addEventListener("click",function(e){
+  var chip=e.target.closest(".chip");if(!chip)return;
+  var card=document.getElementById(chip.dataset.go);if(!card)return;
+  if(card.style.display==="none"){
+    state={type:"all",freq:"all",q:"",unmastered:false};
+    $("#searchInput").value="";
+    $$("#typeFilter .fbtn,#freqFilter .fbtn").forEach(function(x){x.classList.toggle("on",x.dataset.v==="all")});
+    var ub=$("#unmasteredBtn");ub.textContent="只看未掌握";ub.style.color="";ub.style.borderColor="";
+    applyFilters();
+  }
+  card.scrollIntoView({behavior:"smooth",block:"start"});
+  card.style.borderColor="var(--cyan)";
+  setTimeout(function(){card.style.borderColor=""},1600);
+});
+
+/* ---------- 滚动显现 ---------- */
+if("IntersectionObserver" in window){
+  var ro=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}});
+  },{threshold:.08});
+  $$(".reveal").forEach(function(el){ro.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- 导航 scroll-spy ---------- */
+var navAs=$$("#navLinks a");
+var secs=navAs.map(function(a){return document.querySelector(a.getAttribute("href"))});
+function spy(){
+  var y=window.scrollY+90,idx=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)idx=secs.length-1;
+  navAs.forEach(function(a,i){a.classList.toggle("active",i===idx)});
+}
+window.addEventListener("scroll",spy,{passive:true});spy();
+
+/* ---------- 自测题库 ---------- */
+var QUESTIONS=[
+ {tag:"CNCF",q:"下列技术中，不属于 CNCF 所定义的云原生代表技术的是（ ）。",
+  o:["容器","服务网格","声明式 API","企业服务总线（ESB）"],a:3,
+  e:"CNCF 代表技术包括容器、服务网格、微服务、不可变基础设施和声明式 API；ESB 是传统 SOA 集中式集成中介，不属于云原生代表技术。"},
+ {tag:"架构定义",q:"从技术角度看，云原生架构旨在最大化剥离的是（ ）。",
+  o:["业务逻辑代码","处理弹性、韧性、安全、可观测等的非业务代码","核心交易数据","服务接口契约"],a:1,
+  e:"云原生架构是一组原则与模式的集合，目标是把非业务代码/非功能特性实现尽可能剥离给云平台，让团队聚焦产生价值的业务代码。"},
+ {tag:"弹性原则",q:"电商大促期间系统按 CPU 与响应时间自动扩容、高峰过后自动缩容，这主要体现了云原生架构的（ ）。",
+  o:["服务化原则","弹性原则","零信任原则","架构持续演进原则"],a:1,
+  e:"弹性指部署规模随业务负载自动伸缩，无需按峰值长期固定资源；K8s HPA 按指标自动扩缩容是典型实现，缩容还能减少闲置成本。"},
+ {tag:"韧性",q:"某个下游服务持续超时，调用方为避免请求线程长期阻塞和故障级联扩散，在错误率达到阈值后快速失败并走兜底逻辑，该机制是（ ）。",
+  o:["限流","降级","熔断","反压"],a:2,
+  e:"熔断是在下游持续故障/超时时切断调用、快速失败并配合降级兜底，防止级联雪崩。限流是限制进入系统的请求量，降级是主动舍弃非核心功能，反压是让生产方降速。"},
+ {tag:"零信任",q:"下列关于零信任原则的说法，正确的是（ ）。",
+  o:["内网 IP 与主机默认可信","以身份为中心，默认不信任网络内外的任何人、设备和系统","只要位于防火墙内即可免除认证","地理位置和所处网络可作为可信凭证"],a:1,
+  e:"零信任强调默认不信任内外网任何主体，基于认证授权、以身份为中心进行访问控制；IP、主机、地理位置、所处网络均不能作为可信凭证。"},
+ {tag:"服务化模式",q:"关于云原生服务化架构中的「小服务（MiniService）」，正确的是（ ）。",
+  o:["它是比微服务粒度更细的单个服务","它是一组关系密切、可共享数据的服务组合，用于避免过度拆分","它要求每个服务必须使用独立数据库","它本质上就是 Serverless 函数"],a:1,
+  e:"小服务是一组关系非常密切、通常共享数据的服务组合，适用于超大型系统，可避免粒度过细导致的调用损耗、一致性成本与治理复杂度。"},
+ {tag:"服务网格",q:"在 Service Mesh 架构中，以 Sidecar 代理形式直接处理服务出入站数据包，承担路由、负载均衡、认证鉴权与监控数据采集的是（ ）。",
+  o:["控制平面","数据平面","服务注册中心","配置中心"],a:1,
+  e:"数据平面由与业务成对部署的 Sidecar（如 Envoy）组成，负责实际流量处理；控制平面（如 Istio）负责下发策略、配置与证书。"},
+ {tag:"Serverless",q:"下列场景中，最适合采用 Serverless（函数计算）的是（ ）。",
+  o:["需要长连接和会话保持的有状态游戏房间","长时间满负荷运行的批量视频转码集群","突发、事件驱动的图片缩略图生成任务","频繁访问远端数据库的低延迟核心交易"],a:2,
+  e:"Serverless 适合事件驱动、执行时间短、突发且无复杂互调的任务；有状态长连接、长时间密集计算和频繁外部 I/O 场景并不适合。"},
+ {tag:"TCC",q:"TCC 分布式事务模式的三个阶段是（ ）。",
+  o:["准备、提交、回滚","Try、Confirm、Cancel","生产、投递、消费","注册、发现、调用"],a:1,
+  e:"Try 检查并预留业务资源，Confirm 确认提交，Cancel 在失败时回滚并释放预留资源；TCC 拆分的是业务处理过程，而非单纯的数据库事务。"},
+ {tag:"分布式事务",q:"下列关于 XA 模式与 BASE 理论的说法，正确的是（ ）。",
+  o:["XA 属于最终一致性，性能很高","XA 基于两阶段提交，一致性好但同步阻塞、性能较差","BASE 表示强一致、隔离性和持久性","Seata AT 要求业务自行实现全部补偿逻辑"],a:1,
+  e:"XA 两阶段提交提供强一致，但存在同步阻塞、性能差的问题；BASE 指基本可用、软状态、最终一致。Seata AT 由框架依据 undo log 自动提交/回滚，并非业务手写补偿。"},
+ {tag:"可观测",q:"云原生可观测架构的三大支柱是（ ）。",
+  o:["日志、链路追踪、指标度量","CPU、内存、磁盘","注册、发现、配置","限流、熔断、降级"],a:0,
+  e:"Logging 提供详细日志，Tracing 提供完整调用链，Metrics 提供多维量化指标；OpenTelemetry 用于统一这三类遥测数据的采集。"},
+ {tag:"反模式",q:"下列情形中，属于「单体应用硬拆为微服务」反模式的是（ ）。",
+  o:["按业务边界拆分并让各服务拥有独立数据","小团队把高耦合的小系统拆成大量服务，仍共享数据库，且本地调用变为远程调用后性能明显下降","建设 CI/CD 流水线与自动化测试","利用容器编排自动重启故障实例"],a:1,
+  e:"小规模强行拆分、拆分后仍共享数据库形成数据依赖、进程内调用变为分布式调用导致性能下降，都是「硬拆」反模式的典型表现；应理性控制粒度并理顺数据边界。"}
+];
+var quiz={order:[],idx:0,score:0,answered:false,wrong:[]};
+function bestScore(){try{return parseInt(localStorage.getItem(LS_BEST)||"-1",10)}catch(e){return -1}}
+function showBest(){
+  var b=bestScore();
+  $("#quizBest").textContent=b>=0?("最佳记录 "+b+" / "+QUESTIONS.length):"尚无记录";
+}
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+function startQuiz(){
+  quiz.order=shuffle(QUESTIONS.map(function(_,i){return i}));
+  quiz.idx=0;quiz.score=0;quiz.answered=false;quiz.wrong=[];
+  showBest();renderQ();
+}
+function renderQ(){
+  var q=QUESTIONS[quiz.order[quiz.idx]];
+  quiz.answered=false;
+  $("#quizNo").textContent="QUESTION "+String(quiz.idx+1).padStart(2,"0")+" / "+QUESTIONS.length;
+  $("#quizTrack").style.width=(quiz.idx/QUESTIONS.length*100)+"%";
+  var html='<div class="q-text"><span class="qtag">'+q.tag+'</span>'+q.q+'</div><div class="opts">';
+  q.o.forEach(function(opt,i){
+    html+='<button class="opt" data-i="'+i+'"><span class="ol">'+"ABCD"[i]+'</span><span>'+opt+'</span></button>';
+  });
+  html+='</div><div class="q-explain" id="qExplain"></div><button class="q-next" id="qNext">'+
+    (quiz.idx===QUESTIONS.length-1?"查看结果 →":"下一题 →")+'</button>';
+  $("#quizBox").innerHTML=html;
+}
+function renderResult(){
+  $("#quizNo").textContent="RESULT";
+  $("#quizTrack").style.width="100%";
+  var s=quiz.score,n=QUESTIONS.length,pct=Math.round(s/n*100);
+  if(s>bestScore()){try{localStorage.setItem(LS_BEST,String(s))}catch(e){}}
+  showBest();
+  var color=pct>=90?"var(--green)":pct>=70?"var(--cyan)":pct>=50?"var(--amber)":"var(--red)";
+  var msg=pct>=90?"<b>稳了！</b>本章考点已基本拿下，考前再扫一遍口诀即可。":
+          pct>=70?"<b>不错。</b>把错题对应的考点卡再过一遍，重点看易错点。":
+          pct>=50?"<b>及格边缘。</b>建议回到考点精讲，优先复习 ★★★ 卡片。":
+          "<b>需要回炉。</b>先通读考点精讲与两张必考图，再来一轮。";
+  var html='<div class="quiz-result"><div class="score" style="color:'+color+'">'+s+'<small> / '+n+'</small></div>'+
+    '<div class="rmsg">'+msg+'</div>';
+  if(quiz.wrong.length){
+    html+='<div class="rwrong">';
+    quiz.wrong.forEach(function(w){
+      html+='<div class="rw"><b>✗ '+w.tag+'</b> · '+w.q+'<br><span class="ca">正确答案：'+"ABCD"[w.a]+'. '+w.o[w.a]+'</span></div>';
+    });
+    html+='</div>';
+  }
+  html+='<button class="q-next show" id="qRestart">↻ 再练一轮（题目乱序）</button></div>';
+  $("#quizBox").innerHTML=html;
+}
+$("#quizBox").addEventListener("click",function(e){
+  var opt=e.target.closest(".opt");
+  if(opt&&!quiz.answered){
+    var q=QUESTIONS[quiz.order[quiz.idx]];
+    var pick=parseInt(opt.dataset.i,10);
+    quiz.answered=true;
+    var ok=pick===q.a;
+    if(ok)quiz.score++;else quiz.wrong.push(q);
+    $$("#quizBox .opt").forEach(function(b){
+      b.disabled=true;
+      var i=parseInt(b.dataset.i,10);
+      if(i===q.a)b.classList.add("correct");
+      else if(i===pick)b.classList.add("wrong");
+    });
+    var ex=$("#qExplain");
+    ex.innerHTML='<span class="verdict '+(ok?"ok":"no")+'">'+(ok?"✓ 回答正确":"✗ 回答错误")+'</span><b>解析：</b>'+q.e;
+    ex.classList.add("show");
+    $("#qNext").classList.add("show");
+    $("#quizTrack").style.width=((quiz.idx+1)/QUESTIONS.length*100)+"%";
+    return;
+  }
+  if(e.target.closest("#qNext")){
+    quiz.idx++;
+    if(quiz.idx>=QUESTIONS.length)renderResult();else renderQ();
+    return;
+  }
+  if(e.target.closest("#qRestart"))startQuiz();
+});
+startQuiz();
+applyFilters();
+})();
+</script>
+</body>
+</html>

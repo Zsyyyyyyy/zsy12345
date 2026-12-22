@@ -4,7 +4,7 @@
     <meta charset="UTF-8" data-page-node-id="iCcjWyKk7oblkBjDE9K5Ht">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="VqUGte1xIlmhAnpvwOTmMm">
     <title>ZSY12345 · 工具箱</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <style>
         *, *::before, *::after { font-family: "Maple Mono","Maple Mono CN","霞鹜文楷等宽","LXGW WenKai Mono",monospace !important; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -42,31 +42,6 @@
         .dot.green { background: #27c93f; }
         .title { margin-left: 12px; font-size: 15px; color: #666; }
 
-        .titlebar .nav { margin-left: auto; display: flex; gap: 8px; }
-        .nav-btn {
-            padding: 5px 14px;
-            border-radius: 6px;
-            font-size: 13px;
-            text-decoration: none;
-            cursor: pointer;
-        }
-        .nav-btn.outline {
-            color: #c9d1d9;
-            border: 1px solid #30363d;
-            background: transparent;
-        }
-        .nav-btn.outline:hover { border-color: #58a6ff; color: #fff; }
-        .nav-btn.solid {
-            color: #fff;
-            background: #238636;
-            border: 1px solid #2ea043;
-        }
-        .nav-btn.solid:hover { background: #2ea043; }
-
-        .nav-group { display: flex; gap: 8px; align-items: center; }
-        .nav-group.hidden { display: none; }
-        .username { font-size: 13px; color: #79c0ff; margin-right: 4px; }
-
         .prompt-line {
             padding: 16px 20px 4px;
             font-size: 15px;
@@ -79,7 +54,7 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 12px;
             padding: 18px 20px 22px;
         }
@@ -147,13 +122,13 @@
         }
 
         @media (max-width: 760px) {
-            .grid { grid-template-columns: repeat(4, 1fr); }
-        }
-        @media (max-width: 600px) {
             .grid { grid-template-columns: repeat(3, 1fr); }
         }
-        @media (max-width: 420px) {
+        @media (max-width: 600px) {
             .grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 380px) {
+            .grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -165,16 +140,6 @@
         <span class="dot yellow" data-page-node-id="Fdz54IaTvhH0FjYYCxZVPC"></span>
         <span class="dot green" data-page-node-id="c803MXZHQ7aWenJ0BD6kmw"></span>
         <span class="title" data-page-node-id="Hsn5uN7Mtzs1cvC9Jn0J6b">zsy12345 — tools</span>
-        <nav class="nav">
-            <div class="nav-group" id="nav-guest">
-                <a class="nav-btn outline" href="/login#register">注册</a>
-                <a class="nav-btn solid" href="/login">登录</a>
-            </div>
-            <div class="nav-group hidden" id="nav-user">
-                <span class="username" id="nav-username"></span>
-                <a class="nav-btn outline" href="#" onclick="logout(event)">退出</a>
-            </div>
-        </nav>
     </div>
 
     <div class="prompt-line" data-page-node-id="JAvNRpD6jDXaJjy30asgTt">
@@ -183,100 +148,77 @@
 
     <div class="grid" data-page-node-id="ptkvEjvnxV6UzFqkmeeoY0">
         <!-- ===== 真实工具 ===== -->
-        <a class="card tool" href="/modules/timestamp/timestamp.html" data-page-node-id="tb1rQa38LCHQDNwoUUGovp">
+        <a class="card tool" href="modules/timestamp/timestamp.html" data-page-node-id="tb1rQa38LCHQDNwoUUGovp">
             <span class="num" data-page-node-id="aoVUnOVLsCOUQAzc6W5mrc">01</span>
             <span class="icon" data-page-node-id="3asFQz5W9jHRnSDdnDLEvY">⏱</span>
             <span class="name" data-page-node-id="aAaiKleKmcYDKsvr43TvX0">时间戳转换</span>
         </a>
 
-        <a class="card tool" href="/modules/hash/hash.html" data-page-node-id="EKNQ29Ymfi4pp3wFX2GBGA">
+        <a class="card tool" href="modules/hash/hash.html" data-page-node-id="EKNQ29Ymfi4pp3wFX2GBGA">
             <span class="num" data-page-node-id="1chJFOocVkPi3WaUCFsxGe">02</span>
             <span class="icon" data-page-node-id="G0WqoOh76B4bQZzBOqy6Bf">#</span>
             <span class="name" data-page-node-id="eIuETl0chUpj2f6KNAUo1l">哈希值计算</span>
         </a>
 
-        <a class="card tool" href="/modules/currency-converter/currency-converter.html" data-page-node-id="XfqRBW9XTPOYNBVEX3tn9T">
+        <a class="card tool" href="modules/currency-converter/currency-converter.html" data-page-node-id="XfqRBW9XTPOYNBVEX3tn9T">
             <span class="num" data-page-node-id="jXNSJYbARCDSP6lAkrJyBg">03</span>
             <span class="icon" data-page-node-id="mzyVvccuZA1omlCrCZs4E6">¥</span>
             <span class="name" data-page-node-id="uqDdrUyw8tP8nIBzdEEcmd">汇率转换</span>
         </a>
 
-        <a class="card game" href="/modules/tetris/tetris.html" data-page-node-id="yM1Fpi1cQZUJJCAo6tdDT5">
+        <a class="card game" href="modules/tetris/tetris.html" data-page-node-id="yM1Fpi1cQZUJJCAo6tdDT5">
             <span class="num" data-page-node-id="cvHBKU0bu1Huat0FDNWmNn">04</span>
             <span class="icon" data-page-node-id="eE794ZHeZbswqJnQJFYBgd">▦</span>
             <span class="name" data-page-node-id="kPtJq2oHz5nqQ8kcbiU3Zd">俄罗斯方块</span>
         </a>
 
-        <a class="card fun" href="/modules/fortune/fortune.html" data-page-node-id="L0lBcPRs7MUalXhnmuf5xD">
+        <a class="card fun" href="modules/fortune/fortune.html" data-page-node-id="L0lBcPRs7MUalXhnmuf5xD">
             <span class="num" data-page-node-id="3bxWAeCFovBAmiUooDiUEL">05</span>
             <span class="icon" data-page-node-id="sCGT2nNy6jbRRrd9icx0hx">✦</span>
             <span class="name" data-page-node-id="eG5SJZSjC8miVDJZwBNkF6">灵签占卜</span>
         </a>
 
-        <a class="card tool" href="/modules/zhconvert/zhconvert.html" data-page-node-id="bs3ibhLBM0lwpgDkoAfVDi">
+        <a class="card tool" href="modules/zhconvert/zhconvert.html" data-page-node-id="bs3ibhLBM0lwpgDkoAfVDi">
             <span class="num" data-page-node-id="mgoYmuMGEveAs9Ye4TQ9q7">06</span>
             <span class="icon" data-page-node-id="l9MgjCOk23VBaDo1uHnoYh">繁</span>
             <span class="name" data-page-node-id="3j5xFBTfvaGpAslBq2TVpp">简繁转换</span>
         </a>
 
-        <a class="card note" href="/modules/notes/notes.html" data-page-node-id="8VzrMdJegSU2jLjCwFhmRK">
+        <a class="card note" href="modules/notes/notes.html" data-page-node-id="8VzrMdJegSU2jLjCwFhmRK">
             <span class="num" data-page-node-id="U3LqaOae3jCHx4oySK0f1I">07</span>
             <span class="icon" data-page-node-id="HdAmVY4ydmdPsh4kYHquj3">✎</span>
             <span class="name" data-page-node-id="3snjX5BfLjHSajiPMNzU5J">笔记本</span>
         </a>
 
-        <a class="card tool" href="/modules/price-calc/price-calc.html" data-page-node-id="cx5I87C52tsAJ8VlrJjJdj">
-            <span class="num" data-page-node-id="Ds7siQGUhzXx22zmQ38sTy">08</span>
-            <span class="icon" data-page-node-id="13fgeO1b6lfXoz2IAQfaTH">$</span>
-            <span class="name" data-page-node-id="IQafkQtzECdhghRXy1A1jX">定价模拟器</span>
+        <a class="card tool" href="modules/mortgage/mortgage.html">
+            <span class="num">08</span>
+            <span class="icon">⌂</span>
+            <span class="name">房贷计算器</span>
+        </a>
+
+        <a class="card tool" href="modules/compound/compound.html">
+            <span class="num">09</span>
+            <span class="icon">↗</span>
+            <span class="name">复利计算器</span>
+        </a>
+
+        <a class="card note" href="modules/arch/arch.html">
+            <span class="num">10</span>
+            <span class="icon">▤</span>
+            <span class="name">架构师考点</span>
         </a>
 
         <!-- ===== 占位卡片 ===== -->
-        <a class="card tool" href="/futures" data-page-node-id="Y4nqU1sXy3UHhNPru0lUiF"><span class="num" data-page-node-id="Bf3UCZvl6F08GCdUloWKc2">09</span><span class="icon" data-page-node-id="WuwJPMJfBNIdKdaadJUEWk">📈</span><span class="name" data-page-node-id="gov07nY7VO4Dx3pqU5rwzF">行情看板</span></a>
-        <div class="card placeholder" data-page-node-id="T10kXy9abc0000000000000"><span class="num" data-page-node-id="T10kXy9abc0000000000001">10</span><span class="icon" data-page-node-id="T10kXy9abc0000000000002">✧</span><span class="name" data-page-node-id="T10kXy9abc0000000000003">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="OTQ5zxjuCQl3IHVIY31vMp"><span class="num" data-page-node-id="wvlPeEOeUMSZbUCCP40NXd">11</span><span class="icon" data-page-node-id="C5KcwZJc96C99XdmcmNy2b">✧</span><span class="name" data-page-node-id="2wWihLTu7LEGpZK5TLn04w">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="GdiY2ugfI34MZURb7oh9Lm"><span class="num" data-page-node-id="OQChW4DAXwsVtAT4gFSj1j">12</span><span class="icon" data-page-node-id="e3PNMQ5bXOZNQKRK9bFlPb">✧</span><span class="name" data-page-node-id="PAZzjznJJtRPKdONyAhg3G">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="L8lhQw2JzyLgV3MseAHFf3"><span class="num" data-page-node-id="A3HS06w44qiTQa9EPAyGBy">13</span><span class="icon" data-page-node-id="ZfX6TAeG6Gr4bDSKT1tOBA">✧</span><span class="name" data-page-node-id="SIzxJT78t0UMzekW5JwjOq">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="kHnsAPsoExoleUBq5vtuy4"><span class="num" data-page-node-id="sdFp09O1Ae19ZBVDbl6SoF">14</span><span class="icon" data-page-node-id="gVQexB1EdbWz3YzMl9NkK8">✧</span><span class="name" data-page-node-id="WfG1CB5cIWox5YyEx5KSOr">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="yiohFUpjqmrALcJuFNWIn8"><span class="num" data-page-node-id="KB2fG3x4d4aY8G35zt10F1">15</span><span class="icon" data-page-node-id="uNNdUsEcEUUKH2gKAPHef2">✧</span><span class="name" data-page-node-id="mWyS6KO5qbNAVWzMw4x5rO">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="kMm4XRzsJfHyj3cvQJJoX1"><span class="num" data-page-node-id="zfAcPFFQJ7ZKYLopcpnSeC">16</span><span class="icon" data-page-node-id="x6QLqHWawDIGHzJe5Zp2Hi">✧</span><span class="name" data-page-node-id="cgDC6nsfyJErvGoFE9inTn">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="QJtt3cNTKTMYBFB6YhXiaB"><span class="num" data-page-node-id="JAfoocJje641mhHrW00o1W">17</span><span class="icon" data-page-node-id="o1cDbRE2tUg28cDKqzeGwv">✧</span><span class="name" data-page-node-id="PR8P8ExsXRL6riN5gjDnBG">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="eW4TZcCSEbUXhFymABH6HX"><span class="num" data-page-node-id="zcE2BR2V19vZQ2foMG5jjT">18</span><span class="icon" data-page-node-id="kYC6JB5ys9DyvkHEo5NfMw">✧</span><span class="name" data-page-node-id="gzLB9BrNRpxF8tqlnBFUWM">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="BOYlR8CURV9LRiWmUA7c6Y"><span class="num" data-page-node-id="mDe3VaTsfJU6FUKb3Z46ne">19</span><span class="icon" data-page-node-id="6ywNxdn4wrypmS0y8cIfM9">✧</span><span class="name" data-page-node-id="CBldCSQVCdGX0GI4iaZ6EK">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="ioq0kxcoSUTbqX5oAqP7dm"><span class="num" data-page-node-id="G1BoT6IRCFXN3ZgChgOrJR">20</span><span class="icon" data-page-node-id="QVqPUgrGzd6oQcBQn0HsIM">✧</span><span class="name" data-page-node-id="ucgZ7EX6b9Wrx0yyccNrlQ">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="TvE4aHxQH6aYqkCwohxYgY"><span class="num" data-page-node-id="EyL4CPltBtKPW2iGwPyDGi">21</span><span class="icon" data-page-node-id="usu2mfwWeu27qaYNyb8V4H">✧</span><span class="name" data-page-node-id="dwa5jDFFXRd5pDtfFwrnIe">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="5ch1lejQ7Lth8npZR32b2L"><span class="num" data-page-node-id="Z2tVAAfbxp80xMZcjs8SCu">22</span><span class="icon" data-page-node-id="lZ3vBwOJkEp1pM7EE4uoNO">✧</span><span class="name" data-page-node-id="G2Ch95oo0ZjMGjDDcprPtF">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="bMZlccYOLgy0vOA6HJlZnF"><span class="num" data-page-node-id="HfXmQLnO2Xr6AAYNXFMFnv">23</span><span class="icon" data-page-node-id="0IbCGoqCRFPSSGrgerMA5q">✧</span><span class="name" data-page-node-id="66makq323uRCIMeHLhVjwy">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="G1aYhLaZFwaIok7GdFDNly"><span class="num" data-page-node-id="YBXFyxW9Fx61Gg1ZyxlPDA">24</span><span class="icon" data-page-node-id="MQ5rAEMCfd1CorCXnHS7jU">✧</span><span class="name" data-page-node-id="TCr55ZGu3ZspvqnZptNzrI">敬请期待</span></div>
-        <div class="card placeholder" data-page-node-id="AUaCoQtwvAsgTcshRHGuUw"><span class="num" data-page-node-id="sKWFEAlduphqF8TLrdvnv7">25</span><span class="icon" data-page-node-id="SDSgTG6FMapn1pKvx4h6gJ">✧</span><span class="name" data-page-node-id="8f9bG7ZfONwEDTaTrvlLp0">敬请期待</span></div>
+        <div class="card placeholder" data-page-node-id="L8lhQw2JzyLgV3MseAHFf3"><span class="num" data-page-node-id="A3HS06w44qiTQa9EPAyGBy">11</span><span class="icon" data-page-node-id="ZfX6TAeG6Gr4bDSKT1tOBA">✧</span><span class="name" data-page-node-id="SIzxJT78t0UMzekW5JwjOq">敬请期待</span></div>
+        <div class="card placeholder" data-page-node-id="kHnsAPsoExoleUBq5vtuy4"><span class="num" data-page-node-id="sdFp09O1Ae19ZBVDbl6SoF">12</span><span class="icon" data-page-node-id="gVQexB1EdbWz3YzMl9NkK8">✧</span><span class="name" data-page-node-id="WfG1CB5cIWox5YyEx5KSOr">敬请期待</span></div>
+        <div class="card placeholder" data-page-node-id="yiohFUpjqmrALcJuFNWIn8"><span class="num" data-page-node-id="KB2fG3x4d4aY8G35zt10F1">13</span><span class="icon" data-page-node-id="uNNdUsEcEUUKH2gKAPHef2">✧</span><span class="name" data-page-node-id="mWyS6KO5qbNAVWzMw4x5rO">敬请期待</span></div>
+        <div class="card placeholder" data-page-node-id="kMm4XRzsJfHyj3cvQJJoX1"><span class="num" data-page-node-id="zfAcPFFQJ7ZKYLopcpnSeC">14</span><span class="icon" data-page-node-id="x6QLqHWawDIGHzJe5Zp2Hi">✧</span><span class="name" data-page-node-id="cgDC6nsfyJErvGoFE9inTn">敬请期待</span></div>
+        <div class="card placeholder" data-page-node-id="QJtt3cNTKTMYBFB6YhXiaB"><span class="num" data-page-node-id="JAfoocJje641mhHrW00o1W">15</span><span class="icon" data-page-node-id="o1cDbRE2tUg28cDKqzeGwv">✧</span><span class="name" data-page-node-id="PR8P8ExsXRL6riN5gjDnBG">敬请期待</span></div>
+        <div class="card placeholder"><span class="num">16</span><span class="icon">✧</span><span class="name">敬请期待</span></div>
     </div>
 
-    <div class="footer" data-page-node-id="LCWR0fdbu5JTZh2cayjRHm">9 个工具已上线 · 共 25 格</div>
+    <div class="footer" data-page-node-id="LCWR0fdbu5JTZh2cayjRHm">10 个工具已上线 · 共 16 格</div>
 </div>
-
-<script>
-    // 通过 HttpOnly Cookie 请求当前用户，切换右上角按钮
-    async function initNav() {
-        try {
-            const res = await fetch('/me', { credentials: 'include' });
-            if (!res.ok) throw new Error();
-            const me = await res.json();
-            document.getElementById('nav-username').textContent = me.username;
-            document.getElementById('nav-guest').classList.add('hidden');
-            document.getElementById('nav-user').classList.remove('hidden');
-        } catch (e) {
-            // token 失效则忽略，仍按未登录展示
-        }
-    }
-
-    async function logout(e) {
-        e.preventDefault();
-        await fetch('/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
-        window.location.reload();
-    }
-
-    initNav();
-</script>
 
 </body>
 </html>

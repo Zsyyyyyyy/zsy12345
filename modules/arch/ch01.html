@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第1章 · 绪论 考点手册 — 系统架构设计师</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+:root{
+  --bg:#070d1a; --surface:#0c1526; --surface2:#101c33; --overlay:#152441;
+  --line:#1c3054; --line2:#27406e;
+  --ink:#dce8ff; --muted:#8ba1c9; --faint:#5c7099;
+  --blue:#3f8cff; --cyan:#2fd4f5; --amber:#ffb224; --magenta:#f46bcb;
+  --green:#3ddc97; --red:#ff6b6b; --violet:#8f7bff;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --nav-h:58px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.75; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 12% -6%, rgba(63,140,255,.16), transparent 60%),
+    radial-gradient(760px 460px at 92% 4%, rgba(47,212,245,.10), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(143,123,255,.10), transparent 62%),
+    var(--bg);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background:
+    repeating-linear-gradient(0deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px);
+  mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+  -webkit-mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+}
+::selection{background:rgba(63,140,255,.4)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--surface)}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--surface)}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+section{scroll-margin-top:calc(var(--nav-h) + 18px)}
+
+/* ---------- 顶部导航 ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:100;
+  display:flex; align-items:center; gap:14px; padding:0 20px;
+  background:rgba(9,15,29,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  font-family:var(--mono);font-weight:700;font-size:13px;color:#fff;
+  box-shadow:0 0 18px rgba(63,140,255,.45);
+}
+.brand-txt{font-weight:700;font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.brand-txt small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:400;letter-spacing:1.5px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  padding:6px 12px;border-radius:7px;font-size:13px;color:var(--muted);
+  white-space:nowrap;transition:.18s;border:1px solid transparent;
+}
+.nav-links a:hover{color:var(--ink);background:var(--overlay)}
+.nav-links a.active{color:var(--cyan);background:rgba(47,212,245,.1);border-color:rgba(47,212,245,.3)}
+.nav-progress{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-progress .bar{width:86px;height:6px;border-radius:3px;background:var(--overlay);overflow:hidden}
+.nav-progress .bar i{display:block;height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .4s}
+.nav-progress span{font-family:var(--mono);font-size:11px;color:var(--green);min-width:38px;text-align:right}
+.nav-back{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+  padding:6px 10px;border-radius:7px;border:1px solid var(--line);
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  background:transparent;transition:.18s;white-space:nowrap;
+}
+.nav-back:hover{color:var(--cyan);border-color:rgba(47,212,245,.5);background:rgba(47,212,245,.08)}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:64px 0 8px;flex-wrap:wrap}
+.sec-head .no{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:2px}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:1px}
+.sec-head .sub{font-size:13px;color:var(--muted)}
+.sec-rule{height:2px;margin-bottom:24px;border-radius:1px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan) 30%,var(--violet) 60%,transparent)}
+
+/* ---------- Hero ---------- */
+header.hero{padding:calc(var(--nav-h) + 54px) 0 10px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:36px;align-items:center}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--amber)}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.22;font-weight:900;letter-spacing:1px}
+h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{margin-top:16px;color:var(--muted);font-size:15px;max-width:56ch}
+.hero-desc b{color:var(--ink)}
+.hero-tags{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.htag{
+  padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid;
+  display:flex;align-items:center;gap:8px;
+}
+.htag .dot{width:7px;height:7px;border-radius:50%}
+.htag.mc{color:var(--cyan);border-color:rgba(47,212,245,.35);background:rgba(47,212,245,.07)}
+.htag.mc .dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.htag.case{color:var(--amber);border-color:rgba(255,178,36,.35);background:rgba(255,178,36,.07)}
+.htag.case .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.htag.essay{color:var(--magenta);border-color:rgba(244,107,203,.35);background:rgba(244,107,203,.07)}
+.htag.essay .dot{background:var(--magenta);box-shadow:0 0 8px var(--magenta)}
+.hero-panel{
+  background:linear-gradient(160deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:16px;padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+  position:relative;overflow:hidden;
+}
+.hero-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green))}
+.ring-row{display:flex;align-items:center;gap:20px}
+.ring-box{position:relative;width:104px;height:104px;flex-shrink:0}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-box .ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-txt b{font-family:var(--mono);font-size:22px;color:var(--green)}
+.ring-txt small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
+.ring-info h3{font-size:15px;margin-bottom:4px}
+.ring-info p{font-size:12.5px;color:var(--muted)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.hstat{background:var(--overlay);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.hstat b{font-family:var(--mono);font-size:20px;display:block}
+.hstat:nth-child(1) b{color:var(--cyan)} .hstat:nth-child(2) b{color:var(--amber)} .hstat:nth-child(3) b{color:var(--magenta)}
+.hstat span{font-size:11px;color:var(--muted)}
+.hero-note{margin-top:16px;font-size:12px;color:var(--faint);border-top:1px dashed var(--line2);padding-top:12px}
+.hero-note em{color:var(--amber);font-style:normal}
+
+/* 章节地图 */
+.chmap{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{
+  font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:99px;
+  border:1px solid var(--line2);color:var(--muted);background:var(--surface);
+  transition:.18s;cursor:pointer;
+}
+.chip:hover{border-color:var(--blue);color:var(--cyan);transform:translateY(-1px)}
+.chip b{color:var(--blue);margin-right:6px;font-weight:600}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  position:sticky;top:var(--nav-h);z-index:60;margin:26px 0 20px;
+  background:rgba(12,21,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line2);border-radius:12px;padding:12px 14px;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.search{
+  flex:1;min-width:180px;display:flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;
+}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,212,245,.12)}
+.search svg{flex-shrink:0;opacity:.6}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-size:13.5px;font-family:inherit;min-width:0}
+.search input::placeholder{color:var(--faint)}
+.fgroup{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px}
+.fbtn{border:none;background:none;color:var(--muted);font-size:12.5px;padding:5px 11px;border-radius:6px;transition:.15s;white-space:nowrap}
+.fbtn:hover{color:var(--ink)}
+.fbtn.on{background:var(--overlay);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(47,212,245,.35)}
+.fbtn.on.fa{color:var(--amber);box-shadow:inset 0 0 0 1px rgba(255,178,36,.35)}
+.tbtn{
+  border:1px solid var(--line2);background:var(--surface2);color:var(--muted);
+  font-size:12.5px;padding:7px 13px;border-radius:8px;transition:.15s;white-space:nowrap;
+}
+.tbtn:hover{color:var(--ink);border-color:var(--blue)}
+.tbtn.warn:hover{color:var(--red);border-color:var(--red)}
+.tbtn.armed{color:var(--red);border-color:var(--red);background:rgba(255,107,107,.1)}
+.count-note{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+
+/* ---------- 考点卡片 ---------- */
+.group-label{
+  display:flex;align-items:center;gap:12px;margin:30px 0 14px;
+  font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--violet);
+}
+.group-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));
+  border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+  transition:border-color .2s, transform .2s, box-shadow .2s;position:relative;overflow:hidden;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.card.wide{grid-column:1/-1}
+.card.mastered{border-color:rgba(61,220,151,.4)}
+.card.mastered::after{
+  content:"已掌握";position:absolute;top:14px;right:-34px;transform:rotate(38deg);
+  background:rgba(61,220,151,.16);color:var(--green);font-size:10.5px;font-family:var(--mono);
+  padding:2px 40px;border-top:1px solid rgba(61,220,151,.35);border-bottom:1px solid rgba(61,220,151,.35);
+  letter-spacing:2px;pointer-events:none;
+}
+.card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-no{
+  font-family:var(--mono);font-size:12px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:7px;padding:3px 8px;flex-shrink:0;margin-top:2px;
+}
+.card-title{flex:1;min-width:0}
+.card-title h3{font-size:17px;font-weight:800;letter-spacing:.5px}
+.card-title .ref{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:1px}
+.stars{font-size:12px;letter-spacing:2px;color:var(--amber);white-space:nowrap;margin-top:3px}
+.stars .off{color:var(--line2)}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tag{font-size:10.5px;font-family:var(--mono);padding:2px 9px;border-radius:99px;border:1px solid;letter-spacing:1px}
+.tag.mc{color:var(--cyan);border-color:rgba(47,212,245,.4)}
+.tag.case{color:var(--amber);border-color:rgba(255,178,36,.4)}
+.tag.essay{color:var(--magenta);border-color:rgba(244,107,203,.4)}
+.mbtn{
+  margin-left:auto;font-size:11.5px;padding:4px 12px;border-radius:99px;
+  border:1px solid var(--line2);background:none;color:var(--muted);transition:.18s;
+}
+.mbtn:hover{border-color:var(--green);color:var(--green)}
+.card.mastered .mbtn{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.5);color:var(--green)}
+.card p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.card p b,.card li b{color:var(--ink)}
+.card p .hl{color:var(--amber);font-weight:600}
+.card p .hc{color:var(--cyan);font-weight:600}
+.card ul,.card ol{margin:0 0 10px 2px;list-style:none}
+.card li{font-size:13.5px;color:var(--muted);padding:3px 0 3px 20px;position:relative}
+.card li::before{content:"▸";position:absolute;left:4px;color:var(--blue)}
+.card ol{counter-reset:oli}
+.card ol li{counter-increment:oli;padding-left:26px}
+.card ol li::before{content:counter(oli,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--cyan);left:0;top:6px}
+.kbox{
+  border-left:3px solid var(--amber);background:rgba(255,178,36,.06);
+  border-radius:0 9px 9px 0;padding:9px 14px;margin:12px 0;font-size:13px;
+}
+.kbox .kl{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:2px;display:block;margin-bottom:2px}
+.kbox span{color:var(--ink)}
+details.trap{border:1px dashed rgba(255,107,107,.35);border-radius:9px;margin-top:10px;background:rgba(255,107,107,.04)}
+details.trap summary{
+  cursor:pointer;list-style:none;padding:8px 14px;font-size:12.5px;color:var(--red);
+  display:flex;align-items:center;gap:8px;user-select:none;
+}
+details.trap summary::-webkit-details-marker{display:none}
+details.trap summary::before{content:"▸";transition:transform .2s;font-size:11px}
+details.trap[open] summary::before{transform:rotate(90deg)}
+details.trap .trap-body{padding:0 14px 10px;font-size:12.8px;color:var(--muted)}
+details.trap .trap-body b{color:var(--red)}
+.tbl-scroll{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:420px}
+th{
+  font-family:var(--mono);font-size:11px;letter-spacing:1px;text-align:left;
+  background:var(--overlay);color:var(--cyan);padding:9px 13px;border-bottom:1px solid var(--line2);white-space:nowrap;
+}
+td{padding:8px 13px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)} td .c{color:var(--cyan)} td .a{color:var(--amber)} td .m{color:var(--magenta)}
+tbody tr:hover td{background:rgba(63,140,255,.045)}
+.code-ish{
+  font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:12px 15px;margin:10px 0;color:var(--muted);overflow-x:auto;line-height:1.9;white-space:pre;
+}
+.code-ish .t{color:var(--cyan)} .code-ish .at{color:var(--amber)} .code-ish .cm{color:var(--faint)}
+.empty-state{
+  display:none;text-align:center;padding:56px 20px;color:var(--faint);
+  border:1px dashed var(--line2);border-radius:14px;font-size:14px;
+}
+.empty-state b{color:var(--muted)}
+
+/* ---------- 图解 ---------- */
+.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dpanel{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);
+  border-radius:14px;padding:20px 22px;
+}
+.dpanel.wide{grid-column:1/-1}
+.dpanel h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.dpanel .dsub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.dpanel svg{width:100%;height:auto;display:block}
+.svg-label{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.svg-small{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.svg-tiny{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+
+/* ---------- 口诀 ---------- */
+.mn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mn{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  transition:.2s;position:relative;overflow:hidden;
+}
+.mn:hover{border-color:rgba(255,178,36,.45);transform:translateY(-2px)}
+.mn::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--magenta))}
+.mn h4{font-size:13px;color:var(--amber);margin-bottom:6px;font-family:var(--mono);letter-spacing:1px}
+.mn .verse{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:1px;margin-bottom:6px}
+.mn p{font-size:12px;color:var(--muted)}
+
+/* ---------- 自测 ---------- */
+.quiz-shell{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line2);
+  border-radius:16px;padding:26px 28px;position:relative;overflow:hidden;
+}
+.quiz-shell::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--magenta),var(--violet),var(--blue))}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.quiz-head .qno{font-family:var(--mono);font-size:12px;color:var(--violet);letter-spacing:2px}
+.quiz-track{flex:1;min-width:120px;height:6px;background:var(--overlay);border-radius:3px;overflow:hidden}
+.quiz-track i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--magenta));transition:width .35s;border-radius:3px}
+.quiz-best{font-family:var(--mono);font-size:11.5px;color:var(--amber)}
+.q-text{font-size:16.5px;font-weight:700;margin-bottom:18px;line-height:1.7}
+.q-text .qtag{font-size:10.5px;font-family:var(--mono);color:var(--cyan);border:1px solid rgba(47,212,245,.4);border-radius:99px;padding:2px 9px;vertical-align:3px;margin-right:10px;letter-spacing:1px}
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:var(--bg);border:1px solid var(--line2);border-radius:10px;
+  padding:11px 15px;color:var(--muted);font-size:14px;transition:.16s;line-height:1.6;
+}
+.opt .ol{font-family:var(--mono);font-weight:700;color:var(--blue);flex-shrink:0}
+.opt:not(:disabled):hover{border-color:var(--cyan);color:var(--ink);transform:translateX(4px)}
+.opt:disabled{cursor:default;opacity:.75}
+.opt.correct{border-color:var(--green);background:rgba(61,220,151,.1);color:var(--ink);opacity:1}
+.opt.correct .ol{color:var(--green)}
+.opt.wrong{border-color:var(--red);background:rgba(255,107,107,.1);color:var(--ink);opacity:1}
+.opt.wrong .ol{color:var(--red)}
+.q-explain{
+  display:none;margin-top:16px;border-left:3px solid var(--violet);background:rgba(143,123,255,.07);
+  border-radius:0 10px 10px 0;padding:12px 16px;font-size:13.5px;color:var(--muted);
+}
+.q-explain.show{display:block;animation:fadeUp .3s ease}
+.q-explain b{color:var(--ink)}
+.q-explain .verdict{font-weight:800;margin-right:8px}
+.q-explain .verdict.ok{color:var(--green)} .q-explain .verdict.no{color:var(--red)}
+.q-next{
+  display:none;margin-top:16px;background:linear-gradient(100deg,var(--blue),var(--violet));
+  border:none;color:#fff;font-size:14px;font-weight:700;padding:10px 26px;border-radius:9px;
+  transition:.18s;letter-spacing:1px;
+}
+.q-next.show{display:inline-block;animation:fadeUp .3s ease}
+.q-next:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(63,140,255,.4)}
+.quiz-result{text-align:center;padding:14px 0}
+.quiz-result .score{font-family:var(--mono);font-size:56px;font-weight:800;line-height:1.1}
+.quiz-result .score small{font-size:20px;color:var(--faint)}
+.quiz-result .rmsg{font-size:15px;color:var(--muted);margin:10px 0 18px}
+.quiz-result .rmsg b{color:var(--ink)}
+.rwrong{text-align:left;max-width:640px;margin:0 auto 18px;display:grid;gap:8px}
+.rwrong .rw{
+  font-size:12.8px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:9px 14px;
+}
+.rwrong .rw b{color:var(--red)} .rwrong .rw .ca{color:var(--green)}
+
+/* ---------- 论文 ---------- */
+.essay-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.epanel{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.epanel h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.epanel h3 .eb{width:8px;height:8px;border-radius:2px;background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
+.epanel li{font-size:13.5px;color:var(--muted);padding:4px 0 4px 20px;position:relative;list-style:none}
+.epanel li::before{content:"◆";position:absolute;left:2px;color:var(--magenta);font-size:9px;top:9px}
+.epanel li b{color:var(--ink)}
+.essay-frame{counter-reset:ef}
+.essay-frame li{counter-increment:ef;padding-left:34px;margin-bottom:8px}
+.essay-frame li::before{
+  content:counter(ef);font-family:var(--mono);font-size:11px;color:var(--magenta);
+  border:1px solid rgba(244,107,203,.45);border-radius:6px;width:20px;height:20px;
+  display:grid;place-items:center;top:6px;left:0;
+}
+
+/* ---------- 页脚 / 其他 ---------- */
+footer{margin:70px 0 40px;text-align:center;color:var(--faint);font-size:12px;font-family:var(--mono);letter-spacing:1px}
+footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);z-index:200;
+  background:var(--overlay);border:1px solid var(--green);color:var(--green);
+  font-size:13px;padding:10px 22px;border-radius:99px;transition:transform .3s;pointer-events:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-grid>*{animation:fadeUp .7s ease backwards}
+.hero-grid>*:nth-child(2){animation-delay:.15s}
+.chmap{animation:fadeUp .7s .3s ease backwards}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-width:960px){
+  .hero-grid,.cards,.diagrams,.essay-grid{grid-template-columns:1fr}
+  .mn-grid{grid-template-columns:1fr 1fr}
+  .brand-txt small{display:none}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 14px}
+  .mn-grid{grid-template-columns:1fr}
+  .nav-progress .bar{width:52px}
+  .toolbar{position:static}
+  .count-note{margin-left:0;width:100%}
+  .card{padding:16px}
+  .quiz-shell{padding:18px 16px}
+}
+@media print{
+  body{background:#fff;color:#111;font-size:12px}
+  body::before,body::after,nav,.toolbar,.toast,.mbtn,.q-next,.quiz-shell,.hero-panel{display:none!important}
+  .card,.dpanel,.mn,.epanel{border:1px solid #bbb;background:#fff;break-inside:avoid;box-shadow:none}
+  .card p,.card li,td,.epanel li,.mn p{color:#333}
+  .card p b,.card li b,td b,h1,h2,h3,.mn .verse{color:#000}
+  h1 .grad{color:#000;-webkit-background-clip:initial;background:none}
+  .reveal{opacity:1;transform:none}
+  .cards,.diagrams,.essay-grid{grid-template-columns:1fr 1fr}
+  details.trap{border-color:#c66}
+  .hero-tags .htag{border-color:#999;color:#333}
+  a{color:#111}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="brand-mark">01</div>
+    <div class="brand-txt">绪论 · 架构概述<small>SYSTEM ARCHITECT · CH.01</small></div>
+  </div>
+  <a class="nav-back" href="arch.html" title="返回章节列表">← 目录</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#overview" class="active">考情</a>
+    <a href="#points">考点精讲</a>
+    <a href="#diagrams">图解</a>
+    <a href="#mnemonics">口诀</a>
+    <a href="#quiz">自测</a>
+    <a href="#essay">论文</a>
+  </div>
+  <div class="nav-progress" title="考点掌握进度">
+    <div class="bar"><i id="navBar"></i></div>
+    <span id="navPct">0%</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 考情总览 ================= -->
+<header class="hero" id="overview">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
+      <h1>第1章<br><span class="grad">绪论</span><br>架构概念 · 角色职责 · 成长路径</h1>
+      <p class="hero-desc">本章是全书的<b>地基</b>：说清「什么是系统架构」（整体高层次结构表示：组件、连接件、约束规范与演化原理），架构的发展历程与典型分类、4+1 等建模方法，以及系统架构设计师的<b>定义、职责、任务、专业素质与知识结构</b>。分值不大，但选择题常考定义、视图与职责，论文开头立意也能复用「架构是系统的骨架」「权衡思维」。</p>
+      <div class="hero-tags">
+        <div class="htag mc"><span class="dot"></span>上午综合知识 · 约2~4分</div>
+        <div class="htag essay"><span class="dot"></span>论文素材 · 架构师角色</div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="ring-row">
+        <div class="ring-box">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="45" fill="none" stroke="#152441" stroke-width="8"/>
+            <circle id="ringFg" cx="52" cy="52" r="45" fill="none" stroke="url(#ringGrad)" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#2fd4f5"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="ring-txt"><div><b id="ringPct">0%</b><small>已掌握</small></div></div>
+        </div>
+        <div class="ring-info">
+          <h3>复习进度</h3>
+          <p>点击每张考点卡右上角的「标记掌握」，进度自动保存在本机，下次打开继续。</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>9</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>6</b><span>速记口诀</span></div>
+        <div class="hstat"><b>12</b><span>自测真题式题</span></div>
+      </div>
+      <div class="hero-note">考法提示：选择题最爱考 <em>4+1 视图各视角职责</em>、<em>架构建模四类模型</em> 与 <em>架构设计师的职责/素质</em>；论文中可引用 <em>「架构是系统的骨架」</em> 与权衡思维作为立意。</div>
+    </div>
+  </div>
+  <div class="chmap" id="chmap">
+    <button class="chip" data-go="c1"><b>1.1.1</b>架构定义</button>
+    <button class="chip" data-go="c2"><b>1.1.1</b>发展历程</button>
+    <button class="chip" data-go="c3"><b>1.1.2</b>典型分类</button>
+    <button class="chip" data-go="c4"><b>1.1.2</b>建模方法·4+1</button>
+    <button class="chip" data-go="c5"><b>1.1.3</b>应用场景</button>
+    <button class="chip" data-go="c6"><b>1.2.1</b>定义与职责</button>
+    <button class="chip" data-go="c7"><b>1.2.2</b>专业素质</button>
+    <button class="chip" data-go="c8"><b>1.2.3</b>知识结构</button>
+    <button class="chip" data-go="c9"><b>1.3</b>优秀标准·演化</button>
+  </div>
+</header>
+
+<!-- ================= 考点精讲 ================= -->
+<section id="points">
+  <div class="sec-head"><span class="no">SEC.01</span><h2>考点精讲</h2><span class="sub">按教程 1.1 – 1.3 展开 · ★ 表示考察频度</span></div>
+  <div class="sec-rule"></div>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8ba1c9" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索考点，如：4+1 / 微核 / 职责 …">
+    </label>
+    <div class="fgroup" id="typeFilter">
+      <button class="fbtn on" data-v="all">全部题型</button>
+      <button class="fbtn" data-v="mc">选择题</button>
+      <button class="fbtn" data-v="case">案例</button>
+      <button class="fbtn" data-v="essay">论文</button>
+    </div>
+    <div class="fgroup" id="freqFilter">
+      <button class="fbtn on fa" data-v="all">全部</button>
+      <button class="fbtn fa" data-v="3">★★★</button>
+      <button class="fbtn fa" data-v="2">★★</button>
+    </div>
+    <button class="tbtn" id="unmasteredBtn">只看未掌握</button>
+    <button class="tbtn" id="expandBtn">展开全部易错点</button>
+    <button class="tbtn" id="printBtn">打印 / 存PDF</button>
+    <button class="tbtn warn" id="resetBtn">清空进度</button>
+    <span class="count-note" id="countNote">显示 9 / 9</span>
+  </div>
+  <div class="group-label" data-group="g">PART A · 系统架构概述（1.1）</div>
+  <div class="cards">
+    <article class="card reveal wide" id="c1" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">01</span>
+        <div class="card-title"><h3>系统架构的定义</h3><span class="ref">1.1.1 系统架构的定义</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p><b>系统架构</b>（System Architecture）是系统的一种<span class="hl">整体的高层次的结构表示</span>，是系统的<b>骨架和根基</b>，支撑和链接各个部分，包括<span class="hc">组件、连接件、约束规范</span>以及指导这些内容设计与演化的原理，是刻画系统整体抽象结构的一种手段。</p>
+      <ul>
+        <li>架构的优劣直接决定系统的<b>健壮性与生命周期长短</b>，影响可靠性、安全性、可移植性、可扩展性、可用性、可维护性等质量属性。</li>
+        <li>架构设计处于系统开发的<b>早期</b>：是连接<b>用户需求</b>与后续<b>设计与实现</b>的桥梁，也是早期阶段<b>质量保证</b>的关键。</li>
+        <li>软件架构是软件系统<b>结构、行为和属性</b>的高级抽象：描述阶段关注抽象组件及其交互/连接规则，实现阶段细化为具体组件、类或对象。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>整体高层次结构 · 骨架根基 · 组件+连接件+约束规范+演化原理 · 需求与实现的桥梁</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">架构≠只画模块图/组件图，还包括<b>连接件、约束规范与演化原理</b>；问「架构设计何时介入」→ 开发<b>早期</b>、需求与实现之间，而不是编码后才考虑。</div></details>
+    </article>
+
+    <article class="card reveal wide" id="c2" data-freq="2" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">02</span>
+        <div class="card-title"><h3>架构的发展历程</h3><span class="ref">1.1.1 发展历程</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li>20 世纪 <b>60 年代中期</b>出现<b>软件危机</b>（规模大、复杂度高、难维护），软件架构应运而生，最早可追溯到结构化方法与模块化。</li>
+        <li><b>基础研究阶段（1968–1994）</b>：提出模块化开发方法，强调<span class="hc">高内聚、低耦合</span>、模块大小适度、控制调用深度、接口简单（扇入扇出不宜过大）、信息隐蔽、尽量复用已有模块。</li>
+        <li><b>概念体系和核心技术形成阶段（1999–2000）</b>：软件架构概念内涵与外延确定，逐步形成形式化标准，组件化技术得到提升。</li>
+        <li><b>理论体系完善与发展阶段（1996 年至今）</b>：架构描述与表示、分析、设计与测试、发现、演化与重用、架构风格、动态架构等成为研究热点。</li>
+        <li><b>普及应用阶段（2000 年至今）</b>：理论与实践良性循环，架构方法与风格被广泛使用。</li>
+        <li>企业架构可追溯到 <b>Zachman</b>「信息系统架构框架」，他是企业架构领域的开拓者。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>软件危机催生 · 四阶段（基础研究 / 概念与核心技术形成 / 理论完善发展 / 普及应用）· 高内聚低耦合 · Zachman</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">阶段时间有重叠（1996 与 1999/2000 并行），考试更爱考<b>阶段名称与特征/年代对应</b>：「模块化、高内聚低耦合」属于<b>基础研究阶段</b>；「Zachman 框架」属于企业架构。</div></details>
+    </article>
+
+    <article class="card reveal wide" id="c3" data-freq="2" data-type="mc case">
+      <div class="card-top">
+        <span class="card-no">03</span>
+        <div class="card-title"><h3>典型架构分类</h3><span class="ref">1.1.2 常用分类</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+      <p>常见典型架构：<b>分层架构、事件驱动架构、微核架构、微服务架构、云架构</b>。现代大型软件常<span class="hl">混合多种架构风格</span>，分别保障不同非功能属性。</p>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>架构</th><th>核心思路</th><th>典型场景 / 特点</th></tr></thead>
+        <tbody>
+          <tr><td><b>分层架构</b></td><td>按职责切层（表现 / 业务 / 数据），上层调下层</td><td>关注点分离、易扩展复用；层数过多调用链变长</td></tr>
+          <tr><td><b>事件驱动</b></td><td>事件发布 / 订阅，异步解耦</td><td>松耦合、扩展性好；消息流处理、物联网</td></tr>
+          <tr><td><b>微核架构</b></td><td>核心系统极小且稳定 + 可插拔插件</td><td>插件独立开发部署；IDE、桌面软件</td></tr>
+          <tr><td><b>微服务架构</b></td><td>按业务拆成细粒度独立服务，独立部署/独立库</td><td>去中心化治理、独立伸缩；需服务治理</td></tr>
+          <tr><td><b>云架构</b></td><td>面向云环境（IaaS/PaaS/SaaS、容器化）</td><td>弹性伸缩、按需付费、高可用</td></tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">答题关键词</span><span>分层 · 事件驱动 · 微核 · 微服务 · 云架构 · 混合风格常见</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">「核心小而稳定、功能靠插件扩展」→ <b>微核</b>；「异步事件、发布订阅」→ <b>事件驱动</b>；微服务强调<b>独立部署、独立数据库</b>，不是共享统一库。</div></details>
+    </article>
+
+    <article class="card reveal wide" id="c4" data-freq="3" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">04</span>
+        <div class="card-title"><h3>架构建模方法与 4+1 视图</h3><span class="ref">1.1.2 建模方法</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <p><b>四类架构模型</b>：<b>结构模型</b>（组件、连接件、层次等静态结构）、<b>框架模型</b>（与结构模型类似，更强调整体框架）、<b>动态模型</b>（与系统时序、状态相关，描述动态行为）、<b>过程模型</b>（主要规定系统各组成部分之间的交互次序）。</p>
+      <p><b>“4+1”视图模型</b>：用 5 个视角描述软件架构，4 个视图 + 1 个场景视图：</p>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>视图</th><th>关注点</th><th>关键词</th></tr></thead>
+        <tbody>
+          <tr><td><b>逻辑视图</b></td><td>系统的功能需求，对象/类模型</td><td>设计视图、功能</td></tr>
+          <tr><td><b>开发视图</b></td><td>模块的组织与代码结构，软件管理与可重用</td><td>模块视图、代码</td></tr>
+          <tr><td><b>进程视图</b></td><td>并发、同步、性能与吞吐量</td><td>运行视图、并发</td></tr>
+          <tr><td><b>物理视图</b></td><td>软件到硬件的映射、部署与网络</td><td>部署视图、硬件</td></tr>
+          <tr><td><b>场景视图</b></td><td>用用例验证架构，驱动并串联四个视图</td><td>“+1”、最重要</td></tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">答题关键词</span><span>结构/框架/动态/过程 四模型 · 4+1：逻辑-开发-进程-物理 + 场景（+1，最重要）</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">易混视角：关注<b>并发、同步、性能</b>的是进程视图；关注<b>模块划分与代码、可重用</b>的是开发视图；关注<b>硬件部署与网络</b>的是物理视图；<b>场景视图</b>是“+1”，用于验证架构、串联其余视图。另外「规定交互次序」是<b>过程模型</b>，不是动态模型。</div></details>
+    </article>
+
+    <article class="card reveal wide" id="c5" data-freq="2" data-type="mc case">
+      <div class="card-top">
+        <span class="card-no">05</span>
+        <div class="card-title"><h3>应用场景：架构设计要解决的五类问题</h3><span class="ref">1.1.3 应用场景</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+      <p>架构设计是对系统进行一系列相关抽象、指导系统各方面设计与实现的过程。架构设计主要解决以下<b>五类问题</b>：</p>
+      <ol>
+        <li>相对复杂的<b>需求分析</b>问题；</li>
+        <li><span class="hl">非功能属性</span>在系统中占据重要位置的设计问题；</li>
+        <li><b>生命周期长、扩展性</b>要求高的系统整体结构问题；</li>
+        <li>基于<b>组件集成</b>的系统问题；</li>
+        <li><b>业务流程再造</b>问题。</li>
+      </ol>
+      <p>不同架构风格有各自优缺点与适用场景，选型的目标是保障系统的<b>非功能属性</b>（性能、可用、安全、可维护等）。</p>
+      <div class="kbox"><span class="kl">答题关键词</span><span>复杂需求 · 非功能属性 · 长生命周期与扩展性 · 组件集成 · 业务流程再造</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">架构设计不只解决<b>功能需求</b>，更关键的是解决<b>非功能属性</b>；「业务流程再造」也在五类问题之内。</div></details>
+    </article>
+
+  </div>
+
+  <div class="group-label" data-group="g">PART B · 系统架构设计师（1.2）</div>
+  <div class="cards">
+    <article class="card reveal wide" id="c6" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">06</span>
+        <div class="card-title"><h3>系统架构设计师：定义 · 职责 · 任务</h3><span class="ref">1.2.1 定义、职责和任务</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p><b>系统架构设计师</b>是承担系统架构设计的核心角色：他不仅是连接<span class="hc">用户需求</span>和<span class="hc">系统进一步设计与实现</span>的桥梁，也是系统开发<b>早期阶段质量保证</b>的关键角色。</p>
+      <ul>
+        <li>还要确认和评估系统需求、给出开发规范、搭建系统实现的核心构架、澄清技术细节、扫清主要难点。</li>
+        <li><b>职责</b>：技术领导（具备领导能力与专业技能）、推动技术决策、确定系统架构并<b>文档化</b>；掌握技术团队能力需求，选择合适生命周期模型与项目管理方法，在进度计划和经费分配等方面开展评估以预防风险。</li>
+        <li><b>任务</b>：领导技术活动、推动技术决策、确定系统架构并文档化，包括<b>抽象设计、非功能设计、关键技术设计</b>等。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>桥梁 · 早期质量保证 · 技术领导 · 推动决策 · 确定架构并文档化 · 抽象/非功能/关键技术设计</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">「确定系统架构并文档化」既是<b>职责</b>又是<b>任务</b>；架构师不是只画图，还要技术领导、推动决策、做风险与经费评估。任务三设计：<b>抽象设计、非功能设计、关键技术设计</b>。</div></details>
+    </article>
+
+    <article class="card reveal" id="c7" data-freq="2" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">07</span>
+        <div class="card-title"><h3>应具备的专业素质</h3><span class="ref">1.2.2 专业素质</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>技术能力</b>：熟悉架构设计方法、模式和流程，掌握系统建模技术，具备性能优化、可靠性设计和安全设计能力。</li>
+        <li><b>沟通能力</b>：与各方有效沟通，理解需求，确保架构被团队理解和执行。</li>
+        <li><b>团队协作能力</b>：与团队成员紧密合作，促进团队成长，提高团队整体技术水平。</li>
+        <li><b>学习与创新能力</b>：持续学习新技术、跟踪行业趋势、勇于创新，提升架构设计能力。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>技术能力 · 沟通能力 · 团队协作 · 学习与创新</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">选择题常把「只需技术过硬，不需要沟通」「架构师不参与团队成长」设为错误项；四项素质中<b>沟通与团队协作</b>最易漏选。</div></details>
+    </article>
+
+    <article class="card reveal" id="c8" data-freq="2" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">08</span>
+        <div class="card-title"><h3>知识结构</h3><span class="ref">1.2.3 知识结构</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <p>架构设计师的知识结构是<b>多层次、复合型</b>的：既要有扎实的技术功底，也要懂业务与管理。</p>
+      <ul>
+        <li><b>技术层面</b>：软硬件、操作系统、数据库、网络、中间件、安全、嵌入式、云计算等（第2章起逐一展开）。</li>
+        <li><b>业务与管理层面</b>：战略规划、业务流程建模、信息数据架构、技术架构、项目与架构治理等，了解多个技术和业务领域。</li>
+        <li><b>持续学习</b>：跟踪新技术新方法（如第11章未来信息综合技术）。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>复合型 · 多层次 · 技术 + 业务 + 管理 · 持续学习</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">架构师知识结构不只是计算机技术，还包含<b>业务流程、战略规划、管理</b>知识；「只要精通编程即可」是典型错误表述。</div></details>
+    </article>
+
+  </div>
+
+  <div class="group-label" data-group="g">PART C · 成长路径（1.3）</div>
+  <div class="cards">
+    <article class="card reveal wide" id="c9" data-freq="2" data-type="mc essay">
+      <div class="card-top">
+        <span class="card-no">09</span>
+        <div class="card-title"><h3>优秀架构师的衡量标准与成长演化</h3><span class="ref">1.3 如何成为好的系统架构设计师</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>优秀架构设计师的角色特质</b>：领导者、开发者、系统综合者、企业家思维、权衡策略思维与战术思维，以及良好的沟通能力。</li>
+        <li><b>从工程师到架构设计师的演化</b>：关注点从「具体模块与代码实现」上升到「系统全局、业务目标、非功能属性、团队协作与技术决策」；从技术深度走向<b>技术广度 + 权衡取舍</b>。</li>
+        <li>成长路径：打牢技术基础 → 参与系统设计与评审 → 培养业务理解与沟通 → 在一次次权衡中积累决策经验。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>领导者 · 开发者 · 系统综合者 · 企业家思维 · 权衡/战术思维 · 沟通</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">优秀架构师不是「技术最牛的人」，而是能<b>综合权衡</b>技术、业务、成本、团队与风险的人；「系统综合者」「企业家思维」是最容易漏选的两个角色。</div></details>
+    </article>
+
+  </div>
+
+  <div class="empty-state" id="emptyState">没有匹配的考点。<b>试试清空搜索词或切换筛选条件。</b></div>
+</section>
+
+<!-- ================= 图解 ================= -->
+<section id="diagrams">
+  <div class="sec-head"><span class="no">SEC.02</span><h2>两张必考图</h2><span class="sub">4+1 视图模型 · 架构发展四阶段</span></div>
+  <div class="sec-rule"></div>
+  <div class="diagrams">
+
+    <div class="dpanel reveal">
+      <h3>“4+1”视图模型</h3>
+      <p class="dsub">四个视图描述系统 · 一个场景视图验证并串联它们</p>
+      <svg viewBox="0 0 460 320" role="img" aria-label="4+1视图模型示意图">
+        <defs>
+          <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c7099"/></marker>
+        </defs>
+        <rect x="18" y="26" width="150" height="62" rx="9" fill="#101c33" stroke="#3f8cff" stroke-width="1.5"/>
+        <text x="93" y="50" text-anchor="middle" class="svg-label" font-weight="700">逻辑视图</text>
+        <text x="93" y="70" text-anchor="middle" class="svg-small">功能需求 · 对象模型</text>
+        <rect x="292" y="26" width="150" height="62" rx="9" fill="#101c33" stroke="#2fd4f5" stroke-width="1.5"/>
+        <text x="367" y="50" text-anchor="middle" class="svg-label" font-weight="700">开发视图</text>
+        <text x="367" y="70" text-anchor="middle" class="svg-small">模块组织 · 代码 · 可重用</text>
+        <rect x="18" y="226" width="150" height="62" rx="9" fill="#101c33" stroke="#f46bcb" stroke-width="1.5"/>
+        <text x="93" y="250" text-anchor="middle" class="svg-label" font-weight="700">进程视图</text>
+        <text x="93" y="270" text-anchor="middle" class="svg-small">并发 · 同步 · 性能</text>
+        <rect x="292" y="226" width="150" height="62" rx="9" fill="#101c33" stroke="#3ddc97" stroke-width="1.5"/>
+        <text x="367" y="250" text-anchor="middle" class="svg-label" font-weight="700">物理视图</text>
+        <text x="367" y="270" text-anchor="middle" class="svg-small">硬件 · 网络 · 部署</text>
+        <rect x="158" y="124" width="144" height="64" rx="10" fill="rgba(255,178,36,.13)" stroke="#ffb224" stroke-width="1.8"/>
+        <text x="230" y="150" text-anchor="middle" class="svg-label" font-weight="700" fill="#ffb224">场景视图（+1）</text>
+        <text x="230" y="170" text-anchor="middle" class="svg-small" fill="#ffb224">用例验证 · 串联四视图</text>
+        <line x1="168" y1="122" x2="112" y2="90" stroke="#5c7099" stroke-width="1.5" marker-end="url(#arrC)"/>
+        <line x1="292" y1="122" x2="348" y2="90" stroke="#5c7099" stroke-width="1.5" marker-end="url(#arrC)"/>
+        <line x1="168" y1="190" x2="112" y2="224" stroke="#5c7099" stroke-width="1.5" marker-end="url(#arrC)"/>
+        <line x1="292" y1="190" x2="348" y2="224" stroke="#5c7099" stroke-width="1.5" marker-end="url(#arrC)"/>
+        <text x="230" y="308" text-anchor="middle" class="svg-tiny">4 个视图各管一个关注点 · 场景视图是“+1”，最重要</text>
+      </svg>
+    </div>
+
+    <div class="dpanel reveal">
+      <h3>架构发展四阶段</h3>
+      <p class="dsub">与软件危机、组件化、标准化相伴相生</p>
+      <svg viewBox="0 0 460 320" role="img" aria-label="架构发展四阶段时间线">
+        <line x1="104" y1="26" x2="104" y2="276" stroke="#1c3054" stroke-width="2"/>
+        <circle cx="104" cy="52" r="5" fill="#3f8cff"/>
+        <text x="16" y="57" class="svg-small" fill="#ffb224" font-weight="700">1968–1994</text>
+        <rect x="122" y="24" width="320" height="56" rx="8" fill="#101c33" stroke="#1c3054"/>
+        <text x="136" y="46" class="svg-label" font-weight="700">基础研究阶段</text>
+        <text x="136" y="66" class="svg-tiny">模块化开发方法：高内聚低耦合 · 信息隐蔽 · 控制调用深度</text>
+        <circle cx="104" cy="118" r="5" fill="#2fd4f5"/>
+        <text x="16" y="123" class="svg-small" fill="#ffb224" font-weight="700">1999–2000</text>
+        <rect x="122" y="90" width="320" height="56" rx="8" fill="#101c33" stroke="#1c3054"/>
+        <text x="136" y="112" class="svg-label" font-weight="700">概念体系和核心技术形成阶段</text>
+        <text x="136" y="132" class="svg-tiny">概念内涵外延确定 · 形式化标准 · 组件化技术提升</text>
+        <circle cx="104" cy="184" r="5" fill="#3ddc97"/>
+        <text x="16" y="189" class="svg-small" fill="#ffb224" font-weight="700">1996 至今</text>
+        <rect x="122" y="156" width="320" height="56" rx="8" fill="#101c33" stroke="#1c3054"/>
+        <text x="136" y="178" class="svg-label" font-weight="700">理论体系完善与发展阶段</text>
+        <text x="136" y="198" class="svg-tiny">架构描述与分析 · 测试 · 演化重用 · 架构风格 · 动态架构</text>
+        <circle cx="104" cy="250" r="5" fill="#f46bcb"/>
+        <text x="16" y="255" class="svg-small" fill="#ffb224" font-weight="700">2000 至今</text>
+        <rect x="122" y="222" width="320" height="56" rx="8" fill="#101c33" stroke="#1c3054"/>
+        <text x="136" y="244" class="svg-label" font-weight="700">普及应用阶段</text>
+        <text x="136" y="264" class="svg-tiny">理论与实践良性循环 · 架构方法与风格被广泛应用</text>
+        <text x="230" y="308" text-anchor="middle" class="svg-tiny">软件危机催生架构研究 · 企业架构代表：Zachman 框架</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 口诀 ================= -->
+<section id="mnemonics">
+  <div class="sec-head"><span class="no">SEC.03</span><h2>考前口诀速记</h2><span class="sub">进考场前 3 分钟扫一遍</span></div>
+  <div class="sec-rule"></div>
+  <div class="mn-grid">
+    <div class="mn reveal"><h4>架构四要素</h4><div class="verse">构件连接约束，原理管演化</div><p>系统架构 = 组件 + 连接件 + 约束规范 + 指导设计与演化的原理，是系统骨架与根基。</p></div>
+    <div class="mn reveal"><h4>四类架构模型</h4><div class="verse">结构框架看静态，动态过程看行为</div><p>结构/框架模型描述静态组成；动态/过程模型描述行为与交互次序。</p></div>
+    <div class="mn reveal"><h4>4+1 视图</h4><div class="verse">逻辑开发进程物理，场景加一最要紧</div><p>逻辑=功能；开发=模块代码；进程=并发性能；物理=硬件部署；场景=验证串联。</p></div>
+    <div class="mn reveal"><h4>视图职责</h4><div class="verse">场景串联，逻辑功能，开发模块，进程性能，物理部署</div><p>五个最容易混的对应关系，一次记清。</p></div>
+    <div class="mn reveal"><h4>架构师三件事</h4><div class="verse">领导决策定架构，抽象非功关键设计</div><p>职责：技术领导、推动决策、确定架构并文档化；任务三设计：抽象/非功能/关键技术。</p></div>
+    <div class="mn reveal"><h4>发展四阶段</h4><div class="verse">基础研究打地基，概念核心成体系，理论完善到至今，普及应用零一年</div><p>1968–1994 / 1999–2000 / 1996–至今 / 2000–至今。</p></div>
+  </div>
+</section>
+
+<!-- ================= 自测 ================= -->
+<section id="quiz">
+  <div class="sec-head"><span class="no">SEC.04</span><h2>考点自测 · 12 题</h2><span class="sub">真题式单选 · 即答即判 · 附解析</span></div>
+  <div class="sec-rule"></div>
+  <div class="quiz-shell reveal">
+    <div class="quiz-head">
+      <span class="qno" id="quizNo">QUESTION 01 / 12</span>
+      <div class="quiz-track"><i id="quizTrack"></i></div>
+      <span class="quiz-best" id="quizBest"></span>
+    </div>
+    <div id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ================= 论文 / 备考 ================= -->
+<section id="essay">
+  <div class="sec-head"><span class="no">SEC.05</span><h2>备考 · 章节定位与可复用素材</h2><span class="sub">第1章不单独命制论文，但可以这样用</span></div>
+  <div class="sec-rule"></div>
+  <div class="essay-grid">
+    <div class="epanel reveal">
+      <h3><span class="eb"></span>本章怎么考（题型与分值）</h3>
+      <ul class="essay-frame">
+        <li><b>综合知识</b>约 2~4 分：高频是 <b>4+1 视图各视角职责</b>、<b>四类架构模型</b>、<b>架构定义要素</b>、<b>发展四阶段</b>，以及<b>架构设计师职责/素质/优秀特质</b>。</li>
+        <li><b>案例分析</b>很少单独出题，但「架构风格选型、架构师角色、权衡取舍」常作为案例题的背景表述出现。</li>
+        <li><b>论文</b>不单独命题，但「架构是系统的骨架」「早期质量保证的桥梁」「综合权衡」可作为开头立意或项目背景的加分句。</li>
+        <li>复习顺序：先背 4+1 视图与四类模型（最易出题），再刷架构分类与四阶段，最后过职责、素质与知识结构。</li>
+      </ul>
+    </div>
+    <div class="epanel reveal">
+      <h3><span class="eb"></span>论文/案例可复用素材</h3>
+      <ul>
+        <li><b>开头立意</b>：引用「系统架构是系统的骨架和根基，决定了系统的健壮性和生命周期长短」引出架构设计的重要性。</li>
+        <li><b>交代角色</b>：说明自己作为系统架构设计师承担技术领导、推动技术决策、确定架构并文档化，体现职责而非只画图。</li>
+        <li><b>描述架构</b>：用 4+1 视图组织论文的架构设计段落——逻辑视图讲功能拆分、开发视图讲模块与复用、进程视图讲并发性能、物理视图讲部署，再用场景串联。</li>
+        <li><b>论证动机</b>：用架构设计解决的「五类问题」说明为什么要做架构设计，尤其强调非功能属性与长生命周期扩展。</li>
+        <li><b>体现成长</b>：结尾可提架构师需要技术+业务+管理复合知识结构与权衡思维，呼应优秀架构师标准。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="wrap-end"></div>
+</div>
+<footer>
+  <div class="frule"></div>
+  CH.01 · INTRODUCTION · 依据《系统架构设计师教程（第2版）》第1章整理 · 单文件离线可用 · 进度保存在本机浏览器
+</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* ---------- 掌握进度 ---------- */
+var LS_KEY="arch01-mastered", LS_BEST="arch01-quiz-best";
+function loadSet(){try{return new Set(JSON.parse(localStorage.getItem(LS_KEY)||"[]"))}catch(e){return new Set()}}
+var mastered=loadSet();
+var cards=$$(".card");
+function saveMastered(){try{localStorage.setItem(LS_KEY,JSON.stringify(Array.from(mastered)))}catch(e){}}
+function refreshProgress(){
+  var n=mastered.size,total=cards.length,pct=total?Math.round(n/total*100):0;
+  $("#navBar").style.width=pct+"%";
+  $("#navPct").textContent=pct+"%";
+  $("#ringPct").textContent=pct+"%";
+  $("#ringFg").style.strokeDashoffset=(282.7*(1-pct/100)).toFixed(1);
+}
+function syncCard(card){
+  var on=mastered.has(card.id);
+  card.classList.toggle("mastered",on);
+  var btn=card.querySelector(".mbtn");
+  if(btn)btn.textContent=on?"✓ 已掌握":"标记掌握";
+}
+cards.forEach(function(card){
+  syncCard(card);
+  var btn=card.querySelector(".mbtn");
+  btn.addEventListener("click",function(){
+    if(mastered.has(card.id)){mastered.delete(card.id)}
+    else{mastered.add(card.id);toast("已标记掌握："+card.querySelector("h3").textContent)}
+    saveMastered();syncCard(card);refreshProgress();applyFilters();
+  });
+});
+refreshProgress();
+
+/* ---------- Toast ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200);
+}
+
+/* ---------- 筛选 / 搜索 ---------- */
+var state={type:"all",freq:"all",q:"",unmastered:false};
+function applyFilters(){
+  var shown=0;
+  cards.forEach(function(c){
+    var ok=true;
+    if(state.type!=="all"&&c.dataset.type.indexOf(state.type)<0)ok=false;
+    if(ok&&state.freq!=="all"&&c.dataset.freq!==state.freq)ok=false;
+    if(ok&&state.unmastered&&mastered.has(c.id))ok=false;
+    if(ok&&state.q&&c.textContent.toLowerCase().indexOf(state.q)<0)ok=false;
+    c.style.display=ok?"":"none";
+    if(ok)shown++;
+  });
+  $$(".group-label").forEach(function(g){
+    var next=g.nextElementSibling,any=false;
+    if(next&&next.classList.contains("cards")){
+      any=Array.prototype.some.call(next.children,function(c){return c.style.display!=="none"});
+    }
+    g.style.display=any?"":"none";
+  });
+  $("#countNote").textContent="显示 "+shown+" / "+cards.length;
+  $("#emptyState").style.display=shown?"none":"block";
+}
+$("#searchInput").addEventListener("input",function(e){
+  state.q=e.target.value.trim().toLowerCase();applyFilters();
+});
+function bindFilter(id,key){
+  $("#"+id).addEventListener("click",function(e){
+    var b=e.target.closest(".fbtn");if(!b)return;
+    state[key]=b.dataset.v;
+    $$("#"+id+" .fbtn").forEach(function(x){x.classList.toggle("on",x===b)});
+    applyFilters();
+  });
+}
+bindFilter("typeFilter","type");bindFilter("freqFilter","freq");
+$("#unmasteredBtn").addEventListener("click",function(){
+  state.unmastered=!state.unmastered;
+  this.classList.toggle("armed",false);
+  this.style.color=state.unmastered?"var(--cyan)":"";
+  this.style.borderColor=state.unmastered?"var(--cyan)":"";
+  this.textContent=state.unmastered?"✓ 只看未掌握":"只看未掌握";
+  applyFilters();
+});
+
+/* ---------- 展开/收起易错点 ---------- */
+var expanded=false;
+$("#expandBtn").addEventListener("click",function(){
+  expanded=!expanded;
+  $$("details.trap").forEach(function(d){d.open=expanded});
+  this.textContent=expanded?"收起全部易错点":"展开全部易错点";
+});
+
+/* ---------- 清空进度（两步确认） ---------- */
+var resetArmed=false,resetTimer=null;
+$("#resetBtn").addEventListener("click",function(){
+  var b=this;
+  if(!resetArmed){
+    resetArmed=true;b.classList.add("armed");b.textContent="确认清空？";
+    resetTimer=setTimeout(function(){resetArmed=false;b.classList.remove("armed");b.textContent="清空进度"},2600);
+    return;
+  }
+  clearTimeout(resetTimer);resetArmed=false;b.classList.remove("armed");b.textContent="清空进度";
+  mastered.clear();saveMastered();cards.forEach(syncCard);refreshProgress();applyFilters();
+  toast("复习进度已清空");
+});
+
+/* ---------- 打印 ---------- */
+var printOpenState=[];
+window.addEventListener("beforeprint",function(){
+  printOpenState=$$("details.trap").map(function(d){return d.open});
+  $$("details.trap").forEach(function(d){d.open=true});
+});
+window.addEventListener("afterprint",function(){
+  $$("details.trap").forEach(function(d,i){d.open=!!printOpenState[i]});
+});
+$("#printBtn").addEventListener("click",function(){window.print()});
+
+/* ---------- 章节地图跳转 ---------- */
+$("#chmap").addEventListener("click",function(e){
+  var chip=e.target.closest(".chip");if(!chip)return;
+  var card=document.getElementById(chip.dataset.go);if(!card)return;
+  if(card.style.display==="none"){
+    state={type:"all",freq:"all",q:"",unmastered:false};
+    $("#searchInput").value="";
+    $$("#typeFilter .fbtn,#freqFilter .fbtn").forEach(function(x){x.classList.toggle("on",x.dataset.v==="all")});
+    var ub=$("#unmasteredBtn");ub.textContent="只看未掌握";ub.style.color="";ub.style.borderColor="";
+    applyFilters();
+  }
+  card.scrollIntoView({behavior:"smooth",block:"start"});
+  card.style.borderColor="var(--cyan)";
+  setTimeout(function(){card.style.borderColor=""},1600);
+});
+
+/* ---------- 滚动显现 ---------- */
+if("IntersectionObserver" in window){
+  var ro=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}});
+  },{threshold:.08});
+  $$(".reveal").forEach(function(el){ro.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- 导航 scroll-spy ---------- */
+var navAs=$$("#navLinks a");
+var secs=navAs.map(function(a){return document.querySelector(a.getAttribute("href"))});
+function spy(){
+  var y=window.scrollY+90,idx=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)idx=secs.length-1;
+  navAs.forEach(function(a,i){a.classList.toggle("active",i===idx)});
+}
+window.addEventListener("scroll",spy,{passive:true});spy();
+
+/* ---------- 自测题库 ---------- */
+var QUESTIONS=[
+ {"tag": "架构定义", "q": "系统架构是系统的一种整体的高层次结构表示，下列不属于系统架构构成要素的是（ ）。", "o": ["组件", "连接件", "约束规范", "项目财务报表"], "a": 3, "e": "系统架构包括组件、连接件、约束规范以及指导这些内容设计与演化的原理，是系统的骨架和根基；财务报表现然不是架构要素。"},
+ {"tag": "桥梁作用", "q": "系统架构设计在系统开发过程中的作用是（ ）。", "o": ["只在编码完成后整理模块图", "连接用户需求与系统进一步设计与实现的桥梁，是早期阶段质量保证的关键", "替代详细设计和全部编码工作", "只负责系统上线后的日常运维"], "a": 1, "e": "架构设计是连接用户需求和系统进一步设计与实现的桥梁，也是系统开发早期阶段质量保证的关键角色。"},
+ {"tag": "4+1 视图", "q": "在“4+1”视图模型中，用于验证架构、驱动并串联其余四个视图的是（ ）。", "o": ["逻辑视图", "进程视图", "场景视图", "物理视图"], "a": 2, "e": "场景视图即“+1”视图，用用例描述系统功能场景，用于验证架构并串联逻辑、开发、进程、物理四个视图，是最重要的视图。"},
+ {"tag": "视图对应", "q": "某架构视图主要关注并发、同步、性能与吞吐量，该视图是（ ）。", "o": ["开发视图", "进程视图", "逻辑视图", "物理视图"], "a": 1, "e": "进程视图（运行视图）关注并发、同步、性能与吞吐量；开发视图关注模块组织与代码；逻辑视图关注功能需求与对象模型。"},
+ {"tag": "视图对应", "q": "关注模块的划分、代码组织以及软件可重用性的是（ ）。", "o": ["逻辑视图", "开发视图", "物理视图", "场景视图"], "a": 1, "e": "开发视图（模块视图）描述模块组织和代码结构，主要服务于软件管理与可重用性；物理视图关注软件到硬件的部署与网络。"},
+ {"tag": "建模模型", "q": "某模型主要规定系统各组成部分之间的交互次序，它属于（ ）。", "o": ["结构模型", "框架模型", "动态模型", "过程模型"], "a": 3, "e": "过程模型主要规定系统各组成部分之间的交互次序；动态模型侧重系统时序、状态等动态行为；结构/框架模型描述静态组成。"},
+ {"tag": "发展历程", "q": "20 世纪 60 年代中期出现的（ ）直接催生了软件架构研究。", "o": ["软件危机", "互联网泡沫", "PC 普及", "云计算兴起"], "a": 0, "e": "20 世纪 60 年代中期出现软件危机：系统规模大、复杂度高、难以维护，软件架构应运而生。"},
+ {"tag": "发展历程", "q": "强调高内聚、低耦合、信息隐蔽的模块化开发方法，属于架构发展历程中的（ ）。", "o": ["基础研究阶段", "概念体系和核心技术形成阶段", "普及应用阶段", "云化阶段"], "a": 0, "e": "基础研究阶段（1968–1994）提出模块化开发方法：高内聚低耦合、模块大小适度、控制调用深度、接口简单、信息隐蔽、尽量复用。"},
+ {"tag": "架构分类", "q": "核心系统极小且稳定，业务功能通过可插拔的插件扩展，这种架构属于（ ）。", "o": ["分层架构", "事件驱动架构", "微核架构", "微服务架构"], "a": 2, "e": "微核架构＝极小稳定的核心 + 可插拔插件，插件可独立开发与部署，常见于 IDE 与桌面软件。事件驱动强调异步发布订阅。"},
+ {"tag": "五类问题", "q": "下列哪项<b>不属于</b>系统架构设计主要解决的问题？", "o": ["非功能属性占据重要位置的设计问题", "基于组件集成的系统问题", "业务流程再造问题", "服务器机房日常照明布置"], "a": 3, "e": "架构设计解决五类问题：复杂需求分析、非功能属性、生命周期长且扩展性要求高的整体结构、组件集成、业务流程再造。"},
+ {"tag": "职责素质", "q": "下列关于系统架构设计师的说法，错误的是（ ）。", "o": ["是连接用户需求与系统进一步设计与实现的桥梁", "需要确定系统架构并文档化", "只需要技术能力强，不需要沟通与团队协作", "任务包括抽象设计、非功能设计和关键技术设计"], "a": 2, "e": "架构设计师的专业素质包括技术能力、沟通能力、团队协作能力、学习与创新能力，软技能不可缺。"},
+ {"tag": "优秀标准", "q": "下列哪项不属于优秀系统架构设计师的角色特质？", "o": ["领导者与开发者", "系统综合者", "企业家思维与权衡思维", "只关注单模块编码、忽视全局"], "a": 3, "e": "优秀架构师应兼具领导者、开发者、系统综合者、企业家思维、权衡策略思维与战术思维以及良好沟通能力，要从全局看问题。"}
+];
+var quiz={order:[],idx:0,score:0,answered:false,wrong:[]};
+function bestScore(){try{return parseInt(localStorage.getItem(LS_BEST)||"-1",10)}catch(e){return -1}}
+function showBest(){
+  var b=bestScore();
+  $("#quizBest").textContent=b>=0?("最佳记录 "+b+" / "+QUESTIONS.length):"尚无记录";
+}
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+function startQuiz(){
+  quiz.order=shuffle(QUESTIONS.map(function(_,i){return i}));
+  quiz.idx=0;quiz.score=0;quiz.answered=false;quiz.wrong=[];
+  showBest();renderQ();
+}
+function renderQ(){
+  var q=QUESTIONS[quiz.order[quiz.idx]];
+  quiz.answered=false;
+  $("#quizNo").textContent="QUESTION "+String(quiz.idx+1).padStart(2,"0")+" / "+QUESTIONS.length;
+  $("#quizTrack").style.width=(quiz.idx/QUESTIONS.length*100)+"%";
+  var html='<div class="q-text"><span class="qtag">'+q.tag+'</span>'+q.q+'</div><div class="opts">';
+  q.o.forEach(function(opt,i){
+    html+='<button class="opt" data-i="'+i+'"><span class="ol">'+"ABCD"[i]+'</span><span>'+opt+'</span></button>';
+  });
+  html+='</div><div class="q-explain" id="qExplain"></div><button class="q-next" id="qNext">'+
+    (quiz.idx===QUESTIONS.length-1?"查看结果 →":"下一题 →")+'</button>';
+  $("#quizBox").innerHTML=html;
+}
+function renderResult(){
+  $("#quizNo").textContent="RESULT";
+  $("#quizTrack").style.width="100%";
+  var s=quiz.score,n=QUESTIONS.length,pct=Math.round(s/n*100);
+  if(s>bestScore()){try{localStorage.setItem(LS_BEST,String(s))}catch(e){}}
+  showBest();
+  var color=pct>=90?"var(--green)":pct>=70?"var(--cyan)":pct>=50?"var(--amber)":"var(--red)";
+  var msg=pct>=90?"<b>稳了！</b>本章考点已基本拿下，考前再扫一遍口诀即可。":
+          pct>=70?"<b>不错。</b>把错题对应的考点卡再过一遍，重点看易错点。":
+          pct>=50?"<b>及格边缘。</b>建议回到考点精讲，优先复习 ★★★ 卡片。":
+          "<b>需要回炉。</b>先通读考点精讲与两张必考图，再来一轮。";
+  var html='<div class="quiz-result"><div class="score" style="color:'+color+'">'+s+'<small> / '+n+'</small></div>'+
+    '<div class="rmsg">'+msg+'</div>';
+  if(quiz.wrong.length){
+    html+='<div class="rwrong">';
+    quiz.wrong.forEach(function(w){
+      html+='<div class="rw"><b>✗ '+w.tag+'</b> · '+w.q+'<br><span class="ca">正确答案：'+"ABCD"[w.a]+'. '+w.o[w.a]+'</span></div>';
+    });
+    html+='</div>';
+  }
+  html+='<button class="q-next show" id="qRestart">↻ 再练一轮（题目乱序）</button></div>';
+  $("#quizBox").innerHTML=html;
+}
+$("#quizBox").addEventListener("click",function(e){
+  var opt=e.target.closest(".opt");
+  if(opt&&!quiz.answered){
+    var q=QUESTIONS[quiz.order[quiz.idx]];
+    var pick=parseInt(opt.dataset.i,10);
+    quiz.answered=true;
+    var ok=pick===q.a;
+    if(ok)quiz.score++;else quiz.wrong.push(q);
+    $$("#quizBox .opt").forEach(function(b){
+      b.disabled=true;
+      var i=parseInt(b.dataset.i,10);
+      if(i===q.a)b.classList.add("correct");
+      else if(i===pick)b.classList.add("wrong");
+    });
+    var ex=$("#qExplain");
+    ex.innerHTML='<span class="verdict '+(ok?"ok":"no")+'">'+(ok?"✓ 回答正确":"✗ 回答错误")+'</span><b>解析：</b>'+q.e;
+    ex.classList.add("show");
+    $("#qNext").classList.add("show");
+    $("#quizTrack").style.width=((quiz.idx+1)/QUESTIONS.length*100)+"%";
+    return;
+  }
+  if(e.target.closest("#qNext")){
+    quiz.idx++;
+    if(quiz.idx>=QUESTIONS.length)renderResult();else renderQ();
+    return;
+  }
+  if(e.target.closest("#qRestart"))startQuiz();
+});
+startQuiz();
+applyFilters();
+})();
+</script>
+</body>
+</html>

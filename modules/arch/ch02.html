@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第2章 · 计算机系统基础知识 考点手册 — 系统架构设计师</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+:root{
+  --bg:#070d1a; --surface:#0c1526; --surface2:#101c33; --overlay:#152441;
+  --line:#1c3054; --line2:#27406e;
+  --ink:#dce8ff; --muted:#8ba1c9; --faint:#5c7099;
+  --blue:#3f8cff; --cyan:#2fd4f5; --amber:#ffb224; --magenta:#f46bcb;
+  --green:#3ddc97; --red:#ff6b6b; --violet:#8f7bff;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --nav-h:58px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.75; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 12% -6%, rgba(63,140,255,.16), transparent 60%),
+    radial-gradient(760px 460px at 92% 4%, rgba(47,212,245,.10), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(143,123,255,.10), transparent 62%),
+    var(--bg);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background:
+    repeating-linear-gradient(0deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px);
+  mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+  -webkit-mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+}
+::selection{background:rgba(63,140,255,.4)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--surface)}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--surface)}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+section{scroll-margin-top:calc(var(--nav-h) + 18px)}
+
+/* ---------- 顶部导航 ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:100;
+  display:flex; align-items:center; gap:14px; padding:0 20px;
+  background:rgba(9,15,29,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  font-family:var(--mono);font-weight:700;font-size:13px;color:#fff;
+  box-shadow:0 0 18px rgba(63,140,255,.45);
+}
+.brand-txt{font-weight:700;font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.brand-txt small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:400;letter-spacing:1.5px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  padding:6px 12px;border-radius:7px;font-size:13px;color:var(--muted);
+  white-space:nowrap;transition:.18s;border:1px solid transparent;
+}
+.nav-links a:hover{color:var(--ink);background:var(--overlay)}
+.nav-links a.active{color:var(--cyan);background:rgba(47,212,245,.1);border-color:rgba(47,212,245,.3)}
+.nav-progress{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-progress .bar{width:86px;height:6px;border-radius:3px;background:var(--overlay);overflow:hidden}
+.nav-progress .bar i{display:block;height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .4s}
+.nav-progress span{font-family:var(--mono);font-size:11px;color:var(--green);min-width:38px;text-align:right}
+.nav-back{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+  padding:6px 10px;border-radius:7px;border:1px solid var(--line);
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  background:transparent;transition:.18s;white-space:nowrap;
+}
+.nav-back:hover{color:var(--cyan);border-color:rgba(47,212,245,.5);background:rgba(47,212,245,.08)}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:64px 0 8px;flex-wrap:wrap}
+.sec-head .no{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:2px}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:1px}
+.sec-head .sub{font-size:13px;color:var(--muted)}
+.sec-rule{height:2px;margin-bottom:24px;border-radius:1px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan) 30%,var(--violet) 60%,transparent)}
+
+/* ---------- Hero ---------- */
+header.hero{padding:calc(var(--nav-h) + 54px) 0 10px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:36px;align-items:center}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--amber)}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.22;font-weight:900;letter-spacing:1px}
+h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{margin-top:16px;color:var(--muted);font-size:15px;max-width:56ch}
+.hero-desc b{color:var(--ink)}
+.hero-tags{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.htag{
+  padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid;
+  display:flex;align-items:center;gap:8px;
+}
+.htag .dot{width:7px;height:7px;border-radius:50%}
+.htag.mc{color:var(--cyan);border-color:rgba(47,212,245,.35);background:rgba(47,212,245,.07)}
+.htag.mc .dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.htag.case{color:var(--amber);border-color:rgba(255,178,36,.35);background:rgba(255,178,36,.07)}
+.htag.case .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.htag.essay{color:var(--magenta);border-color:rgba(244,107,203,.35);background:rgba(244,107,203,.07)}
+.htag.essay .dot{background:var(--magenta);box-shadow:0 0 8px var(--magenta)}
+.hero-panel{
+  background:linear-gradient(160deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:16px;padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+  position:relative;overflow:hidden;
+}
+.hero-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green))}
+.ring-row{display:flex;align-items:center;gap:20px}
+.ring-box{position:relative;width:104px;height:104px;flex-shrink:0}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-box .ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-txt b{font-family:var(--mono);font-size:22px;color:var(--green)}
+.ring-txt small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
+.ring-info h3{font-size:15px;margin-bottom:4px}
+.ring-info p{font-size:12.5px;color:var(--muted)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.hstat{background:var(--overlay);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.hstat b{font-family:var(--mono);font-size:20px;display:block}
+.hstat:nth-child(1) b{color:var(--cyan)} .hstat:nth-child(2) b{color:var(--amber)} .hstat:nth-child(3) b{color:var(--magenta)}
+.hstat span{font-size:11px;color:var(--muted)}
+.hero-note{margin-top:16px;font-size:12px;color:var(--faint);border-top:1px dashed var(--line2);padding-top:12px}
+.hero-note em{color:var(--amber);font-style:normal}
+
+/* 章节地图 */
+.chmap{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{
+  font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:99px;
+  border:1px solid var(--line2);color:var(--muted);background:var(--surface);
+  transition:.18s;cursor:pointer;
+}
+.chip:hover{border-color:var(--blue);color:var(--cyan);transform:translateY(-1px)}
+.chip b{color:var(--blue);margin-right:6px;font-weight:600}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  position:sticky;top:var(--nav-h);z-index:60;margin:26px 0 20px;
+  background:rgba(12,21,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line2);border-radius:12px;padding:12px 14px;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.search{
+  flex:1;min-width:180px;display:flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;
+}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,212,245,.12)}
+.search svg{flex-shrink:0;opacity:.6}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-size:13.5px;font-family:inherit;min-width:0}
+.search input::placeholder{color:var(--faint)}
+.fgroup{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px}
+.fbtn{border:none;background:none;color:var(--muted);font-size:12.5px;padding:5px 11px;border-radius:6px;transition:.15s;white-space:nowrap}
+.fbtn:hover{color:var(--ink)}
+.fbtn.on{background:var(--overlay);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(47,212,245,.35)}
+.fbtn.on.fa{color:var(--amber);box-shadow:inset 0 0 0 1px rgba(255,178,36,.35)}
+.tbtn{
+  border:1px solid var(--line2);background:var(--surface2);color:var(--muted);
+  font-size:12.5px;padding:7px 13px;border-radius:8px;transition:.15s;white-space:nowrap;
+}
+.tbtn:hover{color:var(--ink);border-color:var(--blue)}
+.tbtn.warn:hover{color:var(--red);border-color:var(--red)}
+.tbtn.armed{color:var(--red);border-color:var(--red);background:rgba(255,107,107,.1)}
+.count-note{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+
+/* ---------- 考点卡片 ---------- */
+.group-label{
+  display:flex;align-items:center;gap:12px;margin:30px 0 14px;
+  font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--violet);
+}
+.group-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));
+  border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+  transition:border-color .2s, transform .2s, box-shadow .2s;position:relative;overflow:hidden;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.card.wide{grid-column:1/-1}
+.card.mastered{border-color:rgba(61,220,151,.4)}
+.card.mastered::after{
+  content:"已掌握";position:absolute;top:14px;right:-34px;transform:rotate(38deg);
+  background:rgba(61,220,151,.16);color:var(--green);font-size:10.5px;font-family:var(--mono);
+  padding:2px 40px;border-top:1px solid rgba(61,220,151,.35);border-bottom:1px solid rgba(61,220,151,.35);
+  letter-spacing:2px;pointer-events:none;
+}
+.card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-no{
+  font-family:var(--mono);font-size:12px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:7px;padding:3px 8px;flex-shrink:0;margin-top:2px;
+}
+.card-title{flex:1;min-width:0}
+.card-title h3{font-size:17px;font-weight:800;letter-spacing:.5px}
+.card-title .ref{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:1px}
+.stars{font-size:12px;letter-spacing:2px;color:var(--amber);white-space:nowrap;margin-top:3px}
+.stars .off{color:var(--line2)}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tag{font-size:10.5px;font-family:var(--mono);padding:2px 9px;border-radius:99px;border:1px solid;letter-spacing:1px}
+.tag.mc{color:var(--cyan);border-color:rgba(47,212,245,.4)}
+.tag.case{color:var(--amber);border-color:rgba(255,178,36,.4)}
+.tag.essay{color:var(--magenta);border-color:rgba(244,107,203,.4)}
+.mbtn{
+  margin-left:auto;font-size:11.5px;padding:4px 12px;border-radius:99px;
+  border:1px solid var(--line2);background:none;color:var(--muted);transition:.18s;
+}
+.mbtn:hover{border-color:var(--green);color:var(--green)}
+.card.mastered .mbtn{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.5);color:var(--green)}
+.card p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.card p b,.card li b{color:var(--ink)}
+.card p .hl{color:var(--amber);font-weight:600}
+.card p .hc{color:var(--cyan);font-weight:600}
+.card ul,.card ol{margin:0 0 10px 2px;list-style:none}
+.card li{font-size:13.5px;color:var(--muted);padding:3px 0 3px 20px;position:relative}
+.card li::before{content:"▸";position:absolute;left:4px;color:var(--blue)}
+.card ol{counter-reset:oli}
+.card ol li{counter-increment:oli;padding-left:26px}
+.card ol li::before{content:counter(oli,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--cyan);left:0;top:6px}
+.kbox{
+  border-left:3px solid var(--amber);background:rgba(255,178,36,.06);
+  border-radius:0 9px 9px 0;padding:9px 14px;margin:12px 0;font-size:13px;
+}
+.kbox .kl{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:2px;display:block;margin-bottom:2px}
+.kbox span{color:var(--ink)}
+details.trap{border:1px dashed rgba(255,107,107,.35);border-radius:9px;margin-top:10px;background:rgba(255,107,107,.04)}
+details.trap summary{
+  cursor:pointer;list-style:none;padding:8px 14px;font-size:12.5px;color:var(--red);
+  display:flex;align-items:center;gap:8px;user-select:none;
+}
+details.trap summary::-webkit-details-marker{display:none}
+details.trap summary::before{content:"▸";transition:transform .2s;font-size:11px}
+details.trap[open] summary::before{transform:rotate(90deg)}
+details.trap .trap-body{padding:0 14px 10px;font-size:12.8px;color:var(--muted)}
+details.trap .trap-body b{color:var(--red)}
+.tbl-scroll{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:420px}
+th{
+  font-family:var(--mono);font-size:11px;letter-spacing:1px;text-align:left;
+  background:var(--overlay);color:var(--cyan);padding:9px 13px;border-bottom:1px solid var(--line2);white-space:nowrap;
+}
+td{padding:8px 13px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)} td .c{color:var(--cyan)} td .a{color:var(--amber)} td .m{color:var(--magenta)}
+tbody tr:hover td{background:rgba(63,140,255,.045)}
+.code-ish{
+  font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:12px 15px;margin:10px 0;color:var(--muted);overflow-x:auto;line-height:1.9;white-space:pre;
+}
+.code-ish .t{color:var(--cyan)} .code-ish .at{color:var(--amber)} .code-ish .cm{color:var(--faint)}
+.empty-state{
+  display:none;text-align:center;padding:56px 20px;color:var(--faint);
+  border:1px dashed var(--line2);border-radius:14px;font-size:14px;
+}
+.empty-state b{color:var(--muted)}
+
+/* ---------- 图解 ---------- */
+.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dpanel{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);
+  border-radius:14px;padding:20px 22px;
+}
+.dpanel.wide{grid-column:1/-1}
+.dpanel h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.dpanel .dsub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.dpanel svg{width:100%;height:auto;display:block}
+.svg-label{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.svg-small{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.svg-tiny{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+
+/* ---------- 口诀 ---------- */
+.mn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mn{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  transition:.2s;position:relative;overflow:hidden;
+}
+.mn:hover{border-color:rgba(255,178,36,.45);transform:translateY(-2px)}
+.mn::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--magenta))}
+.mn h4{font-size:13px;color:var(--amber);margin-bottom:6px;font-family:var(--mono);letter-spacing:1px}
+.mn .verse{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:1px;margin-bottom:6px}
+.mn p{font-size:12px;color:var(--muted)}
+
+/* ---------- 自测 ---------- */
+.quiz-shell{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line2);
+  border-radius:16px;padding:26px 28px;position:relative;overflow:hidden;
+}
+.quiz-shell::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--magenta),var(--violet),var(--blue))}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.quiz-head .qno{font-family:var(--mono);font-size:12px;color:var(--violet);letter-spacing:2px}
+.quiz-track{flex:1;min-width:120px;height:6px;background:var(--overlay);border-radius:3px;overflow:hidden}
+.quiz-track i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--magenta));transition:width .35s;border-radius:3px}
+.quiz-best{font-family:var(--mono);font-size:11.5px;color:var(--amber)}
+.q-text{font-size:16.5px;font-weight:700;margin-bottom:18px;line-height:1.7}
+.q-text .qtag{font-size:10.5px;font-family:var(--mono);color:var(--cyan);border:1px solid rgba(47,212,245,.4);border-radius:99px;padding:2px 9px;vertical-align:3px;margin-right:10px;letter-spacing:1px}
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:var(--bg);border:1px solid var(--line2);border-radius:10px;
+  padding:11px 15px;color:var(--muted);font-size:14px;transition:.16s;line-height:1.6;
+}
+.opt .ol{font-family:var(--mono);font-weight:700;color:var(--blue);flex-shrink:0}
+.opt:not(:disabled):hover{border-color:var(--cyan);color:var(--ink);transform:translateX(4px)}
+.opt:disabled{cursor:default;opacity:.75}
+.opt.correct{border-color:var(--green);background:rgba(61,220,151,.1);color:var(--ink);opacity:1}
+.opt.correct .ol{color:var(--green)}
+.opt.wrong{border-color:var(--red);background:rgba(255,107,107,.1);color:var(--ink);opacity:1}
+.opt.wrong .ol{color:var(--red)}
+.q-explain{
+  display:none;margin-top:16px;border-left:3px solid var(--violet);background:rgba(143,123,255,.07);
+  border-radius:0 10px 10px 0;padding:12px 16px;font-size:13.5px;color:var(--muted);
+}
+.q-explain.show{display:block;animation:fadeUp .3s ease}
+.q-explain b{color:var(--ink)}
+.q-explain .verdict{font-weight:800;margin-right:8px}
+.q-explain .verdict.ok{color:var(--green)} .q-explain .verdict.no{color:var(--red)}
+.q-next{
+  display:none;margin-top:16px;background:linear-gradient(100deg,var(--blue),var(--violet));
+  border:none;color:#fff;font-size:14px;font-weight:700;padding:10px 26px;border-radius:9px;
+  transition:.18s;letter-spacing:1px;
+}
+.q-next.show{display:inline-block;animation:fadeUp .3s ease}
+.q-next:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(63,140,255,.4)}
+.quiz-result{text-align:center;padding:14px 0}
+.quiz-result .score{font-family:var(--mono);font-size:56px;font-weight:800;line-height:1.1}
+.quiz-result .score small{font-size:20px;color:var(--faint)}
+.quiz-result .rmsg{font-size:15px;color:var(--muted);margin:10px 0 18px}
+.quiz-result .rmsg b{color:var(--ink)}
+.rwrong{text-align:left;max-width:640px;margin:0 auto 18px;display:grid;gap:8px}
+.rwrong .rw{
+  font-size:12.8px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:9px 14px;
+}
+.rwrong .rw b{color:var(--red)} .rwrong .rw .ca{color:var(--green)}
+
+/* ---------- 论文 ---------- */
+.essay-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.epanel{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.epanel h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.epanel h3 .eb{width:8px;height:8px;border-radius:2px;background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
+.epanel li{font-size:13.5px;color:var(--muted);padding:4px 0 4px 20px;position:relative;list-style:none}
+.epanel li::before{content:"◆";position:absolute;left:2px;color:var(--magenta);font-size:9px;top:9px}
+.epanel li b{color:var(--ink)}
+.essay-frame{counter-reset:ef}
+.essay-frame li{counter-increment:ef;padding-left:34px;margin-bottom:8px}
+.essay-frame li::before{
+  content:counter(ef);font-family:var(--mono);font-size:11px;color:var(--magenta);
+  border:1px solid rgba(244,107,203,.45);border-radius:6px;width:20px;height:20px;
+  display:grid;place-items:center;top:6px;left:0;
+}
+
+/* ---------- 页脚 / 其他 ---------- */
+footer{margin:70px 0 40px;text-align:center;color:var(--faint);font-size:12px;font-family:var(--mono);letter-spacing:1px}
+footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);z-index:200;
+  background:var(--overlay);border:1px solid var(--green);color:var(--green);
+  font-size:13px;padding:10px 22px;border-radius:99px;transition:transform .3s;pointer-events:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-grid>*{animation:fadeUp .7s ease backwards}
+.hero-grid>*:nth-child(2){animation-delay:.15s}
+.chmap{animation:fadeUp .7s .3s ease backwards}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-width:960px){
+  .hero-grid,.cards,.diagrams,.essay-grid{grid-template-columns:1fr}
+  .mn-grid{grid-template-columns:1fr 1fr}
+  .brand-txt small{display:none}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 14px}
+  .mn-grid{grid-template-columns:1fr}
+  .nav-progress .bar{width:52px}
+  .toolbar{position:static}
+  .count-note{margin-left:0;width:100%}
+  .card{padding:16px}
+  .quiz-shell{padding:18px 16px}
+}
+@media print{
+  body{background:#fff;color:#111;font-size:12px}
+  body::before,body::after,nav,.toolbar,.toast,.mbtn,.q-next,.quiz-shell,.hero-panel{display:none!important}
+  .card,.dpanel,.mn,.epanel{border:1px solid #bbb;background:#fff;break-inside:avoid;box-shadow:none}
+  .card p,.card li,td,.epanel li,.mn p{color:#333}
+  .card p b,.card li b,td b,h1,h2,h3,.mn .verse{color:#000}
+  h1 .grad{color:#000;-webkit-background-clip:initial;background:none}
+  .reveal{opacity:1;transform:none}
+  .cards,.diagrams,.essay-grid{grid-template-columns:1fr 1fr}
+  details.trap{border-color:#c66}
+  .hero-tags .htag{border-color:#999;color:#333}
+  a{color:#111}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="brand-mark">02</div>
+    <div class="brand-txt">计算机系统基础<small>SYSTEM ARCHITECT · CH.02</small></div>
+  </div>
+  <a class="nav-back" href="arch.html" title="返回章节列表">← 目录</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#overview" class="active">考情</a>
+    <a href="#points">考点精讲</a>
+    <a href="#diagrams">图解</a>
+    <a href="#mnemonics">口诀</a>
+    <a href="#quiz">自测</a>
+    <a href="#essay">论文</a>
+  </div>
+  <div class="nav-progress" title="考点掌握进度">
+    <div class="bar"><i id="navBar"></i></div>
+    <span id="navPct">0%</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 考情总览 ================= -->
+<header class="hero" id="overview">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
+      <h1>第2章<br><span class="grad">计算机系统基础知识</span><br>硬件 · 软件 · 网络 · 性能</h1>
+      <p class="hero-desc">本章是架构师的「物理底座」：冯·诺依曼五大部件、处理器与指令系统、<b>存储层次</b>、总线与接口；操作系统、文件系统、网络协议、中间件与软件构件；嵌入式系统、计算机网络、计算机语言、多媒体、系统工程，最后落到<b>系统性能</b>（指标、阿姆达尔定律、RASIS）。内容多、选择题密集，以理解 + 记忆为主。</p>
+      <div class="hero-tags">
+        <div class="htag mc"><span class="dot"></span>上午综合知识 · 约5~8分</div>
+        <div class="htag case"><span class="dot"></span>案例 · 常作选型依据</div>
+        <div class="htag essay"><span class="dot"></span>论文 · 性能论证素材</div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="ring-row">
+        <div class="ring-box">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="45" fill="none" stroke="#152441" stroke-width="8"/>
+            <circle id="ringFg" cx="52" cy="52" r="45" fill="none" stroke="url(#ringGrad)" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#2fd4f5"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="ring-txt"><div><b id="ringPct">0%</b><small>已掌握</small></div></div>
+        </div>
+        <div class="ring-info">
+          <h3>复习进度</h3>
+          <p>点击每张考点卡右上角的「标记掌握」，进度自动保存在本机，下次打开继续。</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>13</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>6</b><span>速记口诀</span></div>
+        <div class="hstat"><b>12</b><span>自测真题式题</span></div>
+      </div>
+      <div class="hero-note">考法提示：选择题最爱考 <em>存储层次与断电特性</em>、<em>总线方向与寻址空间</em>、<em>OSI/TCP-IP 与设备所在层次</em>、<em>编译/解释</em>、<em>RASIS 与阿姆达尔定律</em>。</div>
+    </div>
+  </div>
+  <div class="chmap" id="chmap">
+    <button class="chip" data-go="c1"><b>2.1</b>概述·冯诺依曼</button>
+    <button class="chip" data-go="c2"><b>2.2</b>处理器·指令</button>
+    <button class="chip" data-go="c3"><b>2.2</b>存储层次</button>
+    <button class="chip" data-go="c4"><b>2.2</b>总线·接口</button>
+    <button class="chip" data-go="c5"><b>2.3.2</b>操作系统</button>
+    <button class="chip" data-go="c6"><b>2.3.2</b>进程·死锁</button>
+    <button class="chip" data-go="c7"><b>2.3.3</b>文件·数据库</button>
+    <button class="chip" data-go="c8"><b>2.3.5</b>协议·中间件·构件</button>
+    <button class="chip" data-go="c9"><b>2.4</b>嵌入式系统</button>
+    <button class="chip" data-go="c10"><b>2.5</b>网络与设备</button>
+    <button class="chip" data-go="c11"><b>2.6</b>语言·多媒体</button>
+    <button class="chip" data-go="c12"><b>2.8</b>系统工程</button>
+    <button class="chip" data-go="c13"><b>2.9</b>系统性能</button>
+  </div>
+</header>
+
+<!-- ================= 考点精讲 ================= -->
+<section id="points">
+  <div class="sec-head"><span class="no">SEC.01</span><h2>考点精讲</h2><span class="sub">按教程 2.1 – 2.9 展开 · ★ 表示考察频度</span></div>
+  <div class="sec-rule"></div>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8ba1c9" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索考点，如：Cache / 总线 / 死锁 / 香农 …">
+    </label>
+    <div class="fgroup" id="typeFilter">
+      <button class="fbtn on" data-v="all">全部题型</button>
+      <button class="fbtn" data-v="mc">选择题</button>
+      <button class="fbtn" data-v="case">案例</button>
+      <button class="fbtn" data-v="essay">论文</button>
+    </div>
+    <div class="fgroup" id="freqFilter">
+      <button class="fbtn on fa" data-v="all">全部</button>
+      <button class="fbtn fa" data-v="3">★★★</button>
+      <button class="fbtn fa" data-v="2">★★</button>
+    </div>
+    <button class="tbtn" id="unmasteredBtn">只看未掌握</button>
+    <button class="tbtn" id="expandBtn">展开全部易错点</button>
+    <button class="tbtn" id="printBtn">打印 / 存PDF</button>
+    <button class="tbtn warn" id="resetBtn">清空进度</button>
+    <span class="count-note" id="countNote">显示 13 / 13</span>
+  </div>
+  <div class="group-label" data-group="g">PART A · 硬件基础（2.1 – 2.2）</div>
+  <div class="cards">
+    <article class="card reveal wide" id="c1" data-freq="3" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">01</span>
+        <div class="card-title"><h3>计算机系统与冯·诺依曼结构</h3><span class="ref">2.1 计算机系统概述</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <p><b>计算机系统</b>是由计算机硬件、软件及网络组成的系统，按人的要求接收和存储信息，自动进行数据处理和计算，并输出结果信息。系统可划分为<b>硬件子系统</b>和<b>软件子系统</b>。</p>
+      <ul>
+        <li><b>冯·诺依曼结构</b>（EDVAC）：由<span class="hc">运算器、控制器、存储器、输入设备、输出设备</span>五部分组成。</li>
+        <li>两大核心思想：内部运算采用<span class="hl">二进制</span>；<span class="hl">存储程序</span>——程序和数据一起存放在存储器中，计算机自动按顺序执行指令。</li>
+        <li><b>CPU = 运算器 + 控制器</b>：运算器完成算术/逻辑运算；控制器负责取指、译码并发出控制信号（含程序计数器 PC、指令寄存器 IR 等）。</li>
+        <li>现代计算机仍属冯·诺依曼结构；<b>哈佛结构</b>则把指令与数据分开存储（嵌入式、数字信号处理中常见）。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>五大部件 · CPU=运算器+控制器 · 二进制 · 存储程序 · EDVAC（ENIAC 是第一台电子计算机）</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">第一台电子计算机是 <b>ENIAC</b>（十进制），冯·诺依曼针对其不足提出 <b>EDVAC</b>（二进制 + 存储程序，五大部件）；CPU 不包含存储器。</div></details>
+    </article>
+
+    <article class="card reveal wide" id="c2" data-freq="2" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">02</span>
+        <div class="card-title"><h3>处理器与指令系统（CISC / RISC）</h3><span class="ref">2.2 计算机硬件 · 处理器</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <p><b>指令集体系结构</b>分两类：</p>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>对比</th><th>CISC（复杂指令集）</th><th>RISC（精简指令集）</th></tr></thead>
+        <tbody>
+          <tr><td>代表</td><td>x86 / x86-64</td><td>ARM、MIPS、RISC-V、PowerPC</td></tr>
+          <tr><td>指令特点</td><td>指令多、功能复杂、寻址方式多、变长指令</td><td>指令少而规整、定长、寻址方式少</td></tr>
+          <tr><td>访存方式</td><td>多数指令可直接访问内存</td><td>Load / Store 架构，只有取数/存数访存</td></tr>
+          <tr><td>实现</td><td>微程序控制为主</td><td>硬布线控制为主，通用寄存器多，易深度流水线</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><b>指令流水线</b>：取指、译码、执行等阶段重叠进行，提升<b>吞吐量</b>；理想加速比接近流水段数，需处理数据/控制/结构冒险。</li>
+        <li>并行层次：指令级并行（流水线/超标量）、线程级并行（多核/多线程）、数据级并行（SIMD/向量）。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>CISC 复杂 x86 · RISC 精简 ARM/RISC-V · 定长指令 · Load/Store · 流水线提吞吐量</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">RISC 以寄存器运算为主、只保留 Load/Store 访存、指令定长、更利于流水线；流水线提高的是<b>吞吐量</b>而非单条指令的执行时间（不缩短延迟）。</div></details>
+    </article>
+
+    <article class="card reveal wide" id="c3" data-freq="3" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">03</span>
+        <div class="card-title"><h3>存储层次与存储器</h3><span class="ref">2.2 计算机硬件 · 存储器</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>层次（由快到慢）</th><th>位置 / 归属</th><th>关键特性</th></tr></thead>
+        <tbody>
+          <tr><td><b>寄存器</b></td><td>CPU 内部</td><td>最快、容量最小、成本最高</td></tr>
+          <tr><td><b>Cache 高速缓存</b></td><td>CPU 内 / 片外（L1/L2/L3）</td><td>对程序员<b>透明</b>，由硬件按局部性原理自动缓存主存数据</td></tr>
+          <tr><td><b>主存（内存）</b></td><td>RAM / ROM</td><td>RAM 断电丢失；ROM 断电不丢（PROM/EPROM/EEPROM 可擦写性不同）</td></tr>
+          <tr><td><b>外存</b></td><td>磁盘、SSD、光盘、U 盘</td><td>容量最大、速度最慢、断电不丢；磁盘存取时间＝寻道＋旋转延迟＋传输</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>存储层次越靠近 CPU：速度越快、容量越小、每位价格越高；<b>Cache-主存</b>层次解决速度矛盾，<b>主存-外存</b>层次解决容量矛盾。</li>
+        <li><b>局部性原理</b>：时间局部性（刚访问的数据很可能再次访问）与空间局部性（相邻数据很可能被访问），是 Cache 与虚拟存储的理论基础。</li>
+        <li>虚拟存储：把主存与外存统一编址，由操作系统和硬件（MMU）自动换入换出，对用户表现为更大的逻辑内存。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>寄存器→Cache→主存→外存 · 速度↓容量↑成本↓ · Cache 透明 · RAM 断电丢、ROM/外存不丢 · 局部性原理</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">Cache 由硬件自动管理，对程序员<b>透明</b>；断电后数据仍保留的是 <b>ROM、Flash、外存</b>，RAM 断电即失。Cache 速度<b>快于</b>主存但容量更小。</div></details>
+    </article>
+
+    <article class="card reveal" id="c4" data-freq="2" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">04</span>
+        <div class="card-title"><h3>总线与接口</h3><span class="ref">2.2 计算机硬件 · 总线 / 接口</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>总线</b>：连接多个部件、传送信息的公共通路。按范围分：<b>内部总线</b>（芯片/CPU 内部）、<b>系统总线</b>（主板上各部件之间）、<b>外部总线</b>（设备之间，如 USB、RS-232）。</li>
+        <li>系统总线按功能分：
+          <ul>
+            <li><b>数据总线</b>：双向传输数据，宽度＝一次传送的位数；</li>
+            <li><b>地址总线</b>：通常<b>单向</b>（CPU 发出），宽度 n 位决定最大寻址空间 <b>2ⁿ</b> 个存储单元（按字节编址即 2ⁿ 字节）；</li>
+            <li><b>控制总线</b>：传输控制、时序与状态信号，有单向也有双向。</li>
+          </ul>
+        </li>
+        <li>按传输方式分：<b>并行总线</b>（多位同时传，距离短、成本高、易串扰）与<b>串行总线</b>（逐位传，距离远、成本低、布线简，现代高速接口 PCIe/SATA/USB 多为串行）。</li>
+        <li>接口是主机与外设之间的连接电路，负责数据缓冲、格式转换、状态与控制信号交换。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>内部/系统/外部 · 数据双向、地址单向、控制混合 · 地址线 n 根→寻址 2ⁿ · 并行短距 / 串行长距</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">地址总线是<b>单向</b>的（由 CPU 发出），数据总线双向。32 根地址线按字节寻址 → 2³² B = 4 GB；总线宽度指数据线位数。</div></details>
+    </article>
+
+  </div>
+
+  <div class="group-label" data-group="g">PART B · 计算机软件（2.3）</div>
+  <div class="cards">
+    <article class="card reveal wide" id="c5" data-freq="3" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">05</span>
+        <div class="card-title"><h3>操作系统：功能 · 特征 · 分类</h3><span class="ref">2.3.2 操作系统</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>地位</b>：操作系统是最核心的系统软件，管理软硬件资源并为用户/应用提供接口。</li>
+        <li><b>五大功能</b>：<span class="hc">处理机（进程）管理、存储管理、设备管理、文件管理、作业管理</span>（用户接口）。</li>
+        <li><b>四大特征</b>：<b>并发性、共享性、虚拟性、异步性（不确定性）</b>。并发≠并行：并发是宏观同时、微观交替；并行是同一时刻同时执行。</li>
+        <li><b>分类</b>：批处理系统（单道/多道，成批提交、自动依次执行）；<b>分时系统</b>（时间片轮转，特点：多路性、独立性、交互性、及时性）；<b>实时系统</b>（在允许的时间范围内响应，可靠性要求高，如 VxWorks）；网络 OS、分布式 OS、嵌入式 OS、个人计算机 OS。</li>
+        <li><b>多道程序设计</b>：内存同时放多道程序，使 CPU 与 I/O 并行工作，提高 CPU、内存和 I/O 利用率（单 CPU 仍是交替执行，不是并行）。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>五大功能「处理·存储·设备·文件·作业」· 四特征「并发·共享·虚拟·异步」· 分时四特点「多路·独立·交互·及时」</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">并发≠并行；分时系统的四个特点是多路性、独立性、交互性、及时性；实时系统强调在<b>规定时限内</b>响应且<b>可靠性高</b>。多道程序设计提高利用率，不等于多个任务在同一时刻运行。</div></details>
+    </article>
+
+    <article class="card reveal wide" id="c6" data-freq="3" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">06</span>
+        <div class="card-title"><h3>进程管理与死锁</h3><span class="ref">2.3.2 操作系统 · 进程/死锁</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>进程三态</b>：<span class="hc">就绪、执行、阻塞（等待）</span>。允许的转换：就绪→执行、执行→就绪、执行→阻塞、阻塞→就绪；<b>没有</b>阻塞→执行。</li>
+        <li><b>调度算法</b>：先来先服务 FCFS；短作业优先 SJF（平均等待时间最短，但要预知运行时间、可能饥饿）；时间片轮转 RR；优先级调度；多级反馈队列。</li>
+        <li><b>同步与互斥</b>：临界区、信号量（P/V 操作）、管程；进程间通信（共享存储、消息传递、管道）。</li>
+        <li><b>死锁四个必要条件</b>：互斥、请求与保持、不可剥夺、循环等待。处理策略：预防（破坏条件，<b>互斥不能破坏</b>）、避免（银行家算法）、检测与解除、忽略。</li>
+        <li><b>不死锁资源数</b>：n 个进程，每个进程最多需要 k 个同类资源，保证不死锁至少需要 <b>n×(k−1)+1</b> 个资源。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>三态：阻塞→就绪→执行 · 阻塞不能直接到执行 · 死锁四条件 · 预防/避免/检测 · n(k−1)+1</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">「阻塞→执行」不合法，必须先变为就绪再被调度；SJF 平均等待最短但会饥饿；预防死锁<b>不能破坏互斥条件</b>（资源本身需互斥使用）；n(k−1)+1 是最坏情况下每进程先占 k−1 个、再多 1 个即可推进。</div></details>
+    </article>
+
+    <article class="card reveal" id="c7" data-freq="2" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">07</span>
+        <div class="card-title"><h3>文件系统与数据库基础</h3><span class="ref">2.3.3 – 2.3.4</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>文件系统</b>：负责文件的<span class="hc">按名存取</span>，管理外存空间；<b>文件控制块 FCB</b> 记录文件属性与磁盘位置，<b>首次打开文件时</b>从外存读入（或读索引节点），之后由内存表维护。</li>
+        <li>目录结构：树形目录等；路径分为绝对路径与相对路径；索引节点（inode）把文件名与文件描述信息分离。</li>
+        <li>文件逻辑结构：无结构（流式）与有结构（记录式）；物理结构：连续、链接、索引。</li>
+        <li><b>数据库管理系统 DBMS</b>：位于用户与操作系统之间；<b>三级模式</b>（外模式/概念模式/内模式）与<b>两级映像</b>（外-概念、概念-内）保证数据的<b>逻辑独立性与物理独立性</b>。</li>
+        <li>事务特性 <b>ACID</b>：原子性、一致性、隔离性、持久性；NoSQL 四类：键值、列族、文档、图。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>按名存取 · FCB 首次打开读入 · inode · 三级模式两级映像 · ACID · NoSQL 四类</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">打开文件时<b>第一次</b>才需要从外存读 FCB/inode；逻辑独立性由<b>外模式/概念模式</b>映像保证，物理独立性由<b>概念模式/内模式</b>映像保证——两级映像方向别弄反。</div></details>
+    </article>
+
+    <article class="card reveal wide" id="c8" data-freq="2" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">08</span>
+        <div class="card-title"><h3>网络协议 · 中间件 · 软件构件</h3><span class="ref">2.3.5 – 2.3.8</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>网络协议</b>：为数据交换制定的规则、标准或约定，三要素：<b>语法</b>（格式）、<b>语义</b>（含义/动作）、<b>时序/同步</b>（顺序）。</li>
+        <li><b>中间件</b>：位于硬件/OS 与应用程序之间，屏蔽异构与分布细节的通用服务；分类：<b>事务式中间件、过程式中间件（RPC）、面向消息中间件（MOM）、分布式对象中间件、Web/数据库访问中间件</b>。</li>
+        <li><b>软件构件</b>：系统中可复用、可替换的部分，对外只暴露接口；构件＝<b>接口 + 实现</b>。三大构件模型流派：OMG 的 <b>CORBA</b>、Sun 的 <b>EJB / JavaBeans</b>、Microsoft 的 <b>COM / DCOM / .NET</b>。</li>
+        <li>构件组装方式：定制、胶合代码、适配器（包装器）、脚本；<b>应用软件</b>是为解决特定问题而开发的软件（办公软件、ERP、CAD 等）。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>协议三要素 语法/语义/时序 · 中间件屏蔽异构 · 构件=接口+实现 · CORBA / EJB / COM</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">中间件是<b>独立的系统软件层</b>，不是某个具体业务程序；构件对外只暴露接口，实现可替换（信息隐蔽）。协议三要素里「格式」是语法，「顺序/同步」是时序，别混。</div></details>
+    </article>
+
+  </div>
+
+  <div class="group-label" data-group="g">PART C · 嵌入式 · 网络 · 语言 · 多媒体（2.4 – 2.7）</div>
+  <div class="cards">
+    <article class="card reveal wide" id="c9" data-freq="3" data-type="mc case">
+      <div class="card-top">
+        <span class="card-no">09</span>
+        <div class="card-title"><h3>嵌入式系统及软件</h3><span class="ref">2.4 嵌入式系统及软件</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+      <p><b>四层组成</b>（由下到上）：<b>硬件层</b>（嵌入式处理器、存储器、I/O、电源等）→ <b>中间层</b>（板级支持包 BSP、硬件抽象 HAL、设备驱动）→ <b>系统软件层</b>（嵌入式 OS、文件系统、网络协议栈、GUI）→ <b>应用层</b>。</p>
+      <ul>
+        <li><b>嵌入式 OS 特点</b>：微型化、实时性、可裁剪/可定制、高可靠、易移植。常见：VxWorks、FreeRTOS、μC/OS-II、嵌入式 Linux；Android / iOS 属于移动终端 OS，非硬实时。</li>
+        <li><b>分类</b>：按实时性分硬实时系统与软实时系统；按应用分工业控制、信息家电、移动终端、汽车电子、医疗设备等。</li>
+        <li><b>安全攸关软件</b>：失效可能造成人员伤亡或重大损失（航空航天、核电、医疗等）；安全性设计常用失效-安全（fail-safe）、失效-可控、冗余、看门狗、分区隔离等手段，并贯穿全过程的安全分析与验证。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>硬件层 → 中间层（BSP/HAL/驱动）→ 系统软件层 → 应用层 · 微型/实时/可裁剪/可靠/易移植</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">BSP 与驱动程序属于<b>中间层</b>，不是应用层；VxWorks 是典型实时 OS；硬实时强调「必须在截止时间前完成」，软实时允许偶尔超时。</div></details>
+    </article>
+
+    <article class="card reveal wide" id="c10" data-freq="3" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">10</span>
+        <div class="card-title"><h3>计算机网络：分层、设备与信道容量</h3><span class="ref">2.5 计算机网络</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>OSI 七层</b>（记忆：物、数、网、传、会、表、应）：物理层、数据链路层、网络层、传输层、会话层、表示层、应用层。</li>
+        <li><b>TCP/IP 四层</b>：网络接口层、网际层（IP/ICMP/ARP）、传输层（TCP/UDP）、应用层（HTTP/FTP/DNS/SMTP）。</li>
+        <li><b>设备所在层次</b>：中继器、集线器、网卡 → 物理层；网桥、二层交换机 → 数据链路层（MAC 地址）；路由器、三层交换机 → 网络层（IP 地址）；网关、代理 → 应用层及以上。</li>
+        <li><b>TCP</b>：面向连接、可靠、字节流，有流量控制与拥塞控制；<b>UDP</b>：无连接、不可靠、开销小、实时性好。</li>
+        <li><b>信道容量</b>：奈奎斯特公式 <b>C = 2W·log₂M</b>（理想无噪声，W 带宽，M 码元数）；香农公式 <b>C = W·log₂(1 + S/N)</b>（有噪声），信噪比 dB = 10·log₁₀(S/N)。</li>
+        <li><b>编码</b>：曼彻斯特编码每位中间有跳变、<b>自同步</b>（以太网使用）；差分曼彻斯特以起始跳变表示 0/1。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>OSI 7 层 / TCP-IP 4 层 · 集线器物理、交换机链路、路由器网络、网关应用 · 奈氏 2W·log₂M · 香农 W·log₂(1+S/N) · 曼彻斯特自同步</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">二层交换机基于 <b>MAC 地址</b>工作在数据链路层，路由器基于 <b>IP 地址</b>工作在网络层；香农公式中若题目给 dB，要先换算成比值 S/N = 10^(dB/10)；奈氏公式别漏掉系数 2。</div></details>
+    </article>
+
+    <article class="card reveal wide" id="c11" data-freq="2" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">11</span>
+        <div class="card-title"><h3>计算机语言与多媒体</h3><span class="ref">2.6 – 2.7</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>语言三要素</b>：语法（形式规则）、语义（含义）、语用（使用语境）。</li>
+        <li><b>语言层次</b>：机器语言（二进制指令，直接执行、难写难移植）→ 汇编语言（助记符，需汇编程序翻译）→ 高级语言（面向问题，需编译或解释）。</li>
+        <li><b>翻译程序</b>：<b>汇编程序</b>把汇编语言翻译为机器语言；<b>编译程序</b>把源程序整体翻译成目标程序后再执行（速度快、需编译时间、不参与运行）；<b>解释程序</b>逐句翻译并立即执行、不生成目标程序（灵活、可跨平台、较慢）。</li>
+        <li><b>编译过程</b>：词法分析 → 语法分析 → 语义分析 → 中间代码生成 → 代码优化 → 目标代码生成（符号表管理、出错处理贯穿始终）。</li>
+        <li><b>媒体五类</b>：感觉媒体、表示媒体（编码，如文本/图像/音频编码）、显示媒体（输入输出设备）、存储媒体（存储介质）、传输媒体（传输介质）。多媒体关键技术：数据压缩/解压缩、多媒体同步、多媒体网络、虚拟现实等；压缩分无损（如 PNG、ZIP）与有损（如 JPEG、MPEG）。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>机器/汇编/高级 · 汇编/编译/解释 · 编译六步「词法-语法-语义-中间-优化-目标」 · 媒体五类「感觉-表示-显示-存储-传输」</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">编译程序生成独立目标程序、<b>不参与运行</b>；解释程序<b>边翻译边执行</b>、不生成目标程序。表示媒体是「编码」，显示媒体是「输入输出设备」，别把两者对调。</div></details>
+    </article>
+
+  </div>
+
+  <div class="group-label" data-group="g">PART D · 系统工程与系统性能（2.8 – 2.9）</div>
+  <div class="cards">
+    <article class="card reveal wide" id="c12" data-freq="1" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">12</span>
+        <div class="card-title"><h3>系统工程</h3><span class="ref">2.8 系统工程</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>系统工程</b>：从系统整体出发、跨学科的方法论，研究系统全生命周期，追求<span class="hl">整体最优</span>（允许局部/子系统次优）。</li>
+        <li><b>霍尔三维结构</b>：<b>时间维</b>（规划、设计、研制、生产、运行、更新等阶段）、<b>逻辑维</b>（明确问题、确定目标、系统综合、系统分析、评价决策等步骤）、<b>知识维</b>（所需专业知识）。</li>
+        <li><b>切克兰德软系统方法论</b>：面向难以量化、涉及人的因素的社会/管理问题，核心是「比较、学习」，而非寻找唯一最优解。</li>
+        <li><b>系统工程生命周期</b>：探索性研究 → 概念阶段 → 开发阶段 → 生产阶段 → 使用阶段 → 保障阶段 → 退役阶段。</li>
+        <li><b>MBSE（基于模型的系统工程）</b>：以形式化<b>模型</b>而非文档为核心，贯穿需求、设计、分析、验证全过程（常用 SysML）。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>整体最优 · 霍尔三维「时间-逻辑-知识」· 软系统方法论 · 寿命周期七阶段 · MBSE 模型驱动</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">系统工程追求<b>整体最优</b>不是局部最优；霍尔三维结构是「时间维、逻辑维、知识维」，不是「信息维/物理维」；MBSE 核心是用模型贯穿生命周期，不是用 CAD 画工程图。</div></details>
+    </article>
+
+    <article class="card reveal wide" id="c13" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">13</span>
+        <div class="card-title"><h3>系统性能：指标 · 计算 · 设计 · 评估</h3><span class="ref">2.9 系统性能</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>性能指标</b>：计算机——主频/时钟周期、运算速度（MIPS、MFLOPS）、存储容量与存取周期、吞吐率、响应时间；Web 服务器——最大并发连接数、响应延迟、吞吐量；路由器/交换机、网络、OS、DBMS 各有对应指标体系。</li>
+        <li><b>阿姆达尔定律（Amdahl）</b>：<span class="hl">S = 1 / ((1 − P) + P/N)</span>，P 为可优化（可并行）部分占比，N 为加速倍数。N→∞ 时 S→1/(1−P)：<b>整体加速受串行部分限制</b>。</li>
+        <li><b>RASIS 特性</b>：可靠性 Reliability、可用性 Availability、可维护性 Serviceability、完整性 Integrity、安全性 Security。</li>
+        <li>可用性 = MTBF / (MTBF + MTTR)（MTBF 平均无故障时间，MTTR 平均修复时间）；MTTR 越小可用性越高。</li>
+        <li><b>性能计算法</b>：定义法、公式法、程序检测法、仪器检测法；<b>性能设计</b>常用缓存、负载均衡、异步、空间换时间、池化等；<b>性能评估</b>用基准测试、模拟、解析模型等。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>Amdahl S=1/((1−P)+P/N) · 串行部分决定上限 · RASIS · 可用性=MTBF/(MTBF+MTTR) · 指标/计算/设计/评估</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">Amdahl 中 N 再大也跨不过 1/(1−P) 的天花板，只优化占比很小的部分收益有限；RASIS 的 I 是完整性 Integrity、S 是安全性 Security，不是性能或可测试性；可用性用 MTBF 占 MTBF+MTTR 的比例计算。</div></details>
+    </article>
+
+  </div>
+
+  <div class="empty-state" id="emptyState">没有匹配的考点。<b>试试清空搜索词或切换筛选条件。</b></div>
+</section>
+
+<!-- ================= 图解 ================= -->
+<section id="diagrams">
+  <div class="sec-head"><span class="no">SEC.02</span><h2>两张必考图</h2><span class="sub">冯·诺依曼五大部件 · 网络分层与设备层次</span></div>
+  <div class="sec-rule"></div>
+  <div class="diagrams">
+
+    <div class="dpanel reveal">
+      <h3>冯·诺依曼计算机结构</h3>
+      <p class="dsub">五大部件 · 二进制 · 存储程序 · CPU＝运算器＋控制器</p>
+      <svg viewBox="0 0 460 320" role="img" aria-label="冯诺依曼结构五大部件示意图">
+        <defs>
+          <marker id="arrD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2fd4f5"/></marker>
+        </defs>
+        <rect x="150" y="22" width="160" height="52" rx="9" fill="#152441" stroke="#3f8cff" stroke-width="1.5"/>
+        <text x="230" y="44" text-anchor="middle" class="svg-label" font-weight="700">存储器</text>
+        <text x="230" y="62" text-anchor="middle" class="svg-small">程序 + 数据 · 按地址存取</text>
+        <rect x="132" y="100" width="196" height="112" rx="12" fill="rgba(255,178,36,.07)" stroke="#ffb224" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <text x="146" y="118" class="svg-tiny" fill="#ffb224" font-weight="700">CPU</text>
+        <rect x="148" y="124" width="164" height="34" rx="7" fill="#101c33" stroke="#ffb224"/>
+        <text x="230" y="146" text-anchor="middle" class="svg-label" font-weight="700">运算器 ALU</text>
+        <rect x="148" y="168" width="164" height="34" rx="7" fill="#101c33" stroke="#ffb224"/>
+        <text x="230" y="190" text-anchor="middle" class="svg-label" font-weight="700">控制器 CU</text>
+        <rect x="20" y="140" width="92" height="48" rx="8" fill="#101c33" stroke="#3ddc97" stroke-width="1.5"/>
+        <text x="66" y="169" text-anchor="middle" class="svg-label" font-weight="700">输入设备</text>
+        <rect x="348" y="140" width="92" height="48" rx="8" fill="#101c33" stroke="#f46bcb" stroke-width="1.5"/>
+        <text x="394" y="169" text-anchor="middle" class="svg-label" font-weight="700">输出设备</text>
+        <line x1="205" y1="75" x2="205" y2="98" stroke="#2fd4f5" stroke-width="1.8" marker-end="url(#arrD)"/>
+        <line x1="233" y1="98" x2="233" y2="75" stroke="#2fd4f5" stroke-width="1.8" marker-end="url(#arrD)"/>
+        <line x1="114" y1="164" x2="130" y2="164" stroke="#2fd4f5" stroke-width="1.8" marker-end="url(#arrD)"/>
+        <line x1="330" y1="164" x2="346" y2="164" stroke="#2fd4f5" stroke-width="1.8" marker-end="url(#arrD)"/>
+        <text x="230" y="252" text-anchor="middle" class="svg-tiny">五大部件：运算器 · 控制器 · 存储器 · 输入设备 · 输出设备</text>
+        <text x="230" y="274" text-anchor="middle" class="svg-tiny">核心思想：二进制表示 + 存储程序、自动顺序执行</text>
+        <text x="230" y="300" text-anchor="middle" class="svg-small" fill="#ffb224">CPU = 运算器 + 控制器　｜　存储器不属于 CPU</text>
+      </svg>
+    </div>
+
+    <div class="dpanel reveal">
+      <h3>网络分层与设备层次</h3>
+      <p class="dsub">OSI 7 层 ↔ TCP/IP 4 层 · 设备工作在哪一层</p>
+      <svg viewBox="0 0 460 320" role="img" aria-label="OSI七层与TCPIP四层及设备层次对照图">
+        <rect x="16" y="20" width="136" height="32" rx="6" fill="#101c33" stroke="#3f8cff"/>
+        <text x="84" y="41" text-anchor="middle" class="svg-label">应用层</text>
+        <rect x="16" y="58" width="136" height="32" rx="6" fill="#101c33" stroke="#3f8cff"/>
+        <text x="84" y="79" text-anchor="middle" class="svg-label">表示层</text>
+        <rect x="16" y="96" width="136" height="32" rx="6" fill="#101c33" stroke="#3f8cff"/>
+        <text x="84" y="117" text-anchor="middle" class="svg-label">会话层</text>
+        <rect x="16" y="134" width="136" height="32" rx="6" fill="#101c33" stroke="#2fd4f5"/>
+        <text x="84" y="155" text-anchor="middle" class="svg-label">传输层</text>
+        <rect x="16" y="172" width="136" height="32" rx="6" fill="#101c33" stroke="#ffb224"/>
+        <text x="84" y="193" text-anchor="middle" class="svg-label">网络层</text>
+        <rect x="16" y="210" width="136" height="32" rx="6" fill="#101c33" stroke="#3ddc97"/>
+        <text x="84" y="231" text-anchor="middle" class="svg-label">数据链路层</text>
+        <rect x="16" y="248" width="136" height="32" rx="6" fill="#101c33" stroke="#f46bcb"/>
+        <text x="84" y="269" text-anchor="middle" class="svg-label">物理层</text>
+
+        <rect x="164" y="20" width="112" height="108" rx="7" fill="rgba(63,140,255,.10)" stroke="#3f8cff" stroke-dasharray="4 3"/>
+        <text x="220" y="66" text-anchor="middle" class="svg-small">TCP/IP</text>
+        <text x="220" y="82" text-anchor="middle" class="svg-small" fill="#dce8ff">应用层</text>
+        <rect x="164" y="134" width="112" height="32" rx="7" fill="rgba(47,212,245,.10)" stroke="#2fd4f5" stroke-dasharray="4 3"/>
+        <text x="220" y="155" text-anchor="middle" class="svg-small" fill="#dce8ff">传输层</text>
+        <rect x="164" y="172" width="112" height="32" rx="7" fill="rgba(255,178,36,.10)" stroke="#ffb224" stroke-dasharray="4 3"/>
+        <text x="220" y="193" text-anchor="middle" class="svg-small" fill="#dce8ff">网际层</text>
+        <rect x="164" y="210" width="112" height="70" rx="7" fill="rgba(61,220,151,.10)" stroke="#3ddc97" stroke-dasharray="4 3"/>
+        <text x="220" y="242" text-anchor="middle" class="svg-small" fill="#dce8ff">网络接口层</text>
+
+        <rect x="296" y="34" width="150" height="46" rx="8" fill="#152441" stroke="#3f8cff"/>
+        <text x="371" y="53" text-anchor="middle" class="svg-tiny" fill="#dce8ff" font-weight="700">网关 / 代理</text>
+        <text x="371" y="70" text-anchor="middle" class="svg-small">应用层及以上</text>
+        <rect x="296" y="162" width="150" height="42" rx="8" fill="#152441" stroke="#ffb224"/>
+        <text x="371" y="179" text-anchor="middle" class="svg-tiny" fill="#dce8ff" font-weight="700">路由器 · 三层交换机</text>
+        <text x="371" y="195" text-anchor="middle" class="svg-small">网络层 · IP 地址</text>
+        <rect x="296" y="208" width="150" height="42" rx="8" fill="#152441" stroke="#3ddc97"/>
+        <text x="371" y="225" text-anchor="middle" class="svg-tiny" fill="#dce8ff" font-weight="700">网桥 · 二层交换机</text>
+        <text x="371" y="241" text-anchor="middle" class="svg-small">数据链路层 · MAC</text>
+        <rect x="296" y="254" width="150" height="42" rx="8" fill="#152441" stroke="#f46bcb"/>
+        <text x="371" y="271" text-anchor="middle" class="svg-tiny" fill="#dce8ff" font-weight="700">中继器 · 集线器</text>
+        <text x="371" y="287" text-anchor="middle" class="svg-small">物理层 · 比特</text>
+        <text x="220" y="310" text-anchor="middle" class="svg-tiny">传输层：TCP 可靠 / UDP 实时，端到端，不认中间设备</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 口诀 ================= -->
+<section id="mnemonics">
+  <div class="sec-head"><span class="no">SEC.03</span><h2>考前口诀速记</h2><span class="sub">进考场前 3 分钟扫一遍</span></div>
+  <div class="sec-rule"></div>
+  <div class="mn-grid">
+    <div class="mn reveal"><h4>冯·诺依曼五部件</h4><div class="verse">运算控制存储，输入输出</div><p>五大部件：运算器、控制器、存储器、输入设备、输出设备；CPU=运算器+控制器；二进制+存储程序。</p></div>
+    <div class="mn reveal"><h4>存储层次</h4><div class="verse">寄缓主外，越近越快；RAM 断电丢，ROM 不会坏</div><p>寄存器→Cache→主存→外存，速度降容量升；Cache 对程序员透明，靠局部性原理工作。</p></div>
+    <div class="mn reveal"><h4>总线方向</h4><div class="verse">地址单向数据双，控制有来又有往</div><p>地址线 n 根决定寻址空间 2ⁿ；数据线宽度＝一次传送位数；并行短距贵，串行长距省。</p></div>
+    <div class="mn reveal"><h4>操作系统</h4><div class="verse">处理存储设备文件作业，并发共享虚拟异步</div><p>五大功能 + 四大特征；分时四特点「多路、独立、交互、及时」；实时系统重时限与可靠。</p></div>
+    <div class="mn reveal"><h4>进程三态与死锁</h4><div class="verse">就绪执行来回跑，执行阻塞单向桥，阻塞只能回就绪</div><p>三态转换：就绪⇄执行、执行→阻塞、阻塞→就绪；死锁四条件：互斥、请求保持、不可剥夺、循环等待。</p></div>
+    <div class="mn reveal"><h4>网络与公式</h4><div class="verse">物理集线，链路交换，网络路由，应用网关；奈氏 2Wlog₂M，香农 Wlog₂(1+S/N)</div><p>设备层次四句；香农中 S/N 是比值不是 dB；阿姆达尔 S=1/((1−P)+P/N)。</p></div>
+  </div>
+</section>
+
+<!-- ================= 自测 ================= -->
+<section id="quiz">
+  <div class="sec-head"><span class="no">SEC.04</span><h2>考点自测 · 12 题</h2><span class="sub">真题式单选 · 即答即判 · 附解析</span></div>
+  <div class="sec-rule"></div>
+  <div class="quiz-shell reveal">
+    <div class="quiz-head">
+      <span class="qno" id="quizNo">QUESTION 01 / 12</span>
+      <div class="quiz-track"><i id="quizTrack"></i></div>
+      <span class="quiz-best" id="quizBest"></span>
+    </div>
+    <div id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ================= 论文 / 备考 ================= -->
+<section id="essay">
+  <div class="sec-head"><span class="no">SEC.05</span><h2>论文与案例 · 第2章怎么用</h2><span class="sub">技术选型、性能论证与质量属性的素材库</span></div>
+  <div class="sec-rule"></div>
+  <div class="essay-grid">
+    <div class="epanel reveal">
+      <h3><span class="eb"></span>案例/论文的常见落点</h3>
+      <ul class="essay-frame">
+        <li><b>技术选型题</b>：CISC/RISC 与硬件平台、嵌入式 OS 与 BSP、存储层次与缓存、关系型数据库与 NoSQL、中间件与构件模型——都是「选型 + 理由」题的素材来源。</li>
+        <li><b>性能计算题</b>：用 <b>阿姆达尔定律</b>评估某项优化（如把某模块并行化/加缓存）的整体收益，注意串行部分决定天花板。</li>
+        <li><b>可用性计算题</b>：用 <b>MTBF / (MTBF + MTTR)</b> 计算可用性，结合 RASIS 说明冗余、故障转移、快速恢复的设计动机。</li>
+        <li><b>网络与部署题</b>：分层与设备层次用来解释系统部署拓扑（接入层交换机、核心路由、应用层网关）。</li>
+      </ul>
+    </div>
+    <div class="epanel reveal">
+      <h3><span class="eb"></span>论文中如何自然用上</h3>
+      <ul>
+        <li><b>引出质量属性</b>：用 RASIS 说明系统对可靠性、可用性、可维护性、完整性、安全性的要求，再展开架构策略。</li>
+        <li><b>论证架构决策</b>：写「系统串行部分占 20%，受阿姆达尔定律限制，仅靠并行化整体加速比最高 5 倍，因此我们从架构上拆分串行瓶颈」，比空泛说「性能提升明显」更有说服力。</li>
+        <li><b>解释性能设计</b>：用存储层次与局部性原理说明缓存设计（空间换时间）；用异步/消息中间件说明解耦与削峰；用负载均衡说明水平扩展。</li>
+        <li><b>技术选型落地</b>：如「选择 RISC 架构服务器承载高并发服务，选择中间件屏蔽异构系统，采用构件化设计提升复用」，再给量化效果。</li>
+        <li><b>避免踩坑</b>：不要写「用了多核就一定并行加速 N 倍」「可用性 100%」这类违背常识的表述，可提「通过冗余与快速恢复把 MTTR 压到 X 分钟」。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div>
+<footer>
+  <div class="frule"></div>
+  CH.02 · COMPUTER SYSTEM FUNDAMENTALS · 依据《系统架构设计师教程（第2版）》第2章整理 · 单文件离线可用 · 进度保存在本机浏览器
+</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* ---------- 掌握进度 ---------- */
+var LS_KEY="arch02-mastered", LS_BEST="arch02-quiz-best";
+function loadSet(){try{return new Set(JSON.parse(localStorage.getItem(LS_KEY)||"[]"))}catch(e){return new Set()}}
+var mastered=loadSet();
+var cards=$$(".card");
+function saveMastered(){try{localStorage.setItem(LS_KEY,JSON.stringify(Array.from(mastered)))}catch(e){}}
+function refreshProgress(){
+  var n=mastered.size,total=cards.length,pct=total?Math.round(n/total*100):0;
+  $("#navBar").style.width=pct+"%";
+  $("#navPct").textContent=pct+"%";
+  $("#ringPct").textContent=pct+"%";
+  $("#ringFg").style.strokeDashoffset=(282.7*(1-pct/100)).toFixed(1);
+}
+function syncCard(card){
+  var on=mastered.has(card.id);
+  card.classList.toggle("mastered",on);
+  var btn=card.querySelector(".mbtn");
+  if(btn)btn.textContent=on?"✓ 已掌握":"标记掌握";
+}
+cards.forEach(function(card){
+  syncCard(card);
+  var btn=card.querySelector(".mbtn");
+  btn.addEventListener("click",function(){
+    if(mastered.has(card.id)){mastered.delete(card.id)}
+    else{mastered.add(card.id);toast("已标记掌握："+card.querySelector("h3").textContent)}
+    saveMastered();syncCard(card);refreshProgress();applyFilters();
+  });
+});
+refreshProgress();
+
+/* ---------- Toast ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200);
+}
+
+/* ---------- 筛选 / 搜索 ---------- */
+var state={type:"all",freq:"all",q:"",unmastered:false};
+function applyFilters(){
+  var shown=0;
+  cards.forEach(function(c){
+    var ok=true;
+    if(state.type!=="all"&&c.dataset.type.indexOf(state.type)<0)ok=false;
+    if(ok&&state.freq!=="all"&&c.dataset.freq!==state.freq)ok=false;
+    if(ok&&state.unmastered&&mastered.has(c.id))ok=false;
+    if(ok&&state.q&&c.textContent.toLowerCase().indexOf(state.q)<0)ok=false;
+    c.style.display=ok?"":"none";
+    if(ok)shown++;
+  });
+  $$(".group-label").forEach(function(g){
+    var next=g.nextElementSibling,any=false;
+    if(next&&next.classList.contains("cards")){
+      any=Array.prototype.some.call(next.children,function(c){return c.style.display!=="none"});
+    }
+    g.style.display=any?"":"none";
+  });
+  $("#countNote").textContent="显示 "+shown+" / "+cards.length;
+  $("#emptyState").style.display=shown?"none":"block";
+}
+$("#searchInput").addEventListener("input",function(e){
+  state.q=e.target.value.trim().toLowerCase();applyFilters();
+});
+function bindFilter(id,key){
+  $("#"+id).addEventListener("click",function(e){
+    var b=e.target.closest(".fbtn");if(!b)return;
+    state[key]=b.dataset.v;
+    $$("#"+id+" .fbtn").forEach(function(x){x.classList.toggle("on",x===b)});
+    applyFilters();
+  });
+}
+bindFilter("typeFilter","type");bindFilter("freqFilter","freq");
+$("#unmasteredBtn").addEventListener("click",function(){
+  state.unmastered=!state.unmastered;
+  this.classList.toggle("armed",false);
+  this.style.color=state.unmastered?"var(--cyan)":"";
+  this.style.borderColor=state.unmastered?"var(--cyan)":"";
+  this.textContent=state.unmastered?"✓ 只看未掌握":"只看未掌握";
+  applyFilters();
+});
+
+/* ---------- 展开/收起易错点 ---------- */
+var expanded=false;
+$("#expandBtn").addEventListener("click",function(){
+  expanded=!expanded;
+  $$("details.trap").forEach(function(d){d.open=expanded});
+  this.textContent=expanded?"收起全部易错点":"展开全部易错点";
+});
+
+/* ---------- 清空进度（两步确认） ---------- */
+var resetArmed=false,resetTimer=null;
+$("#resetBtn").addEventListener("click",function(){
+  var b=this;
+  if(!resetArmed){
+    resetArmed=true;b.classList.add("armed");b.textContent="确认清空？";
+    resetTimer=setTimeout(function(){resetArmed=false;b.classList.remove("armed");b.textContent="清空进度"},2600);
+    return;
+  }
+  clearTimeout(resetTimer);resetArmed=false;b.classList.remove("armed");b.textContent="清空进度";
+  mastered.clear();saveMastered();cards.forEach(syncCard);refreshProgress();applyFilters();
+  toast("复习进度已清空");
+});
+
+/* ---------- 打印 ---------- */
+var printOpenState=[];
+window.addEventListener("beforeprint",function(){
+  printOpenState=$$("details.trap").map(function(d){return d.open});
+  $$("details.trap").forEach(function(d){d.open=true});
+});
+window.addEventListener("afterprint",function(){
+  $$("details.trap").forEach(function(d,i){d.open=!!printOpenState[i]});
+});
+$("#printBtn").addEventListener("click",function(){window.print()});
+
+/* ---------- 章节地图跳转 ---------- */
+$("#chmap").addEventListener("click",function(e){
+  var chip=e.target.closest(".chip");if(!chip)return;
+  var card=document.getElementById(chip.dataset.go);if(!card)return;
+  if(card.style.display==="none"){
+    state={type:"all",freq:"all",q:"",unmastered:false};
+    $("#searchInput").value="";
+    $$("#typeFilter .fbtn,#freqFilter .fbtn").forEach(function(x){x.classList.toggle("on",x.dataset.v==="all")});
+    var ub=$("#unmasteredBtn");ub.textContent="只看未掌握";ub.style.color="";ub.style.borderColor="";
+    applyFilters();
+  }
+  card.scrollIntoView({behavior:"smooth",block:"start"});
+  card.style.borderColor="var(--cyan)";
+  setTimeout(function(){card.style.borderColor=""},1600);
+});
+
+/* ---------- 滚动显现 ---------- */
+if("IntersectionObserver" in window){
+  var ro=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}});
+  },{threshold:.08});
+  $$(".reveal").forEach(function(el){ro.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- 导航 scroll-spy ---------- */
+var navAs=$$("#navLinks a");
+var secs=navAs.map(function(a){return document.querySelector(a.getAttribute("href"))});
+function spy(){
+  var y=window.scrollY+90,idx=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)idx=secs.length-1;
+  navAs.forEach(function(a,i){a.classList.toggle("active",i===idx)});
+}
+window.addEventListener("scroll",spy,{passive:true});spy();
+
+/* ---------- 自测题库 ---------- */
+var QUESTIONS=[
+ {"tag": "冯·诺依曼", "q": "冯·诺依曼计算机的五大部件不包括（ ）。", "o": ["运算器", "控制器", "存储器", "编译器"], "a": 3, "e": "五大部件：运算器、控制器、存储器、输入设备、输出设备；编译器属于系统软件而非硬件部件。"},
+ {"tag": "存储层次", "q": "下列关于存储层次的叙述，正确的是（ ）。", "o": ["Cache 需要程序员显式管理，对程序员不透明", "寄存器速度比 Cache 更慢", "断电后 RAM 中的数据会丢失，ROM 中的数据不会丢失", "外存的速度一般比主存快"], "a": 2, "e": "RAM 断电丢失，ROM 断电不丢；Cache 由硬件自动管理对程序员透明；寄存器快于 Cache；外存慢于主存但容量大、断电不丢。"},
+ {"tag": "总线", "q": "某计算机地址总线宽度为 32 位，按字节编址，其最大可寻址内存空间为（ ）。", "o": ["4 GB", "32 MB", "2 GB", "4 MB"], "a": 0, "e": "n 根地址线可寻址 2ⁿ 个单元；按字节编址即 2³² B = 4 GB。地址总线单向，数据总线双向。"},
+ {"tag": "流水线", "q": "关于指令流水线，下列说法正确的是（ ）。", "o": ["流水线缩短了每条指令的执行时间（延迟）", "流水线提高了单位时间内完成指令的数量（吞吐量）", "流水线只能在 CISC 处理器中使用", "流水线不会出现任何冒险问题"], "a": 1, "e": "流水线让取指、译码、执行等阶段重叠，提高吞吐量而非缩短单条指令延迟；RISC 更利于流水线；存在结构、数据、控制冒险。"},
+ {"tag": "操作系统", "q": "下列关于操作系统的说法，错误的是（ ）。", "o": ["并发性指两个或多个事件在同一时间段内发生", "分时系统具有多路性、独立性、交互性、及时性", "实时系统要求在规定时间内响应且可靠性高", "单 CPU 多道程序设计中各程序在同一时刻并行执行"], "a": 3, "e": "单 CPU 上多道程序宏观同时、微观交替，是并发而非并行；并行要求同一时刻同时发生，需要多个处理器/核心。"},
+ {"tag": "进程三态", "q": "在进程三态模型中，下列状态转换不可能直接发生的是（ ）。", "o": ["就绪 → 执行", "执行 → 就绪", "执行 → 阻塞", "阻塞 → 执行"], "a": 3, "e": "阻塞进程必须等事件发生后先回到就绪态，再由调度程序选中才进入执行态；阻塞→执行不合法。"},
+ {"tag": "死锁", "q": "某系统有 3 个进程，每个进程最多需要 4 个同类资源，为保证系统不会发生死锁，至少需要该类资源（ ）个。", "o": ["9", "10", "12", "13"], "a": 1, "e": "最坏情况每个进程都拿到 k−1=3 个资源，再多 1 个即可保证有一个进程能完成，公式 n×(k−1)+1 = 3×3+1 = 10。"},
+ {"tag": "网络设备", "q": "下列网络设备中，主要依据 MAC 地址转发数据帧、工作在数据链路层的是（ ）。", "o": ["集线器", "二层交换机", "路由器", "网关"], "a": 1, "e": "二层交换机/网桥工作在数据链路层，基于 MAC 地址转发；集线器在物理层；路由器在网络层基于 IP 地址；网关工作在应用层及以上。"},
+ {"tag": "信道容量", "q": "某无噪声理想信道的带宽为 3 kHz，采用 4 种码元状态，其奈奎斯特信道容量为（ ）。", "o": ["6 kbps", "9 kbps", "12 kbps", "18 kbps"], "a": 2, "e": "奈奎斯特公式 C = 2W·log₂M = 2×3000×log₂4 = 2×3000×2 = 12000 bps = 12 kbps。"},
+ {"tag": "阿姆达尔", "q": "某系统可并行化部分占 80%，将该部分加速 4 倍，按阿姆达尔定律，系统整体加速比约为（ ）。", "o": ["1.82", "2.5", "4.0", "5.0"], "a": 1, "e": "S = 1/((1−P)+P/N) = 1/(0.2+0.8/4) = 1/0.4 = 2.5。即使 N→∞，加速比上限也只是 1/(1−0.8)=5。"},
+ {"tag": "编译解释", "q": "关于编译程序与解释程序，下列说法正确的是（ ）。", "o": ["编译程序逐句翻译并立即执行，不生成目标程序", "解释程序生成独立的目标程序，之后不参与运行", "编译程序把源程序翻译为目标程序后再执行，执行速度快", "编译过程不需要词法分析和语法分析"], "a": 2, "e": "编译程序整体翻译生成目标程序，运行时不参与、速度快；解释程序逐句翻译执行、不生成目标程序。编译过程包含词法、语法、语义分析等阶段。"},
+ {"tag": "RASIS", "q": "RASIS 中的字母 I 和 S 分别表示（ ）。", "o": ["接口 Interface、速度 Speed", "完整性 Integrity、安全性 Security", "集成 Integration、可扩展 Scalability", "交互 Interaction、可维护 Serviceability"], "a": 1, "e": "RASIS = 可靠性 Reliability、可用性 Availability、可维护性 Serviceability、完整性 Integrity、安全性 Security。可用性 = MTBF/(MTBF+MTTR)。"}
+];
+var quiz={order:[],idx:0,score:0,answered:false,wrong:[]};
+function bestScore(){try{return parseInt(localStorage.getItem(LS_BEST)||"-1",10)}catch(e){return -1}}
+function showBest(){
+  var b=bestScore();
+  $("#quizBest").textContent=b>=0?("最佳记录 "+b+" / "+QUESTIONS.length):"尚无记录";
+}
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+function startQuiz(){
+  quiz.order=shuffle(QUESTIONS.map(function(_,i){return i}));
+  quiz.idx=0;quiz.score=0;quiz.answered=false;quiz.wrong=[];
+  showBest();renderQ();
+}
+function renderQ(){
+  var q=QUESTIONS[quiz.order[quiz.idx]];
+  quiz.answered=false;
+  $("#quizNo").textContent="QUESTION "+String(quiz.idx+1).padStart(2,"0")+" / "+QUESTIONS.length;
+  $("#quizTrack").style.width=(quiz.idx/QUESTIONS.length*100)+"%";
+  var html='<div class="q-text"><span class="qtag">'+q.tag+'</span>'+q.q+'</div><div class="opts">';
+  q.o.forEach(function(opt,i){
+    html+='<button class="opt" data-i="'+i+'"><span class="ol">'+"ABCD"[i]+'</span><span>'+opt+'</span></button>';
+  });
+  html+='</div><div class="q-explain" id="qExplain"></div><button class="q-next" id="qNext">'+
+    (quiz.idx===QUESTIONS.length-1?"查看结果 →":"下一题 →")+'</button>';
+  $("#quizBox").innerHTML=html;
+}
+function renderResult(){
+  $("#quizNo").textContent="RESULT";
+  $("#quizTrack").style.width="100%";
+  var s=quiz.score,n=QUESTIONS.length,pct=Math.round(s/n*100);
+  if(s>bestScore()){try{localStorage.setItem(LS_BEST,String(s))}catch(e){}}
+  showBest();
+  var color=pct>=90?"var(--green)":pct>=70?"var(--cyan)":pct>=50?"var(--amber)":"var(--red)";
+  var msg=pct>=90?"<b>稳了！</b>本章考点已基本拿下，考前再扫一遍口诀即可。":
+          pct>=70?"<b>不错。</b>把错题对应的考点卡再过一遍，重点看易错点。":
+          pct>=50?"<b>及格边缘。</b>建议回到考点精讲，优先复习 ★★★ 卡片。":
+          "<b>需要回炉。</b>先通读考点精讲与两张必考图，再来一轮。";
+  var html='<div class="quiz-result"><div class="score" style="color:'+color+'">'+s+'<small> / '+n+'</small></div>'+
+    '<div class="rmsg">'+msg+'</div>';
+  if(quiz.wrong.length){
+    html+='<div class="rwrong">';
+    quiz.wrong.forEach(function(w){
+      html+='<div class="rw"><b>✗ '+w.tag+'</b> · '+w.q+'<br><span class="ca">正确答案：'+"ABCD"[w.a]+'. '+w.o[w.a]+'</span></div>';
+    });
+    html+='</div>';
+  }
+  html+='<button class="q-next show" id="qRestart">↻ 再练一轮（题目乱序）</button></div>';
+  $("#quizBox").innerHTML=html;
+}
+$("#quizBox").addEventListener("click",function(e){
+  var opt=e.target.closest(".opt");
+  if(opt&&!quiz.answered){
+    var q=QUESTIONS[quiz.order[quiz.idx]];
+    var pick=parseInt(opt.dataset.i,10);
+    quiz.answered=true;
+    var ok=pick===q.a;
+    if(ok)quiz.score++;else quiz.wrong.push(q);
+    $$("#quizBox .opt").forEach(function(b){
+      b.disabled=true;
+      var i=parseInt(b.dataset.i,10);
+      if(i===q.a)b.classList.add("correct");
+      else if(i===pick)b.classList.add("wrong");
+    });
+    var ex=$("#qExplain");
+    ex.innerHTML='<span class="verdict '+(ok?"ok":"no")+'">'+(ok?"✓ 回答正确":"✗ 回答错误")+'</span><b>解析：</b>'+q.e;
+    ex.classList.add("show");
+    $("#qNext").classList.add("show");
+    $("#quizTrack").style.width=((quiz.idx+1)/QUESTIONS.length*100)+"%";
+    return;
+  }
+  if(e.target.closest("#qNext")){
+    quiz.idx++;
+    if(quiz.idx>=QUESTIONS.length)renderResult();else renderQ();
+    return;
+  }
+  if(e.target.closest("#qRestart"))startQuiz();
+});
+startQuiz();
+applyFilters();
+})();
+</script>
+</body>
+</html>

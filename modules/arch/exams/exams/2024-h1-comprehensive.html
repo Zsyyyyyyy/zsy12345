@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<title>2024 上半年 · 综合知识 — 系统架构设计师真题</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="exam-page" data-slug="2024-h1-comprehensive" data-kind="recall">
+<header class="topbar">
+  <a class="back" href="../index.html">← 目录</a>
+  <div class="ttl">2024 上半年 · 综合知识</div>
+  <span class="badge recall">回忆版</span>
+  
+</header>
+<div class="notice">题目数量： 75 道。</div>
+<div class="qbar">
+  <span class="prog" id="prog">已答 0 / 75</span>
+  <span class="spacer"></span>
+  <button type="button" class="tb" id="showAll">显示全部答案</button>
+  <button type="button" class="tb" id="hideAll">隐藏答案</button>
+  <button type="button" class="tb" id="resetBtn">重新作答</button>
+</div>
+<main class="wrap">
+<div class="quiz" data-total="75"><section class="q" id="q1" data-i="0" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第1题</span></div>
+  <div class="stem"><p>（ ）是最简单的一种调度算法。顾名思义，先来先服务的基本思想就是按照任务到达的先后次序来进行调度。它是一种不可抢占的调度方式，如果当前任务占用着 CPU 在运行，那么就要一直等到它执行完毕或者因为某种原因被阻塞，才会让出 CPU 给其他的任务。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>先来先服务（FCFS，First-Come, First-Served）</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>短作业优先（SJF，Shortest Job First）</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>轮转调度（Round Robin）</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>最短剩余时间优先（SRTF，Shortest Remaining Time First）</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q2" data-i="1" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第2题</span></div>
+  <div class="stem"><p>多道程序设计技术不仅使CPU得到充分利用，同时改善 I/O设备和内存的（ ），从而提高了整个系统的资源利用率和系统吞吐量（单位时间内处理作业（程序）的个数），最终提高了整个系统的效率。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>可靠性</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>利用率</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>稳定性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>兼容性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q3" data-i="2" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第3题</span></div>
+  <div class="stem"><p>操作系统进程在其存在的过程中存在三种状态，当进程获得了除 CPU 外的一切所需资源，一旦得到处理机即可运行，则该进程处于（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>运行状态</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>就绪状态</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>阻塞状态</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>准备状态</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q4" data-i="3" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第4题</span></div>
+  <div class="stem"><p>以太网中，数据的传输使用（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>直接的二进制码</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>循环码</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>曼彻斯特编码</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>差分曼彻斯特编码</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q5" data-i="4" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第5题</span></div>
+  <div class="stem"><p>二层交换机工作在（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>物理层</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>数据链路层</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>网络层</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>高层</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q6" data-i="5" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第6题</span></div>
+  <div class="stem"><p>处理一个连续时间信号，对其进行采样的频率为3KHz，要不失真的恢复该连续信号,则该连续信号的最高频率可能是为（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>6KHz</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>1.5KHz</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>3KHz</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>2kHz</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q7" data-i="6" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第7题</span></div>
+  <div class="stem"><p>确保信息没有非授权泄密，即确保信息不泄露给非授权的个人、实体或进程所用，是指（7）。（8）是指信息交换的双方不能否认其在交换过程中发送信息或接收信息的行为。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>完整性</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>可用性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>机密性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>不可否认性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q8" data-i="7" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第8题</span></div>
+  <div class="stem"><p>确保信息没有非授权泄密，即确保信息不泄露给非授权的个人、实体或进程所用，是指（7）。（8）是指信息交换的双方不能否认其在交换过程中发送信息或接收信息的行为。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>可用性</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>完整性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>机密性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>不可否认性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q9" data-i="8" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第9题</span></div>
+  <div class="stem"><p>基于任务的访问控制（TBAC）模型由（ ）组成。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>工作流、授权结构体、受托人集、许可集</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>任务列表、授权结构体、受托人集、许可集</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>任务列表、访问控制列表、受托人集、许可集</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>工作流、授权结构体、代理人集、许可集</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q10" data-i="9" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第10题</span></div>
+  <div class="stem"><p>《计算机信息系统安全保护等级划分准则》把计算机信息安全划分为了5个等级，其中安全保护等级最高的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>安全标记保护级</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>结构化保护级</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>系统审计保护级</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>访问验证保护级</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q11" data-i="10" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第11题</span></div>
+  <div class="stem"><p>以下关于软件敏捷开发方法的核心思想说法错误的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>敏捷方法遵循迭代增量式开发过程</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>敏捷方法以原型开发思想为基础</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>敏捷方法是适应型、可预测型</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>敏捷方法以人为本而非以过程为本</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q12" data-i="11" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第12题</span></div>
+  <div class="stem"><p>在 UML 用例图中，不属于用例与用例之间关系的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>扩展关系</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>聚合关系</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>包含关系</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>继承关系</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q13" data-i="12" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第13题</span></div>
+  <div class="stem"><p>UML中（ ）不属于需求分析常用的图。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>活动图</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>构件图</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>用例图</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>类图</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q14" data-i="13" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第14题</span></div>
+  <div class="stem"><p>以下不属于创建型模式的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>桥接模式</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>单例模式</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>工厂方法模式</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>建造者模式</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q15" data-i="14" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第15题</span></div>
+  <div class="stem"><p>以下关于软件测试的说法中，错误的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>每个测试用例都必须定义预期的输出或结果</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>测试用例中不仅要说明合法、有效的输入条件，还应描述不期望的、非法的输入条件</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>软件测试可以证明被测对象的正确性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>约 80% 的软件错误可在约 20% 的模块中找到根源</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q16" data-i="15" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第16题</span></div>
+  <div class="stem"><p>系统测试的依据是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>软件详细设计说明书</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>软件需求规格说明书</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>软件概要设计说明书</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>软件用户手册</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q17" data-i="16" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第17题</span></div>
+  <div class="stem"><p>（17）通过对软件的需求规格说明书、设计说明书以及源程序做结构分析和流程图分析，从而来找出错误。（18）除了重视输出相对于输入的正确性，也看重其内部的程序逻辑。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>动态测试</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>静态测试</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>单元测试</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>自动化测试</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q18" data-i="17" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第18题</span></div>
+  <div class="stem"><p>（17）通过对软件的需求规格说明书、设计说明书以及源程序做结构分析和流程图分析，从而来找出错误。（18）除了重视输出相对于输入的正确性，也看重其内部的程序逻辑。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>白盒测试</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>黑盒测试</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>灰盒测试</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>动态测试</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q19" data-i="18" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第19题</span></div>
+  <div class="stem"><p>以下关于净室软件工程的描述中，（ ）是不正确的。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>净室软件工程是一种开发成本很高的软件开发方法</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>净室软件工程开发的模块无需进行传统的模块测试</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>净室软件工程的理论基础主要是函数理论和抽样理论</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>采用正确性验证，使得净室项目的软件质量有了极大的提高</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q20" data-i="19" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第20题</span></div>
+  <div class="stem"><p>构件组装是指构件相互直接集成或是用“胶水代码”将其整合在一起来创造一个系统或另一个构件的过程。其中，构件组装常见的方式不包括（20）组装。同时，构件组装中经常会面临接口不兼容的问题，如果一个构件的提供接口是另一个构件请求接口的一个子集，则属于（21）的情况。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>层次</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>叠加</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>顺序</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>循环</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q21" data-i="20" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第21题</span></div>
+  <div class="stem"><p>构件组装是指构件相互直接集成或是用“胶水代码”将其整合在一起来创造一个系统或另一个构件的过程。其中，构件组装常见的方式不包括（20）组装。同时，构件组装中经常会面临接口不兼容的问题，如果一个构件的提供接口是另一个构件请求接口的一个子集，则属于（21）的情况。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>参数不兼容</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>操作不兼容</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>返回值不匹配</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>操作不完备</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q22" data-i="21" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第22题</span></div>
+  <div class="stem"><p>以下关于构件的描述中，（ ）是不正确的。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>构件是二进制形式，无需在部署前编译</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>构件元数据是构件本身相关的数据</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>构件是通用实体，不能对构件进行配置来适应应用系统</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>构件是一个独立的软件单元</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q23" data-i="22" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第23题</span></div>
+  <div class="stem"><p>某项目包括A~L共12个作业，其实施的衔接关系如下图所示。图中各作业箭线旁标注了作业名称以及完成该作业所需的天数。求完成此项目最少需要（ ）天</p>
+<p><img src="../assets/exams/2024-h1-comprehensive/figure-unnumbered-01.svg" alt="题图 十二项作业的网络计划图"></p>
+<blockquote>
+<p>题图 十二项作业的网络计划图</p>
+</blockquote>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>26</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>65</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>10</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>22</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  <div class="expl"><p>从事件 1 出发，作业 A、D、I、L 依次连接事件 1→2→4→6→7，历时 8 + 3 + 7 + 8 = 26 天。终点 7 还可由事件 4 或事件 5 到达，对应最长耗时分别为 15 天、23 天，故最早完工时间是 26 天。</p>
+</div>
+</section><section class="q" id="q24" data-i="23" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第24题</span></div>
+  <div class="stem"><p>某项目有 8 个作业 A~H，每个作业的紧前作业、所需天数和所需人数见表1。由于整个项目团队总共只有 10 人，各个作业都必须连续进行，中途不能停止，因此需要适当安排施工方案，使该项目能尽快在（24）内完工。在该方案中，作业 A 应安排在（25）内进行。</p>
+<table>
+<thead>
+<tr>
+<th>作业</th>
+<th align="right">A</th>
+<th align="right">B</th>
+<th align="right">C</th>
+<th align="right">D</th>
+<th align="right">E</th>
+<th align="right">F</th>
+<th align="right">G</th>
+<th align="right">H</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>紧前作业</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">B</td>
+<td align="right">C</td>
+<td align="right">D、F</td>
+<td align="right">E、G</td>
+</tr>
+<tr>
+<td>所需天数</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>所需人数</td>
+<td align="right">8</td>
+<td align="right">2</td>
+<td align="right">6</td>
+<td align="right">4</td>
+<td align="right">6</td>
+<td align="right">7</td>
+<td align="right">2</td>
+<td align="right">1</td>
+</tr>
+</tbody></table>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>10天</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>11天</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>12天</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>13天</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q25" data-i="24" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第25题</span></div>
+  <div class="stem"><p>某项目有 8 个作业 A~H，每个作业的紧前作业、所需天数和所需人数见表1。由于整个项目团队总共只有 10 人，各个作业都必须连续进行，中途不能停止，因此需要适当安排施工方案，使该项目能尽快在（24）内完工。在该方案中，作业 A 应安排在（25）内进行。</p>
+<table>
+<thead>
+<tr>
+<th>作业</th>
+<th align="right">A</th>
+<th align="right">B</th>
+<th align="right">C</th>
+<th align="right">D</th>
+<th align="right">E</th>
+<th align="right">F</th>
+<th align="right">G</th>
+<th align="right">H</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>紧前作业</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">B</td>
+<td align="right">C</td>
+<td align="right">D、F</td>
+<td align="right">E、G</td>
+</tr>
+<tr>
+<td>所需天数</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>所需人数</td>
+<td align="right">8</td>
+<td align="right">2</td>
+<td align="right">6</td>
+<td align="right">4</td>
+<td align="right">6</td>
+<td align="right">7</td>
+<td align="right">2</td>
+<td align="right">1</td>
+</tr>
+</tbody></table>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>第1~5天</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>第3~7天</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>第5~9天</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>第8~12天</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  <div class="expl"><p><strong>排程：</strong> 可行资源组合依次为 D/C、B/F、E/G、A/H，各阶段同时用工分别不超过 10 人，总工期 12 天，A 安排在第 8～12 天。</p>
+</div>
+</section><section class="q" id="q26" data-i="25" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第26题</span></div>
+  <div class="stem"><p>事务是数据库系统中不可分割的逻辑工作单位，（ ）不属于事务的特性。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>持久性</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>原子性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>一致性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>并发性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q27" data-i="26" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第27题</span></div>
+  <div class="stem"><p>关系R有m个元组，关系S有n个元组，则R和S的笛卡尔积有（ ）个元组。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>n</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>m</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>m+n</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>m*n</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q28" data-i="27" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第28题</span></div>
+  <div class="stem"><p>下列表达式与 R∩S 等价的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>R−(R−S)</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>R∪S</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>R−(S−R)</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>S−(R−S)</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q29" data-i="28" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第29题</span></div>
+  <div class="stem"><p>在关系数据库中，只消除非主属性对码的部分依赖的范式是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>BCNF</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>1NF</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>2NF</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>3NF</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q30" data-i="29" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第30题</span></div>
+  <div class="stem"><p>在数据库设计的（ ）阶段进行关系反规范化。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>需求分析</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>概念设计</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>逻辑设计</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>物理设计</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q31" data-i="30" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第31题</span></div>
+  <div class="stem"><p>良好的架构设计不具有的作用是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>降低理解成本</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>提高代码的可重用性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>使系统设计更符合需求</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>提高系统的可靠性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q32" data-i="31" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第32题</span></div>
+  <div class="stem"><p>考虑体系结构时，要从不同的（ ）来观察对架构的描述，这需要软件设计师考虑体系结构的不同属性。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>视角</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>层次</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>立场</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>功能</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q33" data-i="32" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第33题</span></div>
+  <div class="stem"><p>4+1视图模型不包含的视图是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>逻辑视图</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>开发视图</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>物理视图</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>测试视图</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q34" data-i="33" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第34题</span></div>
+  <div class="stem"><p>在经典的体系结构风格分类中，黑板体系结构风格属于（ ）的子风格。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>以数据中心风格</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>解释器风格</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>独立构件风格</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>虚拟机风格</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q35" data-i="34" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第35题</span></div>
+  <div class="stem"><p>管道-过滤器体系结构风格中，当数据源源不断地产生，系统就需要对这些数据进行若干处理（分析、计算、转换等）。现有的解决方案是把系统分解为几个连贯的处理步骤，这些步骤之间通过数据流连接，一个步骤的输出是另一个步骤的输入。每个处理步骤由一个（35）实现，处理步骤之间的数据传输由（36）负责。每个处理步骤都有一组输入和输出，过滤器从管道中读取输入的数据流，经过内部处理，然后产生输出数据流并写入管道中。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>过滤</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>管道</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>对象</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>构件</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q36" data-i="35" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第36题</span></div>
+  <div class="stem"><p>管道-过滤器体系结构风格中，当数据源源不断地产生，系统就需要对这些数据进行若干处理（分析、计算、转换等）。现有的解决方案是把系统分解为几个连贯的处理步骤，这些步骤之间通过数据流连接，一个步骤的输出是另一个步骤的输入。每个处理步骤由一个（35）实现，处理步骤之间的数据传输由（36）负责。每个处理步骤都有一组输入和输出，过滤器从管道中读取输入的数据流，经过内部处理，然后产生输出数据流并写入管道中。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>过滤</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>管道</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>构件</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>对象</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q37" data-i="36" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第37题</span></div>
+  <div class="stem"><p>下面关于软件架构风格描述不正确的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>架构设计一定要基于某个特定架构风格</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>层状风格系统被组织成一系列的逻辑层，每一层提供特定的服务，并且下层对上层透明。</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>管道-过滤器风格组件之间通过管道连接，数据在管道中流动，每个过滤器处理数据流的一部分。</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>事件驱动风格系统中的组件通过事件进行交互，事件的产生和响应定义了组件间的交互</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q38" data-i="37" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第38题</span></div>
+  <div class="stem"><p>以下关于事件、事件驱动的叙述中，错误的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>事件是可以由窗体或控件识别的操作</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>事件可以由用户的动作触发</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>一个事件的发生不会影响另一个事件</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>事件可以由系统的某个状态的变化而触发</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q39" data-i="38" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第39题</span></div>
+  <div class="stem"><p>软件复用的基本过程可以划分为三个阶段，其中，（ ）阶段主要是构造恰当的、可复用的资产。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>获取可复用的资产</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>分析可复用资产</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>管理可复用资产</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>使用可复用资产</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q40" data-i="39" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第40题</span></div>
+  <div class="stem"><p>在特定应用领域软件体系结构的设计中，（ ）阶段的主要目标是获得领域模型。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>领域实现</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>领域设计</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>领域建模</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>领域分析</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q41" data-i="40" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第41题</span></div>
+  <div class="stem"><p>在软件系统质量属性（Quality Attribute）中，（41）关注系统在一定时间内正常工作的时间所占的比例；（42）关注软件系统与其他系统交换数据和相互调用服务的难易程度。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>可用性</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>可修改性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>性能</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>安全性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q42" data-i="41" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第42题</span></div>
+  <div class="stem"><p>在软件系统质量属性（Quality Attribute）中，（41）关注系统在一定时间内正常工作的时间所占的比例；（42）关注软件系统与其他系统交换数据和相互调用服务的难易程度。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>可伸缩性</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>可靠性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>互操作性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>易用性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q43" data-i="42" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第43题</span></div>
+  <div class="stem"><p>为了精确描述软件系统的质量属性，通常采用（43）作为描述质量属性的手段。其中，（44）描述在激励到达后所采取的行动。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>质量属性场景</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>质量属性环境分析</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>质量属性效用树</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>质量属性需求用例分析</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q44" data-i="43" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第44题</span></div>
+  <div class="stem"><p>为了精确描述软件系统的质量属性，通常采用（43）作为描述质量属性的手段。其中，（44）描述在激励到达后所采取的行动。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>响应度量</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>制品</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>响应</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>刺激</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q45" data-i="44" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第45题</span></div>
+  <div class="stem"><p>基于软件系统的生命周期，可以将软件系统的质量属性分为（ ）两个部分。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>需求分析期质量属性和设计期质量属性</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>开发期质量属性和运行期质量属性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>设计期质量属性和开发期质量属性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>设计期质量属性和运行期质量属性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q46" data-i="45" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第46题</span></div>
+  <div class="stem"><p>性能是指（46），可以通过（47）提高系统性能。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>处理事务所需时间或单位时间内处理事务数量</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>快速、高性价比地变更系统的能力</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>架构经扩充或变更成为新架构的能力</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>系统完成所期望工作的能力</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q47" data-i="46" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第47题</span></div>
+  <div class="stem"><p>性能是指（46），可以通过（47）提高系统性能。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>追踪审计</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>增加资源（如CPU、内存）</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>主动冗余</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>Ping/Echo</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q48" data-i="47" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第48题</span></div>
+  <div class="stem"><p>（48）针对最终架构而非详细设计进行评估，（49）用于分析多种质量属性之间的折中。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>SAAM</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>ATAM</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>CBAM</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>SAEM</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q49" data-i="48" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第49题</span></div>
+  <div class="stem"><p>（48）针对最终架构而非详细设计进行评估，（49）用于分析多种质量属性之间的折中。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>SAAM</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>ATAM</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>SAEM</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>CBAM</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q50" data-i="49" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第50题</span></div>
+  <div class="stem"><p>在 ATAM 评估方法设计之初，其主要关注的4种质量属性，分别为（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>性能、实用性、安全性和可修改性</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>性能、可测试性、安全性和可修改性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>性能、可修改性、可用性和可测试性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>安全性、可测试性、可用性和可测试性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q51" data-i="50" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第51题</span></div>
+  <div class="stem"><p>下面描述中，（ ）指的是平均故障检测时间。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>MTBF</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>MTTD</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>MTTR</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>MTBR</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q52" data-i="51" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第52题</span></div>
+  <div class="stem"><p>在软件可靠性管理过程中，以下工作不属于需求分析阶段应完成的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>分析可能影响可靠性的因素</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>确定软件的可靠性目标</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>可靠性建模</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>确定可靠性的验收标准</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q53" data-i="52" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第53题</span></div>
+  <div class="stem"><p>软件系统在非正常情况(如用户进行了非法操作、相关的软硬件系统发生了故障等)下仍能够正常运行的能力叫做（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>安全性</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>健壮性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>可靠性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>可用性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q54" data-i="53" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第54题</span></div>
+  <div class="stem"><p>体系结构演化包含六个步骤，按顺序分别（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>需求变化归类、技术评审、制订体系结构演化计划、修改、增加或删除构件、更新构件的相互作用、构件组装与测试。</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>需求变化归类、制订体系结构演化计划、修改、增加或删除构件、更新构件的相互作用、构件组装与测试、技术评审。</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>技术评审、需求变化归类、制订体系结构演化计划、修改、增加或删除构件、更新构件的相互作用、构件组装与测试。</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>技术评审、需求变化归类、制订体系结构演化计划、构件组装与测试修改、增加或删除构件、更新构件的相互作用。</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q55" data-i="54" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第55题</span></div>
+  <div class="stem"><p>在数字孪生生态系统中，（ ）包括描述、诊断、预测、决策四个方面。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>数据互动层</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>模型构建层</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>仿真分析层</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>共性应用层</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q56" data-i="55" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第56题</span></div>
+  <div class="stem"><p>与两层C/S结构相比，三层C/S结构增加了一个应用服务器。这时，整个应用逻辑驻留在应用服务器上，（ ）存在于客户机上。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>感知层</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>服务层</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>表示层</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>数据层</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q57" data-i="56" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第57题</span></div>
+  <div class="stem"><p>物联网是指通过信息传感设备，按约定的协议，将任何物体与网络相连接，物体通过信息传播媒介进行信息交换和通信，以实现智能化识别、定位、跟踪、监管等功能。物联网应用通常分为三层，分别是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>感知层、网络传输层和操作系统层</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>应用层、中间件和操作系统层</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>感知层、协议层和应用层</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>感知层、网络传输层和应用层</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q58" data-i="57" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第58题</span></div>
+  <div class="stem"><p>下面不属于云计算之虚拟化技术的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>KVM</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>Xen</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>Hyper-V</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>LVS</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q59" data-i="58" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第59题</span></div>
+  <div class="stem"><p>以下关于REST的描述中，（ ）是不正确的。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>REST的状态转移是借助HTTP方法来实现</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>URI和资源是多对多关系</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>REST是一种架构风格而不是一个架构</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>REST是以资源为中心构建的</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q60" data-i="59" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第60题</span></div>
+  <div class="stem"><p>UDDI是一种用于（ ）Web Service的技术，它是Web Service协议栈的一个重要部分。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>描述、发现、集成</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>描述、发现、开发</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>描述、利用、开发</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>描述、连接、集成</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q61" data-i="60" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第61题</span></div>
+  <div class="stem"><p>企业应用集成 (EAI) 构建统一标准的基础平台，将进程、软件、标准和硬件联合起来，提供4个层次的服务，从下至上依次为（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>通讯服务、信息传递与转化服务、流程控制服务、应用连接服务</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>通讯服务、流程控制服务、应用连接服务、信息传递与转化服务</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>通讯服务、应用连接服务、信息传递与转化服务、流程控制服务</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>通讯服务、信息传递与转化服务、应用连接服务、流程控制服务</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q62" data-i="61" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第62题</span></div>
+  <div class="stem"><p>大多数嵌入式系统都具备实时特征，其典型架构可概括为（ ）两种模型。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>层次化模式架构和代理模式架构</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>层次化模式架构和点对点模式架构</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>层次化模式架构和递归模式架构</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>递归模式架构和点对点模式架构</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q63" data-i="62" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第63题</span></div>
+  <div class="stem"><p>嵌入式系统分为三层：应用软件、操作系统软件和中间件，中间件的主要作用是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>提供用户界面</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>屏蔽底层操作系统的差异</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>管理存储设备</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>进行数据加密</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q64" data-i="63" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第64题</span></div>
+  <div class="stem"><p>OSI定义了7层协议，其中除（ ）外，每一层均能提供相应的安全服务。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>应用层</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>表示层</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>会话层</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>物理层</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q65" data-i="64" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第65题</span></div>
+  <div class="stem"><p>为实现有效的灾难恢复，无需人工介入的自动站点故障切换功能是一个必须被纳入考虑范围的重要事项。目前通用的异地远程恢复标准采用的是1992年Anaheim的SHARE78，M028会议的报告中所阐述的七个层次，其中灾难恢复的最高级别，定义了（  ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>两个中心同时处于活动状态并同时互相备份</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>在灾难发生时，仅是传送中的数据被丢失，恢复时间被降低到分钟级</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>热备份中心拥有足够的硬件和网络设备去支持关键应用</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>零数据丢失，自动系统故障切换</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q66" data-i="65" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第66题</span></div>
+  <div class="stem"><p>关于知识产权的地位，下列表述中正确的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>知识产权属于行政法的范畴</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>知识产权属于刑法的范畴</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>知识产权属于经济法的范畴</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>知识产权属于民法的范畴</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q67" data-i="66" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第67题</span></div>
+  <div class="stem"><p>下列（ ）不属于专利法范畴</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>发明</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>实用新型</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>外观设计</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>商标法</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q68" data-i="67" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第68题</span></div>
+  <div class="stem"><p>在发明或者实用新型专利申请文件中，用于说明专利保护范围的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>请求书</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>说明书</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>权利要求书</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>申请书</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q69" data-i="68" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第69题</span></div>
+  <div class="stem"><p>如果X和Y都是某线性规划问题的最优解，则当（ ）时，λX+μY一定也是其最优解。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>λ+μ=1</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>λ,μ&gt;=0，λ+μ=1</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>λ,μ&gt;=0</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>λ,μ&gt;=0，λ+μ=2</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q70" data-i="69" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第70题</span></div>
+  <div class="stem"><p>某乳制品加工厂用纯牛奶和酸牛奶两种生产原料，加工生产甲、乙两种乳制品、该厂加工每单位乳制品消耗原料数、每单位乳制品的利润如下所示。则该公司的最大利润为（ ）万元。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th align="right">甲</th>
+<th align="right">乙</th>
+<th align="right">现有原料（吨）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>纯牛奶消耗（吨）</td>
+<td align="right">1</td>
+<td align="right">4</td>
+<td align="right">98</td>
+</tr>
+<tr>
+<td>酸牛奶消耗（吨）</td>
+<td align="right">5</td>
+<td align="right">3</td>
+<td align="right">150</td>
+</tr>
+<tr>
+<td>利润（万元）</td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td align="right">—</td>
+</tr>
+</tbody></table>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>134</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>144</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>154</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>164</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  <div class="expl"><p>设甲、乙产量分别为 $x,y$，则约束为 $x+4y\le 98$、$5x+3y\le 150$，目标函数为 $3x+4y$。两条资源边界交于 $(x,y)=(18,20)$，利润为 $3\times18+4\times20=134$ 万元；两个坐标轴端点的利润均更低，故选择 A。</p>
+</div>
+</section><section class="q" id="q71" data-i="70" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第71题</span></div>
+  <div class="stem"><p>The data dictionary is a specialized application of the kinds of dictionaries used as references in everyday life. The data dictionary is a reference work of data about data (that is, （71）), one that is compiled by systems analysts to guide them through analysis and design. As a document, the data dictionary collects and coordinates specific data terms, and it confirms what each term means to different people in the organization. The （72） covered before are an excellent starting point for collecting data dictionary entries. One important reason for maintaining a data dictionary is to keep clean data. This means that data must be （73）. If you store data about a man&#39;s sex as &quot;M&quot; in one record, &quot;Male&quot; in a second record, and as the number &quot;1&quot; in a third record, the data are not clean. Keeping a data dictionary will help in this regard.</p>
+<p>Automated data dictionaries (part of the （74） mentioned earlier) are valuable for their capacity to cross-reference data items, thereby allowing necessary program changes to all programs sharing a common element. This feature supplants changing programs on a haphazard basis, or it prevents waiting until the program won&#39;t run because a change has not been implemented across all programs sharing the updated item. Clearly, automated data dictionaries become important for large systems that produce several thousand data elements requiring （75） and cross-referencing.</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>metadata</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>big data</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>data lake</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>data warehouse</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q72" data-i="71" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第72题</span></div>
+  <div class="stem"><p>The data dictionary is a specialized application of the kinds of dictionaries used as references in everyday life. The data dictionary is a reference work of data about data (that is, （71）), one that is compiled by systems analysts to guide them through analysis and design. As a document, the data dictionary collects and coordinates specific data terms, and it confirms what each term means to different people in the organization. The （72） covered before are an excellent starting point for collecting data dictionary entries. One important reason for maintaining a data dictionary is to keep clean data. This means that data must be （73）. If you store data about a man&#39;s sex as &quot;M&quot; in one record, &quot;Male&quot; in a second record, and as the number &quot;1&quot; in a third record, the data are not clean. Keeping a data dictionary will help in this regard.</p>
+<p>Automated data dictionaries (part of the （74） mentioned earlier) are valuable for their capacity to cross-reference data items, thereby allowing necessary program changes to all programs sharing a common element. This feature supplants changing programs on a haphazard basis, or it prevents waiting until the program won&#39;t run because a change has not been implemented across all programs sharing the updated item. Clearly, automated data dictionaries become important for large systems that produce several thousand data elements requiring （75） and cross-referencing.</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>DFD</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>ERD</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>STD</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>DD</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q73" data-i="72" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第73题</span></div>
+  <div class="stem"><p>The data dictionary is a specialized application of the kinds of dictionaries used as references in everyday life. The data dictionary is a reference work of data about data (that is, （71）), one that is compiled by systems analysts to guide them through analysis and design. As a document, the data dictionary collects and coordinates specific data terms, and it confirms what each term means to different people in the organization. The （72） covered before are an excellent starting point for collecting data dictionary entries. One important reason for maintaining a data dictionary is to keep clean data. This means that data must be （73）. If you store data about a man&#39;s sex as &quot;M&quot; in one record, &quot;Male&quot; in a second record, and as the number &quot;1&quot; in a third record, the data are not clean. Keeping a data dictionary will help in this regard.</p>
+<p>Automated data dictionaries (part of the （74） mentioned earlier) are valuable for their capacity to cross-reference data items, thereby allowing necessary program changes to all programs sharing a common element. This feature supplants changing programs on a haphazard basis, or it prevents waiting until the program won&#39;t run because a change has not been implemented across all programs sharing the updated item. Clearly, automated data dictionaries become important for large systems that produce several thousand data elements requiring （75） and cross-referencing.</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>atomic</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>consistent</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>isolated</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>durable</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q74" data-i="73" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第74题</span></div>
+  <div class="stem"><p>The data dictionary is a specialized application of the kinds of dictionaries used as references in everyday life. The data dictionary is a reference work of data about data (that is, （71）), one that is compiled by systems analysts to guide them through analysis and design. As a document, the data dictionary collects and coordinates specific data terms, and it confirms what each term means to different people in the organization. The （72） covered before are an excellent starting point for collecting data dictionary entries. One important reason for maintaining a data dictionary is to keep clean data. This means that data must be （73）. If you store data about a man&#39;s sex as &quot;M&quot; in one record, &quot;Male&quot; in a second record, and as the number &quot;1&quot; in a third record, the data are not clean. Keeping a data dictionary will help in this regard.</p>
+<p>Automated data dictionaries (part of the （74） mentioned earlier) are valuable for their capacity to cross-reference data items, thereby allowing necessary program changes to all programs sharing a common element. This feature supplants changing programs on a haphazard basis, or it prevents waiting until the program won&#39;t run because a change has not been implemented across all programs sharing the updated item. Clearly, automated data dictionaries become important for large systems that produce several thousand data elements requiring （75） and cross-referencing.</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>UML views</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>test tools</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>CASE tools</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>AI libraries</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q75" data-i="74" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第75题</span></div>
+  <div class="stem"><p>The data dictionary is a specialized application of the kinds of dictionaries used as references in everyday life. The data dictionary is a reference work of data about data (that is, （71）), one that is compiled by systems analysts to guide them through analysis and design. As a document, the data dictionary collects and coordinates specific data terms, and it confirms what each term means to different people in the organization. The （72） covered before are an excellent starting point for collecting data dictionary entries. One important reason for maintaining a data dictionary is to keep clean data. This means that data must be （73）. If you store data about a man&#39;s sex as &quot;M&quot; in one record, &quot;Male&quot; in a second record, and as the number &quot;1&quot; in a third record, the data are not clean. Keeping a data dictionary will help in this regard.</p>
+<p>Automated data dictionaries (part of the （74） mentioned earlier) are valuable for their capacity to cross-reference data items, thereby allowing necessary program changes to all programs sharing a common element. This feature supplants changing programs on a haphazard basis, or it prevents waiting until the program won&#39;t run because a change has not been implemented across all programs sharing the updated item. Clearly, automated data dictionaries become important for large systems that produce several thousand data elements requiring （75） and cross-referencing.</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>programming</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>producing</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>collecting</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>cataloging</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section></div>
+</main>
+<footer class="foot">来源：<a href="https://github.com/hongge-ai/ruankao-senior-architecture-designer" target="_blank" rel="noopener">hongge-ai/ruankao-senior-architecture-designer</a> 清洗版 · 仅供个人备考自用 · <span class="kbd">答案/解析</span> 以源稿为准</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

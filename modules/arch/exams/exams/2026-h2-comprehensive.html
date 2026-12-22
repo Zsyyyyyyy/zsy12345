@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<title>2026 下半年 · 综合知识 — 系统架构设计师真题</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="exam-page" data-slug="2026-h2-comprehensive" data-kind="recall">
+<header class="topbar">
+  <a class="back" href="../index.html">← 目录</a>
+  <div class="ttl">2026 下半年 · 综合知识</div>
+  <span class="badge recall">回忆版</span>
+  
+</header>
+<div class="notice">考生回忆版 · 前 30 题为希赛分段整理的完整题干与选项（含组合小题），可在线作答；其余公开资料只有答案与解析，收录为「考点速览」，不编造题干</div>
+<main class="wrap">
+<div class="qbar">
+  <span class="prog" id="prog">已答 0 / 30</span>
+  <span class="spacer"></span>
+  <button type="button" class="tb" id="showAll">显示全部答案</button>
+  <button type="button" class="tb" id="hideAll">隐藏答案</button>
+  <button type="button" class="tb" id="resetBtn">重新作答</button>
+</div><div class="quiz" data-total="30"><section class="q" id="q1" data-i="0" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第1题</span></div>
+  <div class="stem"><p>从操作系统的基本资源管理职能看，下面不属于操作系统直接承担的资源管理任务的是（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>根据业务规则判断客户资料的逻辑一致性</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>为可运行进程分配 CPU 时间片</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>分配、回收进程的内存空间</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>管理 I/O 设备的访问与数据传输</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b></span>
+  </div>
+  <div class="expl"><p>参考答案：数据。操作系统管理CPU时间、内存、I/O设备和文件等资源，用户的业务“数据”本身不是操作系统直接管理的对象。</p>
+</div>
+</section><section class="q" id="q2" data-i="1" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第2题</span></div>
+  <div class="stem"><p>在操作系统中，父进程通过 fork() 系统调用创建子进程。假设父子进程均未修改程序映像，且不考虑写时复制（COW）机制带来的临时物理页共用，那么父子进程通常可以持续共享的只读程序内容是（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>代码段</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>文件锁</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>栈</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>堆</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b></span>
+  </div>
+  <div class="expl"><p>参考答案：共享代码段。fork创建子进程时父子进程共享只读代码段，栈、堆等私有数据采用写时复制（Copy-on-Write）。</p>
+</div>
+</section><section class="q" id="q3" data-i="2" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第3题</span></div>
+  <div class="stem"><p>在嵌入式系统中，内存映射 I/O（MMIO）的具体含义是（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>为设备寄存器建立独立的 I/O 地址空间，并通过专用 I/O 指令访问</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>将设备数据先复制到普通 RAM 缓冲区，再仅对缓冲区进行读写</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>将设备寄存器编入处理器的内存地址空间，通过相应访存指令访问</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>由 DMA 控制器代替 CPU 完成设备与内存之间的数据块传输</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b></span>
+  </div>
+  <div class="expl"><p>参考答案：MMIO（内存映射I/O）。内存映射I/O把外设寄存器映射到内存地址，CPU用普通访存指令即可操作外设，无需专门I/O指令。</p>
+</div>
+</section><section class="q" id="q4" data-i="3" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第4题</span></div>
+  <div class="stem"><p>某公司 IP 网络划分为多个子网，若 IP 地址为 192.168.5.121，子网掩码为 255.255.255.248，则对应的网络地址是（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>192.168.5.0</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>192.168.5.1</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>192.168.5.120</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>192.168.5.121</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b></span>
+  </div>
+  <div class="expl"><p>参考答案：网络号192.168.x.120。掩码末字节248，块大小256−248=8，121/8向下取整为15，15×8=120，故网络号为所在段的.120。</p>
+</div>
+</section><section class="q" id="q5" data-i="4" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第5题</span></div>
+  <div class="stem"><p>在计算机局域网中，CSMA/CD 协议所采用的信道访问方式是（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>优先访问</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>争用信道</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>循环访问</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>静态分配</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b></span>
+  </div>
+  <div class="expl"><p>参考答案：争用信道。CSMA/CD是以太网介质访问方式，各节点竞争争抢信道，属争用型；令牌环属循环型，优先级调度属优先型。</p>
+</div>
+</section><section class="q" id="q6" data-i="5" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第6题</span></div>
+  <div class="stem"><p>学生实体的学号要求由 8 位数字组成，该约束属于（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>用户定义完整性</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>实体完整性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>域完整性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>参照完整性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b></span>
+  </div>
+  <div class="expl"><p>参考答案：用户定义（自定义）完整性。字段必须为8位数字是用户针对业务定义的规则，属于用户定义完整性，而非实体或参照完整性。</p>
+</div>
+</section><section class="q" id="q7" data-i="6" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第7题</span></div>
+  <div class="stem"><p>将数据组织为学生（学号、姓名、性别）等关系模式，属于数据库设计的（　）阶段。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>需求分析</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>概念设计</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>逻辑设计</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>物理设计</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b></span>
+  </div>
+  <div class="expl"><p>参考答案：逻辑设计阶段。关系模式（表结构、字段、主外键）的设计属于逻辑设计阶段，物理设计关注存储结构和索引。</p>
+</div>
+</section><section class="q" id="q8" data-i="7" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第8题</span></div>
+  <div class="stem"><p>在构建知识图谱的过程中，用于解决同名、消除歧义和多源融合的核心步骤是（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>知识抽取</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>知识表示</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>实体链接</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>图存储与查询</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b></span>
+  </div>
+  <div class="expl"><p>参考答案：实体链接。知识图谱中把文本里的实体提及（如“苹果公司”）和知识库已有实体建立对应、消除歧义的过程是实体链接；实体识别只负责从文本找出实体。</p>
+</div>
+</section><section class="q" id="q9" data-i="8" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第9题</span></div>
+  <div class="stem"><p>在开发智能编程助手时，需要其能够结合当前文件及邻近代码上下文，逐词元进行预测，并生成语法合理的后续代码片段。下列技术路线中，最适合直接承担该代码生成任务的是（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>基于 Transformer 架构、在代码语料上预训练的自回归生成模型</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>将代码片段映射为缺陷类别的决策树分类模型</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>仅输出候选代码相关性分数的双塔向量检索模型</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>仅将代码样本划分为相似簇的 K-means 聚类模型</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b></span>
+  </div>
+  <div class="expl"><p>参考答案：基于Transformer的大模型。智能编程助手依据上下文预测后续Token并自回归生成代码，最适合的是基于Transformer的大语言模型。</p>
+</div>
+</section><section class="q" id="q10" data-i="9" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第10题</span></div>
+  <div class="stem"><p>某项目组安排 A、B、C、D、E、F 六名员工分配房间，每间房可住多人。已知同住冲突：A 不能与 B、C、E 同住；B 不能与 A、D、E 同住；C 不能与 A、D 同住；D 不能与 B、C 同住；E 不能与 A、B、F 同住；F 不能与 E 同住。若要求满足上述所有限制条件，至少需要安排（　）个房间。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>2</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>3</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>4</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>5</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b></span>
+  </div>
+  <div class="expl"><p>参考答案：3个隔间。本质是图着色问题：人看作顶点、不能同住看作边、同色即同房间。存在三人两两冲突故至少3色，且可构造出如adf/bc/e的可行方案，所以最少3个。</p>
+</div>
+</section><section class="q" id="q11" data-i="10" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第11题</span></div>
+  <div class="stem"><p>同一任务，如果让甲乙丙单独完成，甲成功率 30%，乙成功率 40%，丙成功率 50%，3 人一起完成，成功率是（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>6%</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>21%</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>44%</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>79%</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b></span>
+  </div>
+  <div class="expl"><p>参考答案：至少一人成功79%，全部成功6%。反向计算：1−(1−0.3)(1−0.4)(1−0.5)=1−0.7×0.6×0.5=0.79；三人全部成功为0.3×0.4×0.5=0.06。</p>
+</div>
+</section><section class="q" id="q12" data-i="11" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第12题</span></div>
+  <div class="stem"><p>员工张某在任职期间，按照公司明确指定的开发任务完成某软件，该软件著作权归（　）享有。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>该员工</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>公司</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>公司与员工共有</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>双方协商确定</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b></span>
+  </div>
+  <div class="expl"><p>参考答案：归属公司。职工为完成工作任务、利用单位资源开发的软件属于职务作品，在满足法定条件时软件著作权由单位享有。</p>
+</div>
+</section><section class="q" id="q13" data-i="12" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第13题</span></div>
+  <div class="stem"><p>计算机软件受到著作权保护应具备的条件是（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>软件已经登记并取得登记证书</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>软件须同时具有实用性、原创性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>软件由开发者独立开发，并已固定在某种有形物体上</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>软件必须公开发表</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b></span>
+  </div>
+  <div class="expl"><p>参考答案：独创性并已固定。软件著作权保护的是独立开发（独创性）且表达已固定在某种有形载体上，不保护思想本身。</p>
+</div>
+</section><section class="q" id="q14" data-i="13" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第14题</span></div>
+  <div class="stem"><p>在区块链技术中，比特币为了保证分布式账本的一致性并防止恶意攻击，所采用的共识机制是（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>委托权益证明</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>实用拜占庭容错</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>工作量证明</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>权益证明</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b></span>
+  </div>
+  <div class="expl"><p>参考答案：工作量证明（PoW）。比特币采用工作量证明共识，节点通过算力竞争记账；PBFT、DPoS是其他共识机制。</p>
+</div>
+</section><section class="q" id="q15" data-i="14" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第15题</span></div>
+  <div class="stem"><p>在 AES、RSA、SM4、3DES、DES 等算法中，由对称加密算法组成的选项是（　）；其中属于我国商用密码分组加密算法的是（　）。</p>
+<p>（本组共同题干，本空问「由对称加密算法组成的选项」）</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>AES、TripleDES、SM4</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>AES、ECC、SM4</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>IDEA、AES、SM2</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>TripleDES、DSA、SM3</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b></span>
+  </div>
+  <div class="expl"><p>参考答案：AES、TripleDES、SM4。三者均为对称（分组）加密算法；RSA属于非对称加密。</p>
+</div>
+</section><section class="q" id="q16" data-i="15" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第16题</span></div>
+  <div class="stem"><p>在 AES、RSA、SM4、3DES、DES 等算法中，由对称加密算法组成的选项是（　）；其中属于我国商用密码分组加密算法的是（　）。</p>
+<p>（本组共同题干，本空问「我国商用密码分组加密算法」）</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>SM2</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>TripleDES</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>SM4</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>SM9</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b></span>
+  </div>
+  <div class="expl"><p>参考答案：国产算法SM4。SM4是我国商用密码算法，用于无线局域网等标准，是本题所列中的国产对称加密算法。</p>
+</div>
+</section><section class="q" id="q17" data-i="16" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第17题</span></div>
+  <div class="stem"><p>组件 A 的 MTBF 为 2000 小时，组件 B 的 MTBF 为 1000 小时，MTTR 可忽略。按各组件独立、恒定失效率的常用模型，运行 t=1000 小时后，串联系统可靠度约为（　），并联系统可靠度约为（　）。</p>
+<p>（本组共同题干，本空问「串联系统可靠度」）</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>0.22</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>0.37</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>0.49</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>0.61</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b></span>
+  </div>
+  <div class="expl"><p>参考答案：串联可靠度约0.2231。指数模型R(t)=e^(−t/MTBF)，R_A=e^(−0.5)≈0.6065，R_B=e^(−1)≈0.3679；串联R=R_A×R_B≈0.2231。</p>
+</div>
+</section><section class="q" id="q18" data-i="17" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第18题</span></div>
+  <div class="stem"><p>组件 A 的 MTBF 为 2000 小时，组件 B 的 MTBF 为 1000 小时，MTTR 可忽略。按各组件独立、恒定失效率的常用模型，运行 t=1000 小时后，串联系统可靠度约为（　），并联系统可靠度约为（　）。</p>
+<p>（本组共同题干，本空问「并联系统可靠度」）</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>0.61</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>0.75</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>0.85</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>0.98</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b></span>
+  </div>
+  <div class="expl"><p>参考答案：并联可靠度约0.7513。并联R=1−(1−R_A)(1−R_B)=1−0.3935×0.6321≈0.7513，即至少一个组件正常系统就正常。</p>
+</div>
+</section><section class="q" id="q19" data-i="18" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第19题</span></div>
+  <div class="stem"><p>系统上线前发现 180 个缺陷，上线后 6 个月内用户报告 20 个缺陷。缺陷排除效率是（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>10%</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>80%</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>89%</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>90%</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b></span>
+  </div>
+  <div class="expl"><p>参考答案：缺陷检出率90%。交付前发现180个、上线后又发现20个，检出率=180/(180+20)=90%，该口径只反映两阶段已发现缺陷的比例。</p>
+</div>
+</section><section class="q" id="q20" data-i="19" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第20题</span></div>
+  <div class="stem"><p>软件版本交付前，配置审计人员对实际交付的源代码、可执行文件、版本清单与批准的配置文档进行核对。物理配置审计（PCA）的核心目的在于（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>确认配置项实现的功能与性能满足需求规格说明</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>确认已完成工作量与项目进度计划一致</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>确认软件的实际配置与批准的配置文档及产品基线一致</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>确认每项变更均能提升产品功能或性能</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b></span>
+  </div>
+  <div class="expl"><p>参考答案：物理配置审计（PCA）。物理配置审计核对配置项的物理实体和文档是否一致，典型关注点是版本号、规格等是否相符。</p>
+</div>
+</section><section class="q" id="q21" data-i="20" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第21题</span></div>
+  <div class="stem"><p>某系统要求输入的年龄为 18～65 岁（包含端点），仅考虑整数年龄的数值范围。按等价类划分，有效等价类有（　）个，无效等价类有（　）个。</p>
+<p>（本组共同题干，本空问「有效等价类个数」）</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>1</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>2</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>3</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>4</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b></span>
+  </div>
+  <div class="expl"><p>参考答案：有效等价类1个。年龄范围18～60，落在范围内的取值构成1个有效等价类。</p>
+</div>
+</section><section class="q" id="q22" data-i="21" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第22题</span></div>
+  <div class="stem"><p>某系统要求输入的年龄为 18～65 岁（包含端点），仅考虑整数年龄的数值范围。按等价类划分，有效等价类有（　）个，无效等价类有（　）个。</p>
+<p>（本组共同题干，本空问「无效等价类个数」）</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>1</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>2</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>3</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>4</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b></span>
+  </div>
+  <div class="expl"><p>参考答案：无效等价类2个。小于18、大于60分别构成一个无效等价类，共2个。</p>
+</div>
+</section><section class="q" id="q23" data-i="22" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第23题</span></div>
+  <div class="stem"><p>某系统要求输入的年龄为 18～60 岁（包含端点），按包含边界内外相邻值的健壮边界值思路，可选测试数据为（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>18、19、30、59、60</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>17、18、30、60、61</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>17、18、19、30、58、60、61</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>17、18、19、30、59、60、61</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b></span>
+  </div>
+  <div class="expl"><p>参考答案：边界值17、18、19、30、59、60、61。边界值围绕边界及内、外相邻值选取，再取一个范围内普通值，共7个重点测试点。</p>
+</div>
+</section><section class="q" id="q24" data-i="23" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第24题</span></div>
+  <div class="stem"><p>关于特定领域软件架构（DSSA）的垂直域与水平域，下列说法不正确的是（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>垂直域面向某一特定系统族，抽取该系统族内系统的共性</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>水平域关注多个系统或系统族共有的功能部分</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>将垂直域范围适当缩小，通常更容易形成一致的领域解决方案</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>垂直域范围越小，形成的架构必然适用于越多不同业务领域</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b></span>
+  </div>
+  <div class="expl"><p>参考答案：DSSA。特定领域软件架构按垂直域、水平域组织并产出可重用产品单元；其五阶段中第5阶段为“产生、搜集可重用的产品单元”，即为DSSA增加构件。</p>
+</div>
+</section><section class="q" id="q25" data-i="24" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第25题</span></div>
+  <div class="stem"><p>在 WSDL 1.1 文档中，用于定义消息交换所使用的数据类型的元素是（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>binding</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>types</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>portType</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>message</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b></span>
+  </div>
+  <div class="expl"><p>参考答案：binding。WSDL中operation（操作节点）位于binding内部、是binding的子节点，用于指定SOAP协议等具体绑定，而非message的子节点；message只描述抽象消息。</p>
+</div>
+</section><section class="q" id="q26" data-i="25" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第26题</span></div>
+  <div class="stem"><p>某云服务商在同一城市设置彼此物理隔离、拥有独立供电与网络，用于实现故障隔离的数据中心单元，多个数据中心分布在不同的地方，相距 10 公里以上，这种数据中心称为（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>区域</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>边缘节点</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>可用区</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>虚拟私有云</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b></span>
+  </div>
+  <div class="expl"><p>参考答案：可用区（AZ）。可用区是同一地域内具备物理隔离、可用于故障隔离的基础设施区域，同一地域下多AZ可实现容灾。</p>
+</div>
+</section><section class="q" id="q27" data-i="26" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第27题</span></div>
+  <div class="stem"><p>系统运行时允许增加或删除构件、连接件的实例，以实现系统的动态变化，这属于软件动态性中的（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>交互动态性</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>结构动态性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>体系结构动态性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>构件动态性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b></span>
+  </div>
+  <div class="expl"><p>参考答案：结构动态性。运行时可增删已有类型的构件实例、修改连接关系，但未引入新构件类型，变化发生在实例结构层面，属于结构动态性；支持新构件类型动态载入则为体系结构动态性。</p>
+</div>
+</section><section class="q" id="q28" data-i="27" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第28题</span></div>
+  <div class="stem"><p>在 DSSA 的五步建立过程中，某阶段可以被用来产生问题域中的新应用。该阶段是（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>定义领域范围</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>定义领域特定的元素</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>定义领域模型和体系结构</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>产生、搜集可重用的产品单元</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b></span>
+  </div>
+  <div class="expl"><p>参考答案：DSSA。特定领域软件架构按垂直域、水平域组织并产出可重用产品单元；其五阶段中第5阶段为“产生、搜集可重用的产品单元”，即为DSSA增加构件。</p>
+</div>
+</section><section class="q" id="q29" data-i="28" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第29题</span></div>
+  <div class="stem"><p>在 ATAM 架构评估中，为发现系统的极限，评估人员设定远超近期预期的负载和功能变化，观察哪些架构决策会成为瓶颈或引发质量属性冲突。这属于（　）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>用例场景</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>增长场景</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>探索场景</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>质量场景</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b></span>
+  </div>
+  <div class="expl"><p>参考答案：探索场景。评估人员人为设置极端负载或功能变化，目的是探测架构能力边界和潜在风险，这种非正常业务场景称为探索场景。</p>
+</div>
+</section><section class="q" id="q30" data-i="29" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第30题</span></div>
+  <div class="stem"><p>数据依次经过清洗等多个独立处理阶段，各阶段可替换，阶段之间传递处理结果。适合采用（　）架构。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>管道—过滤器</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>解释器</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>虚拟机</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>仓库</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b></span>
+  </div>
+  <div class="expl"><p>参考答案：管道—过滤器。数据经过清洗等多个独立阶段、各阶段可替换、阶段间传递结果，符合管道—过滤器风格，强调步骤独立性、可组合性和数据逐阶段传递。</p>
+</div>
+</section></div><div class="paper" style="margin-top:22px">
+<section class="paper-sec">
+  <h2 class="sec-h">70 题考点速览（回忆版答案与解析）</h2>
+  <div class="sec-body"><p>下方是考后回忆汇编按知识板块重排的 70 个考点与参考答案，<strong>题号与上方 30 题的希赛分段编号不是同一套编排</strong>，用于对照复盘知识点，不要当作逐字原卷。</p>
+<table>
+<thead>
+<tr>
+<th>题号</th>
+<th>参考答案</th>
+<th>简要解析</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>架构配置</td>
+<td>软件架构三要素是构件、连接件和架构配置（约束）。架构配置描述构件如何连接、组合和部署；“架构风格”是更高层抽象，不属于基本组成。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>管道—过滤器</td>
+<td>数据经过清洗等多个独立阶段、各阶段可替换、阶段间传递结果，符合管道—过滤器风格，强调步骤独立性、可组合性和数据逐阶段传递。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>事务流</td>
+<td>结构化设计中数据流分变换流和事务流。中心数据流接收后向外分发到多条处理路径，属于事务流，而非线性的变换流。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>虚拟机（解释器）</td>
+<td>系统需要解析自定义语言，本质是用解释器按自定义规则执行，对应虚拟机风格；黑板风格更适合语音识别等多知识源协同场景。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>“整体输入”说法错误</td>
+<td>管道—过滤器并不要求上一阶段处理完全部数据后下一阶段才执行，流式场景下可边产生、边传递、边处理，故“必须整体输入、整批串行”不正确。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>结构动态性</td>
+<td>运行时可增删已有类型的构件实例、修改连接关系，但未引入新构件类型，变化发生在实例结构层面，属于结构动态性；支持新构件类型动态载入则为体系结构动态性。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>循环依赖</td>
+<td>订单服务依赖库存服务，库存服务又反向依赖订单服务，形成相互引用的环，是典型的循环依赖坏味道。</td>
+</tr>
+<tr>
+<td>8</td>
+<td>共变耦合</td>
+<td>两服务虽无直接调用、职责清晰，但共同依赖一套频繁变化的报文结构，导致一方改格式另一方也被迫修改，这种因同一变更原因而共同修改的耦合即共变耦合。</td>
+</tr>
+<tr>
+<td>9</td>
+<td>探索场景</td>
+<td>评估人员人为设置极端负载或功能变化，目的是探测架构能力边界和潜在风险，这种非正常业务场景称为探索场景。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>权衡点</td>
+<td>提高加密强度既提升安全性又增加计算开销、影响性能，同一决策对多个质量属性产生相互竞争的影响，属于权衡点；只显著影响单一质量属性的是敏感点。</td>
+</tr>
+<tr>
+<td>11</td>
+<td>CBAM</td>
+<td>ATAM关注架构决策对质量属性的影响，CBAM（成本收益分析方法）在此基础上进一步引入成本、收益和经济价值，对架构策略进行成本收益分析。</td>
+</tr>
+<tr>
+<td>12</td>
+<td>DSSA</td>
+<td>特定领域软件架构按垂直域、水平域组织并产出可重用产品单元；其五阶段中第5阶段为“产生、搜集可重用的产品单元”，即为DSSA增加构件。</td>
+</tr>
+<tr>
+<td>13</td>
+<td>进程视图（Process View）</td>
+<td>4+1视图中进程视图负责描述并发、进程和通信等动态行为，是表示动态行为过程的视图。</td>
+</tr>
+<tr>
+<td>14</td>
+<td>时序图、活动图、通信图</td>
+<td>进程视图对应的UML图是时序图、活动图和通信图（协作图），均用于刻画对象间的动态交互。</td>
+</tr>
+<tr>
+<td>15</td>
+<td>MVVM</td>
+<td>MVVM由Model、View、ViewModel和数据绑定构成，View和Model通过ViewModel传递并借助双向绑定交互。</td>
+</tr>
+<tr>
+<td>16</td>
+<td>注册中心（服务注册发现）</td>
+<td>微服务中实例IP、端口动态变化，通过注册中心登记并发现可用服务实例，实现位置透明和动态路由。</td>
+</tr>
+<tr>
+<td>17</td>
+<td>心跳（Ping/Echo）</td>
+<td>通过周期性心跳检测判断节点是否存活，是典型的故障检测机制。</td>
+</tr>
+<tr>
+<td>18</td>
+<td>可用性战术</td>
+<td>心跳检测用于及时发现故障并触发恢复，属于支持可用性的故障检测战术。</td>
+</tr>
+<tr>
+<td>19</td>
+<td>binding</td>
+<td>WSDL中operation（操作节点）位于binding内部、是binding的子节点，用于指定SOAP协议等具体绑定，而非message的子节点；message只描述抽象消息。</td>
+</tr>
+<tr>
+<td>20</td>
+<td>加速比约1.37</td>
+<td>阿姆达尔定律：S=1/[(1−P)+P/S′]=1/(0.7+0.3/10)=1/0.73≈1.37，整体提升受不可优化部分限制。</td>
+</tr>
+<tr>
+<td>21</td>
+<td>时间约为原来的0.73</td>
+<td>由加速比1.37可知，优化后执行时间约为原来的1/1.37≈0.73，即缩短约27%。</td>
+</tr>
+<tr>
+<td>22</td>
+<td>串联可靠度约0.2231</td>
+<td>指数模型R(t)=e^(−t/MTBF)，R_A=e^(−0.5)≈0.6065，R_B=e^(−1)≈0.3679；串联R=R_A×R_B≈0.2231。</td>
+</tr>
+<tr>
+<td>23</td>
+<td>并联可靠度约0.7513</td>
+<td>并联R=1−(1−R_A)(1−R_B)=1−0.3935×0.6321≈0.7513，即至少一个组件正常系统就正常。</td>
+</tr>
+<tr>
+<td>24</td>
+<td>MTTF=50小时</td>
+<td>恒定故障率（齐次泊松）下MTTF=1/λ=1/0.02=50小时。</td>
+</tr>
+<tr>
+<td>25</td>
+<td>可用性约0.9901</td>
+<td>稳态可用性A=MTBF/(MTBF+MTTR)=1000/1010≈0.9901，即约99.01%。</td>
+</tr>
+<tr>
+<td>26</td>
+<td>至少一人成功79%，全部成功6%</td>
+<td>反向计算：1−(1−0.3)(1−0.4)(1−0.5)=1−0.7×0.6×0.5=0.79；三人全部成功为0.3×0.4×0.5=0.06。</td>
+</tr>
+<tr>
+<td>27</td>
+<td>支持度20%，置信度50%</td>
+<td>支持度=既含牛奶又含面包的记录数/总记录数=20/100=0.2；置信度=既含两者的记录数/含牛奶的记录数=20/40=0.5。</td>
+</tr>
+<tr>
+<td>28</td>
+<td>3个隔间</td>
+<td>本质是图着色问题：人看作顶点、不能同住看作边、同色即同房间。存在三人两两冲突故至少3色，且可构造出如adf/bc/e的可行方案，所以最少3个。</td>
+</tr>
+<tr>
+<td>29</td>
+<td>有效等价类1个</td>
+<td>年龄范围18～60，落在范围内的取值构成1个有效等价类。</td>
+</tr>
+<tr>
+<td>30</td>
+<td>无效等价类2个</td>
+<td>小于18、大于60分别构成一个无效等价类，共2个。</td>
+</tr>
+<tr>
+<td>31</td>
+<td>边界值17、18、19、30、59、60、61</td>
+<td>边界值围绕边界及内、外相邻值选取，再取一个范围内普通值，共7个重点测试点。</td>
+</tr>
+<tr>
+<td>32</td>
+<td>响应时间不变时并发越多越好</td>
+<td>响应时间保持不变的前提下，系统能稳定支持的并发用户越多，说明并发承载能力越强。</td>
+</tr>
+<tr>
+<td>33</td>
+<td>可测试性设计措施</td>
+<td>稳定构造场景并准确判断结果，需明确接口契约、隔离职责、提供可控输入、可替换依赖（如用Mock替代真实支付）以及可观察输出。</td>
+</tr>
+<tr>
+<td>34</td>
+<td>条件相同，承载并发更多者更强</td>
+<td>业务组合、数据规模、硬件、响应时间和错误率限制都相同时，能稳定承载更多并发用户的系统并发能力更强；并发用户数不等于吞吐量。</td>
+</tr>
+<tr>
+<td>35</td>
+<td>缺陷检出率90%</td>
+<td>交付前发现180个、上线后又发现20个，检出率=180/(180+20)=90%，该口径只反映两阶段已发现缺陷的比例。</td>
+</tr>
+<tr>
+<td>36</td>
+<td>物理配置审计（PCA）</td>
+<td>物理配置审计核对配置项的物理实体和文档是否一致，典型关注点是版本号、规格等是否相符。</td>
+</tr>
+<tr>
+<td>37</td>
+<td>逻辑地址16位</td>
+<td>页面1024B故页内偏移10位，逻辑64页需6位页号，逻辑地址共16位。</td>
+</tr>
+<tr>
+<td>38</td>
+<td>物理地址15位</td>
+<td>物理32个页框需5位框号，加上10位页内偏移，物理地址共15位。</td>
+</tr>
+<tr>
+<td>39</td>
+<td>共享代码段</td>
+<td>fork创建子进程时父子进程共享只读代码段，栈、堆等私有数据采用写时复制（Copy-on-Write）。</td>
+</tr>
+<tr>
+<td>40</td>
+<td>MMIO（内存映射I/O）</td>
+<td>内存映射I/O把外设寄存器映射到内存地址，CPU用普通访存指令即可操作外设，无需专门I/O指令。</td>
+</tr>
+<tr>
+<td>41</td>
+<td>堆栈</td>
+<td>创建任务时会建立任务控制块（堆栈）。</td>
+</tr>
+<tr>
+<td>42</td>
+<td>数据</td>
+<td>操作系统管理CPU时间、内存、I/O设备和文件等资源，用户的业务“数据”本身不是操作系统直接管理的对象。</td>
+</tr>
+<tr>
+<td>43</td>
+<td>网络号192.168.x.120</td>
+<td>掩码末字节248，块大小256−248=8，121/8向下取整为15，15×8=120，故网络号为所在段的.120。</td>
+</tr>
+<tr>
+<td>44</td>
+<td>争用信道</td>
+<td>CSMA/CD是以太网介质访问方式，各节点竞争争抢信道，属争用型；令牌环属循环型，优先级调度属优先型。</td>
+</tr>
+<tr>
+<td>45</td>
+<td>可用区（AZ）</td>
+<td>可用区是同一地域内具备物理隔离、可用于故障隔离的基础设施区域，同一地域下多AZ可实现容灾。</td>
+</tr>
+<tr>
+<td>46</td>
+<td>边缘自治、本地持久化、恢复后同步</td>
+<td>边缘节点断网时应继续运行优先服务，把实时数据持久化到本地，网络恢复后再异步同步到云端，体现离线自治和最终一致。</td>
+</tr>
+<tr>
+<td>47</td>
+<td>用户定义（自定义）完整性</td>
+<td>字段必须为8位数字是用户针对业务定义的规则，属于用户定义完整性，而非实体或参照完整性。</td>
+</tr>
+<tr>
+<td>48</td>
+<td>逻辑设计阶段</td>
+<td>关系模式（表结构、字段、主外键）的设计属于逻辑设计阶段，物理设计关注存储结构和索引。</td>
+</tr>
+<tr>
+<td>49</td>
+<td>持锁程序可读写</td>
+<td>排他锁（X锁）允许持锁事务自身读取和修改数据，其他事务既不能读也不能写；共享锁只允许读。</td>
+</tr>
+<tr>
+<td>50</td>
+<td>投影后元组数≤原关系</td>
+<td>投影在集合语义下会去除重复列值产生的重复元组，因此结果元组数不会超过原关系。</td>
+</tr>
+<tr>
+<td>51</td>
+<td>提升检索效率（反选）</td>
+<td>规范化旨在减少冗余及插入、删除、更新异常，并非为提升查询效率；过度规范化增加连接反而可能降低性能。</td>
+</tr>
+<tr>
+<td>52</td>
+<td>AES、TripleDES、SM4</td>
+<td>三者均为对称（分组）加密算法；RSA属于非对称加密。</td>
+</tr>
+<tr>
+<td>53</td>
+<td>国产算法SM4</td>
+<td>SM4是我国商用密码算法，用于无线局域网等标准，是本题所列中的国产对称加密算法。</td>
+</tr>
+<tr>
+<td>54</td>
+<td>私钥签名、公钥验签</td>
+<td>数字签名由发送方用自己私钥生成、接收方用发送方公钥验证；保密传输则用对方公钥加密、自己私钥解密。</td>
+</tr>
+<tr>
+<td>55</td>
+<td>数字签名</td>
+<td>一并实现完整性和身份认证应对数据摘要做数字签名；单纯SHA-256只保证完整性，Base64只是编码。</td>
+</tr>
+<tr>
+<td>56</td>
+<td>业务权限逻辑</td>
+<td>越权等业务权限逻辑依赖业务上下文、角色和数据归属，自动化工具难以理解业务语义，最易误判；SQL注入、敏感目录、反射型XSS靠特征识别相对稳定。</td>
+</tr>
+<tr>
+<td>57</td>
+<td>归属公司</td>
+<td>职工为完成工作任务、利用单位资源开发的软件属于职务作品，在满足法定条件时软件著作权由单位享有。</td>
+</tr>
+<tr>
+<td>58</td>
+<td>独创性并已固定</td>
+<td>软件著作权保护的是独立开发（独创性）且表达已固定在某种有形载体上，不保护思想本身。</td>
+</tr>
+<tr>
+<td>59</td>
+<td>实体链接</td>
+<td>知识图谱中把文本里的实体提及（如“苹果公司”）和知识库已有实体建立对应、消除歧义的过程是实体链接；实体识别只负责从文本找出实体。</td>
+</tr>
+<tr>
+<td>60</td>
+<td>基于Transformer的大模型</td>
+<td>智能编程助手依据上下文预测后续Token并自回归生成代码，最适合的是基于Transformer的大语言模型。</td>
+</tr>
+<tr>
+<td>61</td>
+<td>是否带标签</td>
+<td>监督学习训练数据带标签，无监督学习不带标签，这是两者最根本的区别。</td>
+</tr>
+<tr>
+<td>62</td>
+<td>多次初始化以选更优结果</td>
+<td>K-means对初始中心敏感，不同初值可能收敛到不同局部最优，故需多次初始化并选取目标函数更优的解。</td>
+</tr>
+<tr>
+<td>63</td>
+<td>工作量证明（PoW）</td>
+<td>比特币采用工作量证明共识，节点通过算力竞争记账；PBFT、DPoS是其他共识机制。</td>
+</tr>
+<tr>
+<td>64</td>
+<td>策略模式</td>
+<td>策略模式把一族可互换的算法分别封装，使算法可独立于使用方变化、相互替换。</td>
+</tr>
+<tr>
+<td>65</td>
+<td>观察者模式</td>
+<td>股票、订阅场景中主题状态变化时通知所有订阅者，是观察者模式在服务中的典型应用。</td>
+</tr>
+<tr>
+<td>66</td>
+<td>泛化</td>
+<td>普通用户和管理员用户是参加者之间的继承关系，管理员是普通用户的特化，用例图中用泛化表示。</td>
+</tr>
+<tr>
+<td>67</td>
+<td>敏捷开发</td>
+<td>敏捷强调迭代增量、快速反馈和拥抱变化，以小步交付、持续集成和面对面沟通为特征。</td>
+</tr>
+<tr>
+<td>68</td>
+<td>用户故事3C</td>
+<td>用户故事3C指卡片（Card）、交谈（Conversation）、确认（Confirmation）。</td>
+</tr>
+<tr>
+<td>69</td>
+<td>原型化方法、敏捷</td>
+<td>需求不确定、用户不确定的项目，宜先用原型化方法快速构造可运行原型明确需求，或采用敏捷迭代逐步澄清。</td>
+</tr>
+<tr>
+<td>70</td>
+<td>标记耦合（特征耦合）</td>
+<td>传递整个结构体但模块只使用其中“成绩”等部分字段，属于标记耦合；若只传单个数据值则为数据耦合。</td>
+</tr>
+</tbody></table>
+</div>
+</section>
+<section class="paper-sec">
+  <h2 class="sec-h">专业英语（黑板架构）</h2>
+  <div class="sec-body"><p>专业英语围绕黑板架构（Blackboard Architecture）展开，原文大意：</p>
+<blockquote>
+<p>The blackboard architecture is a cooperative problem-solving model in which independent knowledge sources interact through a shared data structure. The blackboard holds the current problem state, intermediate results, and partial hypotheses, while multiple specialized knowledge sources read from and write to this common workspace without directly invoking one another. A control component monitors changes to the blackboard and decides which knowledge source to activate next.</p>
+</blockquote>
+<p>多个独立（independent）的知识源通过共享（shared）数据结构读写（read and write to）协作，由控制组件决定下一步激活哪个知识源，各知识源并不直接相互调用。考查词汇包括 independence / independent（独立）、shared（共享）、read and write to（读写）、own（拥有）、information（信息）等。</p>
+</div>
+</section>
+</div>
+</main>
+<footer class="foot">来源：<a href="https://www.yeyulingfeng.com/a/1404501.html" target="_blank" rel="noopener">2026年10月真题回忆汇编</a>、<a href="https://www.educity.cn/rk/5546782.html" target="_blank" rel="noopener">希赛网分段整理</a>、CSDN 案例回忆 · 仅供个人备考自用 · <span class="kbd">答案/解析</span> 以公开回忆整理为准</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

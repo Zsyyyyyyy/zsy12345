@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>架构师考点 · 章节列表</title>
-    <meta name="description" content="系统架构设计师（软考高级）章节考点手册，依据《系统架构设计师教程（第2版）》整理，已上线第15章 面向服务架构设计。">
+    <meta name="description" content="系统架构设计师（软考高级）章节考点手册与历年真题，已上线第1、2、15章及2016—2025年37套真题。">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <style>
         *, *::before, *::after { font-family: "Maple Mono","Maple Mono CN","霞鹜文楷等宽","LXGW WenKai Mono",monospace !important; }
@@ -170,6 +170,30 @@
             box-shadow: 0 8px 20px -10px rgba(63,185,80,0.45);
         }
 
+        .exam-entry {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-height: 74px;
+            padding: 14px 18px;
+            background: #0e1410;
+            border: 1px solid rgba(63,185,80,0.35);
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+        .exam-entry:hover {
+            border-color: #3fb950;
+            background: #121a14;
+            transform: translateY(-2px);
+        }
+        .exam-entry .exam-icon { font-size: 25px; color: #3fb950; }
+        .exam-entry .exam-main { flex: 1; }
+        .exam-entry .exam-title { color: #e6edf3; font-size: 14px; }
+        .exam-entry .exam-sub { color: #6e7681; font-size: 11px; margin-top: 4px; }
+        .exam-entry .exam-go { color: #3fb950; font-size: 12px; white-space: nowrap; }
+
         /* 待补充：虚线占位 */
         .card.pending {
             background: #0c0c0c;
@@ -254,8 +278,21 @@
         <div class="card pending"><span class="num">CH.20</span><span class="name">架构师论文写作要点</span><span class="badge">待补充</span></div>
     </div>
 
+    <!-- ================= 历年真题 ================= -->
+    <div class="part"><b>题库</b> 历年真题 · 2016 下 – 2025 下</div>
+    <div class="grid">
+        <a class="exam-entry" href="exams/index.html">
+            <span class="exam-icon">▤</span>
+            <span class="exam-main">
+                <span class="exam-title">历年真题 · 在线作答</span>
+                <span class="exam-sub" style="display:block">12 场考试 · 37 套卷 · 综合知识 966 题 · 案例分析 60 大题 · 论文 48 论题</span>
+            </span>
+            <span class="exam-go">进入题库 →</span>
+        </a>
+    </div>
+
     <div class="footer">
-        20 章 · 已上线 <b>3</b> 章（CH.01 绪论 · CH.02 计算机系统基础 · CH.15 面向服务架构设计） · 其余章节陆续补充
+        20 章 · 已上线 <b>3</b> 章（CH.01 绪论 · CH.02 计算机系统基础 · CH.15 面向服务架构设计） · 历年真题 <b>37</b> 套 · 其余章节陆续补充
     </div>
 </div>
 

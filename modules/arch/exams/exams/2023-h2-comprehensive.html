@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<title>2023 下半年 · 综合知识 — 系统架构设计师真题</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="exam-page" data-slug="2023-h2-comprehensive" data-kind="recall">
+<header class="topbar">
+  <a class="back" href="../index.html">← 目录</a>
+  <div class="ttl">2023 下半年 · 综合知识</div>
+  <span class="badge recall">回忆版</span>
+  
+</header>
+<div class="notice">题目数量： 75 道。</div>
+<div class="qbar">
+  <span class="prog" id="prog">已答 0 / 75</span>
+  <span class="spacer"></span>
+  <button type="button" class="tb" id="showAll">显示全部答案</button>
+  <button type="button" class="tb" id="hideAll">隐藏答案</button>
+  <button type="button" class="tb" id="resetBtn">重新作答</button>
+</div>
+<main class="wrap">
+<div class="quiz" data-total="75"><section class="q" id="q1" data-i="0" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第1题</span></div>
+  <div class="stem"><p>执行CPU指令时，在一个指令周期的过程中，首先需从内存读取要执行的指令，此时先要将指令的地址即（1）的内容送到地址总线上，执行过程如果发生整数溢出，则将该情况记录在（2）中。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>指令寄存器（IR）</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>通用寄存器（GR）</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>程序计数器（PC）</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>状态寄存器（PSW）</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q2" data-i="1" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第2题</span></div>
+  <div class="stem"><p>执行CPU指令时，在一个指令周期的过程中，首先需从内存读取要执行的指令，此时先要将指令的地址即（1）的内容送到地址总线上，执行过程如果发生整数溢出，则将该情况记录在（2）中。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>指令寄存器（IR）</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>通用寄存器（GR）</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>程序计数器（PC）</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>状态寄存器（PSW）</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q3" data-i="2" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第3题</span></div>
+  <div class="stem"><p>RISC指令集的优势不包括（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>指令格式整齐</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>可用指令多</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>采用组合逻辑控制器</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>指令效率高</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q4" data-i="3" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第4题</span></div>
+  <div class="stem"><p>假如有6块160G、1块80G的硬盘，采用RAID5的容量是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>960G</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>640G</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>560G</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>480G</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q5" data-i="4" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第5题</span></div>
+  <div class="stem"><p>（5）是系统进行资源分配和调度的基本单位，通过其物理实体被操作系统所感知，物理实体分为（6）三部分。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>进程</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>线程</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>纤程</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>管程</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q6" data-i="5" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第6题</span></div>
+  <div class="stem"><p>（5）是系统进行资源分配和调度的基本单位，通过其物理实体被操作系统所感知，物理实体分为（6）三部分。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>代码、文档和配置</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>程序、数据集合和控制块</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>进程栈、系统资源和时间片</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>线程组、信号量和资源池</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q7" data-i="6" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第7题</span></div>
+  <div class="stem"><p>某系统中有3个并发进程竞争资源R。假设每个进程都需要5个R，那么最少需要有（ ）个R，才能保证系统不会发生死锁。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>10</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>11</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>12</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>13</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q8" data-i="7" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第8题</span></div>
+  <div class="stem"><p>某系统采用请求页式存储管理方案。假设某进程有5个页面，系统给该进程分配了4个存储块，其页面变换表如下表所示，表中的状态位等于1和0分别表示页面在内存或不在内存。当该进程访问的第0号页面不在内存时，应该淘汰表中页面号为（ ）的页面。</p>
+<table>
+<thead>
+<tr>
+<th align="right">页编号</th>
+<th align="right">页帧号</th>
+<th align="right">状态位</th>
+<th align="right">访问位</th>
+<th align="right">修改位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td align="right">5</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">6</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">8</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">9</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>1</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>2</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>3</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>4</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q9" data-i="8" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第9题</span></div>
+  <div class="stem"><p>在支持多线程的操作系统中，假设进程P创建了若干个线程，那么（ ）是不能被其他线程共享的。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>该进程的代码段</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>该进程中打开的文件</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>临时变量</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>定时器</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q10" data-i="9" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第10题</span></div>
+  <div class="stem"><p>文件的逻辑结构（逻辑文件）是指用户概念中的文件，逻辑文件有（ ）两种形式。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>流式文件与索引文件</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>记录式文件与物理文件</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>流式文件与记录式文件</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>记录式文件与索引文件</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q11" data-i="10" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第11题</span></div>
+  <div class="stem"><p>与传统数据库相比，嵌入式数据库的主要特点不包括（11）；基于文件的嵌入式数据库系统架构典型产品是（12）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>嵌入式</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>实时性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>伸缩性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>分布性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q12" data-i="11" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第12题</span></div>
+  <div class="stem"><p>与传统数据库相比，嵌入式数据库的主要特点不包括（11）；基于文件的嵌入式数据库系统架构典型产品是（12）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>SQLite</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>Oracle</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>eXtremeDB</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>Firebird</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q13" data-i="12" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第13题</span></div>
+  <div class="stem"><p>以下（ ）协议用于在局域网中自动分配IP地址。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>DHCP</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>DNS</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>ARP</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>ICMP</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q14" data-i="13" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第14题</span></div>
+  <div class="stem"><p>在IP网络中，（ ）协议用于自动发现自治网络中可用的路由信息，并动态生成路由表。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>ISP</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>OSPF</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>BGP</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>ICMP</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q15" data-i="14" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第15题</span></div>
+  <div class="stem"><p>关于计算机的性能计算，（ ）公式用于计算CPU的MIPS（每秒百万条指令）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>MIPS=指令数/执行时间（秒）/10^6</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>MIPS=执行时间（秒）/10^6/指令数</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>MIPS=指令数*执行时间（秒）10^6</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>MIPS=1/（指令数执行时间（秒）/10^6）</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q16" data-i="15" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第16题</span></div>
+  <div class="stem"><p>专家系统（ES）的核心组成部分是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>知识库与推理机</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>数据结构与算法</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>知识库与算法</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>数据结构与推理机</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q17" data-i="16" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第17题</span></div>
+  <div class="stem"><p>下列加密算法属于对称密钥加密算法的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>RSA</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>ECC</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>DES</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>Elgamal</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q18" data-i="17" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第18题</span></div>
+  <div class="stem"><p>下列（ ）不是实现访问控制的主要技术。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>路由表</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>访问控制表</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>能力表</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>授权关系表</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q19" data-i="18" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第19题</span></div>
+  <div class="stem"><p>以下（ ）是瀑布模型的一个主要缺点。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>难以适应需求变化</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>全盘统筹规划每一个步骤和细节</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>产生大量详细的文档</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>强调测试的重要性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q20" data-i="19" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第20题</span></div>
+  <div class="stem"><p>RUP模型中的（ ）阶段侧重于分析问题领域，确定系统架构。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>初始</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>细化</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>构建</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>转变</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q21" data-i="20" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第21题</span></div>
+  <div class="stem"><p>在软件需求层次中，（ ）层次反映了组织机构或客户对系统、产品高层次的目标要求。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>用户需求</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>功能需求</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>业务需求</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>约束需求</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q22" data-i="21" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第22题</span></div>
+  <div class="stem"><p>UML中用于描述对象之间动态交互关系，并强调消息时间次序的图是（22）。与之相反，（23）用于描述系统的动态行为，但不强调消息的时间次序。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>类图</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>顺序图</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>构件图</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>用例图</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q23" data-i="22" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第23题</span></div>
+  <div class="stem"><p>UML中用于描述对象之间动态交互关系，并强调消息时间次序的图是（22）。与之相反，（23）用于描述系统的动态行为，但不强调消息的时间次序。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>顺序图</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>通信图</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>状态图</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>活动图</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q24" data-i="23" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第24题</span></div>
+  <div class="stem"><p>结构化方法（SASD）又称为（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>面向对象方法</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>面向数据流的软件开发方法</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>面向组件的软件开发方法</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>面向过程的软件开发方法</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q25" data-i="24" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第25题</span></div>
+  <div class="stem"><p>在结构化分析中，首先进行的步骤是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>开发DFD层次结构图</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>确定系统范围</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>构建第一层DFD分解图</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>明确目标</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q26" data-i="25" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第26题</span></div>
+  <div class="stem"><p>在面向对象的分析方法中，不属于基本步骤的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>确定对象和类</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>确定结构</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>编写代码</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>确定方法</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q27" data-i="26" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第27题</span></div>
+  <div class="stem"><p>面向对象程序设计（OOP）的基本特点不包括（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>封装</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>继承</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>抽象</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>多态</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q28" data-i="27" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第28题</span></div>
+  <div class="stem"><p>在测试的各种分类中，以下（ ）不属于根据具体实现算法细节和系统内部结构的相关情况对测试的分类。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>黑盒测试</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>单元测试</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>白盒测试</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>灰盒测试</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q29" data-i="28" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第29题</span></div>
+  <div class="stem"><p>下列（ ）不是CBSE中构件应具备的特征。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>可组装型</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>可部署性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>实时性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>标准化</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q30" data-i="29" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第30题</span></div>
+  <div class="stem"><p>下列（ ）不是构件组装的常见方式。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>顺序组装</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>层次组装</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>叠加组装</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>并发组装</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q31" data-i="30" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第31题</span></div>
+  <div class="stem"><p>某项目有8个作业A~H，每个作业的紧前作业、所需天数和所需人数见表1。由于整个项目团队总共只有9人，各个作业都必须连续进行，中途不能停止，因此需要适当安排施工方案，使该项目能尽快在（31）内完工。在该方案中，作业A应安排在（32）内进行。</p>
+<table>
+<thead>
+<tr>
+<th>作业</th>
+<th align="right">A</th>
+<th align="right">B</th>
+<th align="right">C</th>
+<th align="right">D</th>
+<th align="right">E</th>
+<th align="right">F</th>
+<th align="right">G</th>
+<th align="right">H</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>紧前作业</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">B</td>
+<td align="right">C</td>
+<td align="right">D、F</td>
+<td align="right">E、G</td>
+</tr>
+<tr>
+<td>所需天数</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>所需人数</td>
+<td align="right">6</td>
+<td align="right">2</td>
+<td align="right">5</td>
+<td align="right">4</td>
+<td align="right">6</td>
+<td align="right">7</td>
+<td align="right">2</td>
+<td align="right">1</td>
+</tr>
+</tbody></table>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>10天</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>11天</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>12天</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>13天</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q32" data-i="31" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第32题</span></div>
+  <div class="stem"><p>某项目有8个作业A~H，每个作业的紧前作业、所需天数和所需人数见表1。由于整个项目团队总共只有9人，各个作业都必须连续进行，中途不能停止，因此需要适当安排施工方案，使该项目能尽快在（31）内完工。在该方案中，作业A应安排在（32）内进行。</p>
+<table>
+<thead>
+<tr>
+<th>作业</th>
+<th align="right">A</th>
+<th align="right">B</th>
+<th align="right">C</th>
+<th align="right">D</th>
+<th align="right">E</th>
+<th align="right">F</th>
+<th align="right">G</th>
+<th align="right">H</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>紧前作业</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">B</td>
+<td align="right">C</td>
+<td align="right">D、F</td>
+<td align="right">E、G</td>
+</tr>
+<tr>
+<td>所需天数</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>所需人数</td>
+<td align="right">6</td>
+<td align="right">2</td>
+<td align="right">5</td>
+<td align="right">4</td>
+<td align="right">6</td>
+<td align="right">7</td>
+<td align="right">2</td>
+<td align="right">1</td>
+</tr>
+</tbody></table>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>第0~4天</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>第3~7天</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>第5~9天</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>第7~11天</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q33" data-i="32" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第33题</span></div>
+  <div class="stem"><p>用户定义完整性通常用于满足（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>数据库的并发控制</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>数据库的物理存储方式</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>数据的逻辑结构</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>特定应用的约束条件</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q34" data-i="33" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第34题</span></div>
+  <div class="stem"><p>在关系R中，如果某个属性或属性组是其他关系的码，但在R中不是码，则该属性或属性组是R的（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>候选码</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>主码</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>外码</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>全码</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q35" data-i="34" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第35题</span></div>
+  <div class="stem"><p>已知零件供应关系S（Sno，Sname，Status，City，Pno，Qty），F={Sno→Sname，Sno→Status，Status→City，（Sno，Pno）→Qty}，关系S属于（35）。拆分为S1（Sno，name，Status，City），S2（Sno，Pno，Qty）后达到（36）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>1NF</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>2NF</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>3NF</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>BCNF</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q36" data-i="35" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第36题</span></div>
+  <div class="stem"><p>已知零件供应关系S（Sno，Sname，Status，City，Pno，Qty），F={Sno→Sname，Sno→Status，Status→City，（Sno，Pno）→Qty}，关系S属于（35）。拆分为S1（Sno，name，Status，City），S2（Sno，Pno，Qty）后达到（36）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>1NF</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>2NF</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>3NF</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>BCNF</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q37" data-i="36" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第37题</span></div>
+  <div class="stem"><p>以下工作属于数据库的物理设计阶段的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>确定数据分布</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>确定数据逻辑结构</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>设计应用程序接口</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>设计用户界面</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q38" data-i="37" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第38题</span></div>
+  <div class="stem"><p>软件开发技术框架有很多，其中Hibernate是一种（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>持久化技术框架</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>图形用户界面框架</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>网络通信框架</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>并发控制框架</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q39" data-i="38" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第39题</span></div>
+  <div class="stem"><p>下列（ ）不是NoSQL数据库普遍的特征。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>易扩展</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>严格的数据一致性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>高性能</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>灵活的数据模型</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q40" data-i="39" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第40题</span></div>
+  <div class="stem"><p>架构设计能够有效地管理复杂性，这主要体现在（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>减少代码行数</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>提供清晰的系统结构</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>加速软件开发过程</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>改进用户界面</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q41" data-i="40" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第41题</span></div>
+  <div class="stem"><p>在ABSD模型中，在标识构件的过程中第一步是（41）；体系结构文档化过程的主要输出结果是（42）；体系结构设计的评审必须邀请（43）参与。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>对类进行分组</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>编写构件的接口</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>把类打包成构件</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>生成类图</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q42" data-i="41" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第42题</span></div>
+  <div class="stem"><p>在ABSD模型中，在标识构件的过程中第一步是（41）；体系结构文档化过程的主要输出结果是（42）；体系结构设计的评审必须邀请（43）参与。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>安装说明手册</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>需求规格说明书</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>架构规格说明书和质量设计说明书</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>项目管理计划</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q43" data-i="42" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第43题</span></div>
+  <div class="stem"><p>在ABSD模型中，在标识构件的过程中第一步是（41）；体系结构文档化过程的主要输出结果是（42）；体系结构设计的评审必须邀请（43）参与。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>所有项目团队成员</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>质量管理人员</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>独立于系统开发的外部人员</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>项目经理和高级开发人员</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q44" data-i="43" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第44题</span></div>
+  <div class="stem"><p>在软件架构风格中，导弹弹道计算需要实时得知结果，及时采取纠偏手段，适宜采用的软件架构风格是（44）；交易网站的用户行为分析需要分析离线用户行为日志，适宜采用的软件架构风格是（45）；在线语言翻译需要同时考虑多种语言甚至方言的可能性，适宜采用的软件架构风格是（46）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>黑板</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>批处理</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>事件驱动</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>调用/返回</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q45" data-i="44" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第45题</span></div>
+  <div class="stem"><p>在软件架构风格中，导弹弹道计算需要实时得知结果，及时采取纠偏手段，适宜采用的软件架构风格是（44）；交易网站的用户行为分析需要分析离线用户行为日志，适宜采用的软件架构风格是（45）；在线语言翻译需要同时考虑多种语言甚至方言的可能性，适宜采用的软件架构风格是（46）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>黑板</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>批处理</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>事件驱动</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>调用/返回</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q46" data-i="45" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第46题</span></div>
+  <div class="stem"><p>在软件架构风格中，导弹弹道计算需要实时得知结果，及时采取纠偏手段，适宜采用的软件架构风格是（44）；交易网站的用户行为分析需要分析离线用户行为日志，适宜采用的软件架构风格是（45）；在线语言翻译需要同时考虑多种语言甚至方言的可能性，适宜采用的软件架构风格是（46）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>黑板</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>批处理</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>事件驱动</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>调用/返回</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q47" data-i="46" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第47题</span></div>
+  <div class="stem"><p>软件架构复用的类型包括（47）；管理可复用资产最重要的是（48）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>函数复用和系统复用</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>库的复用和包的复用</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>类的复用和机会复用</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>机会复用和系统复用</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q48" data-i="47" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第48题</span></div>
+  <div class="stem"><p>软件架构复用的类型包括（47）；管理可复用资产最重要的是（48）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>构件库</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>函数库</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>设计文档</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>用户需求</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q49" data-i="48" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第49题</span></div>
+  <div class="stem"><p>以下参与DSSA的人员中，负责建立领域模型的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>领域专家</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>领域分析师</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>领域设计人员</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>领域实现人员</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q50" data-i="49" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第50题</span></div>
+  <div class="stem"><p>在质量属性中，（50）指的是软件系统及时提供相应服务的能力，如速度、吞吐量和容量等；软件系统同时兼顾向合法用户提供服务，以及阻止非授权使用的能力，这一属性称为（51）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>性能</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>安全性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>可伸缩性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>鲁棒性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q51" data-i="50" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第51题</span></div>
+  <div class="stem"><p>在质量属性中，（50）指的是软件系统及时提供相应服务的能力，如速度、吞吐量和容量等；软件系统同时兼顾向合法用户提供服务，以及阻止非授权使用的能力，这一属性称为（51）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>可扩展性</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>可维护性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>可用性</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>安全性</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q52" data-i="51" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第52题</span></div>
+  <div class="stem"><p>在提升系统可用性的策略中（ ）属于“错误恢复“范畴。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>心跳检测</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>主动冗余</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>进程监控器</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>服务下线</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q53" data-i="52" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第53题</span></div>
+  <div class="stem"><p>在定义质量属性场景时，（ ）指的是生成刺激的实体。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>刺激源</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>制品</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>环境</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>响应</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q54" data-i="53" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第54题</span></div>
+  <div class="stem"><p>在进行系统架构设计时，设计师应特别关注（54）以优化系统性能。在一个电商平台的系统架构中，使用了一个尚未经过充分安全测试和验证的第三方支付接口作为主要的支付渠道，这是一个（55）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>敏感点</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>权衡点</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>风险点</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>非风险点</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q55" data-i="54" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第55题</span></div>
+  <div class="stem"><p>在进行系统架构设计时，设计师应特别关注（54）以优化系统性能。在一个电商平台的系统架构中，使用了一个尚未经过充分安全测试和验证的第三方支付接口作为主要的支付渠道，这是一个（55）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>敏感点</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>权衡点</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>风险点</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>非风险点</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q56" data-i="55" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第56题</span></div>
+  <div class="stem"><p>ATAM方法主要用于评估系统架构的（56），（57）阶段负责介绍业务驱动因素和要评估的体系结构。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>功能性需求</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>非功能质量属性</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>成本效益</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>用户体验</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q57" data-i="56" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第57题</span></div>
+  <div class="stem"><p>ATAM方法主要用于评估系统架构的（56），（57）阶段负责介绍业务驱动因素和要评估的体系结构。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>演示</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>调查和分析</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>测试</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>报告</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q58" data-i="57" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第58题</span></div>
+  <div class="stem"><p>在容错设计技术中，通过设计多个模块或不同版本，对相同初始条件和相同输入的操作结果实行多数表决，以防止故障提供错误服务的方法是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>恢复块设计</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>N版本程序设计</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>冗余设计</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>系统配置技术</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q59" data-i="58" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第59题</span></div>
+  <div class="stem"><p>两个相对独立的应用在两台机器同时运行，但彼此均设为备机属于系统配置容错的（ ）模式。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>双机热备</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>双机互备</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>双机双工</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>双机冷备</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q60" data-i="59" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第60题</span></div>
+  <div class="stem"><p>信息物理系统（CPS）通过集成（ ）技术，构建了物理空间与信息空间中各要素的复杂系统。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>感知、计算、通信、决策</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>感知、分析、控制、决策</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>感知、分析、通信、优化</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>感知、计算、通信、控制</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q61" data-i="60" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第61题</span></div>
+  <div class="stem"><p>以下（ ）不是人工智能的关键技术。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>区块链</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>计算机视觉</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>自然语言处理</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>机器学习</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q62" data-i="61" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第62题</span></div>
+  <div class="stem"><p>电子政务主要不包括（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>政府部门内部的电子化和网络化办公</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>政府部门之间通过计算机网络进行的信息共享和实时通信</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>政府部门通过网络与居民之间进行的双向信息交流</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>政府部门向居民派发政策宣传单</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q63" data-i="62" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第63题</span></div>
+  <div class="stem"><p>MVC模式中，（63）负责处理用户输入并调用模型和视图，MVP模式与MVC模式的主要区别在于（64）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>模型（Model）</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>视图（View）</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>控制器（Controller）</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>演示者（Presenter）</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q64" data-i="63" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第64题</span></div>
+  <div class="stem"><p>MVC模式中，（63）负责处理用户输入并调用模型和视图，MVP模式与MVC模式的主要区别在于（64）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>MVP没有模型层</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>MVP中视图与模型直接交互</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>MVP中的Presenter进一步降低了对View的依赖</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>MVP不支持数据绑定</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q65" data-i="64" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第65题</span></div>
+  <div class="stem"><p>在Restful中，以下（65）描述是正确的，状态转移方法不包括（66）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>一个 URI 可以对应多个资源</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>一个资源可以对应多个 URI</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>资源与 URI 之间是一一映射</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>资源一般对应数据库中的一个字段</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q66" data-i="65" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第66题</span></div>
+  <div class="stem"><p>在Restful中，以下（65）描述是正确的，状态转移方法不包括（66）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>GET</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>POST</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>DELETE</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>PUSH</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q67" data-i="66" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第67题</span></div>
+  <div class="stem"><p>下列关于职务作品的著作权归属描述不正确的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>主要是利用法人或组织的物质技术条件创作的职务作品，著作权由法人或组织享有</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>报社、期刊社工作人员创作的职务作品，著作权由作者享有</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>法律、行政法规规定或合同约定著作权由法人或组织享有的职务作品，著作权归法人或组织</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>职务作品的署名权由作者享有</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q68" data-i="67" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第68题</span></div>
+  <div class="stem"><p>根据《计算机软件保护条例》，关于软件著作权的保护期以下说法正确的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>自然人的软件著作权保护期为50年</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>法人或其他组织的软件著作权保护期为软件首次发表后70年</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>自然人的软件著作权保护期为终生及其死亡后50年</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>法人或其他组织的软件著作权保护期为软件开发完成后100年</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q69" data-i="68" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第69题</span></div>
+  <div class="stem"><p>根据《中华人民共和国专利法》，以下不属于发明创造的是（ ）。</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>发明</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>实用新型</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>外观设计</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>书法作品</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section><section class="q" id="q70" data-i="69" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第70题</span></div>
+  <div class="stem"><p>甲、乙、丙、丁四个任务分配在A、B、C、D四台机器上执行，每台机器执行一个任务，所需的成本（单位：百元）如表1-3所示。适当分配使总成本最低的最优方案中，任务乙应由机器（ ）执行。</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th align="right">A</th>
+<th align="right">B</th>
+<th align="right">C</th>
+<th align="right">D</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">1</td>
+<td align="right">4</td>
+<td align="right">6</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">9</td>
+<td align="right">7</td>
+<td align="right">10</td>
+<td align="right">9</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">4</td>
+<td align="right">5</td>
+<td align="right">11</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">8</td>
+<td align="right">7</td>
+<td align="right">8</td>
+<td align="right">5</td>
+</tr>
+</tbody></table>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>A</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>B</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>C</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>D</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q71" data-i="70" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第71题</span></div>
+  <div class="stem"><p>In the realm of computer programming,encapsulation is a fundamental principle that revolves around the idea of hiding internal details of an object while（ ）only a well-defined interface to interact with it.</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>exporting</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>exposing</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>mapping</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>binding</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q72" data-i="71" data-a="B" data-judge="1">
+  <div class="qhead"><span class="qno">第72题</span></div>
+  <div class="stem"><p>This principle ensures that changes made to the internal workings of an object do not affect the way it is used by other parts of the program.Each object,as part of a class,encapsulates its data and functionality,making it a self-contained unit.This encapsulation is achieved through the use of（ ）and methods,which define the behavior ofthe object.</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>interface</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>class</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>object</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>method</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">B</b> </span>
+  </div>
+  
+</section><section class="q" id="q73" data-i="72" data-a="C" data-judge="1">
+  <div class="qhead"><span class="qno">第73题</span></div>
+  <div class="stem"><p>One of the key benefits of encapsulation is that it promotes （ ）and reduces the risk of errors.By restricting direct access to an object&#39;s data,encapsulation ensures that data integrity is maintained and that only authorized operations can be performed on the data.For instance,a BANK_ACCOUNT object might encapsulate the balance of the account，allowing only authorized methods like deposit and withdraw to modify this balance.</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>complexity</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>vulnerability</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>modularity</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>redundancy</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">C</b> </span>
+  </div>
+  
+</section><section class="q" id="q74" data-i="73" data-a="A" data-judge="1">
+  <div class="qhead"><span class="qno">第74题</span></div>
+  <div class="stem"><p>Another aspect of encapsulation is the ability to create（74）relationships between objects.Inheritance,a form ofen capsulation,allows a subclass to inherit attributes and methods from its parent class,while also allowing the subclass to add or( )specific behavior. For example,a STUDENT class could inherit from a PERSON class,inheriting attributes like name and age,while adding attributes specific to students like student ID and grade level.</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>inheritance</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>friendship</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>competition</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>synergy</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">A</b> </span>
+  </div>
+  
+</section><section class="q" id="q75" data-i="74" data-a="D" data-judge="1">
+  <div class="qhead"><span class="qno">第75题</span></div>
+  <div class="stem"><p>Another aspect of encapsulation is the ability to create（ ）relationships between objects.Inheritance,a form ofen capsulation,allows a subclass to inherit attributes and methods from its parent class,while also allowing the subclass to add or(本题)specific behavior. For example,a STUDENT class could inherit from a PERSON class,inheriting attributes like name and age,while adding attributes specific to students like student ID and grade level.</p>
+</div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>implement</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>remove</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>protect</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>override</span></button></div>
+  <div class="ansbar">
+    <button type="button" class="reveal-btn">查看答案</button>
+    <span class="ansline">正确答案 <b class="ansval">D</b> </span>
+  </div>
+  
+</section></div>
+</main>
+<footer class="foot">来源：<a href="https://github.com/hongge-ai/ruankao-senior-architecture-designer" target="_blank" rel="noopener">hongge-ai/ruankao-senior-architecture-designer</a> 清洗版 · 仅供个人备考自用 · <span class="kbd">答案/解析</span> 以源稿为准</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

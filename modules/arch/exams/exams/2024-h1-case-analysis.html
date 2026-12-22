@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<title>2024 上半年 · 案例分析 — 系统架构设计师真题</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="exam-page" data-slug="2024-h1-case-analysis" data-kind="recall">
+<header class="topbar">
+  <a class="back" href="../index.html">← 目录</a>
+  <div class="ttl">2024 上半年 · 案例分析</div>
+  <span class="badge recall">回忆版</span>
+  
+</header>
+<div class="notice">主试题数量： 5 道大题。 · 作答规则： 案例分析科目通常为试题一必答、试题二至五任选二题，具体以当次试卷为准。</div>
+
+<main class="wrap">
+<div class="paper"><section class="paper-sec">
+  <h2 class="sec-h">试题一（25 分）：软件架构设计与评估</h2>
+  <div class="sec-body"><h3>版本 A</h3>
+<ul>
+<li><strong>题面：</strong> 网络约车调度服务平台；问题分值为 7、12、6；给出（a）～（l）完整需求和质量属性效用树，问题 3 只要求说明质量属性场景六要素的概念。</li>
+</ul>
+<h3>版本 B</h3>
+<ul>
+<li><strong>题面：</strong> 问题分值为 7、6、12；问题 3 要求用六要素分析（e）、（h）两个可用性场景，其中（e）涉及连续运行与 10 秒重启，（h）涉及网络故障后 10 秒重连；效用树图与其余需求未保留。</li>
+</ul>
+<p>两套材料的题号、分值和需求字母含义不同，分别列出。</p>
+<h3>版本 A 题面</h3>
+<p>某公司拟开发一个网络约车调度服务平台，实现基于互联网的出租车预约与管理。需求与质量属性描述如下：</p>
+<ul>
+<li>（a）系统参与者包括乘客、出租车司机和平台管理员三类；</li>
+<li>（b）系统应具备完善的安全防护措施，能够检测与防御黑客攻击；</li>
+<li>（c）正常负载下，系统必须在 0.5 秒内响应用户操作；</li>
+<li>（d）用户名是系统唯一标识，以字母开头，由数字和字母组成，长度不少于 6 个字符；</li>
+<li>（e）更改系统加密级别将对安全性和性能产生影响；</li>
+<li>（f）网络失效后，系统需要在 10 秒内发现错误并启用备用系统；</li>
+<li>（g）某个微服务实例故障时，在 2 分钟内将请求转移到其他健康实例，保证服务不中断；</li>
+<li>（h）“订单提醒”业务逻辑描述不清可能导致部分业务功能模块规则冲突，影响系统可修改性；</li>
+<li>（i）更改系统 Web 界面接口必须在 4 人周内完成；</li>
+<li>（j）对乘客信息等敏感数据进行加密处理；</li>
+<li>（k）正常负载下，用户支付车费后 3 秒内确认订单支付信息；</li>
+<li>（l）系统升级时，必须保证在 10 人月内增加一个新的消息处理中间件。</li>
+</ul>
+<h4>问题 1（7 分）</h4>
+<p>简要说明微服务的概念以及优势与挑战。</p>
+<h4>问题 2（12 分）</h4>
+<p>选择合适的质量属性填写（1）、（2），并从（a）～（l）中选择需求填写（3）～（6），完成质量属性效用树。</p>
+<p><img src="../assets/exams/2024-h1-case-analysis/figure-01-01.svg" alt="图 1-1 网络约车调度服务平台效用树"></p>
+<blockquote>
+<p>图 1-1 网络约车调度服务平台效用树</p>
+</blockquote>
+<h4>问题 3（6 分）</h4>
+<p>说明质量属性场景六个要素的概念。</p>
+<h3>版本 B 题面</h3>
+<ul>
+<li>（e）系统可连续运行不少于 240 小时；发生断电或故障后，应在 10 秒内重新启动。</li>
+<li>（h）发生网络故障后，系统应在 10 秒内重新建立连接。</li>
+</ul>
+<p>该版本的问题 2 是效用树填空（6 分），效用树图与空位关系未保留；问题 3 要求使用六要素描述上述两个场景（12 分）。</p>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p>【问题1，两版通用】</p>
+<p>微服务是一种把应用划分为一组围绕业务能力构建、可独立开发和部署的小型服务的架构风格；服务通常通过轻量级接口协作，并可独立选择实现技术和扩缩容。</p>
+<p>主要优点包括：缩小单个服务的复杂度；支持团队自治和独立交付；可按服务独立扩展和故障隔离；便于渐进式演进。主要代价包括：部署、监控和运维对象增多；远程调用带来延迟与局部故障；跨服务数据一致性、事务和测试更复杂；接口治理和可观测性要求更高。</p>
+<p>【版本 A 问题2】</p>
+<p>（1）安全性；（2）可修改性；（3）k；（4）j；（5）f；（6）l。</p>
+<p>【版本 A 问题3】</p>
+<table>
+<thead>
+<tr>
+<th>六要素</th>
+<th>概念</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>刺激源</td>
+<td>产生刺激的人、系统、设备或其他实体</td>
+</tr>
+<tr>
+<td>刺激</td>
+<td>到达系统、需要系统处理的事件或条件</td>
+</tr>
+<tr>
+<td>环境</td>
+<td>刺激发生时系统所处的运行、过载、维护等状态</td>
+</tr>
+<tr>
+<td>制品</td>
+<td>受到刺激影响的系统、服务、进程、数据或其他部分</td>
+</tr>
+<tr>
+<td>响应</td>
+<td>系统接收刺激后采取的行为</td>
+</tr>
+<tr>
+<td>响应度量</td>
+<td>用时间、吞吐量、错误率、工作量等可检验指标约束响应</td>
+</tr>
+</tbody></table>
+<p>【版本 B 问题3】</p>
+<table>
+<thead>
+<tr>
+<th>六要素</th>
+<th>场景（e）</th>
+<th>场景（h）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>刺激源</td>
+<td>供电设施、硬件或运行组件</td>
+<td>外部网络、网络设备或通信对端</td>
+</tr>
+<tr>
+<td>刺激</td>
+<td>断电或系统故障</td>
+<td>网络连接中断</td>
+</tr>
+<tr>
+<td>环境</td>
+<td>系统正常运行期间</td>
+<td>系统正常通信期间</td>
+</tr>
+<tr>
+<td>制品</td>
+<td>目标系统及其恢复机制</td>
+<td>系统的网络通信组件</td>
+</tr>
+<tr>
+<td>响应</td>
+<td>检测故障并重新启动、恢复服务</td>
+<td>检测断连并重新建立连接</td>
+</tr>
+<tr>
+<td>响应度量</td>
+<td>连续运行不少于 240 小时；故障后 10 秒内重启</td>
+<td>断连后 10 秒内重连</td>
+</tr>
+</tbody></table>
+<hr>
+</div></details>
+</section><section class="paper-sec">
+  <h2 class="sec-h">试题二（25 分）：系统设计与建模</h2>
+  <div class="sec-body"><h3>材料版本</h3>
+<ul>
+<li><strong>版本 A（物流背景）：</strong> 某物流公司升级物流管理系统，实现用户在线下单、快递员在线抢单；张工采用 UML 时序图描述业务过程，该版本只有文字题面，没有待填时序图。分值为 9、9、7。</li>
+<li><strong>版本 B（预约背景）：</strong> 人员或访客预约系统，问题 2 需要补全时序图。该背景下存在两套结构不同的待填图，生命线名称、空号分配及问题数量均不相同，分别记为结构 B1 与 B2。</li>
+</ul>
+<h3>版本 A 题面</h3>
+<p>某物流公司计划对现有物流管理系统全面升级，以实现用户在线下单、快递员在线抢单等功能。高并发时可能有多个快递员同时抢单，系统设计了锁、队列等处理机制以避免资源冲突和死锁。张工采用 UML 时序图描述用户在线下单与快递员在线抢单的业务过程。</p>
+<h3>问题 1（9 分）</h3>
+<p>说明 UML 时序图的三种消息及其概念。</p>
+<h3>问题 2（9 分）</h3>
+<p>说明系统分析与设计过程中选取时序图和协作图的原则。</p>
+<h3>问题 3（7 分）</h3>
+<p>UML 时序图中表示条件或控制逻辑的组合片段有哪些？</p>
+<h3>版本 B 结构 B1：预约版 UML 时序图</h3>
+<p>请补全访客预约流程中的参与者和消息。</p>
+<p><img src="../assets/exams/2024-h1-case-analysis/figure-unnumbered-02.svg" alt="题图 预约系统时序图（结构 B1，考后回忆版）"></p>
+<blockquote>
+<p>题图 预约系统时序图（结构 B1，考后回忆版）</p>
+</blockquote>
+<h3>版本 B 结构 B2：预约版 UML 时序图</h3>
+<p>访问者从微信公众号进入系统并发送预约申请。预约通过审核后自动发给被访者，处理完毕后通知访问者和门禁管理人员。请补全图中数字所示部分。</p>
+<p><img src="../assets/exams/2024-h1-case-analysis/figure-unnumbered-03.svg" alt="题图 预约系统时序图（结构 B2，培训整理版）"></p>
+<blockquote>
+<p>题图 预约系统时序图（结构 B2，培训整理版）</p>
+</blockquote>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p><strong>版本 B 结构 B2</strong></p>
+<p>候选答案为：（1）访问者；（2）被访者；（3）提交预约内容；（4）提交申请；（5）提交审核；（6）审核处理；（7）返回处理结果；（8）返回审核结果；（9）返回预约结果。</p>
+<p><strong>版本 A</strong></p>
+<p>【问题1】</p>
+<ol>
+<li><strong>同步消息：</strong> 发送者把控制传给接收者后等待，直至接收者完成处理并返回控制。</li>
+<li><strong>异步消息：</strong> 发送者发出消息后继续执行，不等待接收者返回；双方可以并发工作。</li>
+<li><strong>返回消息：</strong> 表示被调用过程完成后向调用方返回结果或控制。</li>
+</ol>
+<p>【问题2】</p>
+<p>时序图突出消息沿时间轴的先后顺序，适合说明复杂场景中“何时发生什么”；协作图突出对象之间的链接和通信路径，适合说明“哪些对象如何协作”。两者表达相同的交互语义并通常可相互转换，应按需要突出的维度选用。</p>
+<p>【问题3】</p>
+<ul>
+<li><code>opt</code>：可选片段，表示单条件分支。</li>
+<li><code>alt</code>：选择片段，表示互斥的多条件分支。</li>
+<li><code>par</code>：并行片段，表示多个子片段可并行执行。</li>
+<li><code>loop</code>：循环片段。</li>
+<li><code>break</code>：满足监护条件时中断外围交互的片段。</li>
+</ul>
+<hr>
+</div></details>
+</section><section class="paper-sec">
+  <h2 class="sec-h">试题三（25 分）：分布式锁与 Redis</h2>
+  <div class="sec-body"><h3>说明</h3>
+<p>某公司计划建设包含商品展示、在线下单、支付结算和物流配送的综合电商平台。多个服务实例可能同时处理同一订单；为防止订单状态更新冲突，架构设计中引入分布式锁。</p>
+<h3>问题 1（9 分）</h3>
+<p>比较基于数据库的分布式锁和基于 Redis 的分布式锁的优点与缺点。</p>
+<h3>问题 2（10 分）</h3>
+<p>举例说明分布式锁可能出现的死锁场景，并列举其他分布式锁实现类型。</p>
+<h3>问题 3（6 分）</h3>
+<p>填写 Redis 有序集合操作对应的命令：保存成员及分数、获取指定范围的成员、查询指定成员的分数。</p>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p>【问题1】</p>
+<ul>
+<li><strong>数据库锁：</strong> 可复用已有数据库和事务能力，实现直观且数据可持久化；但锁竞争会增加数据库负载，吞吐量通常低于内存系统。若没有唯一约束、超时、续租和清理机制，可能出现重复加锁或遗留锁。数据库是否构成单点取决于其高可用部署，不能一概而论。</li>
+<li><strong>Redis 锁：</strong> 内存操作延迟低、吞吐量高，易结合过期时间；但必须正确处理原子加锁、唯一持有者标识、原子释放、租约到期、主从切换和客户端停顿等问题，否则可能误删他人锁或让多个客户端同时进入临界区。</li>
+</ul>
+<p>【问题2】</p>
+<p>例如，实例 A 持有 R1 并等待 R2，实例 B 持有 R2 并等待 R1，双方形成循环等待。避免方法包括统一加锁顺序、设置有界租约和超时、一次性申请资源或检测并打破等待环。其他常见实现有基于 ZooKeeper、etcd 等一致性协调服务的锁。</p>
+<p>【问题3】</p>
+<p>（1）<code>ZADD</code>；（2）<code>ZRANGE</code>；（3）<code>ZSCORE</code>。</p>
+<hr>
+</div></details>
+</section><section class="paper-sec">
+  <h2 class="sec-h">试题四（25 分）：嵌入式车载通信与自动驾驶 AP</h2>
+  <div class="sec-body"><h3>说明</h3>
+<p>本题讨论车载或自动驾驶系统中的 SOME/IP、DDS，以及自动驾驶 AP（Autonomous Driving Platform）规划控制流程。题目要求在框图中填写 6 处 SOME/IP 或 DDS。</p>
+<h3>问题 1（9 分）</h3>
+<p>简要说明 SOME/IP 协议及其特点。</p>
+<h3>问题 2（6 分）</h3>
+<p>在题给框图中选择 DDS 或 SOME/IP，完成模块间通信协议填空。</p>
+<h3>问题 3（10 分）</h3>
+<p>从感知、预测、定位、规划、控制、交互界面中选择合适的内容补全下图，并说明各部分的依赖关系。</p>
+<p><img src="../assets/exams/2024-h1-case-analysis/figure-unnumbered-04.svg" alt="题图 自动驾驶 AP 规划与控制（考后回忆版）"></p>
+<blockquote>
+<p>题图 自动驾驶 AP 规划与控制（考后回忆版）</p>
+</blockquote>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p>【问题1】</p>
+<p>SOME/IP（Scalable service-Oriented MiddlewarE over IP）是面向服务的车载中间件通信协议族，可在 IP 网络上实现服务调用、事件通知和数据传输。其常见特点包括面向服务、支持远程过程调用和发布/订阅式事件、支持序列化，并可按通信需要使用 TCP 或 UDP；服务发现通常由 SOME/IP-SD 配合完成。它适合连接车内不同 ECU 或进程，但实时性、可靠性和安全性仍取决于具体传输、配置与系统设计。</p>
+<p>【问题2】</p>
+<p>通信协议的分布并非“Host 内一律 DDS”：<code>GPSAbstract → Gps_localization</code> 与 <code>VehicleAbstract ↔ Vsomeipd</code> 虽位于 Host 边界内，仍标为 <strong>SOME/IP</strong>；规划、融合、定位和控制模块间的大部分数据边标为 <strong>DDS</strong>；<code>Vsomeipd ↔ MCU</code> 也标为 <strong>SOME/IP</strong>。</p>
+<p><img src="../assets/exams/2024-h1-case-analysis/figure-unnumbered-05.svg" alt="题图 规控模块 AP 通信拓扑（已标注协议的参考图）"></p>
+<blockquote>
+<p>题图 规控模块 AP 通信拓扑（已标注协议的参考图）</p>
+</blockquote>
+<p>【问题3】</p>
+<p>可辨认的主链路为：感知（Perception）→ 预测（Prediction）→ 规划（Planning）→ 控制（Control）→ 人机界面（HMI）。定位（Localization）向规划提供车辆位置与姿态；高精地图（HD Map）为感知、定位、规划和控制提供道路及环境先验信息。</p>
+<ul>
+<li>感知融合传感器数据，识别车道、障碍物和交通参与者。</li>
+<li>预测估计其他交通参与者的未来轨迹或行为。</li>
+<li>规划结合任务、地图、定位、感知和预测生成可行轨迹。</li>
+<li>控制把规划轨迹转换为转向、制动和驱动等执行命令。</li>
+</ul>
+<hr>
+</div></details>
+</section><section class="paper-sec">
+  <h2 class="sec-h">试题五（25 分）：GIS 大数据架构与数据存储</h2>
+  <div class="sec-body"><h3>说明</h3>
+<p>某公司计划构建综合性地理信息系统 GIS 平台，支持某市城市空间数据的采集、存储、处理、分析和展示。项目整合卫星遥感影像、无人机航拍数据、地面测量数据等多源信息，建立高精度城市三维模型，为城市规划、交通管理、环境保护等领域提供决策支持。平台还提供地理编码、缓冲区分析、网络分析等空间分析能力，并强调数据的实时更新与共享。</p>
+<h3>问题 1（7 分）</h3>
+<p>从下列选项中选择，填写架构图（1）～（7）：</p>
+<ul>
+<li>A. 处理层</li>
+<li>B. 接口层</li>
+<li>C. 存储层</li>
+<li>D. HBase</li>
+<li>E. HDFS</li>
+<li>F. ES（Elasticsearch）</li>
+<li>G. MySQL</li>
+</ul>
+<p><img src="../assets/exams/2024-h1-case-analysis/figure-unnumbered-01.svg" alt="题图 GIS 平台数据处理与存储架构"></p>
+<blockquote>
+<p>题图 GIS 平台数据处理与存储架构</p>
+</blockquote>
+<p>架构图如下；MongoDB 是图中已给定项，不属于七个待选项：</p>
+<h3>问题 2（10 分）</h3>
+<ol>
+<li>说明 MongoDB 如何存储空间矢量数据。</li>
+<li>说明 MongoDB 存储非关系型数据的优势。</li>
+</ol>
+<h3>问题 3（8 分）</h3>
+<p>说明为什么要针对热数据、温数据和冷数据采用不同的 HDFS 异构存储介质。</p>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p>【问题1】</p>
+<p>空位映射为：</p>
+<p>（1）接口层；（2）处理层；（3）存储层；（4）MySQL；（5）HDFS；（6）HBase；（7）Elasticsearch。</p>
+<p>【问题2】</p>
+<p>MongoDB 以 BSON 文档保存数据。空间对象可按 GeoJSON 表达，在文档中记录几何类型和 <code>coordinates</code>，并按查询类型建立 <code>2dsphere</code> 或 <code>2d</code> 等地理空间索引。</p>
+<p>其优势主要是模式灵活，文档可包含数组和嵌套结构，便于表达异构、演化中的地理属性；可对字段和空间数据建立索引；支持复制、分片与聚合，便于扩展容量并进行查询分析。是否优于关系数据库仍取决于事务、一致性、查询和运维要求。</p>
+<p>【问题3】</p>
+<p>不同活跃度的数据对时延、吞吐量、容量和成本的要求不同。热数据访问频繁，可放在性能较高的介质；温数据使用频率下降，可迁移到性能和成本居中的介质；冷数据很少访问，适合容量大、单位成本低的介质。通过 HDFS 异构存储策略按生命周期迁移数据，可在满足访问需求的同时控制总体成本。公开回忆给出的示例对应为 SSD、SAS、SATA，但实际选择应以集群支持的存储类型为准。</p>
+</div></details>
+</section></div>
+</main>
+<footer class="foot">来源：<a href="https://github.com/hongge-ai/ruankao-senior-architecture-designer" target="_blank" rel="noopener">hongge-ai/ruankao-senior-architecture-designer</a> 清洗版 · 仅供个人备考自用 · <span class="kbd">答案/解析</span> 以源稿为准</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

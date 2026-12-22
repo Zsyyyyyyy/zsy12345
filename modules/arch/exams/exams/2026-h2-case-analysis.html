@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<title>2026 下半年 · 案例分析 — 系统架构设计师真题</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="exam-page" data-slug="2026-h2-case-analysis" data-kind="recall">
+<header class="topbar">
+  <a class="back" href="../index.html">← 目录</a>
+  <div class="ttl">2026 下半年 · 案例分析</div>
+  <span class="badge recall">回忆版</span>
+  
+</header>
+<div class="notice">考生回忆版 · 5 道案例（案例一必做、其余选做）；案例二至五题干与图表回忆不全，直接给出回忆整理的答案要点</div>
+<main class="wrap">
+<div class="paper"><section class="paper-sec">
+  <h2 class="sec-h">案例一（必做）：空气质量检测系统（AQI）</h2>
+  <div class="sec-body"><p>某市拟建设城市空气质量检测系统（AQI），对辖区内多个监测站点的空气污染物数据进行采集、传输、处理和发布。监测污染物包括 PM2.5、PM10、SO₂、NO₂、CO、O₃ 等。各站点周期性上传浓度数据，中心平台完成清洗、AQI 计算、存储和对外发布。系统采用集群部署提升处理能力，集群节点故障时资源受限。架构师李工提出，资源不足时可抽取一部分请求优先处理，以保障优先服务。</p>
+<p><strong>质量属性场景（a～m）</strong></p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>场景描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a</td>
+<td>系统应接收各监测站点上传的污染物浓度数据，完成 AQI 计算并存储结果</td>
+</tr>
+<tr>
+<td>b</td>
+<td>系统应向公众发布实时 AQI 数据、历史趋势查询结果及超标预警信息</td>
+</tr>
+<tr>
+<td>c</td>
+<td>系统应支持监测站点的新增、删除和基本信息维护，并管理各站点的污染物监测项配置</td>
+</tr>
+<tr>
+<td>d</td>
+<td>正常负载下，从站点数据上传到 AQI 计算结果可供查询，响应时间不超过 3 秒</td>
+</tr>
+<tr>
+<td>e</td>
+<td>业务高峰期，系统应能一并处理不少于 500 个站点的并发上报，吞吐量不低于每秒 1000 条记录</td>
+</tr>
+<tr>
+<td>f</td>
+<td>系统应提供身份认证和访问控制，仅授权运维人员可修改站点配置或访问原始数据；公众接口不得暴露敏感配置</td>
+</tr>
+<tr>
+<td>g</td>
+<td>系统正常运行时，集群中某个节点发生故障，系统可在 20 秒内恢复正常工作</td>
+</tr>
+<tr>
+<td>h</td>
+<td>新增一种污染物监测指标时，对系统的修改应在 5 人日内完成，不影响已有污染物的计算和发布</td>
+</tr>
+<tr>
+<td>i</td>
+<td>系统应支持将 AQI 计算模块替换为另一种算法实现，替换时不修改数据采集和发布模块的代码</td>
+</tr>
+<tr>
+<td>j</td>
+<td>系统应提供测试接口和日志，使测试人员能构造模拟上传数据并观察 AQI 计算结果的正确性和处理路径</td>
+</tr>
+<tr>
+<td>k</td>
+<td>系统界面应对不同空气质量等级或告警状态进行分颜色标记，方便用户直观识别当前状况</td>
+</tr>
+<tr>
+<td>l</td>
+<td>监测数据传输异常或缺失时，系统应识别并标记异常数据，避免其直接进入发布结果，并记录日志供排查</td>
+</tr>
+<tr>
+<td>m</td>
+<td>系统应能在不停机的情况下对 AQI 计算服务进行版本升级或回滚，升级期间查询服务不中断</td>
+</tr>
+</tbody></table>
+<p><strong>问题 1（16 分）</strong></p>
+<p>（1）质量属性归类（10 分）。备选质量属性为：可用性、性能、可修改性、安全性、可测试性、易用性（不含&quot;功能性&quot;）。将可归入这六类的场景编号填表，不属于这六类的不填。</p>
+<p>（2）场景 g 六要素填空（6 分），并指出所属质量属性。六要素为刺激源、刺激、环境、制品、响应、响应度量。</p>
+<p><strong>问题 2（9 分）</strong></p>
+<p>从&quot;污染物抽取&quot;和&quot;站点抽取请求&quot;两个角度给出性能优化方案，分析机制、优点和局限性，并指出两种方案共同的本质。</p>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p><strong>问题 1（1）质量属性归类（回忆版）</strong></p>
+<table>
+<thead>
+<tr>
+<th>质量属性</th>
+<th>对应场景编号</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>可用性</td>
+<td>g、m</td>
+</tr>
+<tr>
+<td>性能</td>
+<td>d、e</td>
+</tr>
+<tr>
+<td>可修改性</td>
+<td>h、i</td>
+</tr>
+<tr>
+<td>安全性</td>
+<td>f</td>
+</tr>
+<tr>
+<td>可测试性</td>
+<td>j</td>
+</tr>
+<tr>
+<td>易用性</td>
+<td>k</td>
+</tr>
+</tbody></table>
+<p>a、b、c 描述的是系统功能，备选项中没有&quot;功能性&quot;，故不填；l 兼有异常处理和可观察性，回忆版本对其归类存在分歧，多数意见不强行归入六类。</p>
+<p><strong>问题 1（2）场景 g 六要素</strong></p>
+<table>
+<thead>
+<tr>
+<th>六要素</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>刺激源</td>
+<td>系统内部（发生故障的组件、节点）</td>
+</tr>
+<tr>
+<td>刺激</td>
+<td>系统某一部分发生故障（失效）</td>
+</tr>
+<tr>
+<td>环境</td>
+<td>系统正常运行情况下</td>
+</tr>
+<tr>
+<td>制品</td>
+<td>空气质量检测（AQI）集群系统（故障涉及的通信通道、处理器或存储）</td>
+</tr>
+<tr>
+<td>响应</td>
+<td>系统检测到故障，进行故障切换、恢复，继续提供服务</td>
+</tr>
+<tr>
+<td>响应度量</td>
+<td>在 20 秒内恢复正常工作</td>
+</tr>
+</tbody></table>
+<p>场景 g 属于<strong>可用性</strong>。</p>
+<p><strong>问题 2 性能优化方案</strong></p>
+<p><em>污染物抽取（按数据维度裁剪）</em>：机制是从全部监测污染物中优先抽取 PM2.5、PM10 等优先污染物处理，对其他污染物降级、降采样或延后处理。优点是保证优先污染物指标的实时性和准确性，降低单次计算量、提升吞吐，优先业务不受资源受限影响；局限性是被裁剪的污染物数据不完整，可能影响 AQI 综合评价的全面性，需要业务上接受部分指标延迟或精度下降。</p>
+<p><em>站点抽取请求（按请求来源维度裁剪）</em>：机制是从全部监测站点中抽取国控站点、故障区域周边站点等重点站点优先处理，或对站点请求按比例、轮询采样。优点是保证重点区域数据完整，实现简单、可快速降低负载，可按站点层级分级保障；局限性是未被抽取的站点数据延迟或缺失，区域覆盖不完整，可能造成非重点区域监测盲区。</p>
+<p>两种方案本质都是<strong>负载裁剪、服务降级</strong>，前者按数据内容、后者按请求来源进行取舍。</p>
+<hr>
+<p><em>说明：题干、场景编号与填空均来自考生回忆整理，可能与原卷有出入。</em></p>
+</div></details>
+</section>
+<section class="paper-sec">
+  <h2 class="sec-h">案例二（选做）：Redis 主从复制和哨兵模式</h2>
+  <div class="sec-body"><p>本案例题干与图表回忆不全，以下直接给出回忆整理的问题与答案要点。</p>
+<ul>
+<li>问题 1：三种同步方式（全量同步、增量同步、命令传播）的对比</li>
+<li>问题 2：从业务层面说明主从复制的缺陷</li>
+<li>问题 3：哨兵判定流程</li>
+<li>问题 4：主观下线和客观下线的区别</li>
+</ul>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p><strong>问题 1　三种同步方式对比</strong></p>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>全量同步</th>
+<th>增量同步（PSYNC 部分复制）</th>
+<th>同步命令（命令传播）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>触发时机</td>
+<td>从节点首次连接、无法增量同步（断线过久、积压缓冲不足）</td>
+<td>从节点短暂断线重连，且偏移量仍在复制积压缓冲区内</td>
+<td>主从正常连接的稳态阶段</td>
+</tr>
+<tr>
+<td>同步方式</td>
+<td>master 执行 bgsave 生成 RDB 并发送，slave 加载，再补发缓冲命令</td>
+<td>master 仅补发断线期间复制积压缓冲区中的写命令</td>
+<td>master 每执行一条写命令，异步传播给 slave</td>
+</tr>
+<tr>
+<td>数据范围</td>
+<td>全量数据</td>
+<td>仅缺失的部分命令</td>
+<td>实时增量命令</td>
+</tr>
+<tr>
+<td>资源开销</td>
+<td>大（CPU、内存、网络带宽）</td>
+<td>小</td>
+<td>小</td>
+</tr>
+<tr>
+<td>是否阻塞</td>
+<td>bgsave 用子进程，主进程基本不阻塞，但占用资源</td>
+<td>否</td>
+<td>否</td>
+</tr>
+</tbody></table>
+<p><strong>问题 2　从业务层面说明主从复制的缺陷</strong></p>
+<ul>
+<li>复制异步，存在复制延迟，从节点数据滞后，热榜等场景读到旧数据，无法保证强一致。</li>
+<li>主节点是写单点，主节点故障后没有自动切换机制，期间写操作无法进行，业务中断。</li>
+<li>主节点宕机时，尚未同步到从节点的写数据会丢失。</li>
+<li>故障切换依赖人工干预，恢复时间长、可用性差。</li>
+<li>写能力受限于单个主节点，无法水平扩展写负载。</li>
+</ul>
+<p><strong>问题 3　哨兵判定流程</strong></p>
+<p>哨兵周期性 PING 节点，在 <code>down-after-milliseconds</code> 内未收到有效回复则标记主观下线；通过 <code>SENTINEL is-master-down-by-addr</code> 询问其他哨兵，报告主观下线的哨兵数达到配置 <code>quorum</code>（法定数量）后标记客观下线；随后选举 Leader 哨兵，执行故障转移（选新主、通知从节点复制新主）。</p>
+<p><strong>问题 4　主观下线和客观下线</strong></p>
+<ul>
+<li>主观下线（SDOWN）：单个哨兵在规定时间内未收到节点有效回复，单方面认为该节点下线，是单个哨兵的判断。</li>
+<li>客观下线（ODOWN）：针对主节点，达到 quorum 个哨兵都报告主观下线后，多个哨兵达成共识判定其客观下线。客观下线只针对 master，从节点和哨兵自身只标记主观下线。</li>
+</ul>
+</div></details>
+</section>
+<section class="paper-sec">
+  <h2 class="sec-h">案例三（选做）：商品推荐与支付安全</h2>
+  <div class="sec-body"><p>本案例题干与图表回忆不全，以下直接给出回忆整理的问题与答案要点。</p>
+<ul>
+<li>问题 1：长尾商品特点与算法适用性（协同过滤 / 内容推荐）</li>
+<li>问题 2：客户端/服务器架构（按数据流方向）</li>
+<li>问题 3：支付回调的三种安全策略</li>
+</ul>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p><strong>问题 1　长尾商品和算法适用性</strong></p>
+<p>长尾商品数量庞大、种类繁多；单个商品销量、点击、评分等交互数据很少、数据稀疏；曝光率和流行度低、属冷门商品；但长尾商品集合总销量可能很大，能满足个性化、小众需求。</p>
+<table>
+<thead>
+<tr>
+<th>算法</th>
+<th>是否适合长尾</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>协同过滤</td>
+<td>不适合</td>
+<td>依赖用户—物品交互历史计算相似度，长尾商品交互数据稀疏，难以找到近邻，相似度计算不准，且存在冷启动问题</td>
+</tr>
+<tr>
+<td>内容推荐（基于内容）</td>
+<td>适合</td>
+<td>基于商品自身属性、标签、描述等特征推荐，不依赖大量用户交互，只要有商品特征即可推荐，能覆盖冷门商品、缓解冷启动</td>
+</tr>
+</tbody></table>
+<p><strong>问题 2　客户端/服务器架构</strong></p>
+<p>按数据流方向：客户端（App、浏览器）→ 负载均衡、网关（Nginx）→ 应用服务器（推荐服务、特征服务）→ 缓存（Redis）→ 数据库（MySQL）；模型、算法服务和特征库供推荐服务调用。请求先经负载均衡分发，热点数据走缓存，持久化数据落库。</p>
+<p><strong>问题 3　支付回调安全策略</strong></p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>对应策略</th>
+<th>机制说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>重复提交、重复回调</td>
+<td>幂等性设计</td>
+<td>以订单号、交易流水号做唯一约束，结合订单状态机校验，重复请求只返回结果、不重复执行（防重表或唯一索引）</td>
+</tr>
+<tr>
+<td>重放攻击</td>
+<td>时间戳 + TTL + 随机数 nonce</td>
+<td>请求携带时间戳，服务端校验是否在有效期（TTL）内，过期拒绝；配合一次性随机数 nonce，重放时 nonce 已使用或时间戳过期即拒绝</td>
+</tr>
+<tr>
+<td>请求被伪造、篡改</td>
+<td>数字签名</td>
+<td>第三方用私钥对请求参数签名，服务端用平台公钥验签，参数一旦被篡改则签名校验失败，保证来源真实和数据完整（传输用 HTTPS）</td>
+</tr>
+</tbody></table>
+</div></details>
+</section>
+<section class="paper-sec">
+  <h2 class="sec-h">案例四（选做）：UML 建模（巡检维修系统）</h2>
+  <div class="sec-body"><p>业务流程：管理员配置巡检计划、维护任务规则和基础数据；系统依据配置自动生成并分发巡检任务。巡检员接收任务后现场巡检，结果正常则上报正常记录、流程结束；发现异常则提交故障单。系统收到故障单后自动分发维修任务给维修员；维修员领取任务、现场维修、提交维修单，形成故障闭环。管理员可全程查看巡检记录、故障单、维修单并实施监管。</p>
+<ul>
+<li>问题 1：活动图（填对象和活动），泳道为管理员、系统、巡检员、维修员</li>
+<li>问题 2：UML 六种关系（结合巡检系统对象）</li>
+<li>问题 3：状态图（填状态）</li>
+</ul>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p><strong>问题 1　活动图</strong></p>
+<ul>
+<li>管理员：制定巡检计划、创建巡检任务；查看巡检上报结果；确认维修结果。</li>
+<li>系统：分发巡检任务；收到故障单后分发维修任务。</li>
+<li>巡检员：领取巡检任务 → 进行巡检 → 判断结果是否正常，正常则上报结果，异常则提交故障单。</li>
+<li>维修员：领取维修任务 → 进行维修 → 完成维修 → 提交维修单。</li>
+</ul>
+<p>&quot;巡检结果是否正常&quot;为判断节点，分出正常、异常两条路径。</p>
+<p><strong>问题 2　UML 六种关系</strong></p>
+<table>
+<thead>
+<tr>
+<th>关系</th>
+<th>巡检系统中的对象关系</th>
+<th>表示法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>泛化（Generalization）</td>
+<td>巡检员、维修员、管理员都是抽象&quot;人员&quot;的特化；巡检任务、维修任务泛化自&quot;任务&quot;（is-a）</td>
+<td>空心三角实线</td>
+</tr>
+<tr>
+<td>实现（Realization）</td>
+<td>巡检员、维修员实现&quot;任务执行者&quot;接口；巡检任务、维修任务实现&quot;可分发任务&quot;接口</td>
+<td>空心三角虚线</td>
+</tr>
+<tr>
+<td>依赖（Dependency）</td>
+<td>系统分发任务时临时依赖巡检员、维修员；提交故障单时以故障单为参数（use-a）</td>
+<td>虚线箭头</td>
+</tr>
+<tr>
+<td>关联（Association）</td>
+<td>系统长期持有巡检员、维修员；巡检员持有巡检任务，维修员持有维修任务（has-a）</td>
+<td>实线</td>
+</tr>
+<tr>
+<td>聚合（Aggregation）</td>
+<td>系统由巡检员、维修员等组成，人员可独立于系统存在；巡检任务包含若干巡检项，巡检项可独立存在</td>
+<td>空心菱形</td>
+</tr>
+<tr>
+<td>组合（Composition）</td>
+<td>故障单和故障明细、维修单和维修明细同生共死；单据删除则明细随之删除</td>
+<td>实心菱形</td>
+</tr>
+</tbody></table>
+<p>强弱顺序：依赖 ＜ 关联 ＜ 聚合 ＜ 组合 ＜ 泛化、实现。</p>
+<p><strong>问题 3　状态图</strong></p>
+<p>状态包括待巡检、进行巡检、待维修、进行维修（及已完成、已上报）。</p>
+<table>
+<thead>
+<tr>
+<th>当前状态</th>
+<th>触发事件</th>
+<th>目标状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>待巡检</td>
+<td>领取任务、开始巡检</td>
+<td>进行巡检</td>
+</tr>
+<tr>
+<td>进行巡检</td>
+<td>巡检正常、上报结果</td>
+<td>巡检完成（已上报）</td>
+</tr>
+<tr>
+<td>进行巡检</td>
+<td>发现异常、提交故障单</td>
+<td>待维修</td>
+</tr>
+<tr>
+<td>待维修</td>
+<td>领取维修任务、开始维修</td>
+<td>进行维修</td>
+</tr>
+<tr>
+<td>进行维修</td>
+<td>完成维修、提交维修单</td>
+<td>维修完成（已上报）</td>
+</tr>
+</tbody></table>
+</div></details>
+</section>
+<section class="paper-sec">
+  <h2 class="sec-h">案例五（选做）：嵌入式系统引入 AI 的架构设计</h2>
+  <div class="sec-body"><p>本案例题干与图表回忆不全，以下直接给出回忆整理的问题与答案要点。</p>
+<ul>
+<li>问题 1：AI 对嵌入式可控性、确定性的影响</li>
+<li>问题 2：嵌入式 AI 辅助编码、测试流程</li>
+<li>问题 3：分层电机控制系统的三个优势</li>
+</ul>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p><strong>问题 1　AI 对嵌入式可控性、确定性的影响</strong></p>
+<p>嵌入式系统（尤其安全攸关、硬实时控制）要求相同输入在确定时间内产生确定、可预测的输出，行为可被严格验证和控制；AI（深度学习）本质是概率性的，输出为概率分布、模型黑盒、推理延迟波动。具体表现：</p>
+<ul>
+<li>AI 输出概率化、存在误判，可能产生错误或不可预测的控制指令，使系统行为偏离预期。</li>
+<li>模型推理时间不确定（受 NPU、GPU 调度和负载影响），无法保证硬实时截止时间。</li>
+<li>模型黑盒、不可解释、难以形式化验证，无法保证安全边界，故障模式不可控。</li>
+<li>遇到训练分布之外（OOD）的输入时模型可能失效；在线学习或模型更新会导致行为漂移。</li>
+<li>闭环控制中 AI 误判直接作用于执行机构，可能造成物理伤害。</li>
+</ul>
+<p><strong>问题 2　嵌入式 AI 辅助编码、测试流程</strong></p>
+<p>需求理解 → AI 生成、补全代码 → 代码评审和静态检查 → 交叉编译构建 → 烧录到目标板 → 单元测试（AI 生成测试用例）→ 集成测试 → 硬件在环测试（HIL）→ 实时性、可靠性验证和确认。嵌入式特有的环节是<strong>交叉编译、烧录和硬件在环测试</strong>。</p>
+<p><strong>问题 3　分层电机控制系统的三个优势</strong></p>
+<p>架构自上而下为应用层、服务层、中间层、驱动层、HAL（硬件抽象）层、硬件层：</p>
+<ul>
+<li><strong>分层解耦、职责清晰</strong>：上层通过标准接口调用下层，不直接操作硬件，降低系统复杂度，便于理解、开发和协作，符合高内聚低耦合。</li>
+<li><strong>可移植性强</strong>：HAL 层封装硬件差异，更换 MCU 或硬件平台时只需适配 HAL 和驱动层，上层应用和服务可直接复用，跨平台移植成本低。</li>
+<li><strong>可维护性和可扩展性好</strong>：各层可独立演进、单独测试（可 Mock 下层），新增功能或更换硬件影响范围小，便于复用和回归验证。</li>
+</ul>
+</div></details>
+</section></div>
+</main>
+<footer class="foot">来源：<a href="https://www.yeyulingfeng.com/a/1404501.html" target="_blank" rel="noopener">2026年10月真题回忆汇编</a>、<a href="https://www.educity.cn/rk/5546782.html" target="_blank" rel="noopener">希赛网分段整理</a>、CSDN 案例回忆 · 仅供个人备考自用 · <span class="kbd">答案/解析</span> 以公开回忆整理为准</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<title>2026 下半年 · 论文 — 系统架构设计师真题</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="exam-page" data-slug="2026-h2-essay" data-kind="recall">
+<header class="topbar">
+  <a class="back" href="../index.html">← 目录</a>
+  <div class="ttl">2026 下半年 · 论文</div>
+  <span class="badge recall">回忆版</span>
+  
+</header>
+<div class="notice">考生回忆版 · 4 道完整论题（四选一）；折叠部分为回忆版答题线索，非官方标准答案</div>
+<main class="wrap">
+<div class="paper"><section class="paper-sec">
+  <h2 class="sec-h">试题一　论大模型幻觉治理技术的应用和实践</h2>
+  <div class="sec-body"><ol>
+<li>概要叙述你参加管理和开发的企业信息系统项目以及你在其中所担任的工作。</li>
+<li>分析知识问答和检索增强生成场景中大模型幻觉的场景表现形式，并面向不同幻觉表现形式给出治理方案。</li>
+<li>具体阐述你的项目中遇到的大模型幻觉问题和治理方案，并分析应用效果。</li>
+</ol>
+</div>
+  <details class="answer"><summary>回忆版答题线索（先自己列提纲再看）</summary><div class="ans-body"><p><strong>回忆版答题线索</strong></p>
+<p>幻觉表现形式可归纳为<strong>编造事实、参考文献造假、答非所问、前后自相矛盾</strong>。治理可分层展开：数据层清洗知识库，推理层降低温度、约束解码，检索增强让模型有据可依；输出后做自一致性检查、逐句核对引用，最后保留人工复核。论文里建议用幻觉率、人工复核工作量、答案可溯源比例等前后对比数据支撑&quot;应用效果&quot;。</p>
+</div></details>
+</section>
+<section class="paper-sec">
+  <h2 class="sec-h">试题二　论数据湖的设计和实践</h2>
+  <div class="sec-body"><ol>
+<li>概要叙述你参加管理和开发的软件项目以及你在其中所担任的工作。</li>
+<li>描述数据湖设计的工作步骤并说明特色和优势。</li>
+<li>结合项目，具体阐述你参加的项目如何运用数据湖相关技术支撑离线、实时分析和大规模数据处理，并说明应用效果。</li>
+</ol>
+</div>
+  <details class="answer"><summary>回忆版答题线索（先自己列提纲再看）</summary><div class="ans-body"><p><strong>回忆版答题线索</strong></p>
+<p>按&quot;接入、存储、计算、服务&quot;四层展开，补充元数据管理和数据治理；特色和优势对照数据仓库表述——先存储后定模式、什么格式都能存、存算分离便于扩容；应用效果用数据源数量、报表时效、存储成本等数字支撑。</p>
+</div></details>
+</section>
+<section class="paper-sec">
+  <h2 class="sec-h">试题三　增强架构设计 RAG（检索增强生成架构的应用和实践）</h2>
+  <div class="sec-body"><ol>
+<li>概要叙述你参加管理和开发的软件项目以及你在其中所担任的工作。</li>
+<li>阐述 RAG 架构思想、构建专属知识库的步骤、基于 RAG 系统的实现过程和优势。</li>
+<li>结合项目，论述基于 RAG 架构完成分析、设计和开发的过程，选择 RAG 的原因、遇到的问题、解决方案。</li>
+</ol>
+</div>
+  <details class="answer"><summary>回忆版答题线索（先自己列提纲再看）</summary><div class="ans-body"><p><strong>回忆版答题线索</strong></p>
+<p>架构思想为资料切块存入向量库，提问先检索，命中片段连同问题一起送入大模型，让模型依据材料作答。知识库构建步骤为解析、清洗、切分、向量化、入库，检索再配一层精排；PDF、扫描件、表格是三处难点。选择 RAG 而非微调的原因：成本低、更新快、答案可溯源。常见问题及对策：切分不当导致召回差，改语义切分加重叠窗口；单路检索不稳，用词项检索加向量双路检索；生成仍然发散，强制引用加忠实度校验。</p>
+</div></details>
+</section>
+<section class="paper-sec">
+  <h2 class="sec-h">试题四　论 IT 系统运维应用和实践</h2>
+  <div class="sec-body"><ol>
+<li>概要叙述你参加管理和开发的软件项目以及你在其中所担任的工作。</li>
+<li>详细描述 IT 系统运维流程，说明每个步骤的工作内容。</li>
+<li>结合你具体参加管理和开发的软件项目，说明实施系统运维的具体过程，说明在哪些环节运用了 AI 智能运维，并评估效果。</li>
+</ol>
+</div>
+  <details class="answer"><summary>回忆版答题线索（先自己列提纲再看）</summary><div class="ans-body"><p><strong>回忆版答题线索</strong></p>
+<p>理论部分可参照 ITIL 流程——事件管理、问题管理、变更管理、发布管理，外加配置管理和自动化平台。AI 智能运维落点包括告警降噪收敛、日志异常检测、根因定位、自动修复；效果评估可用平均修复时间、告警量、值班人力等指标的前后对比。</p>
+</div></details>
+</section></div>
+</main>
+<footer class="foot">来源：<a href="https://www.yeyulingfeng.com/a/1404501.html" target="_blank" rel="noopener">2026年10月真题回忆汇编</a>、<a href="https://www.educity.cn/rk/5546782.html" target="_blank" rel="noopener">希赛网分段整理</a>、CSDN 案例回忆 · 仅供个人备考自用 · <span class="kbd">答案/解析</span> 以公开回忆整理为准</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

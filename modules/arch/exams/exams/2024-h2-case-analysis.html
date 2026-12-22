@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<title>2024 下半年 · 案例分析 — 系统架构设计师真题</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="exam-page" data-slug="2024-h2-case-analysis" data-kind="recall">
+<header class="topbar">
+  <a class="back" href="../index.html">← 目录</a>
+  <div class="ttl">2024 下半年 · 案例分析</div>
+  <span class="badge recall">回忆版</span>
+  
+</header>
+<div class="notice">主试题数量： 5 道大题。 · 作答规则： 案例分析科目通常为试题一必答、试题二至五任选二题，具体以当次试卷为准。</div>
+
+<main class="wrap">
+<div class="paper"><section class="paper-sec">
+  <h2 class="sec-h">试题一（25 分）：面向质量属性的软件架构设计</h2>
+  <div class="sec-body"><h3>说明</h3>
+<p>某公司拟开发一个基于大语言模型的智能系统。多个大语言模型协作处理用户提交的任务，请求求解状态记录在任务板中；各模型根据任务板上的实时状态决定是否继续参与处理，并在处理后更新任务状态。项目组提出以下需求：</p>
+<ul>
+<li>（a）用户可在任务板查看任务状态和结果，并可多次调用大语言模型继续优化结果。</li>
+<li>（b）支持任务数据导入和导出，且在 1 分钟内完成。</li>
+<li>（c）数据服务器故障时立即切换到备份服务器并保证数据同步，使服务不中断。</li>
+<li>（d）正常负载下，查询任务状态和结果的响应时间不超过 2 秒。</li>
+<li>（e）保护用户数据和操作记录，防止未经授权的访问。</li>
+<li>（f）支持多语言界面，并提供查询词自动补全和搜索联想。</li>
+<li>（g）支持扩容以容纳更多用户和任务；由两名运维人员在 5 天内完成扩容。</li>
+<li>（h）系统部署在云服务器上；云服务器故障应在 1 分钟内检出，并在 1 小时内恢复。</li>
+<li>（i）可根据用户任务类型调用相应的大语言模型。</li>
+<li>（j）用户可搜索历史任务和结果，搜索结果在 3 秒内返回。</li>
+</ul>
+<h3>问题 1（14 分）</h3>
+<p>分析需求（a）～（j），完成原题分类表中的（1）～（7）。</p>
+<h4>版本 A：分类表格位</h4>
+<p>本题采用分类表而不是质量属性效用树，“可靠性”和“可用性”同时出现在表中，全表共 7 个空。该版本的格位如下：</p>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>单元格状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a</td>
+<td>功能性（预填）</td>
+</tr>
+<tr>
+<td>b</td>
+<td>可靠性（预填）</td>
+</tr>
+<tr>
+<td>c</td>
+<td>（1）</td>
+</tr>
+<tr>
+<td>d</td>
+<td>（2）</td>
+</tr>
+<tr>
+<td>e</td>
+<td>（3）</td>
+</tr>
+<tr>
+<td>f</td>
+<td>空号未保留</td>
+</tr>
+<tr>
+<td>g</td>
+<td>空号未保留</td>
+</tr>
+<tr>
+<td>h</td>
+<td>可用性（预填）</td>
+</tr>
+<tr>
+<td>i</td>
+<td>空号未保留</td>
+</tr>
+<tr>
+<td>j</td>
+<td>空号未保留</td>
+</tr>
+</tbody></table>
+<h4>版本 B：分类表格位</h4>
+<p>该版本把 b 画成（1）、c 预填“可靠性”，与版本 A 正好对调，并给出下列完整结构：</p>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>单元格状态</th>
+<th>填写结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a</td>
+<td>功能性（预填）</td>
+<td>功能性</td>
+</tr>
+<tr>
+<td>b</td>
+<td>（1）</td>
+<td>性能</td>
+</tr>
+<tr>
+<td>c</td>
+<td>可靠性（预填）</td>
+<td>可靠性</td>
+</tr>
+<tr>
+<td>d</td>
+<td>（2）</td>
+<td>性能</td>
+</tr>
+<tr>
+<td>e</td>
+<td>（3）</td>
+<td>安全性</td>
+</tr>
+<tr>
+<td>f</td>
+<td>（4）</td>
+<td>功能性</td>
+</tr>
+<tr>
+<td>g</td>
+<td>（5）</td>
+<td>可修改性</td>
+</tr>
+<tr>
+<td>h</td>
+<td>可用性（预填）</td>
+<td>可用性</td>
+</tr>
+<tr>
+<td>i</td>
+<td>（6）</td>
+<td>功能性</td>
+</tr>
+<tr>
+<td>j</td>
+<td>（7）</td>
+<td>性能</td>
+</tr>
+</tbody></table>
+<h3>问题 2（11 分）</h3>
+<p>针对可用性需求（h），张工提出采用 Ping/Echo 策略检测故障，李工认为从系统资源利用率看采用心跳策略更优。</p>
+<ol>
+<li>分别说明 Ping/Echo 和心跳策略如何完成故障检测。</li>
+<li>解释在题设条件下心跳策略资源利用率更高的原因。</li>
+</ol>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p>【问题1】</p>
+<p>七个空的答案依次为：</p>
+<p>（1）性能；（2）性能；（3）安全性；（4）功能性；（5）可修改性；（6）功能性；（7）性能。</p>
+<p>按需求文字作出的语义分类如下：</p>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>主要类别</th>
+<th>判断依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a</td>
+<td>功能性</td>
+<td>查看状态、结果及再次调用模型是系统行为。</td>
+</tr>
+<tr>
+<td>b</td>
+<td>性能</td>
+<td>用 1 分钟限定导入导出时间。</td>
+</tr>
+<tr>
+<td>c</td>
+<td>可用性</td>
+<td>故障切换、数据同步和服务不中断。</td>
+</tr>
+<tr>
+<td>d</td>
+<td>性能</td>
+<td>用 2 秒限定响应时间。</td>
+</tr>
+<tr>
+<td>e</td>
+<td>安全性</td>
+<td>防止未授权访问。</td>
+</tr>
+<tr>
+<td>f</td>
+<td>易用性兼具功能性</td>
+<td>多语言、自动补全和联想改善使用体验，同时也是明确功能。</td>
+</tr>
+<tr>
+<td>g</td>
+<td>可修改性/可部署性</td>
+<td>以人员和工期度量扩容变更成本。</td>
+</tr>
+<tr>
+<td>h</td>
+<td>可用性</td>
+<td>明确故障检测与恢复时限。</td>
+</tr>
+<tr>
+<td>i</td>
+<td>功能性</td>
+<td>按任务类型选择模型是系统行为。</td>
+</tr>
+<tr>
+<td>j</td>
+<td>性能兼具功能性</td>
+<td>搜索是功能，3 秒返回是性能约束。</td>
+</tr>
+</tbody></table>
+<p>【问题2】</p>
+<ul>
+<li><strong>Ping/Echo：</strong> 监控方周期性向被监控组件发送 Ping；收到 Echo 说明组件仍可达，连续未响应或超过阈值则判定故障。</li>
+<li><strong>心跳：</strong> 被监控组件按周期主动发送简短的存活消息；监控方记录最后心跳时间，超过若干周期未收到心跳则判定故障。</li>
+<li><strong>资源比较：</strong> 在题设的一次 Ping 对应一次 Echo、心跳为单向短消息的实现下，心跳减少了请求—应答消息和等待状态，因而可能降低网络、线程和连接开销。但这不是无条件结论；检测周期、消息大小、节点数量及是否复用业务连接都会影响实际资源消耗。</li>
+</ul>
+<hr>
+</div></details>
+</section><section class="paper-sec">
+  <h2 class="sec-h">试题二（25 分）：安全关键系统与胰岛素泵</h2>
+  <div class="sec-body"><h3>说明</h3>
+<p>一个模拟胰腺工作的医疗系统从传感器采集血糖数据，计算所需胰岛素剂量，再控制泵向患者输送。系统失效可能使患者受伤甚至死亡，因此需要进行安全需求分析。</p>
+<h3>问题 1（10 分）</h3>
+<p>说明危险驱动的安全分析过程的四个步骤，并分别简要解释。</p>
+<h3>问题 2（9 分）</h3>
+<p><strong>考后回忆版（对应下图）</strong></p>
+<p>请完成胰岛素泵故障树的（1）～（9）。可供选择的部分事件如下。</p>
+<p>① 血糖传感器错误　② 传感系统异常　③ 血糖计算不准　④ 传感器错误　⑤ 泵信号失效　⑥ 错误时间推送预定的量　⑦ 定时器失效　⑧ 胰岛素计算错误。</p>
+<p><img src="../assets/exams/2024-h2-case-analysis/figure-unnumbered-07.svg" alt="题图 胰岛素泵故障树（考后回忆版）"></p>
+<blockquote>
+<p>题图 胰岛素泵故障树（考后回忆版）</p>
+</blockquote>
+<p><strong>文字整理版（另用一套空号）</strong></p>
+<p>导致胰岛素剂量不正确的三种情况为（a）血糖水平测量不准确、（b）输送系统失效、（c）在错误时间输送预定剂量。</p>
+<p>这三种情况分别由（d）血糖传感器失效、（e）泵信号不正确、（f）定时器失效、（g）血糖计算错误、（h）胰岛素计算错误、（i）算法错误和（j）计算错误造成。请根据（a）～（j）补全该版故障树中（1）～（9）的事件名称。</p>
+<h3>问题 3（6 分）</h3>
+<p>说明在安全关键系统构建中使用形式化方法和软件测试技术各自的特点。</p>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p>【问题1】</p>
+<ol>
+<li><strong>危险识别（Hazard identification）：</strong> 找出可能威胁系统、人员或环境的危险。</li>
+<li><strong>危险评估（Hazard assessment）：</strong> 评估各危险发生的概率和后果严重度，确定风险及优先级。</li>
+<li><strong>危险分析（Hazard analysis）：</strong> 分析危险产生的根因、故障组合和传播路径，可使用故障树等方法。</li>
+<li><strong>风险降低（Risk reduction）：</strong> 提出消除危险或把风险降到可接受水平的安全需求与控制措施。</li>
+</ol>
+<p>【问题2】</p>
+<p><strong>考后回忆版的参考答案</strong></p>
+<p>（1）传感系统异常；（2）错误时间推送预定的量；（3）泵信号失效；（4）定时器失效；（5）胰岛素计算错误；（6）算法错误；（7）计算错误；（8）血糖传感器错误；（9）血糖计算不准。</p>
+<p><strong>文字整理版的参考答案（不适用于上图）</strong></p>
+<p>（1）在错误时间输送预定剂量；（2）输送系统失效；（3）定时器失效；（4）泵信号不正确；（5）胰岛素计算错误；（6）算法错误；（7）计算错误；（8）血糖传感器失效；（9）血糖计算错误。</p>
+<p><img src="../assets/exams/2024-h2-case-analysis/figure-unnumbered-08.svg" alt="解析图 胰岛素泵故障树（课程示例）"></p>
+<blockquote>
+<p>解析图 胰岛素泵故障树（课程示例）</p>
+</blockquote>
+<p>课程示例中有五个 OR 门。顶层三个原因共用一个 OR 门；血糖水平测量不正确和输送系统失效各有一个 OR 门；血糖计算错误和胰岛素计算错误又各有一个 OR 门，均可由算法错误或算术错误引起。</p>
+<p>【问题3】</p>
+<ul>
+<li><strong>形式化方法：</strong> 用数学化规约、模型和证明精确描述并验证系统，可在实现前发现歧义、矛盾和某些设计错误，并可证明实现或模型满足给定性质；代价是建模和证明成本高、需要专门技能，且证明只能针对规约中的性质，错误或遗漏的规约仍会导致风险。</li>
+<li><strong>软件测试：</strong> 通过执行软件并观察结果发现缺陷，易与真实设备、性能和异常场景结合，工程工具成熟；但测试只能覆盖有限输入和状态，发现缺陷不能证明不存在未测缺陷。安全关键系统通常需要把形式化分析、静态检查、测试和独立评审组合使用。</li>
+</ul>
+<hr>
+</div></details>
+</section><section class="paper-sec">
+  <h2 class="sec-h">试题三（25 分）：Cache-Aside 缓存架构</h2>
+  <div class="sec-body"><h3>说明</h3>
+<p>某购物网站为提升访问体验，把经常访问的商品信息放入临时高速缓存。项目组采用 Cache-Aside 策略，由应用程序负责协调缓存与主数据库。</p>
+<h3>问题 1（10 分）</h3>
+<p>完成 Cache-Aside 数据读取流程图中的（1）～（5）。</p>
+<p><img src="../assets/exams/2024-h2-case-analysis/figure-unnumbered-01.svg" alt="题图 Cache-Aside 数据读取流程"></p>
+<blockquote>
+<p>题图 Cache-Aside 数据读取流程</p>
+</blockquote>
+<h3>问题 2（6 分）</h3>
+<p>完成 Cache-Aside 数据更新流程图中的（1）、（2）。</p>
+<p><img src="../assets/exams/2024-h2-case-analysis/figure-unnumbered-02.svg" alt="题图 Cache-Aside 数据更新流程"></p>
+<blockquote>
+<p>题图 Cache-Aside 数据更新流程</p>
+</blockquote>
+<h3>问题 3（9 分）</h3>
+<p>线程 1 执行数据更新、线程 2 执行数据读取时，说明数据库与缓存为何可能不一致，并给出三种或以上解决方案。</p>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p>【问题1】</p>
+<p>（1）向缓存请求读取该商品信息；（2）若命中则把缓存中的商品信息直接返回；（3）若未命中则访问数据库查询该商品信息；（4）把数据库查询结果写入缓存；（5）把数据库查询结果返回给请求方。</p>
+<p>图中（2）和（3）分别是缓存菱形节点的“命中”与“未命中”两条分支；不能把（2）简写成“缓存未命中”，否则会丢失直接返回路径并与题图空号位置冲突。</p>
+<p>【问题2】</p>
+<p>（1）更新数据库；（2）删除（失效）缓存。</p>
+<p><strong>写入流程：</strong> 应用先提交数据库更新，成功后使对应缓存项失效；后续读取未命中时再从数据库回填。Cache-Aside 的常见写路径不是同时更新数据库和缓存。</p>
+<p>【问题3】</p>
+<p>缓存与数据库是两个独立资源，操作通常不具备同一原子事务；线程交错或其中一步失败都会造成短暂或持续不一致。例如：线程 2 缓存未命中并读到旧数据库值；线程 1 随后更新数据库并删除缓存；线程 2 最后把先前读到的旧值写回缓存，于是缓存再次变旧。</p>
+<p>可按一致性要求组合以下措施：</p>
+<ol>
+<li>对同一业务键串行化更新和回填，例如互斥锁或单写者队列。</li>
+<li>使用事务消息、Outbox、数据库变更日志（CDC/binlog）或可靠消息队列，在提交后异步失效缓存，并配套重试、幂等和死信处理。</li>
+<li>为数据携带版本号或时间戳，回填时采用比较并设置，拒绝旧版本覆盖新版本。</li>
+<li>采用延迟双删，并设置合理 TTL，使遗漏的失效最终收敛；延迟值需结合实际读写耗时，不能保证强一致。</li>
+<li>对强一致数据绕过缓存，或把相关读写放入能提供所需一致性语义的统一数据服务。</li>
+</ol>
+<hr>
+</div></details>
+</section><section class="paper-sec">
+  <h2 class="sec-h">试题四（25 分）：机器人操作系统 ROS 2</h2>
+  <div class="sec-body"><h3>说明</h3>
+<p>某公司长期从事机器人产品研制，原产品使用开源 ROS 1。产品智能化升级时，张工建议继续采用其升级方向 ROS 2；王工指出 ROS 1 存在中心化 Master、通信和平台能力等限制，因此需要说明 ROS 2 的主要改进。</p>
+<h3>问题 1（12 分）</h3>
+<ol>
+<li>概要说明 ROS 的定义和特点。</li>
+<li>说明 ROS 2 相对 ROS 1 的主要改进。</li>
+</ol>
+<h3>问题 2（8 分）</h3>
+<p>ROS 2 常见通信方式包括话题（Topic）、服务（Service）、动作（Action）和参数。判断下列描述分别对应哪一种：</p>
+<ol>
+<li>节点可读取或修改由节点维护的共享配置数据。</li>
+<li>发布者持续发布数据，订阅者按话题接收，数据流由发布者单向流向订阅者。</li>
+<li>客户端发出长时间运行的目标，服务端处理期间可连续反馈进度，最后返回结果。</li>
+<li>客户端发送请求，服务端处理后返回一次响应。</li>
+</ol>
+<p><img src="../assets/exams/2024-h2-case-analysis/figure-unnumbered-03.svg" alt="题图 ROS 2 的四类通信模型"></p>
+<blockquote>
+<p>题图 ROS 2 的四类通信模型</p>
+</blockquote>
+<h3>问题 3（5 分）</h3>
+<p>说明题图中 ROS 2 软件架构各层的主要功能。</p>
+<p><img src="../assets/exams/2024-h2-case-analysis/figure-unnumbered-04.svg" alt="题图 ROS 2 软件架构概览"></p>
+<blockquote>
+<p>题图 ROS 2 软件架构概览</p>
+</blockquote>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p>【问题1】</p>
+<p>ROS 不是传统意义上的操作系统内核，而是一组用于构建机器人应用的开源软件库、工具和约定。它以节点组织功能，通过消息接口实现模块通信，并提供客户端库、包管理、构建、调试和可视化工具，具有模块化、分布式、可复用、多语言和社区生态丰富等特点。</p>
+<p>ROS 2 的主要改进可概括为：</p>
+<ul>
+<li>通过中间件抽象层（RMW）支持 DDS 等不同中间件实现，采用分布式发现，消除 ROS 1 对中心 Master 的依赖。</li>
+<li>提供 QoS 策略，可按可靠性、历史深度、持久性和时限等需求配置通信。</li>
+<li>更重视实时系统、生命周期管理和组件组合，支持进程内或跨进程部署。</li>
+<li>扩展到 Linux、Windows、macOS 及部分实时操作系统和嵌入式场景。</li>
+<li>可结合 DDS Security 提供认证、访问控制和加密等安全能力。</li>
+</ul>
+<p>【问题2】</p>
+<p>（1）参数；（2）话题；（3）动作；（4）服务。</p>
+<p>话题适合连续数据流；服务适合快速完成的请求—响应；动作适合可取消、需要进度反馈的长任务。官方 ROS 2 中参数由各节点托管并通过参数服务访问，并不是任意进程直接共享同一内存变量。</p>
+<p>【问题3】</p>
+<p>五层由上至下为：</p>
+<ol>
+<li><strong>Application Layer：</strong> 实现具体机器人应用和任务逻辑。</li>
+<li><strong>ROS 2 Client Layer：</strong> 向应用提供节点、话题、服务、动作等客户端 API；语言客户端库及其核心支撑在此合为一层。</li>
+<li><strong>Abstract DDS Layer：</strong> 对具体中间件提供统一抽象，对应 ROS 2 的 RMW 接口职责，使上层不依赖某一家 DDS 实现。</li>
+<li><strong>DDS Implementation Layer：</strong> 由选定的 DDS/RTPS 或其他受支持中间件实现发现、序列化和数据传输。</li>
+<li><strong>OS Layer：</strong> 提供进程、线程、内存、时钟、网络和设备等底层运行环境。</li>
+</ol>
+<hr>
+</div></details>
+</section><section class="paper-sec">
+  <h2 class="sec-h">试题五（25 分）：Elasticsearch 分词与 Web 架构</h2>
+  <div class="sec-body"><h3>说明</h3>
+<p>本题为基于 Elasticsearch 分词的商品推荐系统（微信小程序接入）。三问分值分别为 6、12、7 分：第 1 问比较四种分词器；第 2 问为 8 空架构填空；第 3 问讨论 RESTful 与前后端分离，合计 25 分。</p>
+<h3>问题 1（6 分）</h3>
+<p>说明 Standard、Simple、Whitespace 和 Keyword 四种 Elasticsearch 分析器如何分词。</p>
+<h3>问题 2（12 分）</h3>
+<p>从题给选项中完成系统架构图的 8 个空。候选项包括显示层、控制层、业务逻辑层、数据层，以及 JavaScript、RESTful、MyBatis、Nginx 等。</p>
+<p>以下两图分别作答，前端“服务提供者”栏顶部为待填项，后端同位置已给出 Nginx。</p>
+<p><img src="../assets/exams/2024-h2-case-analysis/figure-unnumbered-05.svg" alt="题图 Web 商品推荐系统架构（2025 年 3 月重构版）"></p>
+<blockquote>
+<p>题图 Web 商品推荐系统架构（2025 年 3 月重构版）</p>
+</blockquote>
+<p><img src="../assets/exams/2024-h2-case-analysis/figure-unnumbered-06.svg" alt="题图 Web 商品推荐系统架构（后期完整重构版）"></p>
+<blockquote>
+<p>题图 Web 商品推荐系统架构（后期完整重构版）</p>
+</blockquote>
+<h3>问题 3（7 分）</h3>
+<p>说明 RESTful 架构的特点，以及如何实现前后端分离。</p>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><p>【问题1】</p>
+<ol>
+<li><strong>Standard analyzer：</strong> 使用 Standard Tokenizer 按 Unicode 文本分段规则切词，再默认执行小写化；停用词过滤器默认关闭。它是 Elasticsearch 的默认分析器。</li>
+<li><strong>Simple analyzer：</strong> 遇到非字母字符时切分，只保留连续字母形成的词元，并转为小写。</li>
+<li><strong>Whitespace analyzer：</strong> 仅在空白字符处分词，不自动小写化，也不会按标点进一步切分。</li>
+<li><strong>Keyword analyzer：</strong> 不切分，把整个输入作为单一词元。</li>
+</ol>
+<p>具体语言的分词效果应以所用 Elasticsearch 版本和 <code>_analyze</code> 实测为准。</p>
+<p>【问题2】</p>
+<p>第一张图对应“2025-03 完整（3）版”，第二张图对应“后期完整（8）版”。其余两列保留考试当天的不同编号。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>考试当天手绘（7）版</th>
+<th>考试当天数字化片段</th>
+<th>2025-03 完整（3）版</th>
+<th>后期完整（8）版</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>显示层</td>
+<td>（1）</td>
+<td>未可靠固定</td>
+<td>（1）</td>
+<td>（1）</td>
+</tr>
+<tr>
+<td>RESTful</td>
+<td>（2）</td>
+<td>（7）</td>
+<td>（5）</td>
+<td>（4）</td>
+</tr>
+<tr>
+<td>控制层</td>
+<td>（3）</td>
+<td>未可靠固定</td>
+<td>（2）</td>
+<td>（2）</td>
+</tr>
+<tr>
+<td>业务逻辑层</td>
+<td>（4）</td>
+<td>未可靠固定</td>
+<td>（6）</td>
+<td>（5）</td>
+</tr>
+<tr>
+<td>数据层</td>
+<td>（5）</td>
+<td>未可靠固定</td>
+<td>（8）</td>
+<td>（6）</td>
+</tr>
+<tr>
+<td>MyBatis</td>
+<td>（6）</td>
+<td>（8）</td>
+<td>（7）</td>
+<td>（7）</td>
+</tr>
+<tr>
+<td>前端服务提供者顶部 Nginx</td>
+<td>（7）</td>
+<td>（3）</td>
+<td>（3）</td>
+<td>（8）</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>（8）</td>
+<td>未可靠固定</td>
+<td>（4）</td>
+<td>（3）</td>
+</tr>
+</tbody></table>
+<p>【问题3】</p>
+<p>REST 风格的核心约束包括客户端—服务器分离、无状态、可缓存、统一接口、分层系统以及可选的按需代码。资源通过 URI 标识，客户端使用资源表述（常见为 JSON）并按统一 HTTP 语义交互。</p>
+<p>实现前后端分离时，前端负责界面、交互和状态展示，后端负责业务规则、权限和数据访问；双方通过版本化 API 契约约定 URI、HTTP 方法、请求/响应结构、状态码、认证和错误格式。前后端可独立开发、测试和部署，但仍需通过接口兼容策略和自动化契约测试控制演进风险。</p>
+</div></details>
+</section></div>
+</main>
+<footer class="foot">来源：<a href="https://github.com/hongge-ai/ruankao-senior-architecture-designer" target="_blank" rel="noopener">hongge-ai/ruankao-senior-architecture-designer</a> 清洗版 · 仅供个人备考自用 · <span class="kbd">答案/解析</span> 以源稿为准</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

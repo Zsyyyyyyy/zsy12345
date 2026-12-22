@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../../../favicon.svg">
+<title>2025 上半年 · 案例分析 — 系统架构设计师真题</title>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="exam-page" data-slug="2025-h1-case-analysis" data-kind="recall">
+<header class="topbar">
+  <a class="back" href="../index.html">← 目录</a>
+  <div class="ttl">2025 上半年 · 案例分析</div>
+  <span class="badge recall">回忆版</span>
+  
+</header>
+<div class="notice">主试题数量： 5 道大题，每题 25 分。 · 作答规则： 试题一为必答题，试题二至五任选两道，具体以当次试卷为准。</div>
+
+<main class="wrap">
+<div class="paper"><section class="paper-sec">
+  <h2 class="sec-h">试题一：系统架构设计（25 分）</h2>
+  <div class="sec-body"><h3>说明</h3>
+<p>某公司开发在线大模型训练平台，支持 Python 代码编写、模型训练和部署。用户使用 Python 编写模型代码，将代码交给系统解析，系统再匹配计算资源并输出结果，用户无须关心底层硬件平台。系统架构师李工认为该平台适合采用解释器风格。</p>
+<p>项目初期，系统分析师调研了平台开发环境的需求：</p>
+<ul>
+<li>（a）系统发生错误时，异常请求不应影响用户正常工作，并向系统管理员发送消息。</li>
+<li>（b）平台应保护用户隐私，防止未授权访问。</li>
+<li>（c）系统界面能够适配用户设备的屏幕尺寸比例。</li>
+<li>（d）用户提交训练任务后，应在 1 分钟内提供硬件和资源并启动训练。</li>
+<li>（e）支持远程修改和连接操作，仅向注册用户开放。</li>
+<li>（f）训练时，应在 5 秒内向请求提供队列信息。</li>
+<li>（g）支持多语言界面、操作指南和文档。</li>
+<li>（h）发生故障时，应在 15 秒内定位并解决故障。</li>
+<li>（i）系统发生故障时能够提供操作日志。</li>
+<li>（j）具备扩展能力，能够在 3 天内完成新功能部署。</li>
+<li>（k）数据库发生故障后自动切换到备用数据库，保证训练不中断。</li>
+<li>（l）提供符合用户习惯的默认快捷键设置。</li>
+</ul>
+<h3>问题</h3>
+<h4>问题1（12 分）</h4>
+<p>判断需求（a）～（l）分别对应何种质量属性。</p>
+<h4>问题2（6 分）</h4>
+<p>完成下列解释器风格架构图。</p>
+<p><img src="../assets/exams/2025-h1-case-analysis/figure-unnumbered-01.svg" alt="题图 解释器体系结构风格"></p>
+<blockquote>
+<p>题图 解释器体系结构风格</p>
+</blockquote>
+<h4>问题3（7 分）</h4>
+<p>说明为什么该模型平台适合采用解释器风格。</p>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><h4>问题1</h4>
+<ul>
+<li>（a）可用性</li>
+<li>（b）安全性</li>
+<li>（c）易用性</li>
+<li>（d）性能</li>
+<li>（e）安全性</li>
+<li>（f）性能</li>
+<li>（g）易用性</li>
+<li>（h）可用性</li>
+<li>（i）可测试性</li>
+<li>（j）可修改性</li>
+<li>（k）可用性</li>
+<li>（l）易用性</li>
+</ul>
+<h4>问题2</h4>
+<ul>
+<li>（1）程序执行的当前状态</li>
+<li>（2）解释器引擎的内部状态</li>
+<li>（3）解释器引擎</li>
+</ul>
+<h4>问题3</h4>
+<ol>
+<li><strong>动态代码解析：</strong> 解释器接收 Python 脚本等输入，动态解析并执行。系统可以调用解释器或自定义解析引擎，把用户代码转换为可执行逻辑，而用户无须处理底层硬件指令。</li>
+<li><strong>资源动态匹配：</strong> 架构可结合 Kubernetes 等资源调度组件，在解析代码后动态分配 GPU、CPU 等资源，缩短任务启动链路。</li>
+<li><strong>扩展性：</strong> 可以通过插件或模块支持新的机器学习框架与能力，减少对核心架构的改动。</li>
+</ol>
+<hr>
+</div></details>
+</section><section class="paper-sec">
+  <h2 class="sec-h">试题二：知识图谱智能问答系统（25 分）</h2>
+  <div class="sec-body"><h3>说明（回忆摘要）</h3>
+<p>某公司拟建设医院智能问答系统。项目组认为传统互联网关键字检索难以满足大量医药数据的查询需求，计划构建知识图谱并使用爬虫采集数据。</p>
+<h3>问题</h3>
+<h4>问题1（10 分）</h4>
+<p>图 1 展示基于知识图谱的医药领域智能问答系统架构，请从下列（a）～（p）中选择，完成（1）～（10）。</p>
+<ul>
+<li>（a）网络层</li>
+<li>（b）数据层</li>
+<li>（c）业务层</li>
+<li>（d）知识层</li>
+<li>（e）网页数据</li>
+<li>（f）结构化数据</li>
+<li>（g）数据采集</li>
+<li>（h）知识获取</li>
+<li>（i）知识清洗</li>
+<li>（j）数据清洗</li>
+<li>（k）知识管理</li>
+<li>（l）实体获取</li>
+<li>（m）关系获取</li>
+<li>（n）意图识别</li>
+<li>（o）语句解析</li>
+<li>（p）知识检索</li>
+</ul>
+<p><img src="../assets/exams/2025-h1-case-analysis/figure-01.svg" alt="图 1 基于知识图谱的医药领域智能问答系统的架构设计方案"></p>
+<blockquote>
+<p>图 1 基于知识图谱的医药领域智能问答系统的架构设计方案</p>
+</blockquote>
+<h4>问题2（6 分）</h4>
+<p>项目组使用 Scrapy 抓取医药网站数据。完成图 2 中（1）～（3），并用 200 字以内的文字说明异步 I/O。</p>
+<p><img src="../assets/exams/2025-h1-case-analysis/figure-02.svg" alt="图 2 Scrapy 框架架构图"></p>
+<blockquote>
+<p>图 2 Scrapy 框架架构图</p>
+</blockquote>
+<h4>问题3（9 分）</h4>
+<p>医药领域信息繁杂且数据量大。用 300 字以内的文字说明知识图谱应采用何种知识存储方式，并说明原因。</p>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><h4>问题1</h4>
+<ul>
+<li>（1）（c）业务层</li>
+<li>（2）（b）数据层</li>
+<li>（3）（f）结构化数据</li>
+<li>（4）（g）数据采集</li>
+<li>（5）（j）数据清洗</li>
+<li>（6）（h）知识获取</li>
+<li>（7）（k）知识管理</li>
+<li>（8）（n）意图识别</li>
+<li>（9）（p）知识检索</li>
+<li>（10）（o）语句解析</li>
+</ul>
+<h4>问题2</h4>
+<ul>
+<li>（1）Scrapy Engine（引擎），协调请求、响应及 Items 的流转。</li>
+<li>（2）Item Pipeline（项目管道），接收爬虫产生的 Items，执行清洗、验证和持久化等后处理。</li>
+<li>（3）Scheduler（调度器），保存待下载请求，并与引擎交换请求。</li>
+</ul>
+<p>异步 I/O 是一种非阻塞的输入输出处理方式。程序发起 I/O 操作后无须同步等待完成，可继续执行其他任务，并通过回调、事件或通知机制取得结果。这种方式能够减少线程因等待 I/O 而阻塞，在高并发网络任务中提高资源利用率、吞吐量和响应能力。</p>
+<h4>问题3</h4>
+<p>建议使用图数据库存储医药领域知识图谱，理由如下：</p>
+<ol>
+<li><strong>适合复杂关系建模：</strong> 医药知识包含疾病、药品、检查、科室等多类实体及病因、适应症、副作用等关系。图数据库以节点、边和属性表达关联，适合构建语义网络。</li>
+<li><strong>支持关联检索与推理：</strong> 图遍历可处理多跳关联查询，减少关系型数据库多表连接带来的复杂性；还可结合规则或算法发现隐含关系。</li>
+<li><strong>便于持续扩展：</strong> 医药知识更新频繁，图数据模型通常便于新增实体类型、属性和关系，以支持知识图谱迭代。</li>
+</ol>
+<hr>
+</div></details>
+</section><section class="paper-sec">
+  <h2 class="sec-h">试题三：Redis 主从复制与持久化（25 分）</h2>
+  <div class="sec-body"><h3>说明</h3>
+<p>Redis（Remote Dictionary Server）是开源的内存数据结构存储系统，支持字符串、哈希、列表、集合和有序集合等数据结构。它以低延迟读写适配高并发场景，并可结合持久化与集群部署提高数据恢复和可用性能力。</p>
+<h3>问题</h3>
+<h4>问题1（10 分）</h4>
+<p>完成 Redis 主从复制首次全量同步流程填空。</p>
+<p><img src="../assets/exams/2025-h1-case-analysis/figure-unnumbered-02.svg" alt="题图 Redis 首次全量同步"></p>
+<blockquote>
+<p>题图 Redis 首次全量同步</p>
+</blockquote>
+<h4>问题2（6 分）</h4>
+<p>完成 Redis 主从复制增量同步流程填空。</p>
+<p><img src="../assets/exams/2025-h1-case-analysis/figure-unnumbered-03.svg" alt="题图 Redis 增量同步"></p>
+<blockquote>
+<p>题图 Redis 增量同步</p>
+</blockquote>
+<h4>问题3（9 分）</h4>
+<p>给出 Redis 的两种持久化方式，并说明各自的优点和缺点。</p>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><h4>问题1</h4>
+<ol>
+<li>从库发起同步请求。</li>
+<li>主库生成 RDB 快照。</li>
+<li>主库将快照期间新增的写命令记录到缓冲区。</li>
+<li>主库向从库发送 RDB 文件。</li>
+<li>主库发送增量命令。</li>
+</ol>
+<h4>问题2</h4>
+<ol>
+<li>主库执行写操作。</li>
+<li>主库把写命令传播给从库。</li>
+<li>从库执行命令。</li>
+</ol>
+<h4>问题3</h4>
+<ol>
+<li><p><strong>RDB（Redis Database）：</strong> 定期生成数据快照并保存到磁盘。</p>
+<p>优点：通常由子进程完成持久化，对主进程持续处理请求的影响较小；文件紧凑，适合备份和灾难恢复；恢复时加载速度通常较快。</p>
+<p>缺点：两次快照之间发生故障时，可能丢失最近一段时间的数据；创建子进程和复制页表会带来资源开销，数据量大时可能导致延迟抖动。</p>
+</li>
+<li><p><strong>AOF（Append Only File）：</strong> 记录写操作命令，通过重放日志恢复数据。</p>
+<p>优点：可配置不同刷盘策略，通常比周期快照减小故障时的数据丢失窗口；日志粒度较细，便于检查和修复。</p>
+<p>缺点：记录写命令使文件通常大于 RDB；频繁刷盘会增加 I/O 和性能开销；恢复时需要重放命令，通常比直接加载 RDB 慢。</p>
+</li>
+</ol>
+<hr>
+</div></details>
+</section><section class="paper-sec">
+  <h2 class="sec-h">试题四：端侧 AI 与资源池架构（25 分）</h2>
+  <div class="sec-body"><h3>说明</h3>
+<p>随着 AI 技术发展，智能终端软硬件架构不断升级。云端 AI 与端侧 AI 的主要区别之一是计算位于云侧还是终端侧。某装备研制企业开展端侧 AI 技术研究，王工负责智能终端资源池化设计，并提出资源池架构方案。</p>
+<h3>问题</h3>
+<h4>问题1（6 分）</h4>
+<p>说明云端 AI 和端侧 AI 的定义，以及端侧 AI 相比云端 AI 的优势。</p>
+<h4>问题2（7 分）</h4>
+<p>资源池架构设计应兼顾计算、存储、网络等资源的动态管理与优化，并满足低延迟、高能效和隐私安全等需求。设计考虑分为：</p>
+<ul>
+<li>（a）资源抽象与异构计算</li>
+<li>（b）动态调度与能效优化</li>
+<li>（c）安全与隔离机制</li>
+</ul>
+<p>根据表 1 的七种方法，判断其分别属于（a）～（c）中的哪一类，完成（1）～（7）。</p>
+<table>
+<thead>
+<tr>
+<th>空号</th>
+<th>方法</th>
+<th>所属设计考虑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>（1）</td>
+<td>基于任务优先级、能耗阈值和硬件亲和性（如 NPU 加速）动态分配资源</td>
+<td>待选择</td>
+</tr>
+<tr>
+<td>（2）</td>
+<td>通过虚拟化或容器技术隔离多用户任务，防止资源争抢</td>
+<td>待选择</td>
+</tr>
+<tr>
+<td>（3）</td>
+<td>将端侧设备的 CPU、GPU、NPU 等异构算力统一抽象为虚拟资源池，屏蔽硬件差异，实现灵活调度</td>
+<td>待选择</td>
+</tr>
+<tr>
+<td>（4）</td>
+<td>本地处理数据，避免敏感信息上传云端，并结合硬件级安全模块实现端到端加密</td>
+<td>待选择</td>
+</tr>
+<tr>
+<td>（5）</td>
+<td>根据负载自动调整算力分配</td>
+<td>待选择</td>
+</tr>
+<tr>
+<td>（6）</td>
+<td>采用近存计算优化</td>
+<td>待选择</td>
+</tr>
+<tr>
+<td>（7）</td>
+<td>通过模型蒸馏、量化和稀疏编码压缩模型体积，适配端侧资源限制</td>
+<td>待选择</td>
+</tr>
+</tbody></table>
+<h4>问题3（12 分）</h4>
+<p>比较集中式资源池、分布式资源池和混合云资源池，完成题中表格。</p>
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>集中式资源池</th>
+<th>分布式资源池</th>
+<th>混合云资源池</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>管理复杂度</td>
+<td>（1），单控制平面</td>
+<td>高，需全局协调</td>
+<td>（2），需跨云/本地协调</td>
+</tr>
+<tr>
+<td>扩展性</td>
+<td>（3），单集群有限扩展</td>
+<td>（4），支持无限扩展</td>
+<td>中，依据当地扩展能力</td>
+</tr>
+<tr>
+<td>适用规模</td>
+<td>中小规模（少于 1000 个节点）</td>
+<td>超大规模（公有云）</td>
+<td>跨云混合</td>
+</tr>
+<tr>
+<td>典型场景</td>
+<td>（5）</td>
+<td>（6）</td>
+<td>（7）</td>
+</tr>
+</tbody></table>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><h4>问题1</h4>
+<p>云端 AI 是指人工智能模型的训练或推理主要在远程数据中心运行，终端设备负责采集数据、通过网络发送请求，并接收、展示云端处理结果。</p>
+<p>端侧 AI 是指把 AI 模型的推理等能力部署到终端设备，在本地处理数据，不必为每次处理都依赖远程服务器。</p>
+<p>端侧 AI 优势包括：</p>
+<ol>
+<li><strong>低延迟与实时性：</strong> 本地处理减少网络往返时间。</li>
+<li><strong>隐私与数据安全：</strong> 敏感数据可留在设备内，降低传输和云端存储风险。</li>
+<li><strong>离线可用：</strong> 无网络或弱网环境下仍可提供部分 AI 功能。</li>
+<li><strong>节省带宽并降低云端成本：</strong> 减少高分辨率图像、视频和音频等原始数据上传。</li>
+<li><strong>可扩展性与可靠性：</strong> 推理能力随终端部署扩展，降低对单一云端服务的持续依赖。</li>
+</ol>
+<h4>问题2</h4>
+<table>
+<thead>
+<tr>
+<th>空号</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>（1）</td>
+<td>（b）动态调度与能效优化</td>
+</tr>
+<tr>
+<td>（2）</td>
+<td>（c）安全与隔离机制</td>
+</tr>
+<tr>
+<td>（3）</td>
+<td>（a）资源抽象与异构计算</td>
+</tr>
+<tr>
+<td>（4）</td>
+<td>（c）安全与隔离机制</td>
+</tr>
+<tr>
+<td>（5）</td>
+<td>（b）动态调度与能效优化</td>
+</tr>
+<tr>
+<td>（6）</td>
+<td>（b）动态调度与能效优化</td>
+</tr>
+<tr>
+<td>（7）</td>
+<td>（b）动态调度与能效优化</td>
+</tr>
+</tbody></table>
+<h4>问题3</h4>
+<table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>集中式资源池</th>
+<th>分布式资源池</th>
+<th>混合云资源池</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>管理复杂度</td>
+<td>（1）低，单一控制平面</td>
+<td>高，需全局协调</td>
+<td>（2）中，需协调云端与本地资源</td>
+</tr>
+<tr>
+<td>扩展性</td>
+<td>（3）低，单集群扩展能力有限</td>
+<td>（4）高，可进行大规模横向扩展</td>
+<td>中，取决于各环境的扩展能力</td>
+</tr>
+<tr>
+<td>适用规模</td>
+<td>中小规模（少于 1000 个节点）</td>
+<td>超大规模（公有云）</td>
+<td>跨云混合</td>
+</tr>
+<tr>
+<td>典型场景</td>
+<td>（5）传统关键业务系统，如 ERP、CRM</td>
+<td>（6）互联网应用、网站等</td>
+<td>（7）跨多个环境且资源需协同，数据和应用需在环境间流动的场景</td>
+</tr>
+</tbody></table>
+<hr>
+</div></details>
+</section><section class="paper-sec">
+  <h2 class="sec-h">试题五：区块链农产品检验流程（25 分）</h2>
+  <div class="sec-body"><h3>说明</h3>
+<p>某农产品质量安全监管系统应用区块链技术管理检验流程，以降低数据篡改风险并增强责任追溯。系统采用轻量级节点集群，将存证编号、哈希值等高频数据缓存在内存，将完整交易记录和 IPFS 凭证存储在分布式数据库中。</p>
+<p>系统涉及数据录入人、核对人和审核人三个角色。启动检验流程后，系统通过智能合约将上传至 IPFS 的农产品基础数据等关键信息上链并校验完整性；相关人员对已验证的数据包进行二级加密签名，根据区块链操作日志发起数据修改记录复核请求；最终确认后，该批次数据进入只读状态，系统颁发可验证数字凭证并同步至农业监管链节点。操作痕迹通过非对称加密相关机制记录上链，以支持防抵赖和审计。</p>
+<h3>问题</h3>
+<h4>问题1（12 分）</h4>
+<p>区块链分为哪些层？说明每层的主要功能和作用。</p>
+<h4>问题2（9 分）</h4>
+<p>说明数据录入人、核对人和审核人在上链过程中的基本工作流程。</p>
+<h4>问题3（4 分）</h4>
+<p>智能合约在区块链中的主要作用体现在哪三个方面？</p>
+</div>
+  <details class="answer"><summary>查看参考答案与解析</summary><div class="ans-body"><h4>问题1</h4>
+<ol>
+<li><strong>数据层：</strong> 保存区块、交易及基础密码学数据结构，为完整性、安全性和可追溯性提供数据基础。</li>
+<li><strong>网络层：</strong> 实现节点间通信和数据传播，维护点对点网络。</li>
+<li><strong>共识层：</strong> 使分布式节点对账本状态达成一致，降低双花和恶意分叉等风险。</li>
+<li><strong>激励层：</strong> 在需要经济激励的区块链中，鼓励节点参与维护并约束恶意行为。</li>
+<li><strong>合约层：</strong> 支持智能合约的定义和执行，使区块链具备可编程能力。</li>
+<li><strong>应用层：</strong> 面向供应链、金融和监管等具体场景提供应用功能。</li>
+</ol>
+<h4>问题2</h4>
+<ol>
+<li><strong>数据录入人：</strong> 登录系统录入批次、产地、检测报告等基础数据；把原始凭证上传到 IPFS；调用智能合约计算或登记关键信息哈希并上链；取得带时间戳的存证编号。</li>
+<li><strong>核对人：</strong> 核验数据包，对已验证的数据进行二级签名，并触发智能合约进入审核流程。</li>
+<li><strong>审核人：</strong> 调取前两级操作日志，复核数据修改记录；最终确认后触发锁定规则，使该批次数据进入只读状态。</li>
+</ol>
+<h4>问题3</h4>
+<ol>
+<li><strong>自治执行：</strong> 满足预设条件时自动执行规则，减少人工干预和信任成本。例如核对人签名后，自动把数据推送到审核队列。</li>
+<li><strong>防篡改约束：</strong> 通过链上规则和哈希校验检测数据变化；当前数据与链上登记的摘要不一致时，可拒绝不符合规则的操作。</li>
+<li><strong>去中心化验证：</strong> 由多个节点按共识规则验证并记录操作，减少对单一中心机构的依赖，支持审计并降低单点故障风险。</li>
+</ol>
+</div></details>
+</section></div>
+</main>
+<footer class="foot">来源：<a href="https://github.com/hongge-ai/ruankao-senior-architecture-designer" target="_blank" rel="noopener">hongge-ai/ruankao-senior-architecture-designer</a> 清洗版 · 仅供个人备考自用 · <span class="kbd">答案/解析</span> 以源稿为准</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

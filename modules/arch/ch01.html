@@ -130,10 +130,10 @@ h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--vio
 .ring-txt small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
 .ring-info h3{font-size:15px;margin-bottom:4px}
 .ring-info p{font-size:12.5px;color:var(--muted)}
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
 .hstat{background:var(--overlay);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
 .hstat b{font-family:var(--mono);font-size:20px;display:block}
-.hstat:nth-child(1) b{color:var(--cyan)} .hstat:nth-child(2) b{color:var(--amber)} .hstat:nth-child(3) b{color:var(--magenta)}
+.hstat:nth-child(1) b{color:var(--cyan)} .hstat:nth-child(2) b{color:var(--amber)} .hstat:nth-child(3) b{color:var(--magenta)} .hstat:nth-child(4) b{color:var(--violet)}
 .hstat span{font-size:11px;color:var(--muted)}
 .hero-note{margin-top:16px;font-size:12px;color:var(--faint);border-top:1px dashed var(--line2);padding-top:12px}
 .hero-note em{color:var(--amber);font-style:normal}
@@ -185,6 +185,13 @@ h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--vio
 }
 .group-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px;align-items:stretch}
+.sec-block{display:flex;flex-direction:column;min-width:0}
+.sec-block.wide{grid-column:1/-1}
+.sec-block>.group-label{margin:0 0 12px}
+.sec-block>.cards{flex:1}
+.sec-block>.cards.single{grid-template-columns:1fr}
+.sec-block>.cards.single>.card{height:100%}
 .card{
   background:linear-gradient(165deg,var(--surface2),var(--surface));
   border:1px solid var(--line);border-radius:14px;padding:20px 22px;
@@ -194,10 +201,10 @@ h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--vio
 .card.wide{grid-column:1/-1}
 .card.mastered{border-color:rgba(61,220,151,.4)}
 .card.mastered::after{
-  content:"已掌握";position:absolute;top:14px;right:-34px;transform:rotate(38deg);
+  content:"已掌握";position:absolute;top:10px;right:-30px;transform:rotate(38deg);
   background:rgba(61,220,151,.16);color:var(--green);font-size:10.5px;font-family:var(--mono);
-  padding:2px 40px;border-top:1px solid rgba(61,220,151,.35);border-bottom:1px solid rgba(61,220,151,.35);
-  letter-spacing:2px;pointer-events:none;
+  padding:2px 30px;border-top:1px solid rgba(61,220,151,.35);border-bottom:1px solid rgba(61,220,151,.35);
+  letter-spacing:2px;pointer-events:none;z-index:0;
 }
 .card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
 .card-no{
@@ -207,7 +214,7 @@ h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--vio
 .card-title{flex:1;min-width:0}
 .card-title h3{font-size:17px;font-weight:800;letter-spacing:.5px}
 .card-title .ref{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:1px}
-.stars{font-size:12px;letter-spacing:2px;color:var(--amber);white-space:nowrap;margin-top:3px}
+.stars{font-size:12px;letter-spacing:2px;color:var(--amber);white-space:nowrap;margin-top:3px;position:relative;z-index:1}
 .stars .off{color:var(--line2)}
 .card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 .tag{font-size:10.5px;font-family:var(--mono);padding:2px 9px;border-radius:99px;border:1px solid;letter-spacing:1px}
@@ -385,7 +392,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
   .reveal{opacity:1;transform:none}
 }
 @media (max-width:960px){
-  .hero-grid,.cards,.diagrams,.essay-grid{grid-template-columns:1fr}
+  .hero-grid,.cards,.sec-grid,.diagrams,.essay-grid{grid-template-columns:1fr}
   .mn-grid{grid-template-columns:1fr 1fr}
   .brand-txt small{display:none}
 }
@@ -394,6 +401,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
   .wrap{padding:0 14px}
   .mn-grid{grid-template-columns:1fr}
   .nav-progress .bar{width:52px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
   .toolbar{position:static}
   .count-note{margin-left:0;width:100%}
   .card{padding:16px}
@@ -407,7 +415,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
   .card p b,.card li b,td b,h1,h2,h3,.mn .verse{color:#000}
   h1 .grad{color:#000;-webkit-background-clip:initial;background:none}
   .reveal{opacity:1;transform:none}
-  .cards,.diagrams,.essay-grid{grid-template-columns:1fr 1fr}
+  .cards,.sec-grid,.diagrams,.essay-grid{grid-template-columns:1fr 1fr}
   details.trap{border-color:#c66}
   .hero-tags .htag{border-color:#999;color:#333}
   a{color:#111}
@@ -425,6 +433,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
   <div class="nav-links" id="navLinks">
     <a href="#overview" class="active">考情</a>
     <a href="#points">考点精讲</a>
+    <a href="#compare">对比汇总</a>
     <a href="#diagrams">图解</a>
     <a href="#mnemonics">口诀</a>
     <a href="#quiz">自测</a>
@@ -470,8 +479,9 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </div>
       <div class="hero-stats">
         <div class="hstat"><b>9</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>2</b><span>对比汇总表</span></div>
         <div class="hstat"><b>6</b><span>速记口诀</span></div>
-        <div class="hstat"><b>12</b><span>自测真题式题</span></div>
+        <div class="hstat"><b>12</b><span>考点仿真题</span></div>
       </div>
       <div class="hero-note">考法提示：选择题最爱考 <em>4+1 视图各视角职责</em>、<em>架构建模四类模型</em> 与 <em>架构设计师的职责/素质</em>；论文中可引用 <em>「架构是系统的骨架」</em> 与权衡思维作为立意。</div>
     </div>
@@ -486,6 +496,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <button class="chip" data-go="c7"><b>1.2.2</b>专业素质</button>
     <button class="chip" data-go="c8"><b>1.2.3</b>知识结构</button>
     <button class="chip" data-go="c9"><b>1.3</b>优秀标准·演化</button>
+    <button class="chip" data-go="compare"><b>汇总</b>C1–C2 对比表</button>
   </div>
 </header>
 
@@ -509,6 +520,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <button class="fbtn on fa" data-v="all">全部</button>
       <button class="fbtn fa" data-v="3">★★★</button>
       <button class="fbtn fa" data-v="2">★★</button>
+      <button class="fbtn fa" data-v="1">★</button>
     </div>
     <button class="tbtn" id="unmasteredBtn">只看未掌握</button>
     <button class="tbtn" id="expandBtn">展开全部易错点</button>
@@ -516,9 +528,12 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <button class="tbtn warn" id="resetBtn">清空进度</button>
     <span class="count-note" id="countNote">显示 9 / 9</span>
   </div>
-  <div class="group-label" data-group="g">PART A · 系统架构概述（1.1）</div>
-  <div class="cards">
-    <article class="card reveal wide" id="c1" data-freq="3" data-type="mc case essay">
+  <div class="sec-grid">
+    <div class="sec-block">
+      <div class="group-label">1.1.1 · 系统架构的定义</div>
+      <div class="cards single">
+
+<article class="card reveal wide" id="c1" data-freq="3" data-type="mc case essay">
       <div class="card-top">
         <span class="card-no">01</span>
         <div class="card-title"><h3>系统架构的定义</h3><span class="ref">1.1.1 系统架构的定义</span></div>
@@ -534,8 +549,13 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="kbox"><span class="kl">答题关键词</span><span>整体高层次结构 · 骨架根基 · 组件+连接件+约束规范+演化原理 · 需求与实现的桥梁</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">架构≠只画模块图/组件图，还包括<b>连接件、约束规范与演化原理</b>；问「架构设计何时介入」→ 开发<b>早期</b>、需求与实现之间，而不是编码后才考虑。</div></details>
     </article>
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">1.1.1 · 架构的发展历程</div>
+      <div class="cards single">
 
-    <article class="card reveal wide" id="c2" data-freq="2" data-type="mc">
+<article class="card reveal wide" id="c2" data-freq="2" data-type="mc">
       <div class="card-top">
         <span class="card-no">02</span>
         <div class="card-title"><h3>架构的发展历程</h3><span class="ref">1.1.1 发展历程</span></div>
@@ -553,8 +573,13 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="kbox"><span class="kl">答题关键词</span><span>软件危机催生 · 四阶段（基础研究 / 概念与核心技术形成 / 理论完善发展 / 普及应用）· 高内聚低耦合 · Zachman</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">阶段时间有重叠（1996 与 1999/2000 并行），考试更爱考<b>阶段名称与特征/年代对应</b>：「模块化、高内聚低耦合」属于<b>基础研究阶段</b>；「Zachman 框架」属于企业架构。</div></details>
     </article>
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">1.1.2 · 典型架构分类</div>
+      <div class="cards single">
 
-    <article class="card reveal wide" id="c3" data-freq="2" data-type="mc case">
+<article class="card reveal wide" id="c3" data-freq="2" data-type="mc case">
       <div class="card-top">
         <span class="card-no">03</span>
         <div class="card-title"><h3>典型架构分类</h3><span class="ref">1.1.2 常用分类</span></div>
@@ -562,21 +587,24 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
       <p>常见典型架构：<b>分层架构、事件驱动架构、微核架构、微服务架构、云架构</b>。现代大型软件常<span class="hl">混合多种架构风格</span>，分别保障不同非功能属性。</p>
-      <div class="tbl-scroll"><table>
-        <thead><tr><th>架构</th><th>核心思路</th><th>典型场景 / 特点</th></tr></thead>
-        <tbody>
-          <tr><td><b>分层架构</b></td><td>按职责切层（表现 / 业务 / 数据），上层调下层</td><td>关注点分离、易扩展复用；层数过多调用链变长</td></tr>
-          <tr><td><b>事件驱动</b></td><td>事件发布 / 订阅，异步解耦</td><td>松耦合、扩展性好；消息流处理、物联网</td></tr>
-          <tr><td><b>微核架构</b></td><td>核心系统极小且稳定 + 可插拔插件</td><td>插件独立开发部署；IDE、桌面软件</td></tr>
-          <tr><td><b>微服务架构</b></td><td>按业务拆成细粒度独立服务，独立部署/独立库</td><td>去中心化治理、独立伸缩；需服务治理</td></tr>
-          <tr><td><b>云架构</b></td><td>面向云环境（IaaS/PaaS/SaaS、容器化）</td><td>弹性伸缩、按需付费、高可用</td></tr>
-        </tbody>
-      </table></div>
+      <ul>
+        <li><b>分层架构</b>：按职责切层（表现 / 业务 / 数据），上层调下层，关注点分离、易扩展复用。</li>
+        <li><b>事件驱动架构</b>：事件发布 / 订阅，异步解耦，扩展性好。</li>
+        <li><b>微核架构</b>：核心系统极小且稳定 + 可插拔插件，插件独立开发部署。</li>
+        <li><b>微服务架构</b>：按业务拆成细粒度独立服务，独立部署、独立数据库。</li>
+        <li><b>云架构</b>：面向云环境（IaaS / PaaS / SaaS、容器化），弹性伸缩、按需付费。</li>
+      </ul>
+      <p>五类架构对比表见 <a href="#compare">对比汇总 C1</a>。</p>
       <div class="kbox"><span class="kl">答题关键词</span><span>分层 · 事件驱动 · 微核 · 微服务 · 云架构 · 混合风格常见</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">「核心小而稳定、功能靠插件扩展」→ <b>微核</b>；「异步事件、发布订阅」→ <b>事件驱动</b>；微服务强调<b>独立部署、独立数据库</b>，不是共享统一库。</div></details>
     </article>
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">1.1.2 · 架构建模方法与 4+1 视图</div>
+      <div class="cards single">
 
-    <article class="card reveal wide" id="c4" data-freq="3" data-type="mc">
+<article class="card reveal wide" id="c4" data-freq="3" data-type="mc">
       <div class="card-top">
         <span class="card-no">04</span>
         <div class="card-title"><h3>架构建模方法与 4+1 视图</h3><span class="ref">1.1.2 建模方法</span></div>
@@ -585,21 +613,24 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
       <p><b>四类架构模型</b>：<b>结构模型</b>（组件、连接件、层次等静态结构）、<b>框架模型</b>（与结构模型类似，更强调整体框架）、<b>动态模型</b>（与系统时序、状态相关，描述动态行为）、<b>过程模型</b>（主要规定系统各组成部分之间的交互次序）。</p>
       <p><b>“4+1”视图模型</b>：用 5 个视角描述软件架构，4 个视图 + 1 个场景视图：</p>
-      <div class="tbl-scroll"><table>
-        <thead><tr><th>视图</th><th>关注点</th><th>关键词</th></tr></thead>
-        <tbody>
-          <tr><td><b>逻辑视图</b></td><td>系统的功能需求，对象/类模型</td><td>设计视图、功能</td></tr>
-          <tr><td><b>开发视图</b></td><td>模块的组织与代码结构，软件管理与可重用</td><td>模块视图、代码</td></tr>
-          <tr><td><b>进程视图</b></td><td>并发、同步、性能与吞吐量</td><td>运行视图、并发</td></tr>
-          <tr><td><b>物理视图</b></td><td>软件到硬件的映射、部署与网络</td><td>部署视图、硬件</td></tr>
-          <tr><td><b>场景视图</b></td><td>用用例验证架构，驱动并串联四个视图</td><td>“+1”、最重要</td></tr>
-        </tbody>
-      </table></div>
+      <ul>
+        <li><b>逻辑视图</b>：系统功能需求，对象 / 类模型。</li>
+        <li><b>开发视图</b>：模块组织与代码结构，软件管理与可重用。</li>
+        <li><b>进程视图</b>：并发、同步、性能与吞吐量。</li>
+        <li><b>物理视图</b>：软件到硬件的映射、部署与网络。</li>
+        <li><b>场景视图（+1）</b>：用用例验证架构，驱动并串联四个视图，最重要。</li>
+      </ul>
+      <p>4+1 视图对照表见 <a href="#compare">对比汇总 C2</a>。</p>
       <div class="kbox"><span class="kl">答题关键词</span><span>结构/框架/动态/过程 四模型 · 4+1：逻辑-开发-进程-物理 + 场景（+1，最重要）</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">易混视角：关注<b>并发、同步、性能</b>的是进程视图；关注<b>模块划分与代码、可重用</b>的是开发视图；关注<b>硬件部署与网络</b>的是物理视图；<b>场景视图</b>是“+1”，用于验证架构、串联其余视图。另外「规定交互次序」是<b>过程模型</b>，不是动态模型。</div></details>
     </article>
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">1.1.3 · 应用场景：架构设计要解决的五类问题</div>
+      <div class="cards single">
 
-    <article class="card reveal wide" id="c5" data-freq="2" data-type="mc case">
+<article class="card reveal wide" id="c5" data-freq="2" data-type="mc case">
       <div class="card-top">
         <span class="card-no">05</span>
         <div class="card-title"><h3>应用场景：架构设计要解决的五类问题</h3><span class="ref">1.1.3 应用场景</span></div>
@@ -618,12 +649,13 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="kbox"><span class="kl">答题关键词</span><span>复杂需求 · 非功能属性 · 长生命周期与扩展性 · 组件集成 · 业务流程再造</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">架构设计不只解决<b>功能需求</b>，更关键的是解决<b>非功能属性</b>；「业务流程再造」也在五类问题之内。</div></details>
     </article>
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">1.2.1 · 系统架构设计师：定义、职责和任务</div>
+      <div class="cards single">
 
-  </div>
-
-  <div class="group-label" data-group="g">PART B · 系统架构设计师（1.2）</div>
-  <div class="cards">
-    <article class="card reveal wide" id="c6" data-freq="3" data-type="mc case essay">
+<article class="card reveal wide" id="c6" data-freq="3" data-type="mc case essay">
       <div class="card-top">
         <span class="card-no">06</span>
         <div class="card-title"><h3>系统架构设计师：定义 · 职责 · 任务</h3><span class="ref">1.2.1 定义、职责和任务</span></div>
@@ -639,8 +671,13 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="kbox"><span class="kl">答题关键词</span><span>桥梁 · 早期质量保证 · 技术领导 · 推动决策 · 确定架构并文档化 · 抽象/非功能/关键技术设计</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">「确定系统架构并文档化」既是<b>职责</b>又是<b>任务</b>；架构师不是只画图，还要技术领导、推动决策、做风险与经费评估。任务三设计：<b>抽象设计、非功能设计、关键技术设计</b>。</div></details>
     </article>
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">1.2.2 · 应具备的专业素质</div>
+      <div class="cards single">
 
-    <article class="card reveal" id="c7" data-freq="2" data-type="mc">
+<article class="card reveal" id="c7" data-freq="2" data-type="mc">
       <div class="card-top">
         <span class="card-no">07</span>
         <div class="card-title"><h3>应具备的专业素质</h3><span class="ref">1.2.2 专业素质</span></div>
@@ -656,8 +693,13 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="kbox"><span class="kl">答题关键词</span><span>技术能力 · 沟通能力 · 团队协作 · 学习与创新</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">选择题常把「只需技术过硬，不需要沟通」「架构师不参与团队成长」设为错误项；四项素质中<b>沟通与团队协作</b>最易漏选。</div></details>
     </article>
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">1.2.3 · 知识结构</div>
+      <div class="cards single">
 
-    <article class="card reveal" id="c8" data-freq="2" data-type="mc">
+<article class="card reveal" id="c8" data-freq="2" data-type="mc">
       <div class="card-top">
         <span class="card-no">08</span>
         <div class="card-title"><h3>知识结构</h3><span class="ref">1.2.3 知识结构</span></div>
@@ -673,12 +715,13 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="kbox"><span class="kl">答题关键词</span><span>复合型 · 多层次 · 技术 + 业务 + 管理 · 持续学习</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">架构师知识结构不只是计算机技术，还包含<b>业务流程、战略规划、管理</b>知识；「只要精通编程即可」是典型错误表述。</div></details>
     </article>
+      </div>
+    </div>
+    <div class="sec-block wide">
+      <div class="group-label">1.3 · 优秀架构师的衡量标准与成长路径</div>
+      <div class="cards single">
 
-  </div>
-
-  <div class="group-label" data-group="g">PART C · 成长路径（1.3）</div>
-  <div class="cards">
-    <article class="card reveal wide" id="c9" data-freq="2" data-type="mc essay">
+<article class="card reveal wide" id="c9" data-freq="2" data-type="mc essay">
       <div class="card-top">
         <span class="card-no">09</span>
         <div class="card-title"><h3>优秀架构师的衡量标准与成长演化</h3><span class="ref">1.3 如何成为好的系统架构设计师</span></div>
@@ -693,15 +736,64 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="kbox"><span class="kl">答题关键词</span><span>领导者 · 开发者 · 系统综合者 · 企业家思维 · 权衡/战术思维 · 沟通</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">优秀架构师不是「技术最牛的人」，而是能<b>综合权衡</b>技术、业务、成本、团队与风险的人；「系统综合者」「企业家思维」是最容易漏选的两个角色。</div></details>
     </article>
-
+      </div>
+    </div>
   </div>
+
 
   <div class="empty-state" id="emptyState">没有匹配的考点。<b>试试清空搜索词或切换筛选条件。</b></div>
 </section>
 
+<!-- ================= 对比汇总 ================= -->
+<section id="compare">
+  <div class="sec-head"><span class="no">SEC.02</span><h2>对比汇总</h2><span class="sub">全章对比表集中区 · C1 – C2 · 易混分类与视图对照必背</span></div>
+  <div class="sec-rule"></div>
+  <div class="cards">
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C1</span>
+        <div class="card-title"><h3>五类典型架构：核心思路与典型场景</h3><span class="ref">1.1.2 常用分类</span></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>架构</th><th>核心思路</th><th>典型场景 / 特点</th></tr></thead>
+        <tbody>
+          <tr><td><b>分层架构</b></td><td>按职责切层（表现 / 业务 / 数据），上层调下层</td><td>关注点分离、易扩展复用；层数过多调用链变长</td></tr>
+          <tr><td><b>事件驱动</b></td><td>事件发布 / 订阅，异步解耦</td><td>松耦合、扩展性好；消息流处理、物联网</td></tr>
+          <tr><td><b>微核架构</b></td><td>核心系统极小且稳定 + 可插拔插件</td><td>插件独立开发部署；IDE、桌面软件</td></tr>
+          <tr><td><b>微服务架构</b></td><td>按业务拆成细粒度独立服务，独立部署/独立库</td><td>去中心化治理、独立伸缩；需服务治理</td></tr>
+          <tr><td><b>云架构</b></td><td>面向云环境（IaaS/PaaS/SaaS、容器化）</td><td>弹性伸缩、按需付费、高可用</td></tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">口诀</span><span>分层切层、事件异步、微核插插件、微服务独立库、云架构弹性伸缩；大型系统常混合多种风格。</span></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C2</span>
+        <div class="card-title"><h3>“4+1”视图模型：五个视角关注点</h3><span class="ref">1.1.2 建模方法</span></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>视图</th><th>关注点</th><th>关键词</th></tr></thead>
+        <tbody>
+          <tr><td><b>逻辑视图</b></td><td>系统的功能需求，对象/类模型</td><td>设计视图、功能</td></tr>
+          <tr><td><b>开发视图</b></td><td>模块的组织与代码结构，软件管理与可重用</td><td>模块视图、代码</td></tr>
+          <tr><td><b>进程视图</b></td><td>并发、同步、性能与吞吐量</td><td>运行视图、并发</td></tr>
+          <tr><td><b>物理视图</b></td><td>软件到硬件的映射、部署与网络</td><td>部署视图、硬件</td></tr>
+          <tr><td><b>场景视图</b></td><td>用用例验证架构，驱动并串联四个视图</td><td>“+1”、最重要</td></tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">口诀</span><span>逻辑看功能、开发看代码、进程看并发、物理看部署、场景（+1）串全场——场景视图最重要。</span></div>
+    </article>
+
+  </div>
+</section>
+
 <!-- ================= 图解 ================= -->
 <section id="diagrams">
-  <div class="sec-head"><span class="no">SEC.02</span><h2>两张必考图</h2><span class="sub">4+1 视图模型 · 架构发展四阶段</span></div>
+  <div class="sec-head"><span class="no">SEC.03</span><h2>两张必考图</h2><span class="sub">4+1 视图模型 · 架构发展四阶段</span></div>
   <div class="sec-rule"></div>
   <div class="diagrams">
 
@@ -768,7 +860,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 
 <!-- ================= 口诀 ================= -->
 <section id="mnemonics">
-  <div class="sec-head"><span class="no">SEC.03</span><h2>考前口诀速记</h2><span class="sub">进考场前 3 分钟扫一遍</span></div>
+  <div class="sec-head"><span class="no">SEC.04</span><h2>考前口诀速记</h2><span class="sub">进考场前 3 分钟扫一遍</span></div>
   <div class="sec-rule"></div>
   <div class="mn-grid">
     <div class="mn reveal"><h4>架构四要素</h4><div class="verse">构件连接约束，原理管演化</div><p>系统架构 = 组件 + 连接件 + 约束规范 + 指导设计与演化的原理，是系统骨架与根基。</p></div>
@@ -782,7 +874,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 
 <!-- ================= 自测 ================= -->
 <section id="quiz">
-  <div class="sec-head"><span class="no">SEC.04</span><h2>考点自测 · 12 题</h2><span class="sub">真题式单选 · 即答即判 · 附解析</span></div>
+  <div class="sec-head"><span class="no">SEC.05</span><h2>考点自测 · 12 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
   <div class="sec-rule"></div>
   <div class="quiz-shell reveal">
     <div class="quiz-head">
@@ -796,7 +888,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 
 <!-- ================= 论文 / 备考 ================= -->
 <section id="essay">
-  <div class="sec-head"><span class="no">SEC.05</span><h2>备考 · 章节定位与可复用素材</h2><span class="sub">第1章不单独命制论文，但可以这样用</span></div>
+  <div class="sec-head"><span class="no">SEC.06</span><h2>备考 · 章节定位与可复用素材</h2><span class="sub">第1章不单独命制论文，但可以这样用</span></div>
   <div class="sec-rule"></div>
   <div class="essay-grid">
     <div class="epanel reveal">
@@ -822,7 +914,6 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 </section>
 
 <div class="wrap-end"></div>
-</div>
 <footer>
   <div class="frule"></div>
   CH.01 · INTRODUCTION · 依据《系统架构设计师教程（第2版）》第1章整理 · 单文件离线可用 · 进度保存在本机浏览器
@@ -841,10 +932,11 @@ var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s
 var LS_KEY="arch01-mastered", LS_BEST="arch01-quiz-best";
 function loadSet(){try{return new Set(JSON.parse(localStorage.getItem(LS_KEY)||"[]"))}catch(e){return new Set()}}
 var mastered=loadSet();
-var cards=$$(".card");
+var cards=$$("#points .card");
 function saveMastered(){try{localStorage.setItem(LS_KEY,JSON.stringify(Array.from(mastered)))}catch(e){}}
 function refreshProgress(){
-  var n=mastered.size,total=cards.length,pct=total?Math.round(n/total*100):0;
+  var n=0;cards.forEach(function(c){if(mastered.has(c.id))n++});
+  var total=cards.length,pct=total?Math.round(n/total*100):0;
   $("#navBar").style.width=pct+"%";
   $("#navPct").textContent=pct+"%";
   $("#ringPct").textContent=pct+"%";
@@ -887,12 +979,9 @@ function applyFilters(){
     c.style.display=ok?"":"none";
     if(ok)shown++;
   });
-  $$(".group-label").forEach(function(g){
-    var next=g.nextElementSibling,any=false;
-    if(next&&next.classList.contains("cards")){
-      any=Array.prototype.some.call(next.children,function(c){return c.style.display!=="none"});
-    }
-    g.style.display=any?"":"none";
+  $$("#points .sec-block").forEach(function(b){
+    var any=Array.prototype.some.call(b.querySelectorAll(".card"),function(c){return c.style.display!=="none"});
+    b.style.display=any?"":"none";
   });
   $("#countNote").textContent="显示 "+shown+" / "+cards.length;
   $("#emptyState").style.display=shown?"none":"block";
@@ -955,16 +1044,20 @@ $("#printBtn").addEventListener("click",function(){window.print()});
 $("#chmap").addEventListener("click",function(e){
   var chip=e.target.closest(".chip");if(!chip)return;
   var card=document.getElementById(chip.dataset.go);if(!card)return;
-  if(card.style.display==="none"){
+  if(card.classList.contains("card")&&card.style.display==="none"){
     state={type:"all",freq:"all",q:"",unmastered:false};
     $("#searchInput").value="";
     $$("#typeFilter .fbtn,#freqFilter .fbtn").forEach(function(x){x.classList.toggle("on",x.dataset.v==="all")});
     var ub=$("#unmasteredBtn");ub.textContent="只看未掌握";ub.style.color="";ub.style.borderColor="";
     applyFilters();
   }
-  card.scrollIntoView({behavior:"smooth",block:"start"});
-  card.style.borderColor="var(--cyan)";
-  setTimeout(function(){card.style.borderColor=""},1600);
+  card.classList.add("in");
+  var tb=document.querySelector(".toolbar"),tbH=(card.closest("#points")&&tb&&getComputedStyle(tb).position==="sticky")?tb.offsetHeight:0;
+  window.scrollTo({top:card.getBoundingClientRect().top+window.scrollY-document.querySelector("nav").offsetHeight-tbH-12,behavior:"smooth"});
+  if(card.classList.contains("card")){
+    card.style.borderColor="var(--cyan)";
+    setTimeout(function(){card.style.borderColor=""},1600);
+  }
 });
 
 /* ---------- 滚动显现 ---------- */

@@ -130,10 +130,10 @@ h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--vio
 .ring-txt small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
 .ring-info h3{font-size:15px;margin-bottom:4px}
 .ring-info p{font-size:12.5px;color:var(--muted)}
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
 .hstat{background:var(--overlay);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
 .hstat b{font-family:var(--mono);font-size:20px;display:block}
-.hstat:nth-child(1) b{color:var(--cyan)} .hstat:nth-child(2) b{color:var(--amber)} .hstat:nth-child(3) b{color:var(--magenta)}
+.hstat:nth-child(1) b{color:var(--cyan)} .hstat:nth-child(2) b{color:var(--amber)} .hstat:nth-child(3) b{color:var(--magenta)} .hstat:nth-child(4) b{color:var(--violet)}
 .hstat span{font-size:11px;color:var(--muted)}
 .hero-note{margin-top:16px;font-size:12px;color:var(--faint);border-top:1px dashed var(--line2);padding-top:12px}
 .hero-note em{color:var(--amber);font-style:normal}
@@ -185,6 +185,13 @@ h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--vio
 }
 .group-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px;align-items:stretch}
+.sec-block{display:flex;flex-direction:column;min-width:0}
+.sec-block.wide{grid-column:1/-1}
+.sec-block>.group-label{margin:0 0 12px}
+.sec-block>.cards{flex:1}
+.sec-block>.cards.single{grid-template-columns:1fr}
+.sec-block>.cards.single>.card{height:100%}
 .card{
   background:linear-gradient(165deg,var(--surface2),var(--surface));
   border:1px solid var(--line);border-radius:14px;padding:20px 22px;
@@ -194,10 +201,10 @@ h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--vio
 .card.wide{grid-column:1/-1}
 .card.mastered{border-color:rgba(61,220,151,.4)}
 .card.mastered::after{
-  content:"已掌握";position:absolute;top:14px;right:-34px;transform:rotate(38deg);
+  content:"已掌握";position:absolute;top:10px;right:-30px;transform:rotate(38deg);
   background:rgba(61,220,151,.16);color:var(--green);font-size:10.5px;font-family:var(--mono);
-  padding:2px 40px;border-top:1px solid rgba(61,220,151,.35);border-bottom:1px solid rgba(61,220,151,.35);
-  letter-spacing:2px;pointer-events:none;
+  padding:2px 30px;border-top:1px solid rgba(61,220,151,.35);border-bottom:1px solid rgba(61,220,151,.35);
+  letter-spacing:2px;pointer-events:none;z-index:0;
 }
 .card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
 .card-no{
@@ -207,7 +214,7 @@ h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--vio
 .card-title{flex:1;min-width:0}
 .card-title h3{font-size:17px;font-weight:800;letter-spacing:.5px}
 .card-title .ref{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:1px}
-.stars{font-size:12px;letter-spacing:2px;color:var(--amber);white-space:nowrap;margin-top:3px}
+.stars{font-size:12px;letter-spacing:2px;color:var(--amber);white-space:nowrap;margin-top:3px;position:relative;z-index:1}
 .stars .off{color:var(--line2)}
 .card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 .tag{font-size:10.5px;font-family:var(--mono);padding:2px 9px;border-radius:99px;border:1px solid;letter-spacing:1px}
@@ -379,13 +386,64 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 .hero-grid>*{animation:fadeUp .7s ease backwards}
 .hero-grid>*:nth-child(2){animation-delay:.15s}
 .chmap{animation:fadeUp .7s .3s ease backwards}
+/* ---------- 右侧笔记栏 ---------- */
+.note-panel{
+  position:fixed; top:calc(var(--nav-h) + 14px); right:14px; bottom:14px; z-index:90;
+  width:330px; max-height:calc(100vh - var(--nav-h) - 28px);
+  display:flex; flex-direction:column;
+  background:linear-gradient(170deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2); border-radius:14px;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);
+  transform:translateX(calc(100% + 24px)); opacity:0; pointer-events:none;
+  transition:transform .28s ease, opacity .28s ease;
+}
+body.notes-open .note-panel{transform:none;opacity:1;pointer-events:auto}
+.np-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.np-title{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.np-title b{font-size:13px;letter-spacing:1px;color:var(--ink)}
+.np-close{border:1px solid var(--line);background:none;color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;font-size:12px;flex-shrink:0}
+.np-close:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+.np-body{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:12px}
+.np-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.np-label b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.3)}
+.np-label i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.28);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.np-item{display:flex;flex-direction:column;flex:1;min-height:132px}
+.np-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.np-label b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.3)}
+.np-note{
+  flex:1;min-height:110px;overflow-y:auto;
+  background:var(--bg); border:1px solid var(--line); border-radius:9px;
+  padding:8px 10px; font-size:12.5px; line-height:1.7; color:var(--muted);
+}
+.np-note:empty::before{content:"留空 · 直接改 HTML 里的注释位置填入内容";color:var(--faint);font-size:11.5px}
+.np-note p{font-size:12.5px;margin:0 0 6px}
+.np-note p:last-child{margin-bottom:0}
+.np-note b{color:var(--ink)}
+.np-note ul{margin:0 0 6px 2px;list-style:none}
+.np-note li{font-size:12.5px;padding:2px 0 2px 16px;position:relative}
+.np-note li::before{content:"▸";position:absolute;left:2px;color:var(--blue)}
+.np-note a{color:var(--cyan)}
+.note-toggle{
+  position:fixed; top:50%; right:0; transform:translateY(-50%); z-index:91;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:12px 6px; border-radius:10px 0 0 10px;
+  border:1px solid var(--line2); border-right:none;
+  background:rgba(16,28,51,.92); color:var(--muted); font-size:12px; letter-spacing:2px;
+  transition:right .28s ease, color .18s, border-color .18s;
+}
+.note-toggle:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+body.notes-open .note-toggle{right:344px}
+.note-toggle span{writing-mode:vertical-rl}
+@media (min-width:1360px){
+  body.notes-open{padding-right:356px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
 @media (max-width:960px){
-  .hero-grid,.cards,.diagrams,.essay-grid{grid-template-columns:1fr}
+  .hero-grid,.cards,.sec-grid,.diagrams,.essay-grid{grid-template-columns:1fr}
   .mn-grid{grid-template-columns:1fr 1fr}
   .brand-txt small{display:none}
 }
@@ -394,6 +452,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
   .wrap{padding:0 14px}
   .mn-grid{grid-template-columns:1fr}
   .nav-progress .bar{width:52px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
   .toolbar{position:static}
   .count-note{margin-left:0;width:100%}
   .card{padding:16px}
@@ -402,12 +461,14 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 @media print{
   body{background:#fff;color:#111;font-size:12px}
   body::before,body::after,nav,.toolbar,.toast,.mbtn,.q-next,.quiz-shell,.hero-panel{display:none!important}
+  body.notes-open{padding-right:0}
+  .note-panel,.note-toggle{display:none!important}
   .card,.dpanel,.mn,.epanel{border:1px solid #bbb;background:#fff;break-inside:avoid;box-shadow:none}
   .card p,.card li,td,.epanel li,.mn p{color:#333}
   .card p b,.card li b,td b,h1,h2,h3,.mn .verse{color:#000}
   h1 .grad{color:#000;-webkit-background-clip:initial;background:none}
   .reveal{opacity:1;transform:none}
-  .cards,.diagrams,.essay-grid{grid-template-columns:1fr 1fr}
+  .cards,.sec-grid,.diagrams,.essay-grid{grid-template-columns:1fr 1fr}
   details.trap{border-color:#c66}
   .hero-tags .htag{border-color:#999;color:#333}
   a{color:#111}
@@ -425,6 +486,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
   <div class="nav-links" id="navLinks">
     <a href="#overview" class="active">考情</a>
     <a href="#points">考点精讲</a>
+    <a href="#compare">对比汇总</a>
     <a href="#diagrams">图解</a>
     <a href="#mnemonics">口诀</a>
     <a href="#quiz">自测</a>
@@ -444,7 +506,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <div>
       <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
       <h1>第15章<br><span class="grad">面向服务架构设计</span><br>理论与实践 · 考点全解</h1>
-      <p class="hero-desc">本章围绕 <b>SOA（Service-Oriented Architecture）</b>展开：从定义与 BPEL、参考架构六大服务，到 <b>UDDI / WSDL / SOAP / REST</b> 四大协议规范，再到设计原则、三大设计模式与 <b>SOA → 微服务</b>的演进对比——是上午选择、下午案例与论文的<b>三栖高频章</b>。</p>
+      <p class="hero-desc">本章围绕 <b>SOA（Service-Oriented Architecture）</b>展开：从定义与 BPEL、参考架构六大服务，到 <b>UDDI / WSDL / SOAP / REST</b> 四大协议规范，再到设计原则、三大设计模式与 <b>SOA → 微服务</b>的演进对比——是上午选择、下午案例与论文的<b>三栖高频章</b>。全章考点按 <b>15.1 – 15.10 目录顺序</b>罗列，对比表格统一收在文末「对比汇总」。</p>
       <div class="hero-tags">
         <div class="htag mc"><span class="dot"></span>上午综合知识 · 约2~5分</div>
         <div class="htag case"><span class="dot"></span>下午案例分析 · 常考</div>
@@ -470,29 +532,29 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         </div>
       </div>
       <div class="hero-stats">
-        <div class="hstat"><b>15</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>13</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>8</b><span>对比汇总表</span></div>
         <div class="hstat"><b>6</b><span>速记口诀</span></div>
-        <div class="hstat"><b>12</b><span>考点仿真题</span></div>
+        <div class="hstat"><b>14</b><span>考点仿真题</span></div>
       </div>
       <div class="hero-note">考法提示：选择题最爱考 <em>三协议分工</em>（UDDI 发现 / WSDL 描述 / SOAP 传输）与 <em>ESB 功能</em>；案例与论文最爱考 <em>SOA 与微服务对比</em>、<em>服务粒度与无状态设计</em>。</div>
     </div>
   </div>
   <div class="chmap" id="chmap">
-    <button class="chip" data-go="c1"><b>15.1</b>相关概念·BPEL</button>
-    <button class="chip" data-go="c2"><b>15.2</b>发展历史·微服务化</button>
+    <button class="chip" data-go="c1"><b>15.1</b>概念·BPEL</button>
+    <button class="chip" data-go="c2"><b>15.2</b>发展史·微服务</button>
     <button class="chip" data-go="c3"><b>15.3</b>参考架构</button>
-    <button class="chip" data-go="c4"><b>15.4</b>UDDI</button>
-    <button class="chip" data-go="c5"><b>15.4</b>WSDL</button>
-    <button class="chip" data-go="c6"><b>15.4</b>SOAP</button>
-    <button class="chip" data-go="c7"><b>15.4</b>REST</button>
-    <button class="chip" data-go="c8"><b>15.5</b>标准要求·QoS</button>
-    <button class="chip" data-go="c9"><b>15.6</b>SOA的作用</button>
+    <button class="chip" data-go="c4"><b>15.4.1</b>UDDI</button>
+    <button class="chip" data-go="c5"><b>15.4.2</b>WSDL</button>
+    <button class="chip" data-go="c6"><b>15.4.3</b>SOAP</button>
+    <button class="chip" data-go="c7"><b>15.4.4</b>REST</button>
+    <button class="chip" data-go="c8"><b>15.5</b>标准·QoS</button>
+    <button class="chip" data-go="c9"><b>15.6</b>SOA 作用</button>
     <button class="chip" data-go="c10"><b>15.7</b>设计原则</button>
-    <button class="chip" data-go="c11"><b>15.8</b>设计模式·ESB</button>
-    <button class="chip" data-go="c12"><b>15.9</b>注意的问题</button>
+    <button class="chip" data-go="c11"><b>15.8</b>模式·ESB</button>
+    <button class="chip" data-go="c12"><b>15.9</b>注意问题</button>
     <button class="chip" data-go="c13"><b>15.10</b>实施过程</button>
-    <button class="chip" data-go="c14"><b>专题</b>SOA vs 微服务</button>
-    <button class="chip" data-go="c15"><b>专题</b>微服务六大挑战</button>
+    <button class="chip" data-go="compare"><b>汇总</b>C1–C8 对比表</button>
   </div>
 </header>
 
@@ -516,18 +578,21 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <button class="fbtn on fa" data-v="all">全部</button>
       <button class="fbtn fa" data-v="3">★★★</button>
       <button class="fbtn fa" data-v="2">★★</button>
+      <button class="fbtn fa" data-v="1">★</button>
     </div>
     <button class="tbtn" id="unmasteredBtn">只看未掌握</button>
     <button class="tbtn" id="expandBtn">展开全部易错点</button>
     <button class="tbtn" id="printBtn">打印 / 存PDF</button>
     <button class="tbtn warn" id="resetBtn">清空进度</button>
-    <span class="count-note" id="countNote">显示 15 / 15</span>
+    <span class="count-note" id="countNote">显示 13 / 13</span>
   </div>
 
-  <div class="group-label" data-group="g1">PART A · 概念与演进（15.1 – 15.2）</div>
-  <div class="cards">
+  <div class="sec-grid">
+    <div class="sec-block">
+      <div class="group-label">15.1 · 相关概念与 BPEL</div>
+      <div class="cards single">
 
-    <article class="card reveal" id="c1" data-freq="3" data-type="mc case essay">
+<article class="card reveal" id="c1" data-freq="3" data-type="mc case essay">
       <div class="card-top">
         <span class="card-no">01</span>
         <div class="card-title"><h3>SOA 的定义与 BPEL</h3><span class="ref">15.1 相关概念</span></div>
@@ -539,13 +604,19 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <li>核心特征：<b>粗粒度、松耦合</b>，服务间通过标准化接口通信；服务是<b>可重用</b>的业务功能单元。</li>
         <li>三大角色：<b>服务提供者</b>（发布服务）、<b>服务请求者</b>（发现并调用）、<b>服务注册中心</b>（登记与查找）。</li>
         <li><b>业务流程</b>：为实现特定业务目的而进行的一系列行为或动作。</li>
-        <li><b>BPEL</b>（业务流程执行语言）：面向 Web 服务的流程语言，通过<span class="hc">组合、编排和协调</span> Web 服务，把多个已有服务整合成一个<b>对外看起来与单个服务相同</b>的复合服务（新 Web 服务）。</li>
+        <li><b>BPEL</b>（业务流程执行语言）：面向 Web 服务的流程语言，通过<span class="hc">组合、编排和协调</span> Web 服务，把<b>分散的、功能单一的</b>多个已有服务组织成一个复杂的有机应用——<b>对外看起来与单个服务相同</b>的复合服务（新 Web 服务）。</li>
       </ul>
       <div class="kbox"><span class="kl">答题关键词</span><span>组件模型 · 接口与契约 · 中立（平台/OS/语言无关）· 粗粒度 · 松耦合 · BPEL=编排组合</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">BPEL 不是通信协议，而是<b>流程编排语言</b>；题干出现「将多个 Web 服务按业务流程组合成一个新服务」即选 BPEL。SOA 的接口是「中立」的，选项若说「依赖具体实现语言」即错。</div></details>
     </article>
 
-    <article class="card reveal" id="c2" data-freq="2" data-type="mc case">
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">15.2 · 发展历史与微服务演进</div>
+      <div class="cards single">
+
+<article class="card reveal" id="c2" data-freq="2" data-type="mc case">
       <div class="card-top">
         <span class="card-no">02</span>
         <div class="card-title"><h3>发展历史与微服务化</h3><span class="ref">15.2 发展历史</span></div>
@@ -561,12 +632,14 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="kbox"><span class="kl">答题关键词</span><span>Gartner 提出 · 三阶段（萌芽/标准化/成熟应用）· 微服务=SOA 的细粒度去 ESB 演进</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">微服务并非与 SOA 对立的全新思想，而是 <b>SOA 思想的演进与优化</b>；案例题问「为何去掉 ESB」→ 答：ESB 集中式总线易成为<b>单点瓶颈 / 单点故障</b>，部署复杂、响应慢。</div></details>
     </article>
-  </div>
 
-  <div class="group-label" data-group="g2">PART B · 参考架构与四大协议（15.3 – 15.4）</div>
-  <div class="cards">
+      </div>
+    </div>
+    <div class="sec-block wide">
+      <div class="group-label">15.3 · 参考架构（IBM WebSphere 业务集成参考架构）</div>
+      <div class="cards single">
 
-    <article class="card reveal" id="c3" data-freq="2" data-type="mc case">
+<article class="card reveal" id="c3" data-freq="2" data-type="mc case">
       <div class="card-top">
         <span class="card-no">03</span>
         <div class="card-title"><h3>SOA 参考架构（六大类服务）</h3><span class="ref">15.3 · IBM WebSphere 业务集成参考架构</span></div>
@@ -582,20 +655,24 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <li><b>开发服务（Development Service）</b>：提供贯穿软件开发生命周期的平台和工具支持，覆盖需求分析、建模、设计、开发、测试与维护，帮助团队构建、组装和演进服务。</li>
         <li><b>IT 服务管理（IT Service Management）</b>：支撑业务系统运行的基础设施管理能力，包括<b>安全服务、目录服务、系统管理和资源虚拟化</b>等，保障服务运行环境可管理、可用且安全。</li>
       </ol>
-      <div class="tbl-scroll"><table>
-        <thead><tr><th>题干线索</th><th>对应类别</th><th>辨析重点</th></tr></thead>
-        <tbody>
-          <tr><td>业务功能、业务伙伴、既有应用/信息资产</td><td><b>业务逻辑服务</b></td><td>提供“做业务”的能力</td></tr>
-          <tr><td>人员、流程、信息集成；流程编排与控制</td><td><b>控制服务</b></td><td>决定“怎样协调业务活动”</td></tr>
-          <tr><td>ESB、服务连接、路由、协议适配</td><td><b>连接服务</b></td><td>解决“服务之间怎样连通”</td></tr>
-          <tr><td>事件、业务指标、运行性能监控、市场响应</td><td><b>业务创新和优化服务</b></td><td>观察并改进业务表现</td></tr>
-          <tr><td>需求到维护的生命周期工具</td><td><b>开发服务</b></td><td>支撑服务的开发与演进</td></tr>
-          <tr><td>安全、目录、系统管理、虚拟化</td><td><b>IT 服务管理</b></td><td>支撑基础设施与运行管理</td></tr>
-        </tbody>
-      </table></div>
+      <div class="kbox"><span class="kl">实例理解 · 银行手机转账</span><span>假设银行要开发一个新的手机转账功能，六类服务分别做什么：<br>
+        ① <b>业务逻辑服务</b>：提供转账、账户查询、余额扣减等业务功能。<br>
+        ② <b>控制服务</b>：规定转账审批流程、人员权限和业务规则。<br>
+        ③ <b>连接服务</b>：让转账系统能够连接账户系统、支付系统和风控系统。<br>
+        ④ <b>业务创新和优化服务</b>：分析转账成功率、处理时间，持续优化业务。<br>
+        ⑤ <b>开发服务</b>：程序员开发、测试、部署新的转账功能。<br>
+        ⑥ <b>IT 服务管理</b>：保证服务器、网络、安全和运行环境稳定。</span></div>
+      <p>六类服务的题干线索速辨表见 <a href="#compare">对比汇总 C5</a>。</p>
       <div class="kbox"><span class="kl">口诀</span><span>「业务控制连接，创新发展管理」—— 业务逻辑、控制、连接、业务创新和优化、开发、IT 服务管理。记忆时用“做业务—控流程—连服务—看绩效—做开发—管IT”区分职责。</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">「通过 ESB 提供服务间连接」的是<b>连接服务</b>，不是控制服务；「人、流程、信息三集成」对应<b>控制服务</b>。这两处是选择题最爱挖的空。</div></details>
     </article>
+
+      </div>
+    </div>
+    <div class="sec-block wide">
+      <div class="group-label">15.4 · 协议与规范（UDDI / WSDL / SOAP / REST）</div>
+      <div class="cards">
+
 <article class="card reveal" id="c4" data-freq="3" data-type="mc case">
       <div class="card-top">
         <span class="card-no">04</span>
@@ -604,14 +681,10 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
       <p><b>UDDI</b>（统一描述、发现和集成）：基于 Web 的分布式<b>服务注册中心</b>实现标准，回答「<span class="hc">去哪里找服务</span>」。提供者在此<b>发布</b>服务，请求者在此<b>查找</b>服务。</p>
-      <div class="tbl-scroll"><table>
-        <thead><tr><th>信息类别</th><th>内容</th><th>类比</th></tr></thead>
-        <tbody>
-          <tr><td><b>白页 White Pages</b></td><td>企业基本信息：名称、联系方式、标识符</td><td>电话簿「按名称查」</td></tr>
-          <tr><td><b>黄页 Yellow Pages</b></td><td>按行业 / 产品 / 地理位置等<b>标准分类法</b>的分类信息</td><td>黄页「按类别查」</td></tr>
-          <tr><td><b>绿页 Green Pages</b></td><td>服务的<b>技术信息</b>：绑定信息、对 WSDL 等技术规范的引用</td><td>「怎么调用」说明书</td></tr>
-        </tbody>
-      </table></div>
+      <ul>
+        <li><b>白页</b>：企业基本信息（名称、联系方式、标识符）；<b>黄页</b>：按行业 / 产品 / 地理位置的分类信息；<b>绿页</b>：技术绑定与 WSDL 引用。</li>
+      </ul>
+      <p>三色页与四种数据结构的对应关系见 <a href="#compare">对比汇总 C2</a>。</p>
       <ul>
         <li><b>四种核心数据结构</b>：<b>businessEntity</b>（企业信息 → 白页）、<b>businessService</b>（服务列表与分类 → 黄页）、<b>bindingTemplate</b>（技术绑定 / 访问入口）、<b>tModel</b>（对 WSDL 等技术规范的引用，「技术指纹」）——后两者共同构成<span class="hc">绿页</span>。</li>
       </ul>
@@ -619,29 +692,26 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <details class="trap"><summary>易错点</summary><div class="trap-body">没有「黑页 / 蓝页 / 红页」，干扰项常编造颜色页。UDDI 管<b>发现</b>，WSDL 管<b>描述</b>，SOAP 管<b>传输</b>——三者分工题几乎每年必考其一。问「四种核心数据结构」答 businessEntity / businessService / bindingTemplate / tModel；tModel 不是一种「页」，而是可复用的技术规范引用。</div></details>
     </article>
 
-    <article class="card reveal" id="c5" data-freq="3" data-type="mc case">
+<article class="card reveal" id="c5" data-freq="3" data-type="mc case">
       <div class="card-top">
         <span class="card-no">05</span>
         <div class="card-title"><h3>WSDL 规范 — 服务描述</h3><span class="ref">15.4.2</span></div>
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
-      <p><b>WSDL</b>（Web 服务描述语言）：基于 <b>XML</b> 的接口定义语言，回答「<span class="hc">服务是什么、怎么调、在哪调</span>」，是服务契约的载体。</p>
-      <div class="tbl-scroll"><table>
-        <thead><tr><th>元素（WSDL 1.1）</th><th>作用</th><th>回答的问题</th></tr></thead>
-        <tbody>
-          <tr><td><b>types</b></td><td>数据类型定义（XML Schema）</td><td rowspan="2">用什么数据</td></tr>
-          <tr><td><b>message</b></td><td>通信消息的抽象类型化定义</td></tr>
-          <tr><td><b>portType</b></td><td>操作（operation）的抽象集合＝接口</td><td><b>做什么</b>（What）</td></tr>
-          <tr><td><b>binding</b></td><td>具体协议与数据格式绑定（如 SOAP）</td><td><b>怎么做</b>（How）</td></tr>
-          <tr><td><b>service / port</b></td><td>端点地址（URL）集合</td><td><b>在哪里</b>（Where）</td></tr>
-        </tbody>
-      </table></div>
+      <p><b>WSDL</b>（Web 服务描述语言）：基于 <b>XML</b> 的接口定义语言，描述 Web 服务的<b>三个基本属性</b>——<span class="hc">做什么（What）· 如何访问（How）· 位于何处（Where）</span>，是服务契约的载体。</p>
+      <ul>
+        <li><b>types</b>：数据类型定义（XML Schema）；<b>message</b>：通信消息的抽象类型化定义。</li>
+        <li><b>portType</b>：操作（operation）的抽象集合＝接口 → <b>做什么（What）</b>。</li>
+        <li><b>binding</b>：具体协议与数据格式绑定（如 SOAP）→ <b>怎么做（How）</b>。</li>
+        <li><b>service / port</b>：端点地址（URL）集合 → <b>在哪里（Where）</b>。</li>
+      </ul>
+      <p>五元素 × 三问对照表见 <a href="#compare">对比汇总 C3</a>。</p>
       <div class="kbox"><span class="kl">口诀</span><span>「类型消息端口型，绑定服务定行踪」：types / message / portType / binding / service；What–How–Where 三问对应 portType–binding–service。</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">WSDL 是<b>描述语言</b>不是传输协议；「负责描述服务接口信息」选 WSDL。WSDL 2.0 中 portType 更名为 <b>interface</b>，若题干注明 2.0 注意换名。</div></details>
     </article>
 
-    <article class="card reveal" id="c6" data-freq="3" data-type="mc case">
+<article class="card reveal" id="c6" data-freq="3" data-type="mc case">
       <div class="card-top">
         <span class="card-no">06</span>
         <div class="card-title"><h3>SOAP 协议 — 消息传输</h3><span class="ref">15.4.3</span></div>
@@ -655,40 +725,37 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
   <span class="t">&lt;Body&gt;</span>     <span class="cm">必需：调用参数 / 响应数据</span>
     <span class="t">&lt;Fault&gt;</span>  <span class="cm">可选（位于 Body 内）：错误与状态信息</span>
 <span class="t">&lt;/Envelope&gt;</span></div>
+      <ul>
+        <li><b>规范内容</b>：封装（信封）与编码规则定义在<b>不同的命名空间</b>；规范还定义了 <b>RPC 表示</b>——远程过程调用与应答的协定，以及与传输协议的绑定方式。</li>
+      </ul>
       <div class="kbox"><span class="kl">口诀</span><span>信封必需、头可选、体必需、Fault 报错在体内。</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">两个高频陷阱：① <b>SOAP 不必须使用 HTTP</b>（可走 SMTP 等）；② SOAP 是<b>协议</b>、REST 是<b>架构风格/规范</b>，二者不在同一层面，题目常故意混为一谈。</div></details>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">三个高频陷阱：① <b>SOAP 不必须使用 HTTP</b>（可走 SMTP 等）；② SOAP 是<b>协议</b>、REST 是<b>架构风格/规范</b>，二者不在同一层面，题目常故意混为一谈；③ 「提供什么服务、如何访问、位于何处」是 <b>WSDL</b> 的三属性，套到 SOAP 头上即错。</div></details>
     </article>
 
-    <article class="card reveal" id="c7" data-freq="3" data-type="mc case essay">
+<article class="card reveal" id="c7" data-freq="3" data-type="mc case essay">
       <div class="card-top">
         <span class="card-no">07</span>
-        <div class="card-title"><h3>REST 规范 与 SOAP 对比</h3><span class="ref">15.4.4</span></div>
+        <div class="card-title"><h3>REST 规范 — 架构风格与六大约束</h3><span class="ref">15.4.4</span></div>
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
-      <p><b>REST</b>（表述性状态转移）：一种<b>架构风格</b>而非协议。核心思想：<span class="hc">一切皆资源</span>，用 <b>URI 标识资源</b>，用 <b>HTTP 动词</b>（GET / POST / PUT / DELETE）对资源进行统一接口操作，<b>无状态</b>通信，表述常用 JSON / XML，轻量高效。</p>
+      <p><b>REST</b>（表述性状态转移）：一种<b>架构风格</b>而非协议。核心思想：<span class="hc">一切皆资源</span>，用 <b>URI 标识资源</b>，用 <b>HTTP 动词</b>（GET 查询 · POST 创建 · PUT 全量替换 · <span class="hl">PATCH 部分更新</span> · DELETE 删除）对资源进行统一接口操作，<b>无状态</b>通信，表述常用 JSON / XML，轻量高效。</p>
       <ul>
         <li><b>六大约束（Fielding）</b>：① 客户端-服务器（关注点分离）② 无状态 ③ 可缓存（响应须显式声明可否缓存）④ 统一接口 ⑤ 分层系统（客户端无法感知中间代理 / 网关层）⑥ 按需代码（<b>唯一可选项</b>：服务器可下发可执行代码扩展客户端功能）。</li>
+        <li><b>URI 与资源是一对多关系</b>：一个资源可由多个 URI 标识，但一个 URI 只指向一个资源；说成「URI 和资源是多对多关系」即错。</li>
       </ul>
-      <div class="tbl-scroll"><table>
-        <thead><tr><th>维度</th><th>SOAP</th><th>REST</th></tr></thead>
-        <tbody>
-          <tr><td><b>本质</b></td><td>基于 XML 的<b>协议</b>，规范严格</td><td><b>架构风格</b>，约束松散</td></tr>
-          <tr><td><b>消息格式</b></td><td>仅 XML（信封结构）</td><td>JSON / XML / 文本等，JSON 为主</td></tr>
-          <tr><td><b>传输</b></td><td>HTTP / SMTP / TCP 均可</td><td>基于 HTTP，动词语义化</td></tr>
-          <tr><td><b>开销</b></td><td>信封冗余大、较重</td><td>轻量、性能好、易缓存</td></tr>
-          <tr><td><b>适用</b></td><td>企业级集成、强契约 / 事务 / 安全场景</td><td>互联网开放 API、移动端、微服务间通信</td></tr>
-        </tbody>
-      </table></div>
+      <p>SOAP 与 REST 五维对比表见 <a href="#compare">对比汇总 C4</a>。</p>
       <div class="kbox"><span class="kl">口诀</span><span>「客无缓统分，按需可选项」—— 客户端-服务器 / 无状态 / 可缓存 / 统一接口 / 分层系统；按需代码是唯一可选约束。</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">「REST 是一种协议」为<b>错误</b>表述；「REST 必须用 XML」也错。微服务间轻量通信通常选 <b>REST / 轻量 RPC</b>，而不是 SOAP+ESB。「分层系统」「可缓存」是最易漏的两条约束；「REST 要求客户端了解服务器内部结构」错——分层系统恰恰要求中间层对客户端透明。</div></details>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">「REST 是一种协议」为<b>错误</b>表述；「REST 必须用 XML」也错。微服务间轻量通信通常选 <b>REST / 轻量 RPC</b>，而不是 SOAP+ESB。「分层系统」「可缓存」是最易漏的两条约束；「REST 要求客户端了解服务器内部结构」错——分层系统恰恰要求中间层对客户端透明；「URI 与资源多对多」错——是一对多。PUT（全量替换）与 PATCH（部分更新）的区分是高频考点。</div></details>
     </article>
-  </div>
 
-  <div class="group-label" data-group="g3">PART C · 设计要求与实施（15.5 – 15.10）</div>
-  <div class="cards">
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">15.5 · 设计的标准要求</div>
+      <div class="cards single">
 
-    <article class="card reveal" id="c8" data-freq="2" data-type="mc case">
+<article class="card reveal" id="c8" data-freq="2" data-type="mc case">
       <div class="card-top">
         <span class="card-no">08</span>
         <div class="card-title"><h3>SOA 设计的标准要求</h3><span class="ref">15.5</span></div>
@@ -705,7 +772,13 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <details class="trap"><summary>易错点</summary><div class="trap-body">QoS 是多选式填空的常客：题干列举「可靠性、安全性、可用性…」让你补全，记住<b>性能、可扩展性、事务、可管理性</b>这几个易漏项。</div></details>
     </article>
 
-    <article class="card reveal" id="c9" data-freq="2" data-type="mc essay">
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">15.6 · SOA 的作用</div>
+      <div class="cards single">
+
+<article class="card reveal" id="c9" data-freq="2" data-type="mc essay">
       <div class="card-top">
         <span class="card-no">09</span>
         <div class="card-title"><h3>SOA 的作用（优点）</h3><span class="ref">15.6</span></div>
@@ -722,7 +795,13 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="kbox"><span class="kl">论文可用句式</span><span>「通过服务封装保护既有投资、以标准契约实现异构集成、以编排重组获得业务敏捷性」——作用三点可直接进论文正文。</span></div>
     </article>
 
-    <article class="card reveal" id="c10" data-freq="3" data-type="mc case essay">
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">15.7 · 八大设计原则</div>
+      <div class="cards single">
+
+<article class="card reveal" id="c10" data-freq="3" data-type="mc case essay">
       <div class="card-top">
         <span class="card-no">10</span>
         <div class="card-title"><h3>SOA 八大设计原则</h3><span class="ref">15.7</span></div>
@@ -743,35 +822,37 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <details class="trap"><summary>易错点</summary><div class="trap-body">干扰项最爱写「<b>紧耦合</b>」「<b>有状态</b>」「细粒度优先」「共享实现类」——全部违背原则。服务间共享的是<b>契约与模式（schema）</b>，而不是类 / 组件实现。</div></details>
     </article>
 
-    <article class="card reveal" id="c11" data-freq="3" data-type="mc case essay">
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">15.8 · 设计模式与 ESB</div>
+      <div class="cards single">
+
+<article class="card reveal" id="c11" data-freq="3" data-type="mc case essay">
       <div class="card-top">
         <span class="card-no">11</span>
-        <div class="card-title"><h3>三大设计模式 与 ESB 功能</h3><span class="ref">15.8</span></div>
+        <div class="card-title"><h3>SOA的三大设计模式 与 ESB 功能</h3><span class="ref">15.8</span></div>
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
       <ul>
         <li><b>服务注册表模式</b>：注册中心存储服务描述与地址，提供者注册、消费者查询后绑定调用；支持运行时动态发现。缺点：注册表可能成为<b>单点瓶颈 / 单点故障</b>，UDDI 是其标准实现。</li>
-        <li><b>企业服务总线（ESB）模式</b>：由总线充当服务间的<b>中介连接件</b>，实现松耦合集成（功能见下表）。</li>
+        <li><b>企业服务总线（ESB）模式</b>：由<b>中间件技术</b>实现并支持 SOA 的基础软件平台，充当服务间的<b>中介连接件</b>——<b>消除</b>服务请求者与提供者之间的直接链接（关系仍在，只是松耦合），最大限度解耦组件依赖（功能见下表）。</li>
         <li><b>微服务模式</b>：去 ESB、细粒度、独立部署、去中心化治理，服务围绕业务能力划分并各自独立数据库。</li>
       </ul>
-      <div class="tbl-scroll"><table>
-        <thead><tr><th>ESB 核心功能</th><th>说明</th></tr></thead>
-        <tbody>
-          <tr><td><b>消息路由与寻址</b></td><td>位置透明的服务间消息传递，请求者无需知道服务位置</td></tr>
-          <tr><td><b>传输协议转换</b></td><td>请求者与服务使用不同协议时由总线转换（HTTP↔JMS 等）</td></tr>
-          <tr><td><b>消息格式转换</b></td><td>不同数据格式 / 模式之间的映射与转换</td></tr>
-          <tr><td><b>异构系统集成</b></td><td>通过适配器接入遗留系统、打包应用等异构端点</td></tr>
-          <tr><td><b>安全与监控管理</b></td><td>认证授权、日志、监控、服务质量保障</td></tr>
-          <tr><td><b>交互模式支持</b></td><td>同步 / 异步、请求响应、发布订阅，以及服务编排</td></tr>
-        </tbody>
-      </table></div>
+      <p>ESB 核心功能：<b>消息路由与寻址、传输协议转换、消息格式转换、异构系统集成、安全与监控管理、交互模式支持</b>。完整功能表与网关边界对照见 <a href="#compare">对比汇总 C6</a>。</p>
       <p><b>API 网关 vs ESB</b>（微服务对 ESB 的轻量替代）：网关是系统的<b>统一入口</b>，承担路由转发、认证鉴权、限流熔断、请求聚合、灰度发布；遵循「<span class="hc">智能端点、哑管道</span>」，<span class="hl">不做业务流程编排与重量级消息格式转换</span>——后者正是 ESB 这类集中式集成中介的职责。</p>
       <div class="kbox"><span class="kl">口诀</span><span>ESB＝「路由 + 两个转换（协议/格式）+ 集成 + 安全监控」；它是<b>连接件</b>，不是业务架构风格。</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">① ESB <b>不实现业务逻辑</b>，业务逻辑在各服务内部——「ESB 负责实现服务业务功能」是经典错误选项；② 架构风格多选题里 ESB 常被混进来冒充「风格」，注意它是 SOA 的<b>实现手段 / 连接件</b>；③ API 网关与 ESB 别混：微服务「统一入口 + 认证限流」→ <b>API 网关</b>，「异构协议转换 + 流程编排」→ <b>ESB</b>。</div></details>
     </article>
 
-    <article class="card reveal" id="c12" data-freq="3" data-type="case essay">
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">15.9 · 构建 SOA 应注意的问题</div>
+      <div class="cards single">
+
+<article class="card reveal" id="c12" data-freq="3" data-type="case essay">
       <div class="card-top">
         <span class="card-no">12</span>
         <div class="card-title"><h3>构建 SOA 应注意的问题</h3><span class="ref">15.9</span></div>
@@ -787,7 +868,13 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <details class="trap"><summary>易错点</summary><div class="trap-body">案例常给「服务过细导致调用链过长、性能下降」的场景，答案是<b>合并为粗粒度服务 / 减少交互次数</b>；反之「服务过粗难以复用」则拆分。无状态≠没有数据，而是<b>不在服务内保存会话状态</b>。</div></details>
     </article>
 
-    <article class="card reveal" id="c13" data-freq="2" data-type="mc case essay">
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">15.10 · 实施过程</div>
+      <div class="cards single">
+
+<article class="card reveal" id="c13" data-freq="2" data-type="mc case essay">
       <div class="card-top">
         <span class="card-no">13</span>
         <div class="card-title"><h3>SOA 实施的过程</h3><span class="ref">15.10</span></div>
@@ -806,13 +893,148 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="kbox"><span class="kl">答题关键词</span><span>先选方案，再做流程分析；流程分析两条腿＝建立服务模型 + 建立业务流程（BPEL 编排）。</span></div>
     </article>
 
-    <article class="card wide reveal" id="c14" data-freq="3" data-type="mc case essay">
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" id="emptyState">没有匹配的考点。<b>试试清空搜索词或切换筛选条件。</b></div>
+</section>
+
+<!-- ================= 对比汇总 ================= -->
+<section id="compare">
+  <div class="sec-head"><span class="no">SEC.02</span><h2>对比汇总</h2><span class="sub">全章对比表集中区 · C1 – C8 · 易混规范与架构对照必背</span></div>
+  <div class="sec-rule"></div>
+  <div class="cards">
+
+    <article class="card wide reveal cmp">
       <div class="card-top">
-        <span class="card-no">14</span>
+        <span class="card-no">C1</span>
+        <div class="card-title"><h3>五大规范 / 语言分工总表</h3><span class="ref">15.4 · 选择题必背</span></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>规范 / 语言</th><th>定位</th><th>核心职责</th><th>一句话记忆</th></tr></thead>
+        <tbody>
+          <tr><td><b>UDDI</b></td><td>基于 Web 的分布式注册中心标准</td><td>服务注册与发现</td><td>去哪里找服务</td></tr>
+          <tr><td><b>WSDL</b></td><td>基于 XML 的接口定义语言</td><td>描述服务（What / How / Where）</td><td>服务契约说明书</td></tr>
+          <tr><td><b>SOAP</b></td><td>基于 XML 的消息交换协议</td><td>消息传输（与传输协议无关）</td><td>消息怎么传</td></tr>
+          <tr><td><b>REST</b></td><td class="c">架构风格（不是协议）</td><td>资源 + URI + HTTP 动词统一接口，无状态</td><td>用 URL 操作资源</td></tr>
+          <tr><td><b>BPEL</b></td><td>业务流程执行语言</td><td>组合、编排、协调多个 Web 服务</td><td>把多个服务编成一个复合服务</td></tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">一句话分工</span><span>UDDI 找 · WSDL 描 · SOAP 传 · REST 是风格 · BPEL 管编排</span></div>
+    </article>
+
+    <article class="card reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C2</span>
+        <div class="card-title"><h3>UDDI 三色页与四种数据结构</h3><span class="ref">15.4.1</span></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>页</th><th>信息内容</th><th>对应数据结构</th><th>类比</th></tr></thead>
+        <tbody>
+          <tr><td><b>白页</b></td><td>企业基本信息：名称、联系方式、标识符</td><td>businessEntity</td><td>按名称查</td></tr>
+          <tr><td><b>黄页</b></td><td>按行业 / 产品 / 地理位置等标准分类法分类</td><td>businessService</td><td>按类别查</td></tr>
+          <tr><td><b>绿页</b></td><td>技术信息：绑定信息、对 WSDL 等规范的引用</td><td>bindingTemplate + tModel</td><td>怎么调用</td></tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">易错提醒</span><span>只有白 / 黄 / 绿三页，<b>没有黑页、蓝页</b>；tModel 是技术规范引用（技术指纹），不是一种「页」。</span></div>
+    </article>
+
+    <article class="card reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C3</span>
+        <div class="card-title"><h3>WSDL 五元素 × What / How / Where</h3><span class="ref">15.4.2</span></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>元素（WSDL 1.1）</th><th>作用</th><th>回答的问题</th></tr></thead>
+        <tbody>
+          <tr><td><b>types</b></td><td>数据类型定义（XML Schema）</td><td rowspan="2">用什么数据</td></tr>
+          <tr><td><b>message</b></td><td>通信消息的抽象类型化定义</td></tr>
+          <tr><td><b>portType</b></td><td>操作（operation）的抽象集合＝接口</td><td><b>做什么（What）</b></td></tr>
+          <tr><td><b>binding</b></td><td>具体协议与数据格式绑定（如 SOAP）</td><td><b>怎么做（How）</b></td></tr>
+          <tr><td><b>service / port</b></td><td>端点地址（URL）集合</td><td><b>在哪里（Where）</b></td></tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">易错提醒</span><span>WSDL 2.0 中 portType 更名为 <b>interface</b>；WSDL 是描述语言，不是传输协议。</span></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C4</span>
+        <div class="card-title"><h3>SOAP vs REST 五维对比</h3><span class="ref">15.4.3 / 15.4.4</span></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>维度</th><th>SOAP</th><th>REST</th></tr></thead>
+        <tbody>
+          <tr><td><b>本质</b></td><td>基于 XML 的<b>协议</b>，规范严格</td><td class="c"><b>架构风格</b>，约束松散</td></tr>
+          <tr><td><b>消息格式</b></td><td>仅 XML（信封结构）</td><td class="c">JSON / XML / 文本等，JSON 为主</td></tr>
+          <tr><td><b>传输</b></td><td>HTTP / SMTP / TCP 均可</td><td class="c">基于 HTTP，动词语义化</td></tr>
+          <tr><td><b>开销</b></td><td>信封冗余大、较重</td><td class="c">轻量、性能好、易缓存</td></tr>
+          <tr><td><b>适用</b></td><td>企业级集成、强契约 / 事务 / 安全场景</td><td class="c">互联网开放 API、移动端、微服务间通信</td></tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">一句话</span><span>SOAP＝协议重契约；REST＝风格轻 HTTP。微服务间轻量通信选 REST / 轻量 RPC，而不是 SOAP + ESB。</span></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C5</span>
+        <div class="card-title"><h3>参考架构六类服务 × 题干线索速辨</h3><span class="ref">15.3 · IBM WebSphere 业务集成参考架构</span></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>题干线索</th><th>对应类别</th><th>辨析重点</th></tr></thead>
+        <tbody>
+          <tr><td>业务功能、业务伙伴、既有应用 / 信息资产</td><td><b>业务逻辑服务</b></td><td>提供「做业务」的能力</td></tr>
+          <tr><td>人员、流程、信息集成；流程编排与控制</td><td><b>控制服务</b></td><td>决定「怎样协调业务活动」</td></tr>
+          <tr><td>ESB、服务连接、路由、协议适配</td><td><b>连接服务</b></td><td>解决「服务之间怎样连通」</td></tr>
+          <tr><td>事件、业务指标、运行性能监控、市场响应</td><td><b>业务创新和优化服务</b></td><td>观察并改进业务表现</td></tr>
+          <tr><td>需求到维护的生命周期工具</td><td><b>开发服务</b></td><td>支撑服务的开发与演进</td></tr>
+          <tr><td>安全、目录、系统管理、虚拟化</td><td><b>IT 服务管理</b></td><td>支撑基础设施与运行管理</td></tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">口诀</span><span>「业务控制连接，创新发展管理」—— 业务逻辑、控制、连接、业务创新和优化、开发、IT 服务管理。</span></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C6</span>
+        <div class="card-title"><h3>ESB 核心功能 &amp; API 网关边界对照</h3><span class="ref">15.8 · 模式与连接件</span></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>ESB 核心功能</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><b>消息路由与寻址</b></td><td>位置透明的服务间消息传递，请求者无需知道服务位置</td></tr>
+          <tr><td><b>传输协议转换</b></td><td>请求者与服务使用不同协议时由总线转换（HTTP↔JMS 等）</td></tr>
+          <tr><td><b>消息格式转换</b></td><td>不同数据格式 / 模式之间的映射与转换</td></tr>
+          <tr><td><b>异构系统集成</b></td><td>通过适配器接入遗留系统、打包应用等异构端点</td></tr>
+          <tr><td><b>安全与监控管理</b></td><td>认证授权、日志、监控、服务质量保障</td></tr>
+          <tr><td><b>交互模式支持</b></td><td>同步 / 异步、请求响应、发布订阅，以及服务编排</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>维度</th><th>ESB</th><th>API 网关</th></tr></thead>
+        <tbody>
+          <tr><td><b>定位</b></td><td>企业级集成中介 / 连接件</td><td class="c">微服务系统的统一入口</td></tr>
+          <tr><td><b>核心能力</b></td><td>协议 / 格式转换、异构集成、路由寻址、交互模式支持</td><td class="c">路由转发、认证鉴权、限流熔断、请求聚合、灰度发布</td></tr>
+          <tr><td><b>边界</b></td><td>可含服务编排支持、重量级转换</td><td class="c">遵循「智能端点、哑管道」，不做业务流程编排与重量级消息格式转换</td></tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">易错提醒</span><span>ESB 是连接件、不实现业务逻辑；「统一入口 + 认证限流」→ API 网关；「异构协议转换 + 流程编排」→ ESB。</span></div>
+    </article>
+
+<article class="card wide reveal cmp" id="cmp7" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">C7</span>
         <div class="card-title"><h3>专题对比：SOA vs 微服务（必背表）</h3><span class="ref">15.2.3 / 15.8.4 · 案例与论文最高频</span></div>
         <span class="stars">★★★</span>
       </div>
-      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span></div>
       <div class="tbl-scroll"><table>
         <thead><tr><th>对比维度</th><th>SOA 架构</th><th>微服务架构</th></tr></thead>
         <tbody>
@@ -828,21 +1050,21 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         </tbody>
       </table></div>
       <div class="kbox"><span class="kl">一句话背</span><span>SOA＝粗粒度 + ESB 集中总线 + 共享库 + 企业集成；微服务＝细粒度 + 去 ESB 轻量通信 + 独立库独立部署 + 业务敏捷。微服务是 SOA 的演进，不是对立。</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">① 「微服务彻底抛弃了 SOA 思想」错——是<b>继承与发展</b>；② 「微服务没有缺点」错——引入<b>分布式事务、数据一致性、服务治理与运维复杂度</b>；③ 判断题「SOA 服务间必须经过 ESB」在教材语境下成立，但微服务模式下不成立，注意题干问的是哪种架构。</div></details>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① 「微服务彻底抛弃了 SOA 思想」错——是<b>继承与发展</b>；② 「微服务没有缺点」错——引入<b>分布式事务、数据一致性、服务治理与运维复杂度</b>；③ 「SOA 服务间必须经过 ESB」并不严谨：SOA 常用 ESB 作集成中介，但服务注册表模式下请求者查得地址后可直接绑定调用；微服务模式下则彻底去 ESB。注意题干问的是哪种架构。</div></details>
     </article>
 
-    <article class="card wide reveal" id="c15" data-freq="3" data-type="mc case essay">
+<article class="card wide reveal cmp" id="cmp8" data-freq="3" data-type="mc case essay">
       <div class="card-top">
-        <span class="card-no">15</span>
+        <span class="card-no">C8</span>
         <div class="card-title"><h3>微服务六大挑战（必背清单）</h3><span class="ref">15.2.3 / 15.8.3 · 案例常单独设问</span></div>
         <span class="stars">★★★</span>
       </div>
-      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span></div>
       <p>微服务用<b>分布式复杂性</b>换取敏捷性：复杂度并没有消失，只是<span class="hl">从服务内部转移到了服务之间（集成与运维）</span>。案例题常问「相比单体架构，微服务化引入了哪些新挑战」，需逐条列举并给出应对。</p>
       <div class="tbl-scroll"><table>
         <thead><tr><th>挑战</th><th>具体表现</th><th>应对思路（论文加分项）</th></tr></thead>
         <tbody>
-          <tr><td><b>分布式系统复杂性高</b></td><td>网络延迟与不可靠通信、消息序列化开销、部分失败与级联故障</td><td>超时重试、熔断降级、异步消息削峰</td></tr>
+          <tr><td><b>分布式系统复杂性高</b></td><td>网络延迟与不可靠通信、消息序列化开销、部分失败与级联故障</td><td>超时重试、熔断（断路器三态：关闭 / 打开 / 半开）、限流降级、异步消息削峰</td></tr>
           <tr><td><b>服务划分难</b></td><td>划分过细→调用链爆炸、性能下降；过粗→退化为「分布式单体」</td><td>按业务能力 / DDD 限界上下文划分，单一职责</td></tr>
           <tr><td><b>服务间通信</b></td><td>进程内调用变跨进程远程调用，性能开销大、接口兼容性难保证</td><td>轻量 REST / RPC，契约先行、接口版本管理</td></tr>
           <tr><td><b>分布式事务与数据一致性</b></td><td>每服务独立数据库，跨库更新无法依赖本地 ACID 事务</td><td>BASE 最终一致性、Saga / TCC、事件驱动</td></tr>
@@ -851,15 +1073,16 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         </tbody>
       </table></div>
       <div class="kbox"><span class="kl">口诀</span><span>「分划通事测运」—— 分布式复杂性 · 服务划分 · 服务间通信 · 分布式事务（一致性）· 测试 · 部署运维</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">① 「微服务消除了系统复杂性」错——复杂性是<b>转移</b>而非消失（从代码内部转到服务间的集成与运维）；② 独立数据库≠没有事务需求，而是放弃跨库 ACID 强事务、改用<b>最终一致性（BASE）</b>；③ 题干问「引入的新问题」时不要答成 SOA / 微服务的优点，先审题再默写六条。</div></details>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① 「微服务消除了系统复杂性」错——复杂性是<b>转移</b>而非消失（从代码内部转到服务间的集成与运维）；② 独立数据库≠没有事务需求，而是放弃跨库 ACID 强事务、改用<b>最终一致性（BASE）</b>；③ 题干问「引入的新问题」时不要答成 SOA / 微服务的优点，先审题再默写六条；④ 熔断≠限流≠降级：熔断针对<b>下游故障</b>快速失败、防级联雪崩，限流控制<b>入口并发速率</b>，降级舍弃<b>非核心功能</b>保主干——近年真题各考过一次。</div></details>
     </article>
+
   </div>
-  <div class="empty-state" id="emptyState">没有匹配的考点。<b>试试清空搜索词或切换筛选条件。</b></div>
 </section>
+
 
 <!-- ================= 图解 ================= -->
 <section id="diagrams">
-  <div class="sec-head"><span class="no">SEC.02</span><h2>两张必考图</h2><span class="sub">Web 服务三角色模型 · 架构演进三形态</span></div>
+  <div class="sec-head"><span class="no">SEC.03</span><h2>两张必考图</h2><span class="sub">Web 服务三角色模型 · 架构演进三形态</span></div>
   <div class="sec-rule"></div>
   <div class="diagrams">
 
@@ -967,7 +1190,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 
 <!-- ================= 口诀 ================= -->
 <section id="mnemonics">
-  <div class="sec-head"><span class="no">SEC.03</span><h2>考前口诀速记</h2><span class="sub">进考场前 3 分钟扫一遍</span></div>
+  <div class="sec-head"><span class="no">SEC.04</span><h2>考前口诀速记</h2><span class="sub">进考场前 3 分钟扫一遍</span></div>
   <div class="sec-rule"></div>
   <div class="mn-grid">
     <div class="mn reveal"><h4>三协议分工</h4><div class="verse">UDDI 找 · WSDL 描 · SOAP 传</div><p>注册发现找 UDDI，接口描述看 WSDL，消息传输走 SOAP；REST 是风格不是协议。</p></div>
@@ -981,11 +1204,11 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 
 <!-- ================= 自测 ================= -->
 <section id="quiz">
-  <div class="sec-head"><span class="no">SEC.04</span><h2>考点自测 · 12 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
+  <div class="sec-head"><span class="no">SEC.05</span><h2>考点自测 · 14 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
   <div class="sec-rule"></div>
   <div class="quiz-shell reveal">
     <div class="quiz-head">
-      <span class="qno" id="quizNo">QUESTION 01 / 12</span>
+      <span class="qno" id="quizNo">QUESTION 01 / 14</span>
       <div class="quiz-track"><i id="quizTrack"></i></div>
       <span class="quiz-best" id="quizBest"></span>
     </div>
@@ -995,7 +1218,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 
 <!-- ================= 论文 ================= -->
 <section id="essay">
-  <div class="sec-head"><span class="no">SEC.05</span><h2>论文专题备考</h2><span class="sub">论题方向：「论面向服务架构设计及其应用」</span></div>
+  <div class="sec-head"><span class="no">SEC.06</span><h2>论文专题备考</h2><span class="sub">论题方向：「论面向服务架构设计及其应用」</span></div>
   <div class="sec-rule"></div>
   <div class="essay-grid">
     <div class="epanel reveal">
@@ -1025,6 +1248,47 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 </footer>
 </div>
 
+<!-- ================= 右侧笔记栏 ================= -->
+<button class="note-toggle" id="noteToggle" type="button" title="展开 / 收起笔记（自动保存到本机）"><b>✎</b><span>笔记</span></button>
+<aside class="note-panel" id="notePanel" aria-label="考点笔记">
+  <div class="np-head">
+    <div class="np-title"><b>我的笔记</b></div>
+    <button class="np-close" id="npClose" type="button" title="收起">✕</button>
+  </div>
+  <div class="np-body">
+
+    <!-- ===== 笔记 一：直接在下面 .np-note 里写 HTML 内容 ===== -->
+    <div class="np-item">
+      <div class="np-label"><b>一</b></div>
+      <div class="np-note" data-note="n1">
+        <p>主要协议和规范：解决系统间怎么通信</p>
+        <p>设计的标准要求：服务应该遵守什么样的统一要求</p>
+        <p>设计原则：设计 SOA 需要遵循什么样的思想</p>
+        <p>设计模式： SOA应该以什么样的方式落地</p>
+      </div>
+    </div>
+
+    <!-- ===== 笔记 二 ===== -->
+    <div class="np-item">
+      <div class="np-label"><b>二</b></div>
+      <div class="np-note" data-note="n2"><!-- 笔记二内容写在这里 --></div>
+    </div>
+
+    <!-- ===== 笔记 三 ===== -->
+    <div class="np-item">
+      <div class="np-label"><b>三</b></div>
+      <div class="np-note" data-note="n3"><!-- 笔记三内容写在这里 --></div>
+    </div>
+
+    <!-- ===== 笔记 四 ===== -->
+    <div class="np-item">
+      <div class="np-label"><b>四</b></div>
+      <div class="np-note" data-note="n4"><!-- 笔记四内容写在这里 --></div>
+    </div>
+
+  </div>
+</aside>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1037,10 +1301,11 @@ var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s
 var LS_KEY="arch15-mastered", LS_BEST="arch15-quiz-best";
 function loadSet(){try{return new Set(JSON.parse(localStorage.getItem(LS_KEY)||"[]"))}catch(e){return new Set()}}
 var mastered=loadSet();
-var cards=$$(".card");
+var cards=$$("#points .card");
 function saveMastered(){try{localStorage.setItem(LS_KEY,JSON.stringify(Array.from(mastered)))}catch(e){}}
 function refreshProgress(){
-  var n=mastered.size,total=cards.length,pct=total?Math.round(n/total*100):0;
+  var n=0;cards.forEach(function(c){if(mastered.has(c.id))n++});
+  var total=cards.length,pct=total?Math.round(n/total*100):0;
   $("#navBar").style.width=pct+"%";
   $("#navPct").textContent=pct+"%";
   $("#ringPct").textContent=pct+"%";
@@ -1083,12 +1348,9 @@ function applyFilters(){
     c.style.display=ok?"":"none";
     if(ok)shown++;
   });
-  $$(".group-label").forEach(function(g){
-    var next=g.nextElementSibling,any=false;
-    if(next&&next.classList.contains("cards")){
-      any=Array.prototype.some.call(next.children,function(c){return c.style.display!=="none"});
-    }
-    g.style.display=any?"":"none";
+  $$("#points .sec-block").forEach(function(b){
+    var any=Array.prototype.some.call(b.querySelectorAll(".card"),function(c){return c.style.display!=="none"});
+    b.style.display=any?"":"none";
   });
   $("#countNote").textContent="显示 "+shown+" / "+cards.length;
   $("#emptyState").style.display=shown?"none":"block";
@@ -1151,16 +1413,20 @@ $("#printBtn").addEventListener("click",function(){window.print()});
 $("#chmap").addEventListener("click",function(e){
   var chip=e.target.closest(".chip");if(!chip)return;
   var card=document.getElementById(chip.dataset.go);if(!card)return;
-  if(card.style.display==="none"){
+  if(card.classList.contains("card")&&card.style.display==="none"){
     state={type:"all",freq:"all",q:"",unmastered:false};
     $("#searchInput").value="";
     $$("#typeFilter .fbtn,#freqFilter .fbtn").forEach(function(x){x.classList.toggle("on",x.dataset.v==="all")});
     var ub=$("#unmasteredBtn");ub.textContent="只看未掌握";ub.style.color="";ub.style.borderColor="";
     applyFilters();
   }
-  card.scrollIntoView({behavior:"smooth",block:"start"});
-  card.style.borderColor="var(--cyan)";
-  setTimeout(function(){card.style.borderColor=""},1600);
+  card.classList.add("in");
+  var tb=document.querySelector(".toolbar"),tbH=(card.closest("#points")&&tb&&getComputedStyle(tb).position==="sticky")?tb.offsetHeight:0;
+  window.scrollTo({top:card.getBoundingClientRect().top+window.scrollY-document.querySelector("nav").offsetHeight-tbH-12,behavior:"smooth"});
+  if(card.classList.contains("card")){
+    card.style.borderColor="var(--cyan)";
+    setTimeout(function(){card.style.borderColor=""},1600);
+  }
 });
 
 /* ---------- 滚动显现 ---------- */
@@ -1201,7 +1467,7 @@ var QUESTIONS=[
   e:"SOA 强调粗粒度、松耦合、无状态，通过中立的标准接口与契约交互；细粒度是微服务的特征。"},
  {tag:"SOA vs 微服务",q:"与 SOA 架构相比，微服务架构的典型特点是（ ）。",
   o:["依赖 ESB 进行集中式通信","服务共享统一数据库","去掉 ESB，服务独立部署、独立数据库、轻量级通信","服务粒度更粗，按层次水平划分"],a:2,
-  e:"微服务＝细粒度＋去 ESB＋去中心化治理＋每服务独立数据库＋独立部署，通信采用 REST/轻量 RPC。前三项描述的都是 SOA。"},
+  e:"微服务＝细粒度＋去 ESB＋去中心化治理＋每服务独立数据库＋独立部署，通信采用 REST/轻量 RPC。其余三项（A、B、D）描述的都是 SOA。"},
  {tag:"BPEL",q:"将多个已有 Web 服务按照业务流程要求组合、编排为一个对外如同单个服务的新服务，应使用（ ）。",
   o:["WSDL","UDDI","BPEL","XML Schema"],a:2,
   e:"BPEL（业务流程执行语言）通过组合、编排和协调 Web 服务实现业务流程，产出的复合服务对外表现与单个服务相同。"},
@@ -1219,7 +1485,13 @@ var QUESTIONS=[
   e:"粒度越细→交互次数越多→通信开销越大。对外发布宜粗粒度、内部组合可细粒度；本场景应合并服务减少远程交互。"},
  {tag:"无状态",q:"SOA 中提倡无状态服务设计，其主要目的是（ ）。",
   o:["减少服务的接口数量","提高服务的可伸缩性、可重用性与故障转移能力","让服务不再访问数据库","简化 WSDL 文档的编写"],a:1,
-  e:"无状态＝不在服务内保存会话状态（状态外置到数据库/缓存/消息）。任意实例可处理任意请求，因此易于水平伸缩、复用和故障转移；并非不访问数据。"}
+  e:"无状态＝不在服务内保存会话状态（状态外置到数据库/缓存/消息）。任意实例可处理任意请求，因此易于水平伸缩、复用和故障转移；并非不访问数据。"},
+ {tag:"断路器",q:"微服务 A 频繁调用服务 B，B 近期持续响应缓慢甚至失败。为防止 B 拖垮 A、避免级联雪崩，最直接有效的机制是（ ）。",
+  o:["熔断机制（断路器）","接口限流","服务降级","负载均衡"],a:0,
+  e:"断路器（熔断器）三态：关闭 / 打开 / 半开——下游持续失败时断路器打开、快速失败，直接阻断级联雪崩；限流控制入口并发速率，降级舍弃非核心功能，都不是针对下游故障的第一道机制。"},
+ {tag:"REST 方法",q:"REST 风格中，对资源进行「部分更新」应使用的 HTTP 方法是（ ）。",
+  o:["PATCH","PUT","POST","DELETE"],a:0,
+  e:"HTTP 动词语义：GET 查询、POST 创建、PUT 全量替换、PATCH 部分更新、DELETE 删除。PUT 与 PATCH 的区分是高频考点。"}
 ];
 var quiz={order:[],idx:0,score:0,answered:false,wrong:[]};
 function bestScore(){try{return parseInt(localStorage.getItem(LS_BEST)||"-1",10)}catch(e){return -1}}
@@ -1303,6 +1575,12 @@ $("#quizBox").addEventListener("click",function(e){
 });
 startQuiz();
 applyFilters();
+/* ---------- 右侧笔记：仅负责展开/收起，内容直接写在 HTML 的 .np-note 里 ---------- */
+function setNotesOpen(on){document.body.classList.toggle("notes-open",on)}
+$("#noteToggle").addEventListener("click",function(){setNotesOpen(!document.body.classList.contains("notes-open"))});
+$("#npClose").addEventListener("click",function(){setNotesOpen(false)});
+setNotesOpen(window.innerWidth>=1400);
+
 })();
 </script>
 </body>

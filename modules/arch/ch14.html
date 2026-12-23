@@ -387,6 +387,66 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 .hero-grid>*{animation:fadeUp .7s ease backwards}
 .hero-grid>*:nth-child(2){animation-delay:.15s}
 .chmap{animation:fadeUp .7s .3s ease backwards}
+/* ---------- 右侧笔记栏 ---------- */
+.note-panel{
+  position:fixed; top:calc(var(--nav-h) + 14px); right:14px; bottom:14px; z-index:90;
+  width:330px; max-height:calc(100vh - var(--nav-h) - 28px);
+  display:flex; flex-direction:column;
+  background:linear-gradient(170deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2); border-radius:14px;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);
+  transform:translateX(calc(100% + 24px)); opacity:0; pointer-events:none;
+  transition:transform .28s ease, opacity .28s ease;
+}
+body.notes-open .note-panel{transform:none;opacity:1;pointer-events:auto}
+.np-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.np-title{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.np-title b{font-size:13px;letter-spacing:1px;color:var(--ink)}
+.np-close{border:1px solid var(--line);background:none;color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;font-size:12px;flex-shrink:0}
+.np-close:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+.np-body{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:12px}
+.np-item{display:flex;flex-direction:column;flex:1;min-height:132px}
+.np-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.np-label b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.3)}
+.np-note{
+  flex:1;min-height:110px;overflow-y:auto;
+  background:var(--bg); border:1px solid var(--line); border-radius:9px;
+  padding:8px 10px; font-size:12.5px; line-height:1.7; color:var(--muted);
+}
+.np-note:empty{
+  border:1.5px dashed rgba(47,212,245,.55);
+  background:
+    repeating-linear-gradient(135deg, rgba(47,212,245,.05) 0 10px, transparent 10px 20px),
+    var(--bg);
+  display:grid; place-items:center; text-align:center; padding:14px 12px;
+}
+.np-note:empty::before{
+  content:"✎ 空白笔记\A在 HTML 里此 div 内填写";
+  white-space:pre-line;
+  color:rgba(47,212,245,.72);
+  font-family:var(--mono); font-size:11px; line-height:1.9; letter-spacing:.5px;
+}
+.np-note p{font-size:12.5px;margin:0 0 6px}
+.np-note p:last-child{margin-bottom:0}
+.np-note b{color:var(--ink)}
+.np-note ul{margin:0 0 6px 2px;list-style:none}
+.np-note li{font-size:12.5px;padding:2px 0 2px 16px;position:relative}
+.np-note li::before{content:"▸";position:absolute;left:2px;color:var(--blue)}
+.np-note a{color:var(--cyan)}
+.note-toggle{
+  position:fixed; top:50%; right:0; transform:translateY(-50%); z-index:91;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:12px 6px; border-radius:10px 0 0 10px;
+  border:1px solid var(--line2); border-right:none;
+  background:rgba(16,28,51,.92); color:var(--muted); font-size:12px; letter-spacing:2px;
+  transition:right .28s ease, color .18s, border-color .18s;
+}
+.note-toggle:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+body.notes-open .note-toggle{right:344px}
+.note-toggle span{writing-mode:vertical-rl}
+@media (min-width:1360px){
+  body.notes-open{padding-right:356px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -411,6 +471,8 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 @media print{
   body{background:#fff;color:#111;font-size:12px}
   body::before,body::after,nav,.toolbar,.toast,.mbtn,.q-next,.quiz-shell,.hero-panel{display:none!important}
+  body.notes-open{padding-right:0}
+  .note-panel,.note-toggle{display:none!important}
   .card,.dpanel,.mn,.epanel{border:1px solid #bbb;background:#fff;break-inside:avoid;box-shadow:none}
   .card p,.card li,td,.epanel li,.mn p{color:#333}
   .card p b,.card li b,td b,h1,h2,h3,.mn .verse{color:#000}
@@ -454,7 +516,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <div>
       <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
       <h1>第14章<br><span class="grad">云原生架构设计</span><br>理论与实践 · 考点全解</h1>
-      <p class="hero-desc">本章围绕 <b>云原生架构（Cloud Native Architecture）</b>展开：从 CNCF 定义与代码三分，到 <b>服务化、弹性、可观测、韧性、自动化、零信任、持续演进</b>七大原则，再到服务化 / Mesh / Serverless / 存算分离 / 分布式事务 / 可观测 / EDA 七大模式，以及容器、微服务、无服务器、服务网格四大技术，并剖析三类典型反模式——是上午选择、下午案例与论文的<b>三栖高频章</b>。</p>
+      <p class="hero-desc">本章围绕 <b>云原生架构（Cloud Native Architecture）</b>展开：从 CNCF 定义与代码三分，到 <b>服务化、弹性、可观测、韧性、自动化、零信任、持续演进</b>七大原则，再到服务化 / Mesh / Serverless / 存算分离 / 分布式事务 / 可观测 / EDA 七大模式，以及容器、微服务、无服务器、服务网格四大技术，并剖析三类典型反模式——是上午选择、下午案例与论文的<b>三栖高频章</b>。全章严格按教材目录 14.1 – 14.4.5 的小标题组织，不再使用自拟编号。</p>
       <div class="hero-tags">
         <div class="htag mc"><span class="dot"></span>上午综合知识 · 约2~5分</div>
         <div class="htag case"><span class="dot"></span>下午案例分析 · 常考</div>
@@ -480,7 +542,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         </div>
       </div>
       <div class="hero-stats">
-        <div class="hstat"><b>20</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>31</b><span>核心考点卡</span></div>
         <div class="hstat"><b>8</b><span>对比汇总表</span></div>
         <div class="hstat"><b>6</b><span>速记口诀</span></div>
         <div class="hstat"><b>12</b><span>考点仿真题</span></div>
@@ -489,26 +551,37 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     </div>
   </div>
   <div class="chmap" id="chmap">
-    <button class="chip" data-go="c1"><b>14.1</b>背景·CNCF</button>
-    <button class="chip" data-go="c2"><b>14.2.1</b>定义与优势</button>
-    <button class="chip" data-go="c3"><b>14.2.2</b>服务化·弹性</button>
-    <button class="chip" data-go="c4"><b>14.2.2</b>可观测原则</button>
-    <button class="chip" data-go="c5"><b>14.2.2</b>韧性原则</button>
-    <button class="chip" data-go="c6"><b>14.2.2</b>自动化原则</button>
-    <button class="chip" data-go="c7"><b>14.2.2</b>零信任·演进</button>
-    <button class="chip" data-go="c8"><b>14.2.3</b>服务化模式</button>
-    <button class="chip" data-go="c9"><b>14.2.3</b>Mesh化模式</button>
-    <button class="chip" data-go="c10"><b>14.2.3</b>Serverless模式</button>
-    <button class="chip" data-go="c11"><b>14.2.3</b>存算分离</button>
-    <button class="chip" data-go="c12"><b>14.2.3</b>分布式事务</button>
-    <button class="chip" data-go="c13"><b>14.2.3</b>可观测架构</button>
-    <button class="chip" data-go="c14"><b>14.2.3</b>EDA</button>
-    <button class="chip" data-go="c15"><b>14.2.4</b>三大反模式</button>
-    <button class="chip" data-go="c16"><b>14.3.1</b>容器·K8s</button>
-    <button class="chip" data-go="c17"><b>14.3.2</b>云原生微服务</button>
-    <button class="chip" data-go="c18"><b>14.3.3</b>无服务器技术</button>
-    <button class="chip" data-go="c19"><b>14.3.4</b>服务网格</button>
-    <button class="chip" data-go="c20"><b>14.4</b>案例综合</button>
+    <button class="chip" data-go="c1"><b>14.1</b>产生背景</button>
+    <button class="chip" data-go="c2"><b>14.2.1</b>定义</button>
+    <button class="chip" data-go="c3"><b>14.2.2</b>服务化</button>
+    <button class="chip" data-go="c4"><b>14.2.2</b>弹性</button>
+    <button class="chip" data-go="c5"><b>14.2.2</b>可观测</button>
+    <button class="chip" data-go="c6"><b>14.2.2</b>韧性</button>
+    <button class="chip" data-go="c7"><b>14.2.2</b>所有过程自动化</button>
+    <button class="chip" data-go="c8"><b>14.2.2</b>零信任</button>
+    <button class="chip" data-go="c9"><b>14.2.2</b>架构持续演进</button>
+    <button class="chip" data-go="c10"><b>14.2.3</b>服务化模式</button>
+    <button class="chip" data-go="c11"><b>14.2.3</b>Mesh化模式</button>
+    <button class="chip" data-go="c12"><b>14.2.3</b>Serverless模式</button>
+    <button class="chip" data-go="c13"><b>14.2.3</b>存储计算分离</button>
+    <button class="chip" data-go="c14"><b>14.2.3</b>分布式事务</button>
+    <button class="chip" data-go="c15"><b>14.2.3</b>可观测架构</button>
+    <button class="chip" data-go="c16"><b>14.2.3</b>事件驱动</button>
+    <button class="chip" data-go="c17"><b>14.2.4</b>典型反模式</button>
+    <button class="chip" data-go="c18"><b>14.3.1</b>背景与价值</button>
+    <button class="chip" data-go="c19"><b>14.3.1</b>容器编排</button>
+    <button class="chip" data-go="c20"><b>14.3.2 云原生微服务</b>发展背景</button>
+    <button class="chip" data-go="c21"><b>14.3.2 云原生微服务</b>设计约束</button>
+    <button class="chip" data-go="c22"><b>14.3.2 云原生微服务</b>主要技术</button>
+    <button class="chip" data-go="c23"><b>14.3.3</b>技术特点</button>
+    <button class="chip" data-go="c24"><b>14.3.3</b>技术关注点</button>
+    <button class="chip" data-go="c25"><b>14.3.4 服务网格</b>技术特点</button>
+    <button class="chip" data-go="c26"><b>14.3.4 服务网格</b>主要技术</button>
+    <button class="chip" data-go="c27"><b>14.4.1</b>旅行公司</button>
+    <button class="chip" data-go="c28"><b>14.4.2</b>汽车公司</button>
+    <button class="chip" data-go="c29"><b>14.4.3</b>快递公司</button>
+    <button class="chip" data-go="c30"><b>14.4.4</b>电商</button>
+    <button class="chip" data-go="c31"><b>14.4.5</b>体育用品</button>
     <button class="chip" data-go="compare"><b>汇总</b>C1–C8 对比表</button>
   </div>
 </header>
@@ -539,344 +612,314 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <button class="tbtn" id="expandBtn">展开全部易错点</button>
     <button class="tbtn" id="printBtn">打印 / 存PDF</button>
     <button class="tbtn warn" id="resetBtn">清空进度</button>
-    <span class="count-note" id="countNote">显示 20 / 20</span>
+    <span class="count-note" id="countNote">显示 31 / 31</span>
   </div>
 
   <div class="sec-grid">
     <div class="sec-block">
-      <div class="group-label">14.1 · 云原生的产生背景与 CNCF 定义</div>
+      <div class="group-label">14.1 云原生架构产生背景</div>
       <div class="cards single">
-
 <article class="card reveal" id="c1" data-freq="2" data-type="mc">
       <div class="card-top">
         <span class="card-no">01</span>
-        <div class="card-title"><h3>云原生的产生背景与 CNCF 定义</h3><span class="ref">14.1 产生背景 · 14.2.1 定义</span></div>
+        <div class="card-title"><h3>云原生架构产生背景</h3><span class="ref">14.1 云原生架构产生背景</span></div>
         <span class="stars">★★<span class="off">★</span></span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
-      <p><b>云原生（Cloud Native）</b>概念由 Pivotal 等公司推动（Matt Stine 较早系统阐述），核心是让应用<b>生于云、长于云</b>，充分利用云的弹性、分布式与托管服务能力。</p>
+      <p><b>云原生（Cloud Native）</b>拆开看：<b>Cloud</b> 指应用软件运行在云端而非传统数据中心；<b>Native</b> 指应用<b>从一开始就基于云环境、专门为云的特性而设计</b>，可充分利用云平台的<b>弹性 + 分布式</b>优势，最大化释放云计算生产力。</p>
       <ul>
-        <li><b>Pivotal 早期四特征</b>：DevOps、持续交付、微服务、容器。</li>
-        <li><b>CNCF（云原生计算基金会）官方定义</b>：云原生技术使组织能在<b>公有云、私有云、混合云</b>等动态环境中构建和运行可弹性扩展的应用；代表技术为<span class="hl">容器、服务网格、微服务、不可变基础设施、声明式 API</span>。</li>
-        <li>这些技术能构建<span class="hc">容错性好、易于管理、便于观察</span>的松耦合系统；结合可靠自动化，使工程师能频繁、可预测地做出重大变更，并形成与厂商解耦的开源生态。</li>
+        <li><b>对企业</b>：提高资源复用程度、降低运营成本；通过敏捷开发与 DevOps 提高效率、加速版本更新，实现持续交付。</li>
+        <li><b>技术外延</b>：云原生技术已成为驱动业务增长的重要引擎，也是新型基础设施的重要支撑技术，逐渐在<b>人工智能、大数据、边缘计算、5G</b> 等新兴领域崭露头角。</li>
+        <li><b>商业融合价值</b>：个性化算力支持、高效分布式计算平台、应用敏捷开发、数据资产化、企业级安全服务。</li>
+        <li><b>CNCF 定义</b>：云原生技术使组织能在<b>公有云、私有云、混合云</b>等动态环境中构建和运行可弹性扩展的应用；代表技术为 <span class="hl">容器、服务网格、微服务、不可变基础设施、声明式 API</span>；这些技术构建<span class="hc">容错性好、易于管理、便于观察</span>的松耦合系统，结合可靠自动化实现频繁、可预测的重大变更，并形成厂商中立的开源生态。</li>
       </ul>
-      <div class="kbox"><span class="kl">口诀</span><span>CNCF 五件套：「容器 + 网格 + 微服务 + 不可变基础设施 + 声明式 API」。</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">选择题常把 <b>ESB、集中式总线、单体架构、重型商业中间件</b> 混入「云原生代表技术」作为干扰；注意 CNCF 强调的是<b>松耦合、容器化、声明式与开源开放</b>，云原生也<b>不是某一种编程语言或某个具体产品</b>。</div></details>
+      <div class="kbox"><span class="kl">口诀</span><span>Cloud 在云端 + Native 生来为云；CNCF 五件套「容器 + 服务网格 + 微服务 + 不可变基础设施 + 声明式 API」。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① 云原生不是「把传统应用搬到云上」，而是应用<b>生于云、长于云</b>；② 选择题常把 <b>ESB、集中式总线、单体架构、重型商业中间件</b> 混入「云原生代表技术」作干扰；③ 云原生不是某一种编程语言或某个具体产品。</div></details>
     </article>
       </div>
     </div>
     <div class="sec-block">
-      <div class="group-label">14.2.1 · 云原生架构定义</div>
+      <div class="group-label">14.2.1 云原生架构定义</div>
       <div class="cards single">
-
 <article class="card reveal" id="c2" data-freq="3" data-type="mc case essay">
       <div class="card-top">
         <span class="card-no">02</span>
-        <div class="card-title"><h3>云原生架构定义：把非业务代码剥离给云</h3><span class="ref">14.2.1 云原生架构定义</span></div>
+        <div class="card-title"><h3>云原生架构定义</h3><span class="ref">14.2.1 云原生架构定义</span></div>
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
-      <p>从技术角度，云原生架构是<b>基于云原生技术的一组架构原则和设计模式的集合</b>，旨在将云应用中的<span class="hl">非业务代码部分最大化剥离</span>，让云设施接管弹性、韧性、安全、可观测性、灰度等大量<b>非功能特性</b>，使业务具备<b>轻量、敏捷、高度自动化</b>的特点。</p>
+      <p>从技术角度，<b>云原生架构</b>是基于云原生技术的一组<b>架构原则和设计模式</b>的集合，旨在将云应用中的<span class="hl">非业务代码部分最大化剥离</span>，让云设施接管弹性、韧性、安全、可观测性、灰度等大量<b>非功能特性</b>，使业务不受非功能性业务中断困扰，同时具备<b>轻量、敏捷、高度自动化</b>的特点。</p>
       <ul>
-        <li>应用代码三部分：<b>业务代码</b>（真正产生业务价值）、<b>第三方依赖</b>（业务库 / 基础库）、<b>处理非功能特性的代码</b>；后两者本质上是「附属物」。</li>
-        <li>系统规模越大、非功能要求越复杂，自研非业务代码越多，迭代越慢、成本越高——因此要用可靠的云托管服务替代。</li>
-        <li>云原生优势：<b>存储服务化</b>（对象 / 块 / 文件存储）、<b>三方软硬件能力服务化</b>、<b>非功能特性平台化</b>（高可用、容灾、安全、可运维、可测试、灰度发布）、<b>高度自动化交付</b>；开发者不必精通存储、分布式、网络等底层技术。</li>
+        <li><b>技术依托</b>：传统云计算三层概念——<b>IaaS（基础设施即服务）、PaaS（平台即服务）、SaaS（软件即服务）</b>。</li>
+        <li><b>代码三部分</b>：<b>业务代码</b>（实现业务逻辑）、<b>三方软件</b>、<b>处理非功能特性的代码</b>；云原生把后两类尽量剥离到 IaaS / PaaS（易用性等少数特性无法完全剥离）。</li>
+        <li><b>应用结构变化</b>：① 代码结构发生巨大变化，开发者不再需要掌握文件及其分布式处理技术、复杂网络技术，业务开发更敏捷快速；② 非功能特性大量委托给云原生架构——高可用、容灾、安全、可运维性、易用性、可测试性、灰度发布等。</li>
+        <li>云原生优势：存储服务化、三方软硬件能力服务化、非功能特性平台化、高度自动化交付；系统规模越大、非功能越复杂，越应使用可靠云服务替代自研非业务代码。</li>
       </ul>
       <div class="kbox"><span class="kl">论文可用句式</span><span>「让专业的云平台承担弹性、容灾、安全与可观测，业务团队只聚焦产生价值的业务代码，从而在规模扩张时仍保持敏捷迭代。」</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">剥离的是<b>非业务代码与非功能需求的实现</b>，<b>不是业务逻辑本身</b>；「上了云就不需要架构设计 / 不需要考虑数据一致性」是错误表述，云托管降低的是底层实现负担，架构权衡仍然存在。</div></details>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">剥离的是<b>非业务代码与非功能特性的实现</b>，<b>不是业务逻辑本身</b>；「上了云就不需要架构设计 / 不需要考虑数据一致性」错误，云托管降低的是底层实现负担，架构权衡仍然存在。</div></details>
     </article>
       </div>
     </div>
-    <div class="sec-block">
-      <div class="group-label">14.2.2（1）（2） · 服务化与弹性</div>
-      <div class="cards single">
-
+    <div class="sec-block wide">
+      <div class="group-label">14.2.2 云原生架构原则</div>
+      <div class="cards">
 <article class="card reveal" id="c3" data-freq="2" data-type="mc case essay">
       <div class="card-top">
         <span class="card-no">03</span>
-        <div class="card-title"><h3>原则一 · 服务化 与 原则二 · 弹性</h3><span class="ref">14.2.2（1）（2）</span></div>
+        <div class="card-title"><h3>服务化原则</h3><span class="ref">14.2.2 云原生架构原则</span></div>
         <span class="stars">★★<span class="off">★</span></span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
-      <p><b>服务化原则</b>：当代码规模超出小团队协作范围时进行服务化拆分（微服务 / 小服务 MiniService），把<b>不同生命周期</b>的模块分离、独立迭代，避免频繁变更模块被慢速模块拖慢；坚持<b>面向接口编程</b>，服务内部高内聚、公共能力复用，并基于服务流量做策略控制与治理。</p>
+      <p><b>服务化原则</b>：当代码规模超出小团队协作范围时，进行服务化拆分（微服务 / 小服务 MiniService）；把<b>不同生命周期</b>的模块分离、独立迭代，避免频繁变更的模块被慢速模块拖慢。</p>
+      <ul>
+        <li>坚持<b>面向接口编程</b>，服务内部高内聚、公共能力复用；</li>
+        <li>基于服务流量做策略控制与治理（路由、限流、鉴权等）；</li>
+        <li>服务粒度不是越细越好：过细会导致接口膨胀、调用链变长、分布式事务与治理复杂度上升。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>生命周期分离 + 面向接口 + 内部高内聚 + 流量治理；拆分服务于业务与团队边界。</span></div>
+    </article>
+<article class="card reveal" id="c4" data-freq="2" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">04</span>
+        <div class="card-title"><h3>弹性原则</h3><span class="ref">14.2.2 云原生架构原则</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
       <p><b>弹性原则</b>：系统部署规模能随业务量变化<b>自动伸缩</b>，无须按峰值提前固定软硬件资源。</p>
       <ul>
         <li>缩短从采购到上线的周期，减少闲置资源成本；</li>
-        <li>面对海量突发流量时不因平时储备不足而「说不」，保障业务收益；</li>
-        <li>典型实现：容器化 + 编排（K8s HPA 按 CPU / 响应时间扩缩容）、Serverless 按量伸缩。</li>
+        <li>面对海量突发流量时，不因平时储备不足而「说不」，保障业务收益；</li>
+        <li>典型实现：容器化 + 编排（Kubernetes HPA 按 CPU / 响应时间扩缩容）、Serverless 按量伸缩。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>服务化＝生命周期分离 + 面向接口 + 流量治理；弹性＝随负载自动扩缩、可缩容、应对突发、降闲置成本。</span></div>
+      <div class="kbox"><span class="kl">答题关键词</span><span>随负载自动扩缩、可缩容、应对突发、降低闲置成本。</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">弹性不只是「能扩容」，还包括负载回落后<b>自动缩容</b>以节省成本；案例中「按峰值采购大量服务器、平时利用率低」对应的改进正是<b>弹性伸缩 / 按需使用云资源</b>。</div></details>
     </article>
-      </div>
-    </div>
-    <div class="sec-block">
-      <div class="group-label">14.2.2（3） · 可观测</div>
-      <div class="cards single">
-
-<article class="card reveal" id="c4" data-freq="2" data-type="mc case">
+<article class="card reveal" id="c5" data-freq="2" data-type="mc case">
       <div class="card-top">
-        <span class="card-no">04</span>
-        <div class="card-title"><h3>原则三 · 可观测</h3><span class="ref">14.2.2（3）</span></div>
+        <span class="card-no">05</span>
+        <div class="card-title"><h3>可观测原则</h3><span class="ref">14.2.2 云原生架构原则</span></div>
         <span class="stars">★★<span class="off">★</span></span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
-      <p>分布式系统中一次请求会跨越多个主机与服务，需要主动通过<b>日志（Logging）、链路跟踪（Tracing）、度量（Metrics）</b>等手段，让一次点击背后多次服务调用的<span class="hc">耗时、返回值、参数</span>都清晰可见，甚至下钻到第三方调用、SQL 请求、节点拓扑与网络响应。</p>
+      <p><b>可观测原则</b>：分布式系统中一次请求会跨越多个主机与服务，需要主动通过<b>日志（Logging）、链路跟踪（Tracing）、度量（Metrics）</b>等手段，让一次点击背后多次服务调用的<span class="hc">耗时、返回值、参数</span>都清晰可见，甚至下钻到第三方调用、SQL 请求、节点拓扑与网络响应。</p>
       <ul>
-        <li>使开发、运维、业务人员实时掌握运行状况；</li>
+        <li>使开发、运维、业务人员实时掌握系统运行状况；</li>
         <li>结合多维指标做关联分析，对<b>业务健康度与用户体验</b>数字化衡量并持续优化。</li>
       </ul>
       <div class="kbox"><span class="kl">答题关键词</span><span>日志 + 链路追踪 + 指标度量；关联分析、快速定位故障、数字化衡量体验。</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">可观测 ≠ 传统「监控告警」：监控多针对<b>预先知道的指标</b>设阈值，可观测强调从大量遥测数据中<b>主动探索未知问题</b>（高基数、维度下钻、链路关联）。</div></details>
     </article>
-      </div>
-    </div>
-    <div class="sec-block">
-      <div class="group-label">14.2.2（4） · 韧性：限流 / 降级 / 熔断 / 反压</div>
-      <div class="cards single">
-
-<article class="card reveal" id="c5" data-freq="3" data-type="mc case essay">
+<article class="card reveal" id="c6" data-freq="3" data-type="mc case essay">
       <div class="card-top">
-        <span class="card-no">05</span>
-        <div class="card-title"><h3>原则四 · 韧性（限流 / 降级 / 熔断 / 反压）</h3><span class="ref">14.2.2（4）· 案例高频</span></div>
+        <span class="card-no">06</span>
+        <div class="card-title"><h3>韧性原则</h3><span class="ref">14.2.2 云原生架构原则</span></div>
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
-      <p><b>韧性</b>指软件在所依赖的软硬件出现异常时表现出的<b>抵御与持续提供服务的能力</b>。异常包括硬件故障、资源瓶颈（CPU / 网卡耗尽）、流量超设计容量、机房级灾难、软件 Bug、黑客攻击等；核心目标是<b>降低 MTBF（平均无故障时间）</b>、提升可用性。</p>
+      <p><b>韧性</b>指软件在所依赖的软硬件出现异常时表现出的<b>抵御与持续提供服务的能力</b>。异常包括硬件故障、资源瓶颈（CPU / 网卡耗尽）、流量超设计容量、机房级灾难、软件 Bug、黑客攻击等；核心目标是降低故障影响、提升可用性（关注 MTBF 平均无故障时间、MTTR 平均修复时间）。</p>
       <ul>
-        <li><b>重试 Retry</b>：失败后按间隔自动重发（注意幂等与退避），容忍瞬时抖动；<b>限流</b>：超能力时拒绝 / 排队，防被流量压垮；<b>降级</b>：牺牲非核心功能 / 性能，保核心链路；<b>熔断</b>：下游故障时快速切断调用、走兜底，半开探测恢复；<b>反压</b>：消费跟不上时通知生产者降速 / 暂停。</li>
+        <li><b>重试 Retry</b>：失败后按间隔自动重发（注意幂等与退避），容忍瞬时抖动；</li>
+        <li><b>限流</b>：超过处理能力时拒绝 / 排队，防被流量压垮；</li>
+        <li><b>降级</b>：牺牲非核心功能 / 性能，保核心链路；</li>
+        <li><b>熔断</b>：下游故障时快速切断调用、走兜底，半开探测恢复；</li>
+        <li><b>反压</b>：消费跟不上时通知生产者降速 / 暂停。</li>
       </ul>
       <p>五手段对比表见 <a href="#compare">对比汇总 C2</a>。</p>
       <ul>
         <li>架构级韧性还包括：<b>异步化、主从模式、集群模式、可用区（AZ）内高可用、单元化、跨 Region 容灾、异地多活</b>。</li>
       </ul>
       <div class="kbox"><span class="kl">口诀</span><span>「重限降熔反压，主从集群多活」——重试、限流、降级、熔断、反压 + 主从/集群/AZ/单元化/跨区容灾/异地多活。</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">① <b>熔断 ≠ 降级</b>：熔断是「下游持续故障时切断调用并快速失败」的保护机制，降级是「主动关闭非核心功能保核心」的策略，熔断后常配合降级兜底；② <b>MTBF 越大越好</b>（平均无故障时间），MTTR 是平均修复时间、越小越好，别混；③ 无限重试会放大故障（重试风暴），需配合超时、退避与熔断。</div></details>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① <b>熔断 ≠ 降级</b>：熔断是「下游持续故障时切断调用并快速失败」的保护机制，降级是「主动关闭非核心功能保核心」的策略，熔断后常配合降级兜底；② <b>MTBF 越大越好</b>，MTTR 越小越好；③ 无限重试会放大故障（重试风暴），需配合超时、退避与熔断。</div></details>
     </article>
-      </div>
-    </div>
-    <div class="sec-block">
-      <div class="group-label">14.2.2（5） · 所有过程自动化</div>
-      <div class="cards single">
-
-<article class="card reveal" id="c6" data-freq="2" data-type="mc essay">
+<article class="card reveal" id="c7" data-freq="2" data-type="mc essay">
       <div class="card-top">
-        <span class="card-no">06</span>
-        <div class="card-title"><h3>原则五 · 所有过程自动化</h3><span class="ref">14.2.2（5）</span></div>
+        <span class="card-no">07</span>
+        <div class="card-title"><h3>所有过程自动化原则</h3><span class="ref">14.2.2 云原生架构原则</span></div>
         <span class="stars">★★<span class="off">★</span></span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
       <p>容器、微服务、DevOps 与大量第三方组件在降低分布式复杂度的同时，也增大了技术栈与组件规模，<b>只有在标准化基础上实现全流程自动化</b>，才能真正获得云原生收益。</p>
       <ul>
-        <li><b>CI/CD 流水线</b>：自动构建、测试、扫描、发布与回滚。</li>
-        <li><b>IaC（基础设施即代码）</b>：用代码定义网络、主机与环境，可复现、可审计。</li>
-        <li><b>GitOps</b>：以 Git 仓库作为环境与配置的唯一事实来源，声明式同步。</li>
-        <li><b>OAM（开放应用模型）</b>、<b>Kubernetes Operator</b>：以声明式方式描述应用与有状态中间件的运维能力。</li>
-        <li>思想：<b>配置数据自描述、面向终态</b>交付，让工具理解目标状态与环境差异。</li>
+        <li><b>CI/CD 流水线</b>：自动构建、测试、扫描、发布与回滚；</li>
+        <li><b>IaC（基础设施即代码）</b>：用代码定义网络、主机与环境，可复现、可审计；</li>
+        <li><b>GitOps</b>：以 Git 仓库作为环境与配置的唯一事实来源，声明式同步；</li>
+        <li><b>OAM（开放应用模型）</b>、<b>Kubernetes Operator</b>：以声明式方式描述应用与有状态中间件的运维能力；</li>
+        <li>核心思想：<b>配置数据自描述、面向终态</b>交付，让工具理解目标状态与环境差异。</li>
       </ul>
       <div class="kbox"><span class="kl">答题关键词</span><span>先标准化、再自动化；IaC / GitOps / OAM / Operator / CI-CD；面向终态、声明式。</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">「自动化」不是把人工操作写成一堆零散脚本即可；教材强调<b>先标准化交付过程，再在标准上自动化</b>，否则只会把混乱的流程更快地重复执行。</div></details>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">「自动化」不是把人工操作写成一堆零散脚本；教材强调<b>先标准化交付过程，再在标准上自动化</b>，否则只会把混乱的流程更快地重复执行。</div></details>
+    </article>
+<article class="card reveal" id="c8" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">08</span>
+        <div class="card-title"><h3>零信任原则</h3><span class="ref">14.2.2 云原生架构原则</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p><b>零信任原则</b>：默认情况下<b>不信任网络内部和外部的任何人 / 设备 / 系统</b>，基于认证和授权重构访问控制的信任基础；<span class="hl">IP 地址、主机、地理位置、所处网络均不能作为可信凭证</span>。</p>
+      <ul>
+        <li>安全体系从「网络中心化」走向「<b>身份中心化</b>」，本质是以<b>身份为中心</b>做访问控制：谁、在什么环境下、能访问哪个资源；</li>
+        <li>身份及其策略也是资源 / 服务 / 环境隔离的基础；</li>
+        <li>常见落地：统一身份认证、最小权限、持续校验、微隔离；在云原生中常与 mTLS、RBAC / ACL、POD Identity 结合。</li>
+      </ul>
+      <div class="kbox"><span class="kl">一句话</span><span>「内网默认可信」是传统边界模型的假设，恰是零信任要打破的；信任来自身份与策略，不来自网络位置。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">零信任<b>不是「不设防」或「只做外网防护」</b>，而是对每次访问都进行身份认证与授权；也不是把所有系统搬到内网就能解决安全问题。</div></details>
+    </article>
+<article class="card wide reveal" id="c9" data-freq="2" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">09</span>
+        <div class="card-title"><h3>架构持续演进原则</h3><span class="ref">14.2.2 云原生架构原则</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p><b>架构持续演进原则</b>：云原生架构本身必须具备持续演进能力，而非封闭架构。技术与业务快速变化，决定了几乎不可能在一开始就定义出覆盖整个生命周期的架构；需要增量迭代、合理选取目标，并在组织层面建立<b>架构治理与风险控制</b>（如架构控制委员会），平衡架构、业务与实现。</p>
+      <ul>
+        <li><b>新建应用</b>：较容易直接按弹性、敏捷、成本维度选择云原生架构；</li>
+        <li><b>存量迁移</b>：需评估遗留应用的<b>迁出成本 / 风险</b>与云上的<b>迁入成本 / 风险</b>；技术上借助微服务 / 应用网关、应用集成、适配器、服务网格、数据迁移、在线灰度等手段，对应用与流量做细粒度控制。</li>
+      </ul>
+      <div class="kbox"><span class="kl">七原则总诀</span><span>「服、弹、观、韧、自动；零信任、持续演进」——服务化 / 弹性 / 可观测 / 韧性 / 所有过程自动化 / 零信任 / 架构持续演进。</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① 持续演进不等于「不做架构设计、走一步看一步」，而是<b>增量迭代 + 架构治理</b>；② 遗留系统上云案例要答出灰度、适配器 / 网关、数据迁移与可回滚，而非一次性割接。</div></details>
     </article>
       </div>
     </div>
     <div class="sec-block wide">
-      <div class="group-label">14.2.2（6）（7） · 零信任与架构持续演进</div>
-      <div class="cards single">
-
-<article class="card wide reveal" id="c7" data-freq="3" data-type="mc case essay">
+      <div class="group-label">14.2.3 主要架构模式</div>
+      <div class="cards">
+<article class="card reveal" id="c10" data-freq="3" data-type="mc case essay">
       <div class="card-top">
-        <span class="card-no">07</span>
-        <div class="card-title"><h3>原则六 · 零信任 与 原则七 · 架构持续演进</h3><span class="ref">14.2.2（6）（7）</span></div>
-        <span class="stars">★★★</span>
-      </div>
-      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
-      <p><b>零信任原则</b>：默认情况下<b>不信任网络内部和外部的任何人 / 设备 / 系统</b>，基于认证和授权重构访问控制的信任基础；<span class="hl">IP 地址、主机、地理位置、所处网络均不能作为可信凭证</span>。安全体系从「网络中心化」走向「身份中心化」，本质是以<b>身份为中心</b>进行访问控制（谁、在什么环境下、能访问哪个资源），身份及其策略也是资源 / 服务 / 环境隔离的基础。</p>
-      <p><b>架构持续演进原则</b>：云原生架构本身必须具备持续演进能力，而非封闭架构。技术与业务快速变化，决定了几乎不可能在一开始就定义出覆盖整个生命周期的架构；需要增量迭代、合理选取目标，并在组织层面建立<b>架构治理与风险控制</b>（如架构控制委员会），平衡架构、业务与实现。</p>
-      <ul>
-        <li><b>新建应用</b>：较容易直接按弹性、敏捷、成本维度选择云原生架构。</li>
-        <li><b>存量迁移</b>：需评估遗留应用的<b>迁出成本 / 风险</b>与到云上的<b>迁入成本 / 风险</b>；技术上借助微服务 / 应用网关、应用集成、适配器、服务网格、数据迁移、在线灰度等手段，对应用与流量做细粒度控制。</li>
-      </ul>
-      <div class="kbox"><span class="kl">口诀</span><span>七原则总诀：「<b>服、弹、观、韧、自动；零信任、持续演进</b>」——服务化 / 弹性 / 可观测 / 韧性 / 自动化 / 零信任 / 架构持续演进。</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">① 「内网默认可信、外网才需认证」是传统边界安全模型，恰是<b>零信任反对</b>的；② 持续演进不等于「不做架构设计、走一步看一步」，而是<b>增量迭代 + 架构治理</b>；③ 遗留系统上云案例要答出灰度、适配器 / 网关、数据迁移与可回滚，而非一次性割接。</div></details>
-    </article>
-      </div>
-    </div>
-    <div class="sec-block">
-      <div class="group-label">14.2.3（1） · 服务化架构模式</div>
-      <div class="cards single">
-
-<article class="card reveal" id="c8" data-freq="3" data-type="mc case essay">
-      <div class="card-top">
-        <span class="card-no">08</span>
-        <div class="card-title"><h3>服务化架构模式（微服务 / 小服务）</h3><span class="ref">14.2.3（1）</span></div>
+        <span class="card-no">10</span>
+        <div class="card-title"><h3>服务化架构模式</h3><span class="ref">14.2.3 主要架构模式</span></div>
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
       <p>服务化是云时代构建云原生应用的<b>标准架构模式</b>：以应用模块为粒度划分软件，以<b>接口契约（如 IDL）</b>定义业务关系，以<b>标准协议（HTTP、gRPC 等）</b>互联互通，并结合 <b>DDD（领域驱动设计）、TDD（测试驱动开发）、容器化部署</b>提升接口质量与迭代速度。</p>
       <ul>
-        <li><b>微服务</b>：细粒度、单一职责、独立部署。</li>
-        <li><b>小服务（MiniService）</b>：一组关系非常密切、<b>共享数据</b>的服务组合；适用于超大型系统，避免接口粒度过细带来的调用损耗、数据一致性成本与治理复杂度。</li>
-        <li>把<b>代码模块关系与部署关系分离</b>：每个接口可部署不同实例数、单独扩缩容、单独升级，部署更经济、迭代更快。</li>
+        <li><b>微服务</b>：细粒度、单一职责、独立部署；</li>
+        <li><b>小服务（MiniService）</b>：一组关系非常密切、<b>共享数据</b>的服务组合，适用于超大型系统，避免接口粒度过细带来的调用损耗、数据一致性成本与治理复杂度；</li>
+        <li>把<b>代码模块关系与部署关系分离</b>：每个接口可部署不同实例数、单独扩缩容、单独升级，部署更经济、迭代更快；</li>
         <li>注意：拆分使模块数量增多，若缺乏自动化与服务治理能力，反而降低开发运维效率。</li>
       </ul>
       <div class="kbox"><span class="kl">答题关键词</span><span>IDL 契约 · HTTP/gRPC · DDD/TDD/容器；小服务＝高内聚且共享数据的服务簇，防止过度拆分。</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">「小服务」不是比微服务更小的单个服务，而是<b>关系密切、可共享数据的一组服务组合</b>；案例中若调用链过长、一致性处理爆炸，可考虑把强相关微服务合并为小服务。</div></details>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">「小服务」不是比微服务更小的单个服务，而是<b>关系密切、可共享数据的一组服务组合</b>；案例中调用链过长、一致性处理爆炸时，可把强相关微服务合并为小服务。</div></details>
     </article>
-      </div>
-    </div>
-    <div class="sec-block">
-      <div class="group-label">14.2.3（2） · Mesh 化架构模式</div>
-      <div class="cards single">
-
-<article class="card reveal" id="c9" data-freq="3" data-type="mc case essay">
+<article class="card reveal" id="c11" data-freq="3" data-type="mc case essay">
       <div class="card-top">
-        <span class="card-no">09</span>
-        <div class="card-title"><h3>Mesh 化架构模式（能力下沉为 Sidecar）</h3><span class="ref">14.2.3（2）· 对接 14.3.4</span></div>
+        <span class="card-no">11</span>
+        <div class="card-title"><h3>Mesh化架构模式</h3><span class="ref">14.2.3 主要架构模式</span></div>
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
       <p>把<b>中间件框架（RPC、缓存、异步消息、数据库访问等 SDK）从业务进程中分离</b>：业务进程只保留很「薄」的 Client，通过标准协议与独立的 <b>Mesh 进程</b>通信；原先在 SDK 中实现的流量控制、安全等逻辑改由 Mesh 进程完成。</p>
       <ul>
-        <li>大量分布式模式（<b>熔断、限流、降级、重试、反压、隔仓</b>）由 Mesh 统一实现，业务制品无需引入对应三方包。</li>
-        <li>中间件升级 / 迁移对业务进程透明，业务与基础设施解耦。</li>
+        <li>大量分布式模式（<b>熔断、限流、降级、重试、反压、隔仓</b>）由 Mesh 统一实现，业务制品无需引入对应三方包；</li>
+        <li>中间件升级 / 迁移对业务进程透明，业务与基础设施解耦；</li>
         <li>可获得零信任安全（mTLS、认证授权）、按流量动态环境隔离、流量染色、基于流量的冒烟 / 回归测试等能力。</li>
       </ul>
       <div class="kbox"><span class="kl">一句话</span><span>Mesh 化＝把「胖 SDK」变成与业务并排部署的独立代理（Sidecar），通信治理能力下沉到基础设施。</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">Mesh 进程<b>不实现业务逻辑</b>，只处理服务间通信、流量与安全策略；它与服务网格（Service Mesh）是同一思想在架构模式与产品实现两个层面的表述。</div></details>
     </article>
-      </div>
-    </div>
-    <div class="sec-block">
-      <div class="group-label">14.2.3（3） · Serverless 模式</div>
-      <div class="cards single">
-
-<article class="card reveal" id="c10" data-freq="3" data-type="mc case">
+<article class="card reveal" id="c12" data-freq="3" data-type="mc case">
       <div class="card-top">
-        <span class="card-no">10</span>
-        <div class="card-title"><h3>Serverless 模式（事件触发、用完即毁）</h3><span class="ref">14.2.3（3）· 对接 14.3.3</span></div>
+        <span class="card-no">12</span>
+        <div class="card-title"><h3>Serverless模式</h3><span class="ref">14.2.3 主要架构模式</span></div>
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
       <p>Serverless 把「部署」动作从运维中「收走」：开发者不关心应用运行地点、操作系统、网络配置与 CPU 性能；当<b>业务流量 / 事件到来时</b>，云启动或调度进程处理，处理完成后自动关闭 / 回收，应用整个运行委托给云。</p>
       <ul>
-        <li><b>适合</b>：事件驱动的数据计算任务；计算时间短的请求 / 响应应用；没有复杂相互调用的长周期任务；突发流量、可无状态化的场景。</li>
+        <li><b>适合</b>：事件驱动的数据计算任务；计算时间短的请求 / 响应应用；没有复杂相互调用的长周期任务；突发流量、可无状态化的场景；</li>
         <li><b>不适合</b>：有状态服务（平台不做状态同步，调度可能丢上下文）；长时间后台运行的密集型计算；频繁外部 I/O、时延敏感场景。</li>
       </ul>
       <p>适用 / 不适用对照表见 <a href="#compare">对比汇总 C4</a>。</p>
       <div class="kbox"><span class="kl">答题关键词</span><span>事件触发 · 自动弹性 · 按用量计费 · 免运维；状态外置、短任务、突发流量最契合。</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">Serverless 不是「没有服务器」，而是<b>服务器由云平台管理</b>；有状态长连接、常驻高负载、重 I/O 任务强行上函数计算，会遇到冷启动、超时与成本问题。</div></details>
     </article>
-      </div>
-    </div>
-    <div class="sec-block">
-      <div class="group-label">14.2.3（4） · 存储计算分离模式</div>
-      <div class="cards single">
-
-<article class="card reveal" id="c11" data-freq="1" data-type="mc case">
+<article class="card reveal" id="c13" data-freq="1" data-type="mc case">
       <div class="card-top">
-        <span class="card-no">11</span>
-        <div class="card-title"><h3>存储计算分离模式</h3><span class="ref">14.2.3（4）</span></div>
+        <span class="card-no">13</span>
+        <div class="card-title"><h3>存储计算分离模式</h3><span class="ref">14.2.3 主要架构模式</span></div>
         <span class="stars">★<span class="off">★★</span></span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
       <p>把各类<b>暂态数据（如 Session）</b>与结构化 / 非结构化<b>持久数据</b>都采用云存储服务保存，计算节点本身无状态化，从而独立扩缩容、故障快速漂移。</p>
       <ul>
-        <li>计算与存储各自弹性扩展，避免「扩计算时被迫扩存储」。</li>
-        <li>典型载体：对象存储、分布式块 / 文件存储、云数据库、分布式缓存。</li>
+        <li>计算与存储各自弹性扩展，避免「扩计算时被迫扩存储」；</li>
+        <li>典型载体：对象存储、分布式块 / 文件存储、云数据库、分布式缓存；</li>
+        <li>权衡：状态放到远端缓存 / 存储会增加网络访问，高频交易链路可能出现明显延迟，需本地缓存、连接池、读写优化等配合。</li>
       </ul>
-      <div class="kbox"><span class="kl">权衡点</span><span>状态放到远端缓存 / 存储会增加网络访问，高频交易链路可能出现明显延迟，需本地缓存、连接池、读写优化等配合。</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">存算分离不是「所有状态都走网络远端」；教材特别指出远端缓存可能造成<b>交易性能下降</b>，案例题要能答出这一代价与优化手段。</div></details>
+      <div class="kbox"><span class="kl">易错点</span><span>存算分离不是「所有状态都走网络远端」；教材特别指出远端缓存可能造成<b>交易性能下降</b>，案例题要能答出这一代价与优化手段。</span></div>
     </article>
-      </div>
-    </div>
-    <div class="sec-block">
-      <div class="group-label">14.2.3（5） · 分布式事务模式</div>
-      <div class="cards single">
-
-<article class="card wide reveal" id="c12" data-freq="3" data-type="mc case essay">
+<article class="card wide reveal" id="c14" data-freq="3" data-type="mc case essay">
       <div class="card-top">
-        <span class="card-no">12</span>
-        <div class="card-title"><h3>分布式事务模式：XA / TCC / SAGA / Seata AT（必背对比）</h3><span class="ref">14.2.3（5）· 案例高频</span></div>
+        <span class="card-no">14</span>
+        <div class="card-title"><h3>分布式事务模式</h3><span class="ref">14.2.3 主要架构模式</span></div>
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
       <p>微服务每服务独立数据库，跨库更新无法依赖单机 ACID。两条路线：<b>强一致性</b>（如 XA）与<b>最终一致性</b>（性能高但通用性有限，基于 <b>BASE</b>：基本可用、软状态、最终一致）。</p>
       <ul>
-        <li><b>XA（2PC）</b>：强一致；准备 + 提交两阶段，协调者统一决定；一致性好、业务侵入小，但同步阻塞、性能差、协调者单点风险。</li>
-        <li><b>TCC</b>：最终一致；Try 预留 → Confirm 确认 → Cancel 释放；应用层控制、隔离性可控，但业务侵入强、开发维护成本高。</li>
-        <li><b>SAGA</b>：最终一致；长事务拆为本地事务序列，每个正向事务配补偿事务；无长时间资源锁定，但无隔离性、补偿逻辑成本高。</li>
+        <li><b>XA（2PC）</b>：强一致；准备 + 提交两阶段，协调者统一决定；一致性好、业务侵入小，但同步阻塞、性能差、协调者单点风险；</li>
+        <li><b>TCC</b>：最终一致；Try 预留 → Confirm 确认 → Cancel 释放；应用层控制、隔离性可控，但业务侵入强、开发维护成本高；</li>
+        <li><b>SAGA</b>：最终一致；长事务拆为本地事务序列，每个正向事务配补偿事务；无长时间资源锁定，但无隔离性、补偿逻辑成本高；</li>
         <li><b>Seata AT</b>：最终一致；自动记录前后镜像（undo log），二阶段自动提交 / 回滚；高性能、基本无业务侵入，依赖关系型数据库与本地事务。</li>
       </ul>
       <p>四种方案完整对比见 <a href="#compare">对比汇总 C1</a>。</p>
       <div class="kbox"><span class="kl">口诀</span><span>「XA 两阶段强一致性能差；TCC 预留-确认-取消，拆的是业务过程；SAGA 正向配补偿；AT 记日志自动回滚。」</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">① TCC 拆分的是<b>业务处理过程</b>而不是数据库事务；② XA 是<b>强一致</b>、TCC/SAGA/AT 多为最终一致，别把 TCC 当强一致；③ SAGA 靠<b>补偿操作</b>回滚，不提供自动隔离；④ BASE 三词要能补全：基本可用、软状态、最终一致性。</div></details>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① TCC 拆分的是<b>业务处理过程</b>而不是数据库事务；② XA 是<b>强一致</b>、TCC/SAGA/AT 多为最终一致；③ SAGA 靠<b>补偿操作</b>回滚，不提供自动隔离；④ BASE 要能补全：基本可用、软状态、最终一致性。</div></details>
     </article>
-      </div>
-    </div>
-    <div class="sec-block">
-      <div class="group-label">14.2.3（6） · 可观测架构</div>
-      <div class="cards single">
-
-<article class="card reveal" id="c13" data-freq="2" data-type="mc case">
+<article class="card reveal" id="c15" data-freq="2" data-type="mc case">
       <div class="card-top">
-        <span class="card-no">13</span>
-        <div class="card-title"><h3>可观测架构（三大支柱）</h3><span class="ref">14.2.3（6）</span></div>
+        <span class="card-no">15</span>
+        <div class="card-title"><h3>可观测架构</h3><span class="ref">14.2.3 主要架构模式</span></div>
         <span class="stars">★★<span class="off">★</span></span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
       <ul>
-        <li><b>Logging 日志</b>：多级别详细信息跟踪（verbose / debug / warning / error / fatal），由应用开发者主动提供。</li>
-        <li><b>Tracing 链路追踪</b>：一个请求跨越多个服务的完整调用链。</li>
-        <li><b>Metrics 度量</b>：QPS、延迟、错误率、资源利用率等可量化多维指标。</li>
+        <li><b>Logging 日志</b>：多级别详细信息跟踪（INFO / DEBUG / WARNING / ERROR / FATAL 等），由应用开发者主动提供；</li>
+        <li><b>Tracing 链路追踪</b>：收集一个请求从前端到后端的访问链路，形成完整调用链，分布式场景尤其有用；</li>
+        <li><b>Metrics 度量</b>：对系统进行可量化的多维度指标度量（QPS、延迟、错误率、资源利用率等）。</li>
       </ul>
       <p>三大支柱对照表见 <a href="#compare">对比汇总 C3</a>。</p>
       <ul>
-        <li><b>OpenTracing</b>：分布式追踪的规范 / API 标准。</li>
-        <li><b>OpenTelemetry</b>：可观测性「大一统」框架，统一日志、指标与链路数据的采集与上报。</li>
+        <li><b>OpenTracing</b>：分布式追踪的规范 / API 标准；</li>
+        <li><b>OpenTelemetry</b>：可观测性「大一统」框架，统一日志、指标与链路数据的采集与上报；</li>
         <li>落地步骤：选择框架 → 规范上下文可观测数据 → 规划数据传播 → 保证分布式链路可快速关联分析。</li>
       </ul>
       <div class="kbox"><span class="kl">口诀</span><span>日志看细节、链路看路径、指标看趋势；OpenTelemetry 做统一采集。</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">OpenTelemetry 不只是链路追踪，它融合了 <b>Logs / Metrics / Traces</b>；题干只给「完整调用链」时选 Tracing。</div></details>
     </article>
-      </div>
-    </div>
-    <div class="sec-block">
-      <div class="group-label">14.2.3（7） · 事件驱动架构（EDA）</div>
-      <div class="cards single">
-
-<article class="card reveal" id="c14" data-freq="2" data-type="mc case essay">
+<article class="card reveal" id="c16" data-freq="2" data-type="mc case essay">
       <div class="card-top">
-        <span class="card-no">14</span>
-        <div class="card-title"><h3>事件驱动架构（EDA）与六大应用场景</h3><span class="ref">14.2.3（7）</span></div>
+        <span class="card-no">16</span>
+        <div class="card-title"><h3>事件驱动架构</h3><span class="ref">14.2.3 主要架构模式</span></div>
         <span class="stars">★★<span class="off">★</span></span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
-      <p>EDA 中<b>生产者</b>发布事件到主题 / 消息通道，<b>消费者</b>订阅并处理，服务间异步、松耦合。不仅用于微服务解耦，还可用于：</p>
+      <p><b>事件驱动架构（EDA）</b>是一种应用 / 组件间的集成架构模式：<b>生产者</b>发布事件到主题 / 消息通道，<b>消费者</b>订阅并处理，服务间异步、松耦合。适用于：</p>
       <ol>
-        <li><b>增强服务韧性</b>：异步集成使下游失败不直接阻塞 / 影响上游。</li>
-        <li><b>CQRS（命令查询职责分离）</b>：改变状态的命令用事件发起，无副作用的查询走同步 API；需要重建状态时把事件重新「播放」一遍（事件溯源）。</li>
-        <li><b>数据变化通知</b>：如订单完成后通知积分、信用服务更新。</li>
-        <li><b>构建开放式接口</b>：事件提供者不关心有哪些订阅者，便于扩展。</li>
-        <li><b>事件流处理</b>：面向大量连续事件流的分析（如基于 Kafka 的日志处理）。</li>
+        <li><b>增强服务韧性</b>：异步集成使下游失败不直接阻塞 / 影响上游；</li>
+        <li><b>CQRS（命令查询职责分离）</b>：改变状态的命令用事件发起，无副作用的查询走同步 API；需要重建状态时把事件重新「播放」一遍（事件溯源）；</li>
+        <li><b>数据变化通知</b>：如订单完成后通知积分、信用服务更新；</li>
+        <li><b>构建开放式接口</b>：事件提供者不关心有哪些订阅者，便于扩展；</li>
+        <li><b>事件流处理</b>：面向大量连续事件流的分析（如基于 Kafka 的日志处理）；</li>
         <li><b>基于事件触发的响应</b>：IoT 传感器数据等无需同步等待返回的场景。</li>
       </ol>
       <div class="kbox"><span class="kl">答题关键词</span><span>异步解耦 · 削峰填谷 · 韧性；CQRS 命令/查询模型分离 + 事件重放。</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">EDA 解耦的同时引入<b>消息丢失、重复、顺序与最终一致性</b>问题，需消息可靠投递、幂等消费等保障；CQRS 不等于简单的读写分库，核心是<b>命令模型与查询模型分离</b>。</div></details>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">EDA 解耦的同时引入<b>消息丢失、重复、顺序与最终一致性</b>问题，需可靠投递、幂等消费等保障；CQRS 不等于简单读写分库，核心是<b>命令模型与查询模型分离</b>。</div></details>
     </article>
       </div>
     </div>
-    <div class="sec-block">
-      <div class="group-label">14.2.4 · 三大典型云原生反模式</div>
+    <div class="sec-block wide">
+      <div class="group-label">14.2.4 典型的云原生架构反模式</div>
       <div class="cards single">
-
-<article class="card wide reveal" id="c15" data-freq="3" data-type="mc case essay">
+<article class="card reveal" id="c17" data-freq="3" data-type="mc case essay">
       <div class="card-top">
-        <span class="card-no">15</span>
-        <div class="card-title"><h3>三大典型云原生反模式（案例题必背）</h3><span class="ref">14.2.4</span></div>
+        <span class="card-no">17</span>
+        <div class="card-title"><h3>典型的云原生架构反模式</h3><span class="ref">14.2.4 典型的云原生架构反模式</span></div>
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
-      <p>三大典型反模式（完整对照表见 <a href="#compare">对比汇总 C7</a>）：</p>
+      <p>技术是把双刃剑，云原生架构演进要按不同业务场景选择技术。三大典型反模式（完整对照表见 <a href="#compare">对比汇总 C7</a>）：</p>
       <ol>
         <li><b>庞大的单体应用</b>：代码耦合、责任不清、接口缺治理、只能整体扩容 → 按业务关系确定服务模块与边界，组织关系与架构关系匹配，逐步服务化。</li>
         <li><b>单体应用「硬拆」为微服务</b>：小规模强拆、拆后仍共享数据库、本地调用变远程调用致性能下降 → 按业务边界与团队规模理性拆分，强相关模块可用小服务聚合。</li>
@@ -888,130 +931,279 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </div>
     </div>
     <div class="sec-block wide">
-      <div class="group-label">14.3.1 · 容器技术与 Kubernetes 编排能力</div>
-      <div class="cards single">
-
-<article class="card reveal" id="c16" data-freq="3" data-type="mc case">
+      <div class="group-label">14.3.1 容器技术</div>
+      <div class="cards">
+<article class="card reveal" id="c18" data-freq="3" data-type="mc case">
       <div class="card-top">
-        <span class="card-no">16</span>
-        <div class="card-title"><h3>容器技术 与 Kubernetes 编排能力</h3><span class="ref">14.3.1</span></div>
+        <span class="card-no">18</span>
+        <div class="card-title"><h3>容器技术的背景与价值</h3><span class="ref">14.3.1 容器技术</span></div>
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
-      <p><b>容器</b>是标准化软件单元，把应用及其全部依赖 / 配置打包成<b>镜像</b>，在不同计算环境间快速、可靠、一致地运行；共享宿主机内核，相比虚拟机更轻量、启动更快、资源占用更低，实现进程级隔离。</p>
-      <p><b>Kubernetes（K8s）</b>已成为容器编排的事实标准，是基于容器的分布式架构解决方案，核心能力：</p>
+      <p><b>容器</b>是标准化软件单元，将应用及其所有依赖项打包，使应用不再受运行环境限制，能在不同计算环境间快速、可靠地运行。</p>
+      <ul>
+        <li><b>技术起源</b>：可追溯到 2008 年的 <b>Cgroups</b>（资源管理）与 <b>Linux Namespace</b>（视图隔离）；<b>Docker</b> 开源大幅降低容器使用复杂度，推动容器技术普及。</li>
+        <li><b>Docker 特点</b>：基于操作系统虚拟化，<b>共享宿主内核</b>、轻量、资源损耗低、秒级启动，大幅提升应用部署密度与弹性；<b>Docker 镜像</b>成为应用分发工业标准，解耦应用与运行环境。</li>
+        <li><b>Kubernetes</b> 成为容器编排事实标准，屏蔽 IaaS 差异、支持多云 / 混合云、避免厂商锁定；其上发展出 Istio、Kubeflow、Knative 等生态；CNCF 推出 Kubernetes 一致性认证保障兼容性。</li>
+        <li><b>三大核心价值</b>：<b>敏捷、弹性、可移植</b>；容器技术可带来约 3~10 倍交付效率提升，借助部署密度与弹性可降低约 50% 计算成本。</li>
+      </ul>
+      <div class="kbox"><span class="kl">一句话</span><span>容器＝打包应用与依赖的标准单元；共享内核、秒级启动；价值是敏捷、弹性、可移植。</span></div>
+    </article>
+<article class="card reveal" id="c19" data-freq="3" data-type="mc case">
+      <div class="card-top">
+        <span class="card-no">19</span>
+        <div class="card-title"><h3>容器编排</h3><span class="ref">14.3.1 容器技术</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+      <p><b>Kubernetes（K8s）</b>已成为容器编排的事实标准，是分布式应用管理的核心平台，核心能力包括：</p>
       <ol>
-        <li><b>资源调度</b>：按 CPU / 内存 / GPU 等请求选择合适节点运行。</li>
-        <li><b>应用部署与管理</b>：自动发布与回滚、配置管理、存储卷编排（生命周期关联）。</li>
-        <li><b>自动修复（自愈）</b>：节点 / OS 故障时健康检查并迁移应用、重启异常容器。</li>
-        <li><b>服务发现与负载均衡</b>：<b>Service</b> 抽象一组功能相同的 Pod 并提供统一入口，支持零宕机升级。</li>
+        <li><b>资源调度</b>：按 CPU / 内存 / GPU 等资源请求选择合适节点运行；</li>
+        <li><b>应用部署与管理</b>：自动发布与回滚、配置管理、存储卷编排；</li>
+        <li><b>自动修复（自愈）</b>：节点 / OS 故障时健康检查并迁移应用、重启异常容器；</li>
+        <li><b>服务发现与负载均衡</b>：<b>Service</b> 抽象一组功能相同的 Pod，通过 DNS 与负载均衡提供统一入口；</li>
         <li><b>弹性伸缩</b>：按 CPU 利用率、响应时间等负载指标自动扩缩实例。</li>
       </ol>
+      <ul>
+        <li><b>控制平面四大组件</b>：<b>APIServer、Controller、Scheduler、etcd</b>。</li>
+        <li><b>三大特性</b>：<b>声明式 API</b>（Deployment / StatefulSet / Job 等资源类型，level-triggered 优于 edge-triggered）；<b>可扩展性架构</b>（CRD、Operator）；<b>可移植性</b>（Load Balance Service、CNI、CSI）。</li>
+      </ul>
       <div class="kbox"><span class="kl">补充术语</span><span>Pod 是最小调度单位；Deployment 管理副本与发布；Ingress 管理集群外 HTTP 路由入口。</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">① 容器<b>不是轻量虚拟机</b>：容器共享宿主内核、隔离级别更低；② Service 不是某个具体微服务进程，而是<b>一组 Pod 的稳定访问抽象与负载均衡入口</b>；③ 自愈 / 迁移的前提是应用无状态、健康检查与副本配置正确。</div></details>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① 容器<b>不是轻量虚拟机</b>：容器共享宿主内核、隔离级别更低；② Service 不是某个具体微服务进程，而是<b>一组 Pod 的稳定访问抽象与负载均衡入口</b>；③ 自愈 / 迁移前提是应用无状态、健康检查与副本配置正确。</div></details>
     </article>
       </div>
     </div>
-    <div class="sec-block">
-      <div class="group-label">14.3.2 · 云原生微服务与主流框架</div>
-      <div class="cards single">
-
-<article class="card reveal" id="c17" data-freq="2" data-type="mc">
+    <div class="sec-block wide">
+      <div class="group-label">14.3.2 云原生微服务</div>
+      <div class="cards">
+<article class="card reveal" id="c20" data-freq="2" data-type="mc">
       <div class="card-top">
-        <span class="card-no">17</span>
-        <div class="card-title"><h3>云原生微服务 与 主流框架</h3><span class="ref">14.3.2</span></div>
+        <span class="card-no">20</span>
+        <div class="card-title"><h3>微服务发展背景</h3><span class="ref">14.3.2 云原生微服务</span></div>
         <span class="stars">★★<span class="off">★</span></span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
-      <p>微服务把单体应用划分为一组小服务，互相协作共同实现业务；特征：服务范围小、专注一类职责；独立进程、独立部署；采用 HTTP / REST / RPC 等轻量通信；低耦合，无严格启动顺序依赖。</p>
+      <p>微服务模式将后端单体应用拆分为松耦合的多个子应用，每个子应用负责一组子功能；这些子应用称为「微服务」，共同形成一个<b>物理独立但逻辑完整的分布式微服务体系</b>。</p>
       <ul>
-        <li><b>治理</b>：SOA 是庞大服务集合、<b>集中式</b>管理（ESB）；微服务是去中心化管理。</li>
-        <li><b>通信</b>：SOA 多协议 + ESB 中介；微服务用 HTTP / REST / 轻量 RPC 与简单消息。</li>
-        <li><b>数据</b>：SOA 常共享数据库；微服务每服务独立数据存储。</li>
-        <li><b>容器</b>：SOA 容器使用较少；微服务与容器 / K8s 契合度高。</li>
-      </ul>
-      <p>SOA vs 微服务对照表见 <a href="#compare">对比汇总 C5</a>。</p>
-      <ul>
-        <li><b>Apache Dubbo</b>：高性能轻量 RPC 框架，提供面向接口代理的高性能调用、智能容错与负载均衡、服务自动注册发现、高可扩展、运行期流量调度、可视化治理运维。</li>
-        <li><b>Spring Cloud</b>：分布式系统全家桶，涵盖服务发现注册、配置中心、消息总线、负载均衡、断路器、数据监控等。</li>
+        <li><b>特征</b>：服务范围小、专注一类职责；独立进程、独立部署；采用 HTTP / REST / RPC 等轻量通信；低耦合，无严格启动顺序依赖。</li>
+        <li><b>优势</b>：解耦研发、测试与部署流程，提高整体迭代效率；支持水平扩展与冗余部署。</li>
+        <li><b>挑战</b>：远程调用、容量预估、负载均衡、集成测试、大规模部署与运维。</li>
+        <li><b>云原生时代</b>：充分利用云的高可用与安全体系，使应用天然具备更好的可观测性、可控制性与可容错性。</li>
+        <li><b>与 SOA 区别</b>：SOA 集中式治理（ESB）+ 常共享数据库；微服务去中心化管理、每服务独立数据存储、轻量协议、与容器 / K8s 契合度高。见 <a href="#compare">对比汇总 C5</a>。</li>
       </ul>
       <div class="kbox"><span class="kl">真题结论</span><span>「微服务采用去中心化管理，SOA 采用集中式管理」为正确表述；微服务可视为细粒度的 SOA 组件演进。</span></div>
     </article>
-      </div>
-    </div>
-    <div class="sec-block">
-      <div class="group-label">14.3.3 · 无服务器技术（FaaS + BaaS）</div>
-      <div class="cards single">
-
-<article class="card reveal" id="c18" data-freq="2" data-type="mc case">
+<article class="card reveal" id="c21" data-freq="3" data-type="mc case essay">
       <div class="card-top">
-        <span class="card-no">18</span>
-        <div class="card-title"><h3>无服务器技术（FaaS + BaaS）</h3><span class="ref">14.3.3</span></div>
-        <span class="stars">★★<span class="off">★</span></span>
-      </div>
-      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
-      <p>Serverless 通常由两部分构成：<b>FaaS（函数即服务）</b>承载事件驱动的业务函数，<b>BaaS（后端即服务）</b>提供对象存储、数据库、消息、鉴权等托管后端能力。</p>
-      <ul>
-        <li><b>优点</b>：无需管理服务器与运行时；自动弹性、可缩容到 0；按调用次数与执行时长付费；上线快、运维成本低。</li>
-        <li><b>局限</b>：冷启动延迟；厂商绑定与可移植性弱；不适合长驻进程、密集计算、复杂服务互调与强状态场景；本地调试与链路可观测较困难。</li>
-      </ul>
-      <div class="kbox"><span class="kl">选型判断</span><span>突发 / 周期性 / 事件触发的短任务优先考虑；稳定高负载的常驻服务需对比长期成本与延迟。</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">「Serverless 一定更便宜」不成立：长时间高负载下按执行时长计费可能高于常驻实例；冷启动与状态外置是案例常见追问。</div></details>
-    </article>
-      </div>
-    </div>
-    <div class="sec-block">
-      <div class="group-label">14.3.4 · 服务网格 Service Mesh</div>
-      <div class="cards single">
-
-<article class="card reveal" id="c19" data-freq="3" data-type="mc case essay">
-      <div class="card-top">
-        <span class="card-no">19</span>
-        <div class="card-title"><h3>服务网格 Service Mesh（数据面 / 控制面）</h3><span class="ref">14.3.4</span></div>
+        <span class="card-no">21</span>
+        <div class="card-title"><h3>微服务设计约束</h3><span class="ref">14.3.2 云原生微服务</span></div>
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
-      <p>Service Mesh 是专门处理<b>服务间通信</b>的基础设施层：在复杂服务拓扑下可靠传送请求；实践中是一组与应用服务部署在一起、对应用透明的轻量网络代理（<b>Sidecar 边车</b>）。它把 SDK 中的通信与管控能力剥离下沉，使业务与治理完全解耦。</p>
+      <p>一个优秀的微服务系统应遵循以下四类设计约束：</p>
       <ul>
-        <li><b>数据平面 Data Plane</b>：与业务成对部署的 Sidecar 代理（如 Envoy），直接处理出入站数据包：转发、路由、健康检查、负载均衡、认证鉴权，并产生监控数据。</li>
-        <li><b>控制平面 Control Plane</b>：管理代理并下发策略 / 配置；典型实现 Istio（Pilot 流量管理与配置下发、Citadel 证书与安全、Galley 配置校验等）。</li>
+        <li><b>微服务个体约束</b>：业务域相互独立，不同业务域可采用不同技术栈（如推荐系统用 Python）；判断标准「一个微服务团队能吃掉两张披萨」「一个微服务应用至少两周完成一次迭代」；遵循 <b>SRP 单一职责</b>，一个微服务的修改或发布不应影响其他微服务的业务交互。</li>
+        <li><b>服务间横向关系</b>：<b>可发现性</b>——引入第三方服务注册中心，大规模集群看重注册中心的推送与扩展能力；<b>可交互性</b>——语言无关的远程调用协议（REST 标准化，高性能场景用基于 IDL 的二进制协议），并需要独立元数据中心保存服务元数据；<b>面向失败设计</b>——限流、熔断、隔仓、负载均衡成为标准配置，也可用协程、Rx、异步调用、反压提升吞吐。</li>
+        <li><b>与数据层的纵向约束</b>：遵循 <b>DSS（数据存储隔离）</b>，数据是微服务的私有资产，访问数据必须通过该微服务提供的 API；常采用读写分离（CQRS）；尽量无状态，有状态微服务采用计算与存储分离、把数据下沉到分布式存储。</li>
+        <li><b>全局分布式约束</b>：全自动 <b>CI/CD</b> 流水线，支持蓝绿、金丝雀发布；全链路、实时、多维度的可观测能力成为标准配置，并在中心化监控系统中多维度展现；核心诉求是故障发现的时效性与根因定位的精确性。</li>
+      </ul>
+      <div class="kbox"><span class="kl">口诀</span><span>个体两披萨、横向可发现/可交互/面向失败、纵向 DSS/CQRS/无状态、全局 CI-CD/可观测。</span></div>
+    </article>
+<article class="card wide reveal" id="c22" data-freq="2" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">22</span>
+        <div class="card-title"><h3>主要微服务技术</h3><span class="ref">14.3.2 云原生微服务</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>Apache Dubbo</b>：开源高性能 RPC 框架，提供面向接口代理的透明调用、智能负载均衡、自动注册发现、流量路由、可视化治理；生态项目包括 Spring Cloud Alibaba、Nacos、Sentinel、Seata、Chaosblade；v3 向 Service Mesh 演进（Envoy 已支持 Dubbo 协议）。</li>
+        <li><b>Spring Cloud</b>：分布式系统全家桶，涵盖配置管理、服务发现、断路器、智能路由、控制总线、分布式会话等。</li>
+        <li><b>Eclipse MicroProfile</b>：Java 微服务编程模型，提供指标、API 文档、健康检查、容错与分布式跟踪。</li>
+        <li><b>Tars</b>（腾讯）：源自 TAF，支持 C++ / Java / Golang / Node.js / PHP 等多语言，包含开发框架与管理平台。</li>
+        <li><b>SOFAStack</b>（蚂蚁金服）：金融级分布式架构中间件；<b>MOSN</b> 是 Go 语言服务网格数据面代理，支持 Envoy / Istio API。</li>
+        <li><b>Dapr</b>（微软）：可移植、无服务器、事件驱动的分布式应用运行时，支持有状态与无状态微服务，可运行在云和边缘环境。</li>
+      </ul>
+      <div class="kbox"><span class="kl">选型记忆</span><span>RPC 看 Dubbo、生态看 Spring Cloud、多语言看 Tars、金融级看 SOFAStack/MOSN、边缘运行时看 Dapr。</span></div>
+    </article>
+      </div>
+    </div>
+    <div class="sec-block wide">
+      <div class="group-label">14.3.3 无服务器技术</div>
+      <div class="cards">
+<article class="card reveal" id="c23" data-freq="2" data-type="mc case">
+      <div class="card-top">
+        <span class="card-no">23</span>
+        <div class="card-title"><h3>技术特点</h3><span class="ref">14.3.3 无服务器技术</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+      <p><b>Serverless</b> 将应用整个运行委托给云：开发者不关心服务器、操作系统、网络配置与容量，事件到来时云启动 / 调度进程，处理完成后自动关闭回收。</p>
+      <ul>
+        <li><b>四大特征</b>：① <b>全托管计算服务</b>：只需写代码，无需运维服务器等基础设施；② <b>通用性</b>：结合云 BaaS API 能支撑云上各类应用；③ <b>自动弹性伸缩</b>：无需提前做容量规划；④ <b>按量计费</b>：降低成本。</li>
+        <li><b>FaaS（函数即服务）</b>是最具代表性的形态：函数由事件驱动执行（如对象存储上传 / 删除事件），支持大规模数据实时并行处理与消息实时处理；<b>BaaS</b> 提供对象存储、数据库、消息、鉴权等托管后端能力。</li>
+        <li><b>容器融合形态</b>：阿里云 ECI / SAE、Google CloudRun、开源 Knative（基于 K8s）；以容器镜像为载体，无需改代码即可部署，享受全托管、自动弹性、按量计费。</li>
+        <li><b>普及难点</b>：事件驱动改变应用架构、开发习惯与交付流程；生态不成熟，研发流程需重新适配；细粒度运行带来<b>冷启动延迟</b>、按需建立数据库连接成本高等挑战。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>全托管 · 通用 · 自动弹性 · 按量计费；FaaS + BaaS；冷启动是主要代价。</span></div>
+    </article>
+<article class="card reveal" id="c24" data-freq="2" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">24</span>
+        <div class="card-title"><h3>技术关注点</h3><span class="ref">14.3.3 无服务器技术</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>计算资源弹性调度</b>：采用「<b>白盒</b>」调度，以应用负载特征为依据；闭环流程：指标收集 → 在线决策 → 离线分析 → 决策优化；实例放置四类目标——<b>容错</b>（分散到不同节点 / 可用区）、<b>资源利用率</b>（混部、迁移碎片化实例做「碎片整理」）、<b>性能</b>（复用启动过相同应用 / 函数的节点、利用缓存加速启动）、<b>数据驱动</b>（离线全量数据分析为调优提供依据）。</li>
+        <li><b>负载均衡和流控</b>：资源调度是关键链路，需分片并横向扩展到多台机器，支撑每秒近百万次调度请求；分片管理器负责分片的迁移、分裂、合并；多租户环境下做好流量隔离，避免应用相互干扰。</li>
+        <li><b>安全性</b>：要能执行任意用户代码，需从权限管理、网络安全、数据安全、运行时安全多维度保障；<b>轻量安全容器</b>等虚拟化技术隔离粒度更小、启动更快、开销更低，提高资源利用率。</li>
+      </ul>
+      <div class="kbox"><span class="kl">口诀</span><span>调度「白盒」四目标：容错、利用率、性能、数据驱动；再抓负载流控与多租户隔离、安全容器。</span></div>
+    </article>
+      </div>
+    </div>
+    <div class="sec-block wide">
+      <div class="group-label">14.3.4 服务网格</div>
+      <div class="cards">
+<article class="card reveal" id="c25" data-freq="3" data-type="mc case essay">
+      <div class="card-top">
+        <span class="card-no">25</span>
+        <div class="card-title"><h3>技术特点</h3><span class="ref">14.3.4 服务网格</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p><b>服务网格（Service Mesh）</b>将微服务间的连接、安全、流量控制和可观测等通用功能<b>下沉为平台基础设施</b>，实现应用与平台基础设施解耦，以无侵入方式实现应用轻量化。</p>
+      <ul>
+        <li>请求被服务代理（<b>Sidecar</b>）截获，由代理完成服务发现、熔断、限流等策略，策略在控制平面统一配置；</li>
+        <li><b>数据平面 Data Plane</b>：与业务成对部署的 Sidecar 代理（如 Envoy），直接处理出入站数据包：转发、路由、健康检查、负载均衡、认证鉴权，并产生监控数据；</li>
+        <li><b>控制平面 Control Plane</b>：管理代理并下发策略 / 配置；Istio 主要组件：<b>Pilot</b>（服务发现、流量管理）、<b>Mixer</b>（访问控制、可观测性，早期版本）、<b>Citadel</b>（终端用户认证、流量加密）。</li>
+        <li><b>开销与收益</b>：调用链多出 4 个 IPC 通信，百毫秒级业务调用延迟可控制在 <b>2% 以内</b>，同时获得流量控制、服务治理、可观测，以及 <b>4 个 9（99.99%）以上</b>的高可用、容灾与安全能力。</li>
+        <li><b>演进</b>：数据面与控制面协议标准化；Istio 采纳 Envoy 的 <b>xDS</b> 协议；微软提出 <b>SMI</b>（Service Mesh Interface），<b>UDPA</b> 基于 xDS 扩展；Envoy 是数据面事实标准，社区探索 Wasm 隔离插件支持多语言；安全结合 POD Identity、mTLS、RPC 上 RBAC / ACL、基于 Identity 的微隔离。</li>
       </ul>
       <p>数据面 / 控制面对照表见 <a href="#compare">对比汇总 C6</a>。</p>
-      <ul>
-        <li>业务无侵入获得：灰度 / 流量治理、熔断限流、mTLS 加密与身份认证、统一指标 / 日志 / 链路。</li>
-      </ul>
       <div class="kbox"><span class="kl">口诀</span><span>「数据面干活（Envoy 转发），控制面发令（Istio 管策略）；Sidecar 与业务同生共死。」</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">① Sidecar 与业务容器在同一 Pod 中；② 业务代码不感知网格，不能把业务逻辑写进 Envoy；③ Istio 是 Service Mesh 的一种<b>实现</b>，不是唯一标准，数据面 / 控制面的分工才是通用考点。</div></details>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① Sidecar 与业务容器在同一 Pod 中；② 业务代码不感知网格，不能把业务逻辑写进 Envoy；③ Istio 是 Service Mesh 的一种<b>实现</b>，不是唯一标准。</div></details>
+    </article>
+<article class="card reveal" id="c26" data-freq="2" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">26</span>
+        <div class="card-title"><h3>主要技术</h3><span class="ref">14.3.4 服务网格</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>Istio</b>（2017 年发起）：明确划分数据平面（Envoy）与控制平面；1.12 版达到小规模集群可上生产环境水平，但性能仍受业界批评；是大多数云厂商默认使用的服务网格方案。</li>
+        <li><b>Linkerd</b>：数据平面采用 Rust（linkerd-proxy），控制平面采用 Go；在时延、资源消耗方面优于 Istio，但功能不如 Istio 完整。</li>
+        <li><b>Consul</b>：控制面使用 ConsulServer，数据面可以选择性地使用 Envoy。</li>
+        <li><b>Conduit</b>：Kubernetes 上的超轻量级 Service Mesh（Rust 数据面、Go 控制面），目标是成为最快、最轻、最简单且最安全的服务网格，更适合 Kubernetes 低资源部署。</li>
+      </ul>
+      <div class="kbox"><span class="kl">一句话</span><span>Istio 功能最全、生态最广；Linkerd / Conduit 更轻量，时延与资源占优；Consul 数据面可选 Envoy。</span></div>
     </article>
       </div>
     </div>
     <div class="sec-block">
-      <div class="group-label">14.4.1 – 14.4.5 · 云原生案例综合</div>
+      <div class="group-label">14.4.1 某旅行公司云原生改造</div>
       <div class="cards single">
-
-<article class="card reveal" id="c20" data-freq="3" data-type="case essay">
+<article class="card reveal" id="c27" data-freq="3" data-type="case essay">
       <div class="card-top">
-        <span class="card-no">20</span>
-        <div class="card-title"><h3>云原生案例综合：旅行 / 汽车 / 快递 / 电商 / 体育用品</h3><span class="ref">14.4.1 – 14.4.5</span></div>
+        <span class="card-no">27</span>
+        <div class="card-title"><h3>某旅行公司云原生改造</h3><span class="ref">14.4.1 某旅行公司云原生改造</span></div>
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
-      <p>教材用不同行业案例说明云原生改造要从<b>业务痛点</b>出发，分阶段落地。答题按「现状/挑战 → 目标 → 架构措施 → 治理与迁移 → 效果验证」组织，技术名词要对应具体问题。</p>
+      <p><b>背景与挑战</b>：港股「OTA 第一股」，2021 年上半年 MAU 约 2.56 亿、Q2 达 2.8 亿（同比 +58.3%）。两大问题：① 合并后两套技术体系（构建、发布）需收敛统一到平台；② 在线旅行流量存在季度、节假日、每日时段波峰波谷，资源利用率波动大。</p>
       <ul>
-        <li><b>旅行公司（14.4.1）</b>：合并后整合技术体系与平台、提升资源利用率，再构建弹性应用（容器、声明式 API、不可变基础设施、服务网格）应对节假日流量。</li>
-        <li><b>汽车公司（14.4.2）</b>：业务牵引数字化转型，围绕业务目标规划云原生平台、应用现代化与持续迭代。</li>
-        <li><b>快递公司（14.4.3）</b>：核心链路服务化、容器化、弹性伸缩、自动化交付与可观测 / 韧性治理，分批迁移并验证容量与故障恢复。</li>
-        <li><b>电商（14.4.4）</b>：按业务边界拆分治理服务，弹性伸缩与流量治理应对促销峰值，CI/CD 与监控反馈支撑频繁发布。</li>
-        <li><b>体育用品公司（14.4.5）</b>：将稳定共性能力沉淀为中台服务，统一技术底座与治理，避免中台变成新的集中式大单体。</li>
+        <li><b>第一阶段（整合与资源效率）</b>：多套旧系统合并到以云原生应用为核心的私有云；IaaS/PaaS 虚拟化封装、切割、投产自动化；网络 Vxlan / 大二层，计算 KVM、容器网络 BGP / Host、绑核 NUMA，存储远端 Ceph + 本地块存储，异构 GPU 用 CUDA library 切分与分时复用；用<b>时序数据预测应用规模</b>；低版本 Java 识别不了容器规格→自研<b>垂直扩缩容</b> + 升级 JVM + 引入隔离性强的 <b>Kata Container</b>。</li>
+        <li><b>第二阶段（稳定性）</b>：公有云 + 私有云 + 离线专属云；推动业务使用<b>声明式 API、不可变基础设施、服务网格、容器服务</b>；镜像预热分发、专线直连内网、缓存与持久化数据常驻云上、多集群智能调度；针对卡顿尝试 Scale Zero。</li>
+        <li><b>第三阶段（应用云原生化）</b>：基础组件与服务改造，应用不再关注底层资源、机房、运行时间与供应商；标准云原生应用模型实现跨地域跨云自动灾备与部署，向云原生 DevOps 演进。</li>
+        <li><b>效益</b>：订单业务迁共享集群后仅用原独享集群 <b>40%</b> 机器；单机资源利用率提升 <b>20%</b>，下架一半服务器；节省资源用于离线混部，未新增机器即撑住多次峰值与爆款日常流量 <b>300%</b> 的峰值。</li>
       </ul>
-      <p>五大案例完整对照表见 <a href="#compare">对比汇总 C8</a>。</p>
-      <div class="kbox"><span class="kl">案例答题骨架</span><span>先写业务痛点和质量属性，再写服务拆分/容器平台/弹性与韧性/自动化与可观测，最后写分阶段迁移、治理措施和可量化验证指标（峰值吞吐、资源利用率、恢复时间、发布周期）。</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">案例介绍中提到某项技术，不代表所有场景都应照搬。答题要建立「痛点—措施—收益」因果关系；核心系统改造还需说明渐进迁移、兼容、回滚和数据一致性保障。上表是考点归纳，不替代教材案例中的企业专属实施细节。</div></details>
+      <div class="kbox"><span class="kl">答题要点</span><span>分三阶段：整合平台与资源 → 声明式/不可变/网格保稳定 → 应用云原生化与跨云灾备；量化收益显著。</span></div>
+    </article>
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">14.4.2 云原生技术助力某汽车公司数字化转型实践</div>
+      <div class="cards single">
+<article class="card reveal" id="c28" data-freq="2" data-type="case essay">
+      <div class="card-top">
+        <span class="card-no">28</span>
+        <div class="card-title"><h3>云原生技术助力某汽车公司数字化转型实践</h3><span class="ref">14.4.2 云原生技术助力某汽车公司数字化转型实践</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p><b>背景与挑战</b>：车企服务从购车延伸到覆盖购车后全生命周期，通过互联网直触客户、营销常态化；需同时支撑<b>稳态业务</b>（产品配置、价格、合同管理）与<b>敏态业务</b>（商机、营销、电商、快速迭代），二者长期共存；「软件定义汽车」下向移动服务、自动驾驶、娱乐与车内体验服务商转型。</p>
+      <ul>
+        <li><b>容器云平台</b>：承载核心 App、二手车、在线支付、优惠券等核心应用；多租户弹性计算、数据持久化、应用发布、健康检查、日志分析、监控告警。</li>
+        <li><b>数字混合云交付</b>：私有云 + 公有云；按敏态 / 稳态与管控要求划分部署，公有云承接临时突发或短期高 TPS 业务；PaaS 标准化让私有云与公有云交付体验一致。</li>
+        <li><b>微服务治理体系</b>：领域设计、系统设计拆分原庞大云体系应用，形成能量、社群、用户、车辆、订单等共享业务服务；制定设计开发规范、实施路径与配套，沉淀为业务中台。</li>
+        <li><b>DevOps 贯穿</b>：规避软件黑盒、自主透明管理核心代码资产；全流程自动化、透明化、标准化。</li>
+        <li><b>效益</b>：满足高可用、高性能、高扩展、高伸缩、高安全；应用交付周期从 2 个月缩短到 1 个月；持续布局车联网、共享出行等新场景。</li>
+      </ul>
+    </article>
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">14.4.3 某快递公司核心业务系统云原生改造</div>
+      <div class="cards single">
+<article class="card reveal" id="c29" data-freq="3" data-type="case">
+      <div class="card-top">
+        <span class="card-no">29</span>
+        <div class="card-title"><h3>某快递公司核心业务系统云原生改造</h3><span class="ref">14.4.3 某快递公司核心业务系统云原生改造</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+      <p><b>背景与挑战</b>：日订单处理量千万级、物流轨迹处理量亿级、每天 TB 级数据、1300+ 计算节点实时处理；核心业务运行在 IDC，传统 IOE 架构、系统架构不规范、稳定性与研发效率受限，软件交付周期长，大促资源保障困难；2019 年起迁往阿里云。</p>
+      <ul>
+        <li><b>关键改造</b>：从 VMware + Oracle 转向基于 K8s 的云原生架构；<b>云原生数据库</b>——引入 OLTP + OLAP 两类数据库，拆分在线数据与离线分析，摆脱 Oracle 依赖并满足历史数据查询；<b>应用容器化</b>——解决开发/测试/生产环境不一致，效率和速度优于虚拟机；<b>微服务改造</b>——替换 Oracle 存储过程/触发器与 OGG 同步，利用 K8s 服务发现按业务域拆分。</li>
+        <li><b>架构阐述</b>：阿里云 ACK + 神龙裸金属 + 云数据库；计算资源来自神龙裸金属，搭配 K8s 利用率更合理、按需取用、促销后释放；流量分公网请求与内部调用两套，云 DNS + PrivateZone，Ingress 统一域名转发减少公网 SLB。</li>
+        <li><b>平台 / 应用 / 运维</b>：打通 DevOps 闭环（测试、集成、预发、生产），集成日志、链路诊断与 Metrics，统一 APIServer 支持多云混合云；每个应用独立 Namespace 隔离，YAML 模板改镜像即升级、本地旧镜像快速回滚；采用托管版容器服务免去 Master 节点运维，只维护 Worker 上下线；PaaS 平台完成日志搜索与扩缩容。</li>
+        <li><b>效益</b>：公有云按量付费、用完释放；云产品提供至少 <b>5 个 9（99.999%）</b> SLA；持续集成缩短到分钟级；SLS 快速定位问题；300+ 云组件开箱即用。</li>
+      </ul>
+    </article>
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">14.4.4 某电商业务云原生改造</div>
+      <div class="cards single">
+<article class="card reveal" id="c30" data-freq="2" data-type="case">
+      <div class="card-top">
+        <span class="card-no">30</span>
+        <div class="card-title"><h3>某电商业务云原生改造</h3><span class="ref">14.4.4 某电商业务云原生改造</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+      <p><b>背景与挑战</b>：某化妆品线上销售品牌；开发迭代快、线上问题多、定位耗时长；双 11、双 12、小程序、直播带货等大促频繁，稳定性压力大，第三方接口和慢 SQL 可能引发严重故障；压测与容量评估频繁但缺常态化机制；大促与日常资源差距大，需要频繁扩缩容。</p>
+      <ul>
+        <li><b>方案</b>：引入阿里云容器服务 <b>ACK</b>、<b>Spring Cloud Alibaba</b>、<b>PTS</b>（压测）、<b>AHAS</b>（限流降级）、链路追踪等，对应用做容器化改造并部署，优化测试、容量评估与扩缩容环节。</li>
+        <li><b>关键点</b>：容器化支撑大促快速弹性扩容；提前接入链路追踪定位异常服务；PTS 秒级拉起流量做真实高并发压测；采集压测数据分析强弱依赖与瓶颈，对关键接口、第三方调用、慢 SQL 与整体负载限流保护；大促前完成 ECS/RDS/安全扩容、链路梳理、缓存与连接池预热、监控大屏与保障演练。</li>
+        <li><b>效益</b>：AHAS 限流降级与系统防护提供保底；PTS + ARMS 评估单机与整体容量，支撑资源规划与成本预测；建立大促保障标准流程与应急机制；通过 ACK 快速拉起测试环境、PTS 即时压测、ARMS 诊断瓶颈、AHAS 实时限流降级；<b>节约服务器成本 50% 以上</b>。</li>
+      </ul>
+    </article>
+      </div>
+    </div>
+    <div class="sec-block wide">
+      <div class="group-label">14.4.5 某体育用品公司基于云原生架构的业务中台构建</div>
+      <div class="cards single">
+<article class="card reveal" id="c31" data-freq="3" data-type="case essay">
+      <div class="card-top">
+        <span class="card-no">31</span>
+        <div class="card-title"><h3>某体育用品公司基于云原生架构的业务中台构建</h3><span class="ref">14.4.5 某体育用品公司基于云原生架构的业务中台构建</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+      <p><b>背景与挑战</b>：2016 年第三次战略升级，提出以消费者体验为核心的「3+」战略（互联网+、体育+、产品+）。四大挑战：① 商业套件无法适应多品牌拆分重组，业务流程与组织调整受限；② 「烟囱」系统多达 <b>63 套</b>、IT 供应商 <b>30 余家</b>，全渠道整合需打通几十套系统；③ 系统割裂、数据不能实时在线，传统单体 SQL Server 并发受限，<b>6000+ 门店</b>数据只能 T+1 回传，影响库存协同周转；④ 重复建设、重复数据模型、重复维护，成本浪费。</p>
+      <ul>
+        <li><b>方案</b>：打造基于云原生架构的全渠道业务中台，通用功能云端合并、标准化、共享；设置<b>商品中心、渠道中心、库存中心、订单中心、营销中心、用户中心、结算中心</b>七大共享服务中心。</li>
+        <li><b>架构五层</b>：应用侧（门店 POS、电商 OMS、分销 DRP、会员 CRM、智能分析、全渠道运营平台）、共享中心（通用能力沉淀，输出实时在线统一可复用能力）、技术层（Kubernetes、EDAS、MQ、ARMS、PTS，核心交易链路支持 <b>10 万 TPS</b> 且可无限扩容）、基础设施 IaaS、后台系统（SAP、生产系统、HR/OA）。</li>
+        <li><b>实施与效益</b>：2017 年 1 月启动，6 个月完成调研、设计、研发、测试，4 个月完成全国 <b>42 家分公司、6000+ 门店</b>上线；POS 从离线升级在线，核心业务由中台统一提供，集团强管控；全局库存共享、订单全渠道实时流转；<b>售罄率 +8%、缺货率 −12%、周转率 +20%</b>；吸收 DDD 打破烟囱式建设；至 2019 年初 <b>80%</b> 前台应用运行在中台之上。</li>
+      </ul>
+      <div class="kbox"><span class="kl">案例答题骨架</span><span>先写业务痛点和质量属性，再写服务拆分 / 容器平台 / 弹性与韧性 / 自动化与可观测，最后写分阶段迁移、治理措施和可量化验证指标（峰值吞吐、资源利用率、恢复时间、发布周期）。</span></div>
     </article>
       </div>
     </div>
   </div>
-
 
   <div class="empty-state" id="emptyState">没有匹配的考点。<b>试试清空搜索词或切换筛选条件。</b></div>
 </section>
@@ -1025,7 +1217,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <article class="card wide reveal cmp">
       <div class="card-top">
         <span class="card-no">C1</span>
-        <div class="card-title"><h3>分布式事务模式对比：XA / TCC / SAGA / Seata AT</h3><span class="ref">14.2.3（5）· 案例高频</span></div>
+        <div class="card-title"><h3>分布式事务模式对比：XA / TCC / SAGA / Seata AT</h3><span class="ref">14.2.3 分布式事务模式 · 案例高频</span></div>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span></div>
       <div class="tbl-scroll"><table>
@@ -1063,7 +1255,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <article class="card wide reveal cmp">
       <div class="card-top">
         <span class="card-no">C2</span>
-        <div class="card-title"><h3>韧性五手段：重试 / 限流 / 降级 / 熔断 / 反压</h3><span class="ref">14.2.2（4）· 案例高频</span></div>
+        <div class="card-title"><h3>韧性五手段：重试 / 限流 / 降级 / 熔断 / 反压</h3><span class="ref">14.2.2 韧性原则 · 案例高频</span></div>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span></div>
       <div class="tbl-scroll"><table>
@@ -1082,7 +1274,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <article class="card wide reveal cmp">
       <div class="card-top">
         <span class="card-no">C3</span>
-        <div class="card-title"><h3>可观测架构三大支柱：Logging / Tracing / Metrics</h3><span class="ref">14.2.3（6）</span></div>
+        <div class="card-title"><h3>可观测架构三大支柱：Logging / Tracing / Metrics</h3><span class="ref">14.2.3 可观测架构</span></div>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
       <div class="tbl-scroll"><table>
@@ -1099,7 +1291,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <article class="card wide reveal cmp">
       <div class="card-top">
         <span class="card-no">C4</span>
-        <div class="card-title"><h3>Serverless 模式：适合 vs 不适合</h3><span class="ref">14.2.3（3）</span></div>
+        <div class="card-title"><h3>Serverless 模式：适合 vs 不适合</h3><span class="ref">14.2.3 Serverless 模式</span></div>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
       <div class="tbl-scroll"><table>
@@ -1125,7 +1317,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <article class="card wide reveal cmp">
       <div class="card-top">
         <span class="card-no">C5</span>
-        <div class="card-title"><h3>SOA vs 微服务：治理 / 通信 / 数据 / 容器</h3><span class="ref">14.3.2</span></div>
+        <div class="card-title"><h3>SOA vs 微服务：治理 / 通信 / 数据 / 容器</h3><span class="ref">14.3.2 云原生微服务</span></div>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span></div>
       <div class="tbl-scroll"><table>
@@ -1143,7 +1335,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <article class="card wide reveal cmp">
       <div class="card-top">
         <span class="card-no">C6</span>
-        <div class="card-title"><h3>Service Mesh：数据面 vs 控制面</h3><span class="ref">14.3.4</span></div>
+        <div class="card-title"><h3>Service Mesh：数据面 vs 控制面</h3><span class="ref">14.3.4 服务网格</span></div>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span></div>
       <div class="tbl-scroll"><table>
@@ -1159,7 +1351,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <article class="card wide reveal cmp">
       <div class="card-top">
         <span class="card-no">C7</span>
-        <div class="card-title"><h3>三大典型云原生反模式</h3><span class="ref">14.2.4 · 案例题必背</span></div>
+        <div class="card-title"><h3>三大典型云原生反模式</h3><span class="ref">14.2.4 典型的云原生架构反模式</span></div>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span></div>
       <div class="tbl-scroll"><table>
@@ -1188,17 +1380,42 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <article class="card wide reveal cmp">
       <div class="card-top">
         <span class="card-no">C8</span>
-        <div class="card-title"><h3>云原生五大案例综合：旅行 / 汽车 / 快递 / 电商 / 体育用品</h3><span class="ref">14.4.1 – 14.4.5</span></div>
+        <div class="card-title"><h3>云原生架构案例分析：五大案例对比</h3><span class="ref">14.4 云原生架构案例分析</span></div>
       </div>
       <div class="card-meta"><span class="tag case">案例</span><span class="tag essay">论文</span></div>
       <div class="tbl-scroll"><table>
-        <thead><tr><th>案例</th><th>主要问题 / 目标</th><th>可提炼的架构措施与考法</th></tr></thead>
+        <thead><tr><th>案例</th><th>背景与挑战</th><th>核心措施</th><th>可量化效益</th></tr></thead>
         <tbody>
-          <tr><td><b>旅行公司云原生改造</b><br>14.4.1</td><td>合并后技术体系需整合；节假日流量波动；集群规模扩大后稳定性挑战</td><td>先整合资源与平台、提升资源利用率；再构建弹性应用，结合容器、声明式 API、不可变基础设施、服务网格和自动恢复增强稳定性。体现分阶段改造。</td></tr>
-          <tr><td><b>汽车公司数字化转型</b><br>14.4.2</td><td>传统业务与 IT 需要协同转型，支撑数字化业务创新</td><td>围绕业务数字化目标规划云原生平台和应用改造，强调业务牵引、平台能力建设、应用现代化及持续迭代；不要只罗列容器技术。</td></tr>
-          <tr><td><b>快递公司核心系统改造</b><br>14.4.3</td><td>核心业务需应对订单/物流高峰、业务连续性与快速交付要求</td><td>分析核心链路和峰值负载，采用服务化、容器化、弹性伸缩、自动化交付和可观测/韧性治理；迁移需分批、验证容量与故障恢复，保障核心链路。</td></tr>
-          <tr><td><b>电商业务云原生改造</b><br>14.4.4</td><td>业务变化快、促销峰值明显，要求快速迭代并稳定承载流量</td><td>按业务边界拆分和治理服务，利用弹性伸缩及流量治理应对峰值，以自动化流水线和监控反馈支撑频繁发布；关注数据一致性与故障隔离。</td></tr>
-          <tr><td><b>体育用品公司业务中台</b><br>14.4.5</td><td>多业务/渠道存在能力重复和数据孤岛，希望沉淀共享能力并支持前台快速创新</td><td>将稳定、共性的业务能力沉淀为中台服务，前台面向场景组合调用；建设统一技术底座与服务治理。边界应由业务能力决定，避免把中台做成新的集中式大单体。</td></tr>
+          <tr>
+            <td><b>某旅行公司云原生改造</b><br>14.4.1</td>
+            <td>合并后两套技术体系待收敛；在线旅行流量波峰波谷明显，资源利用率波动大</td>
+            <td>三阶段：① 私有云整合、虚拟化切割、时序数据预测规模、垂直扩缩容 + Kata Container；② 声明式 API、不可变基础设施、服务网格、容器服务，多集群智能调度；③ 应用云原生化、跨地域跨云灾备、云原生 DevOps</td>
+            <td>订单业务仅用原 40% 机器；单机利用率 +20%；下架一半服务器；未新增机器撑住 300% 爆款流量</td>
+          </tr>
+          <tr>
+            <td><b>某汽车公司数字化转型</b><br>14.4.2</td>
+            <td>服务覆盖购车后全生命周期；稳态业务与敏态业务长期共存；「软件定义汽车」转型</td>
+            <td>容器云平台承载核心应用；私有云 + 公有云混合交付，按敏态/稳态划分；领域设计拆分形成共享业务服务与业务中台；DevOps 全流程自动化、透明化、标准化</td>
+            <td>交付周期从 2 个月缩短到 1 个月；满足高可用、高性能、高扩展、高伸缩、高安全</td>
+          </tr>
+          <tr>
+            <td><b>某快递公司核心业务系统</b><br>14.4.3</td>
+            <td>日订单千万级、轨迹亿级、每天 TB 级数据；传统 IOE 架构、交付周期长、大促资源保障难</td>
+            <td>阿里云 ACK + 神龙裸金属 + 云数据库；OLTP/OLAP 拆分替代 Oracle；容器化解决环境一致；K8s 服务发现按业务域拆微服务；Namespace 隔离、DevOps 闭环、托管 Master 节点</td>
+            <td>至少 5 个 9 SLA；持续集成缩短至分钟级；按量付费、用完释放；300+ 云组件开箱即用</td>
+          </tr>
+          <tr>
+            <td><b>某电商业务云原生改造</b><br>14.4.4</td>
+            <td>化妆品线上品牌；迭代快、问题定位慢；大促频繁、第三方接口与慢 SQL 风险；压测与容量评估缺常态化</td>
+            <td>ACK 容器化 + Spring Cloud Alibaba；链路追踪提前接入；PTS 秒级压测；AHAS 限流降级与系统防护；大促前扩容、缓存与连接池预热、监控大屏与保障演练</td>
+            <td>大促保障常态化；容量评估支撑资源规划与成本预测；节约服务器成本 50% 以上</td>
+          </tr>
+          <tr>
+            <td><b>某体育用品公司业务中台</b><br>14.4.5</td>
+            <td>63 套烟囱系统、30 余家供应商；多品牌拆分受限；6000+ 门店数据 T+1 回传；重复建设</td>
+            <td>基于云原生架构的全渠道业务中台；商品/渠道/库存/订单/营销/用户/结算七大共享中心；K8s + EDAS + MQ + ARMS + PTS；DDD 领域驱动设计</td>
+            <td>核心交易链路 10 万 TPS；4 个月完成 42 家分公司、6000+ 门店上线；售罄率 +8%、缺货率 −12%、周转率 +20%</td>
+          </tr>
         </tbody>
       </table></div>
       <div class="kbox"><span class="kl">一句话</span><span>答题骨架：现状 / 痛点 → 目标 → 架构措施 → 治理与迁移 → 可量化效果（吞吐、利用率、恢复时间、发布周期）。</span></div>
@@ -1361,6 +1578,42 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
   CH.14 · CLOUD NATIVE ARCHITECTURE · 依据《系统架构设计师教程（第2版）》第14章整理 · 单文件离线可用 · 进度保存在本机浏览器
 </footer>
 </div>
+
+<!-- ================= 右侧笔记栏 ================= -->
+<button class="note-toggle" id="noteToggle" type="button" title="展开 / 收起笔记"><b>✎</b><span>笔记</span></button>
+<aside class="note-panel" id="notePanel" aria-label="考点笔记">
+  <div class="np-head">
+    <div class="np-title"><b>我的笔记</b></div>
+    <button class="np-close" id="npClose" type="button" title="收起">✕</button>
+  </div>
+  <div class="np-body">
+
+    <!-- ===== 笔记 一：直接在下面 .np-note 里写 HTML 内容 ===== -->
+    <div class="np-item">
+      <div class="np-label"><b>一</b></div>
+      <div class="np-note" data-note="n1"><!-- 笔记一内容写在这里 --></div>
+    </div>
+
+    <!-- ===== 笔记 二 ===== -->
+    <div class="np-item">
+      <div class="np-label"><b>二</b></div>
+      <div class="np-note" data-note="n2"><!-- 笔记二内容写在这里 --></div>
+    </div>
+
+    <!-- ===== 笔记 三 ===== -->
+    <div class="np-item">
+      <div class="np-label"><b>三</b></div>
+      <div class="np-note" data-note="n3"><!-- 笔记三内容写在这里 --></div>
+    </div>
+
+    <!-- ===== 笔记 四 ===== -->
+    <div class="np-item">
+      <div class="np-label"><b>四</b></div>
+      <div class="np-note" data-note="n4"><!-- 笔记四内容写在这里 --></div>
+    </div>
+
+  </div>
+</aside>
 
 <div class="toast" id="toast"></div>
 
@@ -1642,6 +1895,12 @@ $("#quizBox").addEventListener("click",function(e){
 });
 startQuiz();
 applyFilters();
+/* ---------- 右侧笔记：仅负责展开/收起，内容直接写在 HTML 的 .np-note 里 ---------- */
+function setNotesOpen(on){document.body.classList.toggle("notes-open",on)}
+$("#noteToggle").addEventListener("click",function(){setNotesOpen(!document.body.classList.contains("notes-open"))});
+$("#npClose").addEventListener("click",function(){setNotesOpen(false)});
+setNotesOpen(window.innerWidth>=1400);
+
 })();
 </script>
 </body>

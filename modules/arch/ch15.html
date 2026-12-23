@@ -404,9 +404,6 @@ body.notes-open .note-panel{transform:none;opacity:1;pointer-events:auto}
 .np-close{border:1px solid var(--line);background:none;color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;font-size:12px;flex-shrink:0}
 .np-close:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
 .np-body{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:12px}
-.np-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
-.np-label b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.3)}
-.np-label i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.28);border-radius:5px;padding:1px 5px;white-space:nowrap}
 .np-item{display:flex;flex-direction:column;flex:1;min-height:132px}
 .np-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
 .np-label b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.3)}
@@ -415,7 +412,19 @@ body.notes-open .note-panel{transform:none;opacity:1;pointer-events:auto}
   background:var(--bg); border:1px solid var(--line); border-radius:9px;
   padding:8px 10px; font-size:12.5px; line-height:1.7; color:var(--muted);
 }
-.np-note:empty::before{content:"留空 · 直接改 HTML 里的注释位置填入内容";color:var(--faint);font-size:11.5px}
+.np-note:empty{
+  border:1.5px dashed rgba(47,212,245,.55);
+  background:
+    repeating-linear-gradient(135deg, rgba(47,212,245,.05) 0 10px, transparent 10px 20px),
+    var(--bg);
+  display:grid; place-items:center; text-align:center; padding:14px 12px;
+}
+.np-note:empty::before{
+  content:"✎ 空白笔记\A在 HTML 里此 div 内填写";
+  white-space:pre-line;
+  color:rgba(47,212,245,.72);
+  font-family:var(--mono); font-size:11px; line-height:1.9; letter-spacing:.5px;
+}
 .np-note p{font-size:12.5px;margin:0 0 6px}
 .np-note p:last-child{margin-bottom:0}
 .np-note b{color:var(--ink)}
@@ -1249,7 +1258,7 @@ body.notes-open .note-toggle{right:344px}
 </div>
 
 <!-- ================= 右侧笔记栏 ================= -->
-<button class="note-toggle" id="noteToggle" type="button" title="展开 / 收起笔记（自动保存到本机）"><b>✎</b><span>笔记</span></button>
+<button class="note-toggle" id="noteToggle" type="button" title="展开 / 收起笔记"><b>✎</b><span>笔记</span></button>
 <aside class="note-panel" id="notePanel" aria-label="考点笔记">
   <div class="np-head">
     <div class="np-title"><b>我的笔记</b></div>

@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第10章 · 软件架构的演化和维护考点手册 — 系统架构设计师</title>
+<meta name="description" content="系统架构设计师第10章软件架构的演化和维护考点手册。">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+:root{
+  --bg:#070d1a; --surface:#0c1526; --surface2:#101c33; --overlay:#152441;
+  --line:#1c3054; --line2:#27406e;
+  --ink:#dce8ff; --muted:#8ba1c9; --faint:#5c7099;
+  --blue:#3f8cff; --cyan:#2fd4f5; --amber:#ffb224; --magenta:#f46bcb;
+  --green:#3ddc97; --red:#ff6b6b; --violet:#8f7bff;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --nav-h:58px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.75; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 12% -6%, rgba(63,140,255,.16), transparent 60%),
+    radial-gradient(760px 460px at 92% 4%, rgba(47,212,245,.10), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(143,123,255,.10), transparent 62%),
+    var(--bg);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background:
+    repeating-linear-gradient(0deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px);
+  mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+  -webkit-mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+}
+::selection{background:rgba(63,140,255,.4)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--surface)}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--surface)}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+section{scroll-margin-top:calc(var(--nav-h) + 18px)}
+
+/* ---------- 顶部导航 ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:100;
+  display:flex; align-items:center; gap:14px; padding:0 20px;
+  background:rgba(9,15,29,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  font-family:var(--mono);font-weight:700;font-size:13px;color:#fff;
+  box-shadow:0 0 18px rgba(63,140,255,.45);
+}
+.brand-txt{font-weight:700;font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.brand-txt small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:400;letter-spacing:1.5px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  padding:6px 12px;border-radius:7px;font-size:13px;color:var(--muted);
+  white-space:nowrap;transition:.18s;border:1px solid transparent;
+}
+.nav-links a:hover{color:var(--ink);background:var(--overlay)}
+.nav-links a.active{color:var(--cyan);background:rgba(47,212,245,.1);border-color:rgba(47,212,245,.3)}
+.nav-progress{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-progress .bar{width:86px;height:6px;border-radius:3px;background:var(--overlay);overflow:hidden}
+.nav-progress .bar i{display:block;height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .4s}
+.nav-progress span{font-family:var(--mono);font-size:11px;color:var(--green);min-width:38px;text-align:right}
+.nav-back{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+  padding:6px 10px;border-radius:7px;border:1px solid var(--line);
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  background:transparent;transition:.18s;white-space:nowrap;
+}
+.nav-back:hover{color:var(--cyan);border-color:rgba(47,212,245,.5);background:rgba(47,212,245,.08)}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:64px 0 8px;flex-wrap:wrap}
+.sec-head .no{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:2px}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:1px}
+.sec-head .sub{font-size:13px;color:var(--muted)}
+.sec-rule{height:2px;margin-bottom:24px;border-radius:1px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan) 30%,var(--violet) 60%,transparent)}
+
+/* ---------- Hero ---------- */
+header.hero{padding:calc(var(--nav-h) + 54px) 0 10px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:36px;align-items:center}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--amber)}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.22;font-weight:900;letter-spacing:1px}
+h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{margin-top:16px;color:var(--muted);font-size:15px;max-width:56ch}
+.hero-desc b{color:var(--ink)}
+.hero-tags{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.htag{
+  padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid;
+  display:flex;align-items:center;gap:8px;
+}
+.htag .dot{width:7px;height:7px;border-radius:50%}
+.htag.mc{color:var(--cyan);border-color:rgba(47,212,245,.35);background:rgba(47,212,245,.07)}
+.htag.mc .dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.htag.case{color:var(--amber);border-color:rgba(255,178,36,.35);background:rgba(255,178,36,.07)}
+.htag.case .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.htag.essay{color:var(--magenta);border-color:rgba(244,107,203,.35);background:rgba(244,107,203,.07)}
+.htag.essay .dot{background:var(--magenta);box-shadow:0 0 8px var(--magenta)}
+.hero-panel{
+  background:linear-gradient(160deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:16px;padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+  position:relative;overflow:hidden;
+}
+.hero-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green))}
+.ring-row{display:flex;align-items:center;gap:20px}
+.ring-box{position:relative;width:104px;height:104px;flex-shrink:0}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-box .ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-txt b{font-family:var(--mono);font-size:22px;color:var(--green)}
+.ring-txt small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
+.ring-info h3{font-size:15px;margin-bottom:4px}
+.ring-info p{font-size:12.5px;color:var(--muted)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.hstat{background:var(--overlay);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.hstat b{font-family:var(--mono);font-size:20px;display:block}
+.hstat:nth-child(1) b{color:var(--cyan)} .hstat:nth-child(2) b{color:var(--amber)} .hstat:nth-child(3) b{color:var(--magenta)} .hstat:nth-child(4) b{color:var(--violet)}
+.hstat span{font-size:11px;color:var(--muted)}
+.hero-note{margin-top:16px;font-size:12px;color:var(--faint);border-top:1px dashed var(--line2);padding-top:12px}
+.hero-note em{color:var(--amber);font-style:normal}
+
+/* 章节地图 */
+.chmap{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{
+  font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:99px;
+  border:1px solid var(--line2);color:var(--muted);background:var(--surface);
+  transition:.18s;cursor:pointer;
+}
+.chip:hover{border-color:var(--blue);color:var(--cyan);transform:translateY(-1px)}
+.chip b{color:var(--blue);margin-right:6px;font-weight:600}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  position:sticky;top:var(--nav-h);z-index:60;margin:26px 0 20px;
+  background:rgba(12,21,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line2);border-radius:12px;padding:12px 14px;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.search{
+  flex:1;min-width:180px;display:flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;
+}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,212,245,.12)}
+.search svg{flex-shrink:0;opacity:.6}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-size:13.5px;font-family:inherit;min-width:0}
+.search input::placeholder{color:var(--faint)}
+.fgroup{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px}
+.fbtn{border:none;background:none;color:var(--muted);font-size:12.5px;padding:5px 11px;border-radius:6px;transition:.15s;white-space:nowrap}
+.fbtn:hover{color:var(--ink)}
+.fbtn.on{background:var(--overlay);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(47,212,245,.35)}
+.fbtn.on.fa{color:var(--amber);box-shadow:inset 0 0 0 1px rgba(255,178,36,.35)}
+.tbtn{
+  border:1px solid var(--line2);background:var(--surface2);color:var(--muted);
+  font-size:12.5px;padding:7px 13px;border-radius:8px;transition:.15s;white-space:nowrap;
+}
+.tbtn:hover{color:var(--ink);border-color:var(--blue)}
+.tbtn.warn:hover{color:var(--red);border-color:var(--red)}
+.tbtn.armed{color:var(--red);border-color:var(--red);background:rgba(255,107,107,.1)}
+.count-note{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+
+/* ---------- 考点卡片 ---------- */
+.group-label{
+  display:flex;align-items:center;gap:12px;margin:30px 0 14px;
+  font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--violet);
+}
+.group-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px;align-items:stretch}
+.sec-block{display:flex;flex-direction:column;min-width:0}
+.sec-block.wide{grid-column:1/-1}
+.sec-block>.group-label{margin:0 0 12px}
+.sec-block>.cards{flex:1}
+.sec-block>.cards.single{grid-template-columns:1fr}
+.sec-block>.cards.single>.card{height:100%}
+.card{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));
+  border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+  transition:border-color .2s, transform .2s, box-shadow .2s;position:relative;overflow:hidden;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.card.wide{grid-column:1/-1}
+.card.mastered{border-color:rgba(61,220,151,.4)}
+.card.mastered::after{
+  content:"已掌握";position:absolute;top:10px;right:-30px;transform:rotate(38deg);
+  background:rgba(61,220,151,.16);color:var(--green);font-size:10.5px;font-family:var(--mono);
+  padding:2px 30px;border-top:1px solid rgba(61,220,151,.35);border-bottom:1px solid rgba(61,220,151,.35);
+  letter-spacing:2px;pointer-events:none;z-index:0;
+}
+.card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-no{
+  font-family:var(--mono);font-size:12px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:7px;padding:3px 8px;flex-shrink:0;margin-top:2px;
+}
+.card-title{flex:1;min-width:0}
+.card-title h3{font-size:17px;font-weight:800;letter-spacing:.5px}
+.card-title .ref{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:1px}
+.stars{font-size:12px;letter-spacing:2px;color:var(--amber);white-space:nowrap;margin-top:3px;position:relative;z-index:1}
+.stars .off{color:var(--line2)}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tag{font-size:10.5px;font-family:var(--mono);padding:2px 9px;border-radius:99px;border:1px solid;letter-spacing:1px}
+.tag.mc{color:var(--cyan);border-color:rgba(47,212,245,.4)}
+.tag.case{color:var(--amber);border-color:rgba(255,178,36,.4)}
+.tag.essay{color:var(--magenta);border-color:rgba(244,107,203,.4)}
+.mbtn{
+  margin-left:auto;font-size:11.5px;padding:4px 12px;border-radius:99px;
+  border:1px solid var(--line2);background:none;color:var(--muted);transition:.18s;
+}
+.mbtn:hover{border-color:var(--green);color:var(--green)}
+.card.mastered .mbtn{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.5);color:var(--green)}
+.card p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.card p b,.card li b{color:var(--ink)}
+.card p .hl{color:var(--amber);font-weight:600}
+.card p .hc{color:var(--cyan);font-weight:600}
+.card ul,.card ol{margin:0 0 10px 2px;list-style:none}
+.card li{font-size:13.5px;color:var(--muted);padding:3px 0 3px 20px;position:relative}
+.card li::before{content:"▸";position:absolute;left:4px;color:var(--blue)}
+.card ol{counter-reset:oli}
+.card ol li{counter-increment:oli;padding-left:26px}
+.card ol li::before{content:counter(oli,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--cyan);left:0;top:6px}
+.kbox{
+  border-left:3px solid var(--amber);background:rgba(255,178,36,.06);
+  border-radius:0 9px 9px 0;padding:9px 14px;margin:12px 0;font-size:13px;
+}
+.kbox .kl{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:2px;display:block;margin-bottom:2px}
+.kbox span{color:var(--ink)}
+details.trap{border:1px dashed rgba(255,107,107,.35);border-radius:9px;margin-top:10px;background:rgba(255,107,107,.04)}
+details.trap summary{
+  cursor:pointer;list-style:none;padding:8px 14px;font-size:12.5px;color:var(--red);
+  display:flex;align-items:center;gap:8px;user-select:none;
+}
+details.trap summary::-webkit-details-marker{display:none}
+details.trap summary::before{content:"▸";transition:transform .2s;font-size:11px}
+details.trap[open] summary::before{transform:rotate(90deg)}
+details.trap .trap-body{padding:0 14px 10px;font-size:12.8px;color:var(--muted)}
+details.trap .trap-body b{color:var(--red)}
+.tbl-scroll{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:420px}
+th{
+  font-family:var(--mono);font-size:11px;letter-spacing:1px;text-align:left;
+  background:var(--overlay);color:var(--cyan);padding:9px 13px;border-bottom:1px solid var(--line2);white-space:nowrap;
+}
+td{padding:8px 13px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)} td .c{color:var(--cyan)} td .a{color:var(--amber)} td .m{color:var(--magenta)}
+tbody tr:hover td{background:rgba(63,140,255,.045)}
+.code-ish{
+  font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:12px 15px;margin:10px 0;color:var(--muted);overflow-x:auto;line-height:1.9;white-space:pre;
+}
+.code-ish .t{color:var(--cyan)} .code-ish .at{color:var(--amber)} .code-ish .cm{color:var(--faint)}
+.empty-state{
+  display:none;text-align:center;padding:56px 20px;color:var(--faint);
+  border:1px dashed var(--line2);border-radius:14px;font-size:14px;
+}
+.empty-state b{color:var(--muted)}
+
+/* ---------- 图解 ---------- */
+.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dpanel{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);
+  border-radius:14px;padding:20px 22px;
+}
+.dpanel.wide{grid-column:1/-1}
+.dpanel h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.dpanel .dsub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.dpanel svg{width:100%;height:auto;display:block}
+.svg-label{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.svg-small{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.svg-tiny{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+
+/* ---------- 口诀 ---------- */
+.mn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mn{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  transition:.2s;position:relative;overflow:hidden;
+}
+.mn:hover{border-color:rgba(255,178,36,.45);transform:translateY(-2px)}
+.mn::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--magenta))}
+.mn h4{font-size:13px;color:var(--amber);margin-bottom:6px;font-family:var(--mono);letter-spacing:1px}
+.mn .verse{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:1px;margin-bottom:6px}
+.mn p{font-size:12px;color:var(--muted)}
+
+/* ---------- 自测 ---------- */
+.quiz-shell{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line2);
+  border-radius:16px;padding:26px 28px;position:relative;overflow:hidden;
+}
+.quiz-shell::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--magenta),var(--violet),var(--blue))}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.quiz-head .qno{font-family:var(--mono);font-size:12px;color:var(--violet);letter-spacing:2px}
+.quiz-track{flex:1;min-width:120px;height:6px;background:var(--overlay);border-radius:3px;overflow:hidden}
+.quiz-track i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--magenta));transition:width .35s;border-radius:3px}
+.quiz-best{font-family:var(--mono);font-size:11.5px;color:var(--amber)}
+.q-text{font-size:16.5px;font-weight:700;margin-bottom:18px;line-height:1.7}
+.q-text .qtag{font-size:10.5px;font-family:var(--mono);color:var(--cyan);border:1px solid rgba(47,212,245,.4);border-radius:99px;padding:2px 9px;vertical-align:3px;margin-right:10px;letter-spacing:1px}
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:var(--bg);border:1px solid var(--line2);border-radius:10px;
+  padding:11px 15px;color:var(--muted);font-size:14px;transition:.16s;line-height:1.6;
+}
+.opt .ol{font-family:var(--mono);font-weight:700;color:var(--blue);flex-shrink:0}
+.opt:not(:disabled):hover{border-color:var(--cyan);color:var(--ink);transform:translateX(4px)}
+.opt:disabled{cursor:default;opacity:.75}
+.opt.correct{border-color:var(--green);background:rgba(61,220,151,.1);color:var(--ink);opacity:1}
+.opt.correct .ol{color:var(--green)}
+.opt.wrong{border-color:var(--red);background:rgba(255,107,107,.1);color:var(--ink);opacity:1}
+.opt.wrong .ol{color:var(--red)}
+.q-explain{
+  display:none;margin-top:16px;border-left:3px solid var(--violet);background:rgba(143,123,255,.07);
+  border-radius:0 10px 10px 0;padding:12px 16px;font-size:13.5px;color:var(--muted);
+}
+.q-explain.show{display:block;animation:fadeUp .3s ease}
+.q-explain b{color:var(--ink)}
+.q-explain .verdict{font-weight:800;margin-right:8px}
+.q-explain .verdict.ok{color:var(--green)} .q-explain .verdict.no{color:var(--red)}
+.q-next{
+  display:none;margin-top:16px;background:linear-gradient(100deg,var(--blue),var(--violet));
+  border:none;color:#fff;font-size:14px;font-weight:700;padding:10px 26px;border-radius:9px;
+  transition:.18s;letter-spacing:1px;
+}
+.q-next.show{display:inline-block;animation:fadeUp .3s ease}
+.q-next:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(63,140,255,.4)}
+.quiz-result{text-align:center;padding:14px 0}
+.quiz-result .score{font-family:var(--mono);font-size:56px;font-weight:800;line-height:1.1}
+.quiz-result .score small{font-size:20px;color:var(--faint)}
+.quiz-result .rmsg{font-size:15px;color:var(--muted);margin:10px 0 18px}
+.quiz-result .rmsg b{color:var(--ink)}
+.rwrong{text-align:left;max-width:640px;margin:0 auto 18px;display:grid;gap:8px}
+.rwrong .rw{
+  font-size:12.8px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:9px 14px;
+}
+.rwrong .rw b{color:var(--red)} .rwrong .rw .ca{color:var(--green)}
+
+/* ---------- 论文 ---------- */
+.essay-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.epanel{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.epanel h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.epanel h3 .eb{width:8px;height:8px;border-radius:2px;background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
+.epanel li{font-size:13.5px;color:var(--muted);padding:4px 0 4px 20px;position:relative;list-style:none}
+.epanel li::before{content:"◆";position:absolute;left:2px;color:var(--magenta);font-size:9px;top:9px}
+.epanel li b{color:var(--ink)}
+.essay-frame{counter-reset:ef}
+.essay-frame li{counter-increment:ef;padding-left:34px;margin-bottom:8px}
+.essay-frame li::before{
+  content:counter(ef);font-family:var(--mono);font-size:11px;color:var(--magenta);
+  border:1px solid rgba(244,107,203,.45);border-radius:6px;width:20px;height:20px;
+  display:grid;place-items:center;top:6px;left:0;
+}
+
+/* ---------- 页脚 / 其他 ---------- */
+footer{margin:70px 0 40px;text-align:center;color:var(--faint);font-size:12px;font-family:var(--mono);letter-spacing:1px}
+footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);z-index:200;
+  background:var(--overlay);border:1px solid var(--green);color:var(--green);
+  font-size:13px;padding:10px 22px;border-radius:99px;transition:transform .3s;pointer-events:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-grid>*{animation:fadeUp .7s ease backwards}
+.hero-grid>*:nth-child(2){animation-delay:.15s}
+.chmap{animation:fadeUp .7s .3s ease backwards}
+/* ---------- 右侧笔记栏 ---------- */
+.note-panel{
+  position:fixed; top:calc(var(--nav-h) + 14px); right:14px; bottom:14px; z-index:90;
+  width:330px; max-height:calc(100vh - var(--nav-h) - 28px);
+  display:flex; flex-direction:column;
+  background:linear-gradient(170deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2); border-radius:14px;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);
+  transform:translateX(calc(100% + 24px)); opacity:0; pointer-events:none;
+  transition:transform .28s ease, opacity .28s ease;
+}
+body.notes-open .note-panel{transform:none;opacity:1;pointer-events:auto}
+.np-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.np-title{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.np-title b{font-size:13px;letter-spacing:1px;color:var(--ink)}
+.np-close{border:1px solid var(--line);background:none;color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;font-size:12px;flex-shrink:0}
+.np-close:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+.np-body{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:12px}
+.np-item{display:flex;flex-direction:column;flex:1;min-height:132px}
+.np-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.np-label b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.3)}
+.np-note{
+  flex:1;min-height:110px;overflow-y:auto;
+  background:var(--bg); border:1px solid var(--line); border-radius:9px;
+  padding:8px 10px; font-size:12.5px; line-height:1.7; color:var(--muted);
+}
+.np-note:empty{
+  border:1.5px dashed rgba(47,212,245,.55);
+  background:
+    repeating-linear-gradient(135deg, rgba(47,212,245,.05) 0 10px, transparent 10px 20px),
+    var(--bg);
+  display:grid; place-items:center; text-align:center; padding:14px 12px;
+}
+.np-note:empty::before{
+  content:"✎ 空白笔记\A在 HTML 里此 div 内填写";
+  white-space:pre-line;
+  color:rgba(47,212,245,.72);
+  font-family:var(--mono); font-size:11px; line-height:1.9; letter-spacing:.5px;
+}
+.np-note p{font-size:12.5px;margin:0 0 6px}
+.np-note p:last-child{margin-bottom:0}
+.np-note b{color:var(--ink)}
+.np-note ul{margin:0 0 6px 2px;list-style:none}
+.np-note li{font-size:12.5px;padding:2px 0 2px 16px;position:relative}
+.np-note li::before{content:"▸";position:absolute;left:2px;color:var(--blue)}
+.np-note a{color:var(--cyan)}
+.note-toggle{
+  position:fixed; top:50%; right:0; transform:translateY(-50%); z-index:91;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:12px 6px; border-radius:10px 0 0 10px;
+  border:1px solid var(--line2); border-right:none;
+  background:rgba(16,28,51,.92); color:var(--muted); font-size:12px; letter-spacing:2px;
+  transition:right .28s ease, color .18s, border-color .18s;
+}
+.note-toggle:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+body.notes-open .note-toggle{right:344px}
+.note-toggle span{writing-mode:vertical-rl}
+@media (min-width:1360px){
+  body.notes-open{padding-right:356px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-width:960px){
+  .hero-grid,.cards,.sec-grid,.diagrams,.essay-grid{grid-template-columns:1fr}
+  .mn-grid{grid-template-columns:1fr 1fr}
+  .brand-txt small{display:none}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 14px}
+  .mn-grid{grid-template-columns:1fr}
+  .nav-progress .bar{width:52px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .toolbar{position:static}
+  .count-note{margin-left:0;width:100%}
+  .card{padding:16px}
+  .quiz-shell{padding:18px 16px}
+}
+@media print{
+  body{background:#fff;color:#111;font-size:12px}
+  body::before,body::after,nav,.toolbar,.toast,.mbtn,.q-next,.quiz-shell,.hero-panel{display:none!important}
+  body.notes-open{padding-right:0}
+  .note-panel,.note-toggle{display:none!important}
+  .card,.dpanel,.epanel,.mn,.quiz-shell{break-inside:avoid;border-color:#ccc!important}
+  .card,.dpanel,.epanel{box-shadow:none}
+  .reveal{opacity:1!important;transform:none!important}
+  a{color:#111}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="brand-mark">10</div>
+    <div class="brand-txt">软件架构的演化和维护考点手册<small>SYSTEM ARCHITECT · CH.10</small></div>
+  </div>
+  <a class="nav-back" href="arch.html" title="返回章节列表">← 目录</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#overview" class="active">考情</a>
+    <a href="#points">考点精讲</a>
+    <a href="#compare">对比汇总</a>
+    <a href="#diagrams">图解</a>
+    <a href="#mnemonics">口诀</a>
+    <a href="#quiz">自测</a>
+    <a href="#essay">论文</a>
+  </div>
+  <div class="nav-progress" title="考点掌握进度">
+    <div class="bar"><i id="navBar"></i></div>
+    <span id="navPct">0%</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 考情总览 ================= -->
+<header class="hero" id="overview">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
+      <h1>第10章<br><span class="grad">架构演化维护</span><br>静态/动态演化·网站演进·架构维护 · 考点全解</h1>
+      <p class="hero-desc">本章围绕 <b>软件架构演化与维护</b>展开：架构演化概念与面向对象演化、静态/动态演化分类、演化原则与评估、大型网站架构演进路径，以及架构知识管理、修改与版本管理、可维护性度量——是理解系统长期演进与论文「持续演进」论述的一章。</p>
+      <div class="hero-tags">
+        <div class="htag mc"><span class="dot"></span>上午综合知识 · 约2分</div><div class="htag case"><span class="dot"></span>案例常考网站演进阶段</div><div class="htag essay"><span class="dot"></span>论文演进论述</div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="ring-row">
+        <div class="ring-box">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="45" fill="none" stroke="#152441" stroke-width="8"/>
+            <circle id="ringFg" cx="52" cy="52" r="45" fill="none" stroke="url(#ringGrad)" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#2fd4f5"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="ring-txt"><div><b id="ringPct">0%</b><small>已掌握</small></div></div>
+        </div>
+        <div class="ring-info">
+          <h3>复习进度</h3>
+          <p>点击每张考点卡右上角的「标记掌握」，进度自动保存在本机，下次打开继续。</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>11</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>3</b><span>对比汇总表</span></div>
+        <div class="hstat"><b>6</b><span>速记口诀</span></div>
+        <div class="hstat"><b>12</b><span>考点仿真题</span></div>
+      </div>
+      <div class="hero-note">考法提示：选择题常考<b>静态/动态演化辨析、大型网站演进阶段与手段、维护活动（知识/修改/版本/度量）</b>；案例题常给网站发展过程判断所处演进阶段。</div>
+    </div>
+  </div>
+  <div class="chmap" id="chmap">
+    <button class="chip" data-go="c1"><b>10.1</b>演化概念</button>
+    <button class="chip" data-go="c2"><b>10.2</b>面向对象演化</button>
+    <button class="chip" data-go="c3"><b>10.3</b>静态/动态</button>
+    <button class="chip" data-go="c4"><b>10.4</b>演化原则</button>
+    <button class="chip" data-go="c5"><b>10.5</b>演化评估</button>
+    <button class="chip" data-go="c6"><b>10.6</b>网站演化上</button>
+    <button class="chip" data-go="c7"><b>10.6</b>网站演化下</button>
+    <button class="chip" data-go="c8"><b>10.7</b>知识管理</button>
+    <button class="chip" data-go="c9"><b>10.7</b>修改/版本</button>
+    <button class="chip" data-go="c10"><b>10.7</b>可维护性度量</button>
+    <button class="chip" data-go="c11"><b>10.7</b>维护与演化</button>
+    <button class="chip" data-go="compare"><b>汇总</b>C1–C3 对比表</button>
+  </div>
+</header>
+
+<!-- ================= 考点精讲 ================= -->
+<section id="points">
+  <div class="sec-head"><span class="no">SEC.01</span><h2>考点精讲</h2><span class="sub">按教程 13.1 – 13.7 展开 · ★ 表示考察频度</span></div>
+  <div class="sec-rule"></div>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8ba1c9" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索考点，如：MVP / DTO / 连接池 / 感知层 …">
+    </label>
+    <div class="fgroup" id="typeFilter">
+      <button class="fbtn on" data-v="all">全部题型</button>
+      <button class="fbtn" data-v="mc">选择题</button>
+      <button class="fbtn" data-v="case">案例</button>
+      <button class="fbtn" data-v="essay">论文</button>
+    </div>
+    <div class="fgroup" id="freqFilter">
+      <button class="fbtn on fa" data-v="all">全部</button>
+      <button class="fbtn fa" data-v="3">★★★</button>
+      <button class="fbtn fa" data-v="2">★★</button>
+      <button class="fbtn fa" data-v="1">★</button>
+    </div>
+    <button class="tbtn" id="unmasteredBtn">只看未掌握</button>
+    <button class="tbtn" id="expandBtn">展开全部易错点</button>
+    <button class="tbtn" id="printBtn">打印 / 存PDF</button>
+    <button class="tbtn warn" id="resetBtn">清空进度</button>
+    <span class="count-note" id="countNote">显示 11 / 11</span>
+  </div>
+
+  <div class="sec-grid">
+    <div class="sec-block wide">
+      <div class="cards">
+      <article class="card reveal" id="c1" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">01</span>
+    <div class="card-title"><h3>架构演化的概念</h3><span class="ref">10.1 演化与定义</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <p>软件架构演化指系统在生命周期内随业务、技术与环境变化而<b>持续调整结构与决策</b>的过程。</p><ul><li>架构不是一次定型，而是在反馈中不断演进。</li><li>演化与架构定义相互作用：既受初始架构约束，也反作用于后续设计。</li></ul>
+</article>
+      <article class="card reveal" id="c2" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">02</span>
+    <div class="card-title"><h3>面向对象架构演化</h3><span class="ref">10.2 面向对象演化</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <ul><li><b>对象演化</b>：类职责、属性与方法随需求调整。</li><li><b>消息演化</b>：对象间交互消息与接口变化。</li><li><b>复合片段与约束演化</b>：组合结构、约束规则随之更新。</li></ul>
+</article>
+      <article class="card reveal" id="c3" data-freq="3" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">03</span>
+    <div class="card-title"><h3>架构演化分类：静态 / 动态</h3><span class="ref">10.3 演化方式分类</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <ul><li><b>静态演化</b>：停机修改后重新部署，系统在修改期间不可用。</li><li><b>动态演化</b>：系统运行中在不中断服务的前提下调整构件/配置，需支持热替换、状态迁移。</li><li>按演化时期也可分为开发期演化与运行期演化。</li></ul>
+</article>
+      <article class="card reveal" id="c4" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">04</span>
+    <div class="card-title"><h3>架构演化原则</h3><span class="ref">10.4 演化原则</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <ul><li>保持架构一致性与可追溯，变更受控、可回滚。</li><li>优先复用与增量演进，避免推倒重来。</li><li>演化决策记录理由，兼顾当前改动与长期可维护性。</li></ul>
+</article>
+      <article class="card reveal" id="c5" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">05</span>
+    <div class="card-title"><h3>演化评估方法</h3><span class="ref">10.5 演化评估</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <ul><li><b>演化过程已知</b>：按既定演进路径评估改动影响与代价。</li><li><b>演化过程未知</b>：面向不确定变化，评估架构的扩展性与适应能力。</li><li>评估目标是判断架构能否支撑未来变化、风险是否可控。</li></ul>
+</article>
+      <article class="card reveal" id="c6" data-freq="3" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">06</span>
+    <div class="card-title"><h3>大型网站架构演化（上）</h3><span class="ref">10.6.1–10.6.5 网站演化</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+  <p>大型网站典型演进路径：</p><ul><li><b>单体架构</b>：应用与数据库集中部署，规模小。</li><li><b>垂直架构</b>：按业务拆分多个应用。</li><li><b>缓存改善性能</b>：引入缓存减轻数据库压力。</li><li><b>服务集群</b>：应用集群提升并发能力。</li><li><b>数据库读写分离</b>：主库写、从库读，分担负载。</li></ul>
+</article>
+      <article class="card reveal" id="c7" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">07</span>
+    <div class="card-title"><h3>大型网站架构演化（下）</h3><span class="ref">10.6.6–10.6.10 网站演化</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <ul><li><b>反向代理与 CDN</b>：加速响应、就近访问。</li><li><b>分布式文件/数据库</b>：突破单机存储与容量瓶颈。</li><li><b>NoSQL 与搜索引擎</b>：支撑非结构化数据与检索。</li><li><b>业务拆分 / 分布式服务</b>：按领域拆分服务，服务化协作。</li></ul>
+</article>
+      <article class="card reveal" id="c8" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">08</span>
+    <div class="card-title"><h3>架构知识管理</h3><span class="ref">10.7.1 知识管理</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <p>维护阶段需沉淀架构知识：架构决策、设计文档、约束与经验，保证人员变动后架构可理解、可延续。</p><ul><li>知识文档与决策记录是后续修改与复演的基础。</li></ul>
+</article>
+      <article class="card reveal" id="c9" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">09</span>
+    <div class="card-title"><h3>架构修改与版本管理</h3><span class="ref">10.7.2/10.7.3 修改与版本</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <ul><li><b>修改管理</b>：变更走申请、评估影响、受控实施与验证。</li><li><b>版本管理</b>：管理架构与构件版本，支持追溯、回滚与并行演进。</li></ul>
+</article>
+      <article class="card reveal" id="c10" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">10</span>
+    <div class="card-title"><h3>可维护性度量</h3><span class="ref">10.7.4 可维护性度量</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <ul><li>度量可理解性、可修改性、可测试性等可维护性指标。</li><li>用度量结果识别高复杂度、高耦合模块，指导重构与演化方向。</li></ul>
+</article>
+      <article class="card reveal" id="c11" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">11</span>
+    <div class="card-title"><h3>架构维护与演化关系</h3><span class="ref">10.7 维护与演化</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <p>维护是演化的日常落地：通过缺陷修复、适配与增强，逐步推动架构演进。</p><ul><li>受控维护避免架构腐化，使系统在长期使用中保持可扩展与可维护。</li></ul>
+</article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 对比汇总 ================= -->
+<section id="compare">
+  <div class="sec-head"><span class="no">SEC.02</span><h2>对比汇总</h2><span class="sub">全章对比表集中区 · C1 – C3 · 易混模式必背</span></div>
+  <div class="sec-rule"></div>
+  <div class="cards">
+    <article class="card wide reveal cmp">
+  <div class="card-top">
+    <span class="card-no">C1</span>
+    <div class="card-title"><h3>静态演化 × 动态演化对照</h3></div>
+  </div>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>对比项</th><th>静态演化</th><th>动态演化</th></tr></thead>
+    <tbody><tr><td>是否停机</td><td>停机修改后重新部署</td><td>运行中不中断服务调整</td></tr><tr><td>复杂度</td><td>较低，改动集中</td><td>需热替换、状态迁移</td></tr><tr><td>适用</td><td>低可用要求、可停机场景</td><td>高可用、持续在线系统</td></tr><tr><td>风险</td><td>部署窗口内不可用</td><td>运行期一致性与回滚复杂</td></tr></tbody>
+  </table></div>
+</article>
+    <article class="card wide reveal cmp">
+  <div class="card-top">
+    <span class="card-no">C2</span>
+    <div class="card-title"><h3>大型网站架构演进阶段</h3></div>
+  </div>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>阶段</th><th>主要手段</th><th>解决的问题</th></tr></thead>
+    <tbody><tr><td>单体/垂直</td><td>单体应用、按业务拆应用</td><td>业务增长、模块分离</td></tr><tr><td>缓存/集群</td><td>缓存、应用集群</td><td>性能与并发压力</td></tr><tr><td>读写分离</td><td>主写从读</td><td>数据库负载</td></tr><tr><td>分布式/服务化</td><td>分布式存储、NoSQL、业务拆分服务</td><td>容量、扩展与协作</td></tr></tbody>
+  </table></div>
+</article>
+    <article class="card wide reveal cmp">
+  <div class="card-top">
+    <span class="card-no">C3</span>
+    <div class="card-title"><h3>架构维护活动对照</h3></div>
+  </div>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>活动</th><th>目标</th><th>要点</th></tr></thead>
+    <tbody><tr><td>知识管理</td><td>沉淀架构决策与文档</td><td>保证可理解可延续</td></tr><tr><td>修改管理</td><td>变更受控可追溯</td><td>评估影响、实施验证</td></tr><tr><td>版本管理</td><td>构件/架构版本可控</td><td>支持追溯与回滚</td></tr><tr><td>可维护性度量</td><td>识别难维护模块</td><td>指导重构与演进</td></tr></tbody>
+  </table></div>
+</article>
+  </div>
+</section>
+
+<!-- ================= 图解 ================= -->
+<section id="diagrams">
+  <div class="sec-head"><span class="no">SEC.03</span><h2>两张必考图</h2><span class="sub">架构演化分类 · 大型网站演进路径</span></div>
+  <div class="sec-rule"></div>
+  <div class="diagrams">
+    <div class='dpanel reveal'><h3>静态 × 动态演化</h3><p class='dsub'>停机修改部署 vs 运行中热替换与状态迁移</p>
+      <svg viewBox='0 0 460 320' role='img' aria-label='静态 × 动态演化'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+        <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
+        <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>静态演化</text>
+        <text x='230' y='65' text-anchor='middle' class='svg-small'>停机修改后重新部署，改动集中</text>
+        <line x1='230' y1='76' x2='230' y2='98' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='98' width='320' height='52' rx='10' fill='#101c33' stroke='#ffb224' stroke-width='1.5'/>
+        <text x='230' y='121' text-anchor='middle' class='svg-label' font-weight='700'>动态演化</text>
+        <text x='230' y='139' text-anchor='middle' class='svg-small'>在线不中断服务，热替换 + 状态迁移</text>
+        <line x1='230' y1='150' x2='230' y2='172' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='172' width='320' height='52' rx='10' fill='#101c33' stroke='#8f7bff' stroke-width='1.5'/>
+        <text x='230' y='195' text-anchor='middle' class='svg-label' font-weight='700'>受控原则</text>
+        <text x='230' y='213' text-anchor='middle' class='svg-small'>变更可追溯、可回滚、增量演进</text>
+      </svg>
+    </div>
+    <div class='dpanel reveal'><h3>大型网站演进路径</h3><p class='dsub'>单体 → 垂直 → 缓存/集群 → 读写分离 → 分布式/服务化</p>
+      <svg viewBox='0 0 460 320' role='img' aria-label='大型网站演进路径'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+        <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
+        <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>单体 / 垂直</text>
+        <text x='230' y='65' text-anchor='middle' class='svg-small'>应用集中、按业务拆分</text>
+        <line x1='230' y1='76' x2='230' y2='98' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='98' width='320' height='52' rx='10' fill='#101c33' stroke='#ffb224' stroke-width='1.5'/>
+        <text x='230' y='121' text-anchor='middle' class='svg-label' font-weight='700'>缓存 / 集群 / 读写分离</text>
+        <text x='230' y='139' text-anchor='middle' class='svg-small'>应对性能、并发与数据库负载</text>
+        <line x1='230' y1='150' x2='230' y2='172' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='172' width='320' height='52' rx='10' fill='#101c33' stroke='#8f7bff' stroke-width='1.5'/>
+        <text x='230' y='195' text-anchor='middle' class='svg-label' font-weight='700'>分布式 / 服务化</text>
+        <text x='230' y='213' text-anchor='middle' class='svg-small'>分布式存储、NoSQL、业务拆分服务</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 口诀 ================= -->
+<section id="mnemonics">
+  <div class="sec-head"><span class="no">SEC.04</span><h2>考前口诀速记</h2><span class="sub">进考场前 3 分钟扫一遍</span></div>
+  <div class="sec-rule"></div>
+  <div class="mn-grid">
+    <div class="mn reveal"><h4>演化概念</h4><div class="verse">架构不一次定型，随反馈持续演进</div><p>演化受初始架构约束，也反作用于后续设计，变更需受控可追溯。</p></div>
+    <div class="mn reveal"><h4>静态动态</h4><div class="verse">静态停机改，动态不停机</div><p>静态演化停机部署；动态演化在线热替换、状态迁移，复杂度高。</p></div>
+    <div class="mn reveal"><h4>网站演进</h4><div class="verse">单体 垂直 缓存 集群 读写分离 分布式 服务化</div><p>按性能、并发、容量瓶颈逐步演进，先缓存与集群，再读写分离与分布式。</p></div>
+    <div class="mn reveal"><h4>演化原则</h4><div class="verse">一致 复用 增量 可回滚</div><p>保持架构一致，优先增量演进，决策留痕，改动可回滚。</p></div>
+    <div class="mn reveal"><h4>维护活动</h4><div class="verse">知识 修改 版本 度量</div><p>沉淀知识、受控修改、版本管理、度量可维护性，防架构腐化。</p></div>
+    <div class="mn reveal"><h4>演化评估</h4><div class="verse">已知看路径，未知看扩展</div><p>过程已知评估既定改动代价；过程未知评估架构扩展性与适应能力。</p></div>
+  </div>
+</section>
+
+<!-- ================= 自测 ================= -->
+<section id="quiz">
+  <div class="sec-head"><span class="no">SEC.05</span><h2>考点自测 · 12 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
+  <div class="sec-rule"></div>
+  <div class="quiz-shell reveal">
+    <div class="quiz-head">
+      <span class="qno" id="quizNo">QUESTION 01 / 12</span>
+      <div class="quiz-track"><i id="quizTrack"></i></div>
+      <span class="quiz-best" id="quizBest"></span>
+    </div>
+    <div id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ================= 论文 ================= -->
+<section id="essay">
+  <div class="sec-head"><span class="no">SEC.06</span><h2>论文专题备考</h2><span class="sub">论题方向：「论系统架构的持续演化与可维护性保障实践」</span></div>
+  <div class="sec-rule"></div>
+  <div class="essay-grid">
+    <div class="epanel reveal"><h3><span class="eb"></span>本章与论文的关联</h3><ul><li>本章可支撑论文中系统演进部分：说明架构随业务规模如何增量演进、维护与版本如何受控管理，体现架构的长期可维护性。</li></ul></div>
+    <div class="epanel reveal"><h3><span class="eb"></span>写作提分要点</h3><ul>
+        <li>项目要真实具体：说明系统初期规模与后续业务、流量增长带来的架构压力。</li>
+        <li>说清演进路径：按阶段说明引入了缓存、集群、读写分离、分布式或服务化等措施及其解决的问题。</li>
+        <li>体现受控维护：知识沉淀、变更与版本管理、可维护性度量如何保障长期演进。</li>
+        <li>量化效果与反思：给出扩展性、并发或维护效率方面的可信结果，坦承架构债与改进计划。</li>
+      </ul></div>
+  </div>
+</section>
+
+<footer>
+  <div class="frule"></div>
+  CH.10 · ARCHITECTURE EVOLUTION · 依据《系统架构设计师教程（第2版）》第10章整理 · 单文件离线可用 · 进度保存在本机浏览器
+</footer>
+</div>
+
+<!-- ================= 右侧笔记栏 ================= -->
+<button class="note-toggle" id="noteToggle" type="button" title="展开 / 收起笔记"><b>✎</b><span>笔记</span></button>
+<aside class="note-panel" id="notePanel" aria-label="考点笔记">
+  <div class="np-head">
+    <div class="np-title"><b>我的笔记</b></div>
+    <button class="np-close" id="npClose" type="button" title="收起">✕</button>
+  </div>
+  <div class="np-body">
+    <div class="np-item"><div class="np-label"><b>一</b></div><div class="np-note" data-note="n1"></div></div>
+    <div class="np-item"><div class="np-label"><b>二</b></div><div class="np-note" data-note="n2"></div></div>
+    <div class="np-item"><div class="np-label"><b>三</b></div><div class="np-note" data-note="n3"></div></div>
+    <div class="np-item"><div class="np-label"><b>四</b></div><div class="np-note" data-note="n4"></div></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* ---------- 掌握进度 ---------- */
+var LS_KEY="arch10-mastered", LS_BEST="arch10-quiz-best";
+function loadSet(){try{return new Set(JSON.parse(localStorage.getItem(LS_KEY)||"[]"))}catch(e){return new Set()}}
+var mastered=loadSet();
+var cards=$$("#points .card");
+function saveMastered(){try{localStorage.setItem(LS_KEY,JSON.stringify(Array.from(mastered)))}catch(e){}}
+function refreshProgress(){
+  var n=0;cards.forEach(function(c){if(mastered.has(c.id))n++});
+  var total=cards.length,pct=total?Math.round(n/total*100):0;
+  $("#navBar").style.width=pct+"%";
+  $("#navPct").textContent=pct+"%";
+  $("#ringPct").textContent=pct+"%";
+  $("#ringFg").style.strokeDashoffset=(282.7*(1-pct/100)).toFixed(1);
+}
+function syncCard(card){
+  var on=mastered.has(card.id);
+  card.classList.toggle("mastered",on);
+  var btn=card.querySelector(".mbtn");
+  if(btn)btn.textContent=on?"✓ 已掌握":"标记掌握";
+}
+cards.forEach(function(card){
+  syncCard(card);
+  var btn=card.querySelector(".mbtn");
+  btn.addEventListener("click",function(){
+    if(mastered.has(card.id)){mastered.delete(card.id)}
+    else{mastered.add(card.id);toast("已标记掌握："+card.querySelector("h3").textContent)}
+    saveMastered();syncCard(card);refreshProgress();applyFilters();
+  });
+});
+refreshProgress();
+
+/* ---------- Toast ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200);
+}
+
+/* ---------- 筛选 / 搜索 ---------- */
+var state={type:"all",freq:"all",q:"",unmastered:false};
+function applyFilters(){
+  var shown=0;
+  cards.forEach(function(c){
+    var ok=true;
+    if(state.type!=="all"&&c.dataset.type.indexOf(state.type)<0)ok=false;
+    if(ok&&state.freq!=="all"&&c.dataset.freq!==state.freq)ok=false;
+    if(ok&&state.unmastered&&mastered.has(c.id))ok=false;
+    if(ok&&state.q&&c.textContent.toLowerCase().indexOf(state.q)<0)ok=false;
+    c.style.display=ok?"":"none";
+    if(ok)shown++;
+  });
+  $$("#points .sec-block").forEach(function(b){
+    var any=Array.prototype.some.call(b.querySelectorAll(".card"),function(c){return c.style.display!=="none"});
+    b.style.display=any?"":"none";
+  });
+  $("#countNote").textContent="显示 "+shown+" / "+cards.length;
+  var es=$("#emptyState");if(es)es.style.display=shown?"none":"block";
+}
+$("#searchInput").addEventListener("input",function(e){
+  state.q=e.target.value.trim().toLowerCase();applyFilters();
+});
+function bindFilter(id,key){
+  $("#"+id).addEventListener("click",function(e){
+    var b=e.target.closest(".fbtn");if(!b)return;
+    state[key]=b.dataset.v;
+    $$("#"+id+" .fbtn").forEach(function(x){x.classList.toggle("on",x===b)});
+    applyFilters();
+  });
+}
+bindFilter("typeFilter","type");bindFilter("freqFilter","freq");
+$("#unmasteredBtn").addEventListener("click",function(){
+  state.unmastered=!state.unmastered;
+  this.classList.toggle("armed",false);
+  this.style.color=state.unmastered?"var(--cyan)":"";
+  this.style.borderColor=state.unmastered?"var(--cyan)":"";
+  this.textContent=state.unmastered?"✓ 只看未掌握":"只看未掌握";
+  applyFilters();
+});
+
+/* ---------- 展开/收起易错点 ---------- */
+var expanded=false;
+$("#expandBtn").addEventListener("click",function(){
+  expanded=!expanded;
+  $$("details.trap").forEach(function(d){d.open=expanded});
+  this.textContent=expanded?"收起全部易错点":"展开全部易错点";
+});
+
+/* ---------- 清空进度（两步确认） ---------- */
+var resetArmed=false,resetTimer=null;
+$("#resetBtn").addEventListener("click",function(){
+  var b=this;
+  if(!resetArmed){
+    resetArmed=true;b.classList.add("armed");b.textContent="确认清空？";
+    resetTimer=setTimeout(function(){resetArmed=false;b.classList.remove("armed");b.textContent="清空进度"},2600);
+    return;
+  }
+  clearTimeout(resetTimer);resetArmed=false;b.classList.remove("armed");b.textContent="清空进度";
+  mastered.clear();saveMastered();cards.forEach(syncCard);refreshProgress();applyFilters();
+  toast("复习进度已清空");
+});
+
+/* ---------- 打印 ---------- */
+var printOpenState=[];
+window.addEventListener("beforeprint",function(){
+  printOpenState=$$("details.trap").map(function(d){return d.open});
+  $$("details.trap").forEach(function(d){d.open=true});
+});
+window.addEventListener("afterprint",function(){
+  $$("details.trap").forEach(function(d,i){d.open=!!printOpenState[i]});
+});
+$("#printBtn").addEventListener("click",function(){window.print()});
+
+/* ---------- 章节地图跳转 ---------- */
+$("#chmap").addEventListener("click",function(e){
+  var chip=e.target.closest(".chip");if(!chip)return;
+  var card=document.getElementById(chip.dataset.go);if(!card)return;
+  if(card.classList.contains("card")&&card.style.display==="none"){
+    state={type:"all",freq:"all",q:"",unmastered:false};
+    $("#searchInput").value="";
+    $$("#typeFilter .fbtn,#freqFilter .fbtn").forEach(function(x){x.classList.toggle("on",x.dataset.v==="all")});
+    var ub=$("#unmasteredBtn");ub.textContent="只看未掌握";ub.style.color="";ub.style.borderColor="";
+    applyFilters();
+  }
+  card.classList.add("in");
+  var tb=document.querySelector(".toolbar"),tbH=(card.closest("#points")&&tb&&getComputedStyle(tb).position==="sticky")?tb.offsetHeight:0;
+  window.scrollTo({top:card.getBoundingClientRect().top+window.scrollY-document.querySelector("nav").offsetHeight-tbH-12,behavior:"smooth"});
+  if(card.classList.contains("card")){
+    card.style.borderColor="var(--cyan)";
+    setTimeout(function(){card.style.borderColor=""},1600);
+  }
+});
+
+/* ---------- 滚动显现 ---------- */
+if("IntersectionObserver" in window){
+  var ro=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}});
+  },{threshold:.08});
+  $$(".reveal").forEach(function(el){ro.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- 导航 scroll-spy ---------- */
+var navAs=$$("#navLinks a");
+var secs=navAs.map(function(a){return document.querySelector(a.getAttribute("href"))});
+function spy(){
+  var y=window.scrollY+90,idx=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)idx=secs.length-1;
+  navAs.forEach(function(a,i){a.classList.toggle("active",i===idx)});
+}
+window.addEventListener("scroll",spy,{passive:true});spy();
+
+/* ---------- 自测题库 ---------- */
+var QUESTIONS=[
+  {tag:"演化概念",q:"关于软件架构演化，下列说法正确的是（ ）。",o:["架构一次定型不再改变","架构随业务技术环境持续调整","演化与初始架构无关","演化只能推倒重建"],a:1,e:"架构在生命周期内持续演进，既受初始架构约束，也反作用于后续设计。"},
+  {tag:"静态演化",q:"需要停机修改后重新部署、修改期间系统不可用的演化方式是（ ）。",o:["动态演化","静态演化","热替换","在线迁移"],a:1,e:"静态演化停机修改部署；动态演化在运行中不中断服务调整。"},
+  {tag:"动态演化",q:"系统运行中不中断服务即可替换构件并迁移状态，属于（ ）。",o:["静态演化","动态演化","停机重构","版本回滚"],a:1,e:"动态演化支持在线热替换与状态迁移，适用于高可用持续在线系统。"},
+  {tag:"网站演进",q:"网站规模扩大后，先引入缓存与应用集群，主要解决的是（ ）。",o:["品牌设计","性能与并发压力","法律合规","代码注释"],a:1,e:"缓存减轻数据库压力，集群提升并发处理能力，应对性能与并发瓶颈。"},
+  {tag:"读写分离",q:"主库负责写、从库负责读以分担数据库负载，称为（ ）。",o:["读写分离","单体部署","静态冗余","CDN 加速"],a:0,e:"读写分离按主写从读分担数据库负载；CDN 解决访问就近加速，集群解决应用并发。"},
+  {tag:"网站演进",q:"突破单机存储与容量瓶颈、支撑非结构化数据与检索，网站通常引入（ ）。",o:["分布式文件/数据库、NoSQL 与搜索引擎","更多注释","单一单体应用","关闭缓存"],a:0,e:"分布式存储、NoSQL 与搜索引擎扩展容量与检索能力；业务拆分与分布式服务解决协作与扩展。"},
+  {tag:"业务拆分",q:"按业务领域拆分独立服务、通过服务接口协作，属于网站演进的（ ）。",o:["单体阶段","分布式服务化阶段","缓存阶段","垂直拆分前的阶段"],a:1,e:"业务拆分与分布式服务是后期服务化演进，服务间通过接口协作。"},
+  {tag:"修改管理",q:"架构变更前评估影响、受控实施并验证，属于（ ）。",o:["修改管理","知识管理","可维护性度量","版本回滚"],a:0,e:"修改管理保证变更受控可追溯；版本管理管构件版本，知识管理沉淀文档决策。"},
+  {tag:"版本管理",q:"管理架构与构件版本、支持追溯与回滚，属于（ ）。",o:["版本管理","需求获取","测试设计","界面美化"],a:0,e:"版本管理记录构件/架构版本，支持追溯、回滚与并行演进。"},
+  {tag:"可维护性度量",q:"用可理解性、可修改性、可测试性等指标识别高耦合模块，用于（ ）。",o:["指导重构与演化","替代所有测试","确定服务器颜色","统计代码行数"],a:0,e:"可维护性度量定位难维护模块，指导重构与后续演化方向。"},
+  {tag:"演化评估",q:"面向不确定的未来变化、评估架构扩展性与适应能力，属于（ ）。",o:["演化过程已知评估","演化过程未知评估","代码评审","性能压测"],a:1,e:"过程未知时重点评估扩展与适应能力；过程已知按既定路径评估改动代价。"},
+  {tag:"维护演化",q:"维护阶段通过缺陷修复、适配与增强逐步推动架构演进，应避免（ ）。",o:["架构腐化","受控变更","文档沉淀","版本追溯"],a:0,e:"受控维护防止架构腐化，保持可扩展可维护；其余都是维护应做的活动。"}
+];
+var quiz={order:[],idx:0,score:0,answered:false,wrong:[]};
+function bestScore(){try{return parseInt(localStorage.getItem(LS_BEST)||"-1",10)}catch(e){return -1}}
+function showBest(){
+  var b=bestScore();
+  $("#quizBest").textContent=b>=0?("最佳记录 "+b+" / "+QUESTIONS.length):"尚无记录";
+}
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+function startQuiz(){
+  quiz.order=shuffle(QUESTIONS.map(function(_,i){return i}));
+  quiz.idx=0;quiz.score=0;quiz.answered=false;quiz.wrong=[];
+  showBest();renderQ();
+}
+function renderQ(){
+  var q=QUESTIONS[quiz.order[quiz.idx]];
+  quiz.answered=false;
+  $("#quizNo").textContent="QUESTION "+String(quiz.idx+1).padStart(2,"0")+" / "+QUESTIONS.length;
+  $("#quizTrack").style.width=(quiz.idx/QUESTIONS.length*100)+"%";
+  var html='<div class="q-text"><span class="qtag">'+q.tag+'</span>'+q.q+'</div><div class="opts">';
+  q.o.forEach(function(opt,i){
+    html+='<button class="opt" data-i="'+i+'"><span class="ol">'+"ABCD"[i]+'</span><span>'+opt+'</span></button>';
+  });
+  html+='</div><div class="q-explain" id="qExplain"></div><button class="q-next" id="qNext">'+
+    (quiz.idx===QUESTIONS.length-1?"查看结果 →":"下一题 →")+'</button>';
+  $("#quizBox").innerHTML=html;
+}
+function renderResult(){
+  $("#quizNo").textContent="RESULT";
+  $("#quizTrack").style.width="100%";
+  var s=quiz.score,n=QUESTIONS.length,pct=Math.round(s/n*100);
+  if(s>bestScore()){try{localStorage.setItem(LS_BEST,String(s))}catch(e){}}
+  showBest();
+  var color=pct>=90?"var(--green)":pct>=70?"var(--cyan)":pct>=50?"var(--amber)":"var(--red)";
+  var msg=pct>=90?"<b>稳了！</b>本章考点已基本拿下，考前再扫一遍口诀即可。":
+          pct>=70?"<b>不错。</b>把错题对应的考点卡再过一遍，重点看易错点。":
+          pct>=50?"<b>及格边缘。</b>建议回到考点精讲，优先复习 ★★★ 卡片。":
+          "<b>需要回炉。</b>先通读考点精讲与两张必考图，再来一轮。";
+  var html='<div class="quiz-result"><div class="score" style="color:'+color+'">'+s+'<small> / '+n+'</small></div>'+
+    '<div class="rmsg">'+msg+'</div>';
+  if(quiz.wrong.length){
+    html+='<div class="rwrong">';
+    quiz.wrong.forEach(function(w){
+      html+='<div class="rw"><b>✗ '+w.tag+'</b> · '+w.q+'<br><span class="ca">正确答案：'+"ABCD"[w.a]+'. '+w.o[w.a]+'</span></div>';
+    });
+    html+='</div>';
+  }
+  html+='<button class="q-next show" id="qRestart">↻ 再练一轮（题目乱序）</button></div>';
+  $("#quizBox").innerHTML=html;
+}
+$("#quizBox").addEventListener("click",function(e){
+  var opt=e.target.closest(".opt");
+  if(opt&&!quiz.answered){
+    var q=QUESTIONS[quiz.order[quiz.idx]];
+    var pick=parseInt(opt.dataset.i,10);
+    quiz.answered=true;
+    var ok=pick===q.a;
+    if(ok)quiz.score++;else quiz.wrong.push(q);
+    $$("#quizBox .opt").forEach(function(b){
+      b.disabled=true;
+      var i=parseInt(b.dataset.i,10);
+      if(i===q.a)b.classList.add("correct");
+      else if(i===pick)b.classList.add("wrong");
+    });
+    var ex=$("#qExplain");
+    ex.innerHTML='<span class="verdict '+(ok?"ok":"no")+'">'+(ok?"✓ 回答正确":"✗ 回答错误")+'</span><b>解析：</b>'+q.e;
+    ex.classList.add("show");
+    $("#qNext").classList.add("show");
+    $("#quizTrack").style.width=((quiz.idx+1)/QUESTIONS.length*100)+"%";
+    return;
+  }
+  if(e.target.closest("#qNext")){
+    quiz.idx++;
+    if(quiz.idx>=QUESTIONS.length)renderResult();else renderQ();
+    return;
+  }
+  if(e.target.closest("#qRestart"))startQuiz();
+});
+startQuiz();
+applyFilters();
+/* ---------- 右侧笔记：仅负责展开/收起，内容直接写在 HTML 的 .np-note 里 ---------- */
+function setNotesOpen(on){document.body.classList.toggle("notes-open",on)}
+$("#noteToggle").addEventListener("click",function(){setNotesOpen(!document.body.classList.contains("notes-open"))});
+$("#npClose").addEventListener("click",function(){setNotesOpen(false)});
+setNotesOpen(window.innerWidth>=1400);
+
+})();
+</script>
+</body>
+</html>
+

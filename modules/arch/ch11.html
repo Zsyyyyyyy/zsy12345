@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第11章 · 未来信息综合技术考点手册 — 系统架构设计师</title>
+<meta name="description" content="系统架构设计师第11章未来信息综合技术考点手册。">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+:root{
+  --bg:#070d1a; --surface:#0c1526; --surface2:#101c33; --overlay:#152441;
+  --line:#1c3054; --line2:#27406e;
+  --ink:#dce8ff; --muted:#8ba1c9; --faint:#5c7099;
+  --blue:#3f8cff; --cyan:#2fd4f5; --amber:#ffb224; --magenta:#f46bcb;
+  --green:#3ddc97; --red:#ff6b6b; --violet:#8f7bff;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --nav-h:58px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.75; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 12% -6%, rgba(63,140,255,.16), transparent 60%),
+    radial-gradient(760px 460px at 92% 4%, rgba(47,212,245,.10), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(143,123,255,.10), transparent 62%),
+    var(--bg);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background:
+    repeating-linear-gradient(0deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px);
+  mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+  -webkit-mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+}
+::selection{background:rgba(63,140,255,.4)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--surface)}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--surface)}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+section{scroll-margin-top:calc(var(--nav-h) + 18px)}
+
+/* ---------- 顶部导航 ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:100;
+  display:flex; align-items:center; gap:14px; padding:0 20px;
+  background:rgba(9,15,29,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  font-family:var(--mono);font-weight:700;font-size:13px;color:#fff;
+  box-shadow:0 0 18px rgba(63,140,255,.45);
+}
+.brand-txt{font-weight:700;font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.brand-txt small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:400;letter-spacing:1.5px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  padding:6px 12px;border-radius:7px;font-size:13px;color:var(--muted);
+  white-space:nowrap;transition:.18s;border:1px solid transparent;
+}
+.nav-links a:hover{color:var(--ink);background:var(--overlay)}
+.nav-links a.active{color:var(--cyan);background:rgba(47,212,245,.1);border-color:rgba(47,212,245,.3)}
+.nav-progress{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-progress .bar{width:86px;height:6px;border-radius:3px;background:var(--overlay);overflow:hidden}
+.nav-progress .bar i{display:block;height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .4s}
+.nav-progress span{font-family:var(--mono);font-size:11px;color:var(--green);min-width:38px;text-align:right}
+.nav-back{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+  padding:6px 10px;border-radius:7px;border:1px solid var(--line);
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  background:transparent;transition:.18s;white-space:nowrap;
+}
+.nav-back:hover{color:var(--cyan);border-color:rgba(47,212,245,.5);background:rgba(47,212,245,.08)}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:64px 0 8px;flex-wrap:wrap}
+.sec-head .no{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:2px}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:1px}
+.sec-head .sub{font-size:13px;color:var(--muted)}
+.sec-rule{height:2px;margin-bottom:24px;border-radius:1px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan) 30%,var(--violet) 60%,transparent)}
+
+/* ---------- Hero ---------- */
+header.hero{padding:calc(var(--nav-h) + 54px) 0 10px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:36px;align-items:center}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--amber)}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.22;font-weight:900;letter-spacing:1px}
+h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{margin-top:16px;color:var(--muted);font-size:15px;max-width:56ch}
+.hero-desc b{color:var(--ink)}
+.hero-tags{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.htag{
+  padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid;
+  display:flex;align-items:center;gap:8px;
+}
+.htag .dot{width:7px;height:7px;border-radius:50%}
+.htag.mc{color:var(--cyan);border-color:rgba(47,212,245,.35);background:rgba(47,212,245,.07)}
+.htag.mc .dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.htag.case{color:var(--amber);border-color:rgba(255,178,36,.35);background:rgba(255,178,36,.07)}
+.htag.case .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.htag.essay{color:var(--magenta);border-color:rgba(244,107,203,.35);background:rgba(244,107,203,.07)}
+.htag.essay .dot{background:var(--magenta);box-shadow:0 0 8px var(--magenta)}
+.hero-panel{
+  background:linear-gradient(160deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:16px;padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+  position:relative;overflow:hidden;
+}
+.hero-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green))}
+.ring-row{display:flex;align-items:center;gap:20px}
+.ring-box{position:relative;width:104px;height:104px;flex-shrink:0}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-box .ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-txt b{font-family:var(--mono);font-size:22px;color:var(--green)}
+.ring-txt small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
+.ring-info h3{font-size:15px;margin-bottom:4px}
+.ring-info p{font-size:12.5px;color:var(--muted)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.hstat{background:var(--overlay);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.hstat b{font-family:var(--mono);font-size:20px;display:block}
+.hstat:nth-child(1) b{color:var(--cyan)} .hstat:nth-child(2) b{color:var(--amber)} .hstat:nth-child(3) b{color:var(--magenta)} .hstat:nth-child(4) b{color:var(--violet)}
+.hstat span{font-size:11px;color:var(--muted)}
+.hero-note{margin-top:16px;font-size:12px;color:var(--faint);border-top:1px dashed var(--line2);padding-top:12px}
+.hero-note em{color:var(--amber);font-style:normal}
+
+/* 章节地图 */
+.chmap{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{
+  font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:99px;
+  border:1px solid var(--line2);color:var(--muted);background:var(--surface);
+  transition:.18s;cursor:pointer;
+}
+.chip:hover{border-color:var(--blue);color:var(--cyan);transform:translateY(-1px)}
+.chip b{color:var(--blue);margin-right:6px;font-weight:600}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  position:sticky;top:var(--nav-h);z-index:60;margin:26px 0 20px;
+  background:rgba(12,21,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line2);border-radius:12px;padding:12px 14px;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.search{
+  flex:1;min-width:180px;display:flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;
+}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,212,245,.12)}
+.search svg{flex-shrink:0;opacity:.6}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-size:13.5px;font-family:inherit;min-width:0}
+.search input::placeholder{color:var(--faint)}
+.fgroup{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px}
+.fbtn{border:none;background:none;color:var(--muted);font-size:12.5px;padding:5px 11px;border-radius:6px;transition:.15s;white-space:nowrap}
+.fbtn:hover{color:var(--ink)}
+.fbtn.on{background:var(--overlay);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(47,212,245,.35)}
+.fbtn.on.fa{color:var(--amber);box-shadow:inset 0 0 0 1px rgba(255,178,36,.35)}
+.tbtn{
+  border:1px solid var(--line2);background:var(--surface2);color:var(--muted);
+  font-size:12.5px;padding:7px 13px;border-radius:8px;transition:.15s;white-space:nowrap;
+}
+.tbtn:hover{color:var(--ink);border-color:var(--blue)}
+.tbtn.warn:hover{color:var(--red);border-color:var(--red)}
+.tbtn.armed{color:var(--red);border-color:var(--red);background:rgba(255,107,107,.1)}
+.count-note{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+
+/* ---------- 考点卡片 ---------- */
+.group-label{
+  display:flex;align-items:center;gap:12px;margin:30px 0 14px;
+  font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--violet);
+}
+.group-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px;align-items:stretch}
+.sec-block{display:flex;flex-direction:column;min-width:0}
+.sec-block.wide{grid-column:1/-1}
+.sec-block>.group-label{margin:0 0 12px}
+.sec-block>.cards{flex:1}
+.sec-block>.cards.single{grid-template-columns:1fr}
+.sec-block>.cards.single>.card{height:100%}
+.card{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));
+  border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+  transition:border-color .2s, transform .2s, box-shadow .2s;position:relative;overflow:hidden;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.card.wide{grid-column:1/-1}
+.card.mastered{border-color:rgba(61,220,151,.4)}
+.card.mastered::after{
+  content:"已掌握";position:absolute;top:10px;right:-30px;transform:rotate(38deg);
+  background:rgba(61,220,151,.16);color:var(--green);font-size:10.5px;font-family:var(--mono);
+  padding:2px 30px;border-top:1px solid rgba(61,220,151,.35);border-bottom:1px solid rgba(61,220,151,.35);
+  letter-spacing:2px;pointer-events:none;z-index:0;
+}
+.card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-no{
+  font-family:var(--mono);font-size:12px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:7px;padding:3px 8px;flex-shrink:0;margin-top:2px;
+}
+.card-title{flex:1;min-width:0}
+.card-title h3{font-size:17px;font-weight:800;letter-spacing:.5px}
+.card-title .ref{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:1px}
+.stars{font-size:12px;letter-spacing:2px;color:var(--amber);white-space:nowrap;margin-top:3px;position:relative;z-index:1}
+.stars .off{color:var(--line2)}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tag{font-size:10.5px;font-family:var(--mono);padding:2px 9px;border-radius:99px;border:1px solid;letter-spacing:1px}
+.tag.mc{color:var(--cyan);border-color:rgba(47,212,245,.4)}
+.tag.case{color:var(--amber);border-color:rgba(255,178,36,.4)}
+.tag.essay{color:var(--magenta);border-color:rgba(244,107,203,.4)}
+.mbtn{
+  margin-left:auto;font-size:11.5px;padding:4px 12px;border-radius:99px;
+  border:1px solid var(--line2);background:none;color:var(--muted);transition:.18s;
+}
+.mbtn:hover{border-color:var(--green);color:var(--green)}
+.card.mastered .mbtn{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.5);color:var(--green)}
+.card p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.card p b,.card li b{color:var(--ink)}
+.card p .hl{color:var(--amber);font-weight:600}
+.card p .hc{color:var(--cyan);font-weight:600}
+.card ul,.card ol{margin:0 0 10px 2px;list-style:none}
+.card li{font-size:13.5px;color:var(--muted);padding:3px 0 3px 20px;position:relative}
+.card li::before{content:"▸";position:absolute;left:4px;color:var(--blue)}
+.card ol{counter-reset:oli}
+.card ol li{counter-increment:oli;padding-left:26px}
+.card ol li::before{content:counter(oli,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--cyan);left:0;top:6px}
+.kbox{
+  border-left:3px solid var(--amber);background:rgba(255,178,36,.06);
+  border-radius:0 9px 9px 0;padding:9px 14px;margin:12px 0;font-size:13px;
+}
+.kbox .kl{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:2px;display:block;margin-bottom:2px}
+.kbox span{color:var(--ink)}
+details.trap{border:1px dashed rgba(255,107,107,.35);border-radius:9px;margin-top:10px;background:rgba(255,107,107,.04)}
+details.trap summary{
+  cursor:pointer;list-style:none;padding:8px 14px;font-size:12.5px;color:var(--red);
+  display:flex;align-items:center;gap:8px;user-select:none;
+}
+details.trap summary::-webkit-details-marker{display:none}
+details.trap summary::before{content:"▸";transition:transform .2s;font-size:11px}
+details.trap[open] summary::before{transform:rotate(90deg)}
+details.trap .trap-body{padding:0 14px 10px;font-size:12.8px;color:var(--muted)}
+details.trap .trap-body b{color:var(--red)}
+.tbl-scroll{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:420px}
+th{
+  font-family:var(--mono);font-size:11px;letter-spacing:1px;text-align:left;
+  background:var(--overlay);color:var(--cyan);padding:9px 13px;border-bottom:1px solid var(--line2);white-space:nowrap;
+}
+td{padding:8px 13px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)} td .c{color:var(--cyan)} td .a{color:var(--amber)} td .m{color:var(--magenta)}
+tbody tr:hover td{background:rgba(63,140,255,.045)}
+.code-ish{
+  font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:12px 15px;margin:10px 0;color:var(--muted);overflow-x:auto;line-height:1.9;white-space:pre;
+}
+.code-ish .t{color:var(--cyan)} .code-ish .at{color:var(--amber)} .code-ish .cm{color:var(--faint)}
+.empty-state{
+  display:none;text-align:center;padding:56px 20px;color:var(--faint);
+  border:1px dashed var(--line2);border-radius:14px;font-size:14px;
+}
+.empty-state b{color:var(--muted)}
+
+/* ---------- 图解 ---------- */
+.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dpanel{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);
+  border-radius:14px;padding:20px 22px;
+}
+.dpanel.wide{grid-column:1/-1}
+.dpanel h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.dpanel .dsub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.dpanel svg{width:100%;height:auto;display:block}
+.svg-label{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.svg-small{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.svg-tiny{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+
+/* ---------- 口诀 ---------- */
+.mn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mn{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  transition:.2s;position:relative;overflow:hidden;
+}
+.mn:hover{border-color:rgba(255,178,36,.45);transform:translateY(-2px)}
+.mn::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--magenta))}
+.mn h4{font-size:13px;color:var(--amber);margin-bottom:6px;font-family:var(--mono);letter-spacing:1px}
+.mn .verse{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:1px;margin-bottom:6px}
+.mn p{font-size:12px;color:var(--muted)}
+
+/* ---------- 自测 ---------- */
+.quiz-shell{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line2);
+  border-radius:16px;padding:26px 28px;position:relative;overflow:hidden;
+}
+.quiz-shell::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--magenta),var(--violet),var(--blue))}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.quiz-head .qno{font-family:var(--mono);font-size:12px;color:var(--violet);letter-spacing:2px}
+.quiz-track{flex:1;min-width:120px;height:6px;background:var(--overlay);border-radius:3px;overflow:hidden}
+.quiz-track i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--magenta));transition:width .35s;border-radius:3px}
+.quiz-best{font-family:var(--mono);font-size:11.5px;color:var(--amber)}
+.q-text{font-size:16.5px;font-weight:700;margin-bottom:18px;line-height:1.7}
+.q-text .qtag{font-size:10.5px;font-family:var(--mono);color:var(--cyan);border:1px solid rgba(47,212,245,.4);border-radius:99px;padding:2px 9px;vertical-align:3px;margin-right:10px;letter-spacing:1px}
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:var(--bg);border:1px solid var(--line2);border-radius:10px;
+  padding:11px 15px;color:var(--muted);font-size:14px;transition:.16s;line-height:1.6;
+}
+.opt .ol{font-family:var(--mono);font-weight:700;color:var(--blue);flex-shrink:0}
+.opt:not(:disabled):hover{border-color:var(--cyan);color:var(--ink);transform:translateX(4px)}
+.opt:disabled{cursor:default;opacity:.75}
+.opt.correct{border-color:var(--green);background:rgba(61,220,151,.1);color:var(--ink);opacity:1}
+.opt.correct .ol{color:var(--green)}
+.opt.wrong{border-color:var(--red);background:rgba(255,107,107,.1);color:var(--ink);opacity:1}
+.opt.wrong .ol{color:var(--red)}
+.q-explain{
+  display:none;margin-top:16px;border-left:3px solid var(--violet);background:rgba(143,123,255,.07);
+  border-radius:0 10px 10px 0;padding:12px 16px;font-size:13.5px;color:var(--muted);
+}
+.q-explain.show{display:block;animation:fadeUp .3s ease}
+.q-explain b{color:var(--ink)}
+.q-explain .verdict{font-weight:800;margin-right:8px}
+.q-explain .verdict.ok{color:var(--green)} .q-explain .verdict.no{color:var(--red)}
+.q-next{
+  display:none;margin-top:16px;background:linear-gradient(100deg,var(--blue),var(--violet));
+  border:none;color:#fff;font-size:14px;font-weight:700;padding:10px 26px;border-radius:9px;
+  transition:.18s;letter-spacing:1px;
+}
+.q-next.show{display:inline-block;animation:fadeUp .3s ease}
+.q-next:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(63,140,255,.4)}
+.quiz-result{text-align:center;padding:14px 0}
+.quiz-result .score{font-family:var(--mono);font-size:56px;font-weight:800;line-height:1.1}
+.quiz-result .score small{font-size:20px;color:var(--faint)}
+.quiz-result .rmsg{font-size:15px;color:var(--muted);margin:10px 0 18px}
+.quiz-result .rmsg b{color:var(--ink)}
+.rwrong{text-align:left;max-width:640px;margin:0 auto 18px;display:grid;gap:8px}
+.rwrong .rw{
+  font-size:12.8px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:9px 14px;
+}
+.rwrong .rw b{color:var(--red)} .rwrong .rw .ca{color:var(--green)}
+
+/* ---------- 论文 ---------- */
+.essay-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.epanel{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.epanel h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.epanel h3 .eb{width:8px;height:8px;border-radius:2px;background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
+.epanel li{font-size:13.5px;color:var(--muted);padding:4px 0 4px 20px;position:relative;list-style:none}
+.epanel li::before{content:"◆";position:absolute;left:2px;color:var(--magenta);font-size:9px;top:9px}
+.epanel li b{color:var(--ink)}
+.essay-frame{counter-reset:ef}
+.essay-frame li{counter-increment:ef;padding-left:34px;margin-bottom:8px}
+.essay-frame li::before{
+  content:counter(ef);font-family:var(--mono);font-size:11px;color:var(--magenta);
+  border:1px solid rgba(244,107,203,.45);border-radius:6px;width:20px;height:20px;
+  display:grid;place-items:center;top:6px;left:0;
+}
+
+/* ---------- 页脚 / 其他 ---------- */
+footer{margin:70px 0 40px;text-align:center;color:var(--faint);font-size:12px;font-family:var(--mono);letter-spacing:1px}
+footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);z-index:200;
+  background:var(--overlay);border:1px solid var(--green);color:var(--green);
+  font-size:13px;padding:10px 22px;border-radius:99px;transition:transform .3s;pointer-events:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-grid>*{animation:fadeUp .7s ease backwards}
+.hero-grid>*:nth-child(2){animation-delay:.15s}
+.chmap{animation:fadeUp .7s .3s ease backwards}
+/* ---------- 右侧笔记栏 ---------- */
+.note-panel{
+  position:fixed; top:calc(var(--nav-h) + 14px); right:14px; bottom:14px; z-index:90;
+  width:330px; max-height:calc(100vh - var(--nav-h) - 28px);
+  display:flex; flex-direction:column;
+  background:linear-gradient(170deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2); border-radius:14px;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);
+  transform:translateX(calc(100% + 24px)); opacity:0; pointer-events:none;
+  transition:transform .28s ease, opacity .28s ease;
+}
+body.notes-open .note-panel{transform:none;opacity:1;pointer-events:auto}
+.np-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.np-title{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.np-title b{font-size:13px;letter-spacing:1px;color:var(--ink)}
+.np-close{border:1px solid var(--line);background:none;color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;font-size:12px;flex-shrink:0}
+.np-close:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+.np-body{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:12px}
+.np-item{display:flex;flex-direction:column;flex:1;min-height:132px}
+.np-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.np-label b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.3)}
+.np-note{
+  flex:1;min-height:110px;overflow-y:auto;
+  background:var(--bg); border:1px solid var(--line); border-radius:9px;
+  padding:8px 10px; font-size:12.5px; line-height:1.7; color:var(--muted);
+}
+.np-note:empty{
+  border:1.5px dashed rgba(47,212,245,.55);
+  background:
+    repeating-linear-gradient(135deg, rgba(47,212,245,.05) 0 10px, transparent 10px 20px),
+    var(--bg);
+  display:grid; place-items:center; text-align:center; padding:14px 12px;
+}
+.np-note:empty::before{
+  content:"✎ 空白笔记\A在 HTML 里此 div 内填写";
+  white-space:pre-line;
+  color:rgba(47,212,245,.72);
+  font-family:var(--mono); font-size:11px; line-height:1.9; letter-spacing:.5px;
+}
+.np-note p{font-size:12.5px;margin:0 0 6px}
+.np-note p:last-child{margin-bottom:0}
+.np-note b{color:var(--ink)}
+.np-note ul{margin:0 0 6px 2px;list-style:none}
+.np-note li{font-size:12.5px;padding:2px 0 2px 16px;position:relative}
+.np-note li::before{content:"▸";position:absolute;left:2px;color:var(--blue)}
+.np-note a{color:var(--cyan)}
+.note-toggle{
+  position:fixed; top:50%; right:0; transform:translateY(-50%); z-index:91;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:12px 6px; border-radius:10px 0 0 10px;
+  border:1px solid var(--line2); border-right:none;
+  background:rgba(16,28,51,.92); color:var(--muted); font-size:12px; letter-spacing:2px;
+  transition:right .28s ease, color .18s, border-color .18s;
+}
+.note-toggle:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+body.notes-open .note-toggle{right:344px}
+.note-toggle span{writing-mode:vertical-rl}
+@media (min-width:1360px){
+  body.notes-open{padding-right:356px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-width:960px){
+  .hero-grid,.cards,.sec-grid,.diagrams,.essay-grid{grid-template-columns:1fr}
+  .mn-grid{grid-template-columns:1fr 1fr}
+  .brand-txt small{display:none}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 14px}
+  .mn-grid{grid-template-columns:1fr}
+  .nav-progress .bar{width:52px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .toolbar{position:static}
+  .count-note{margin-left:0;width:100%}
+  .card{padding:16px}
+  .quiz-shell{padding:18px 16px}
+}
+@media print{
+  body{background:#fff;color:#111;font-size:12px}
+  body::before,body::after,nav,.toolbar,.toast,.mbtn,.q-next,.quiz-shell,.hero-panel{display:none!important}
+  body.notes-open{padding-right:0}
+  .note-panel,.note-toggle{display:none!important}
+  .card,.dpanel,.epanel,.mn,.quiz-shell{break-inside:avoid;border-color:#ccc!important}
+  .card,.dpanel,.epanel{box-shadow:none}
+  .reveal{opacity:1!important;transform:none!important}
+  a{color:#111}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="brand-mark">11</div>
+    <div class="brand-txt">未来信息综合技术考点手册<small>SYSTEM ARCHITECT · CH.11</small></div>
+  </div>
+  <a class="nav-back" href="arch.html" title="返回章节列表">← 目录</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#overview" class="active">考情</a>
+    <a href="#points">考点精讲</a>
+    <a href="#compare">对比汇总</a>
+    <a href="#diagrams">图解</a>
+    <a href="#mnemonics">口诀</a>
+    <a href="#quiz">自测</a>
+    <a href="#essay">论文</a>
+  </div>
+  <div class="nav-progress" title="考点掌握进度">
+    <div class="bar"><i id="navBar"></i></div>
+    <span id="navPct">0%</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 考情总览 ================= -->
+<header class="hero" id="overview">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
+      <h1>第11章<br><span class="grad">新兴技术概览</span><br>CPS·边缘计算·数字孪生·云与大数据 · 考点全解</h1>
+      <p class="hero-desc">本章围绕 <b>未来信息综合技术</b>展开：信息物理系统 CPS、人工智能与机器人、边缘计算与边云协同、数字孪生体、云计算与大数据，以及这些技术的融合关系与选型场景——是了解当前智能互联技术栈、在论文中结合新兴技术做架构设计的一章。</p>
+      <div class="hero-tags">
+        <div class="htag mc"><span class="dot"></span>上午综合知识 · 约2分</div><div class="htag case"><span class="dot"></span>案例偶考技术选型</div><div class="htag essay"><span class="dot"></span>论文技术结合</div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="ring-row">
+        <div class="ring-box">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="45" fill="none" stroke="#152441" stroke-width="8"/>
+            <circle id="ringFg" cx="52" cy="52" r="45" fill="none" stroke="url(#ringGrad)" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#2fd4f5"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="ring-txt"><div><b id="ringPct">0%</b><small>已掌握</small></div></div>
+        </div>
+        <div class="ring-info">
+          <h3>复习进度</h3>
+          <p>点击每张考点卡右上角的「标记掌握」，进度自动保存在本机，下次打开继续。</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>11</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>3</b><span>对比汇总表</span></div>
+        <div class="hstat"><b>6</b><span>速记口诀</span></div>
+        <div class="hstat"><b>12</b><span>考点仿真题</span></div>
+      </div>
+      <div class="hero-note">考法提示：选择题常考<b>边缘计算特点与边云协同、数字孪生概念、云计算 IaaS/PaaS/SaaS、大数据特征、各技术定位辨析</b>；案例题偶考按场景做技术组合选型。</div>
+    </div>
+  </div>
+  <div class="chmap" id="chmap">
+    <button class="chip" data-go="c1"><b>11.1</b>CPS</button>
+    <button class="chip" data-go="c2"><b>11.2</b>人工智能</button>
+    <button class="chip" data-go="c3"><b>11.3</b>机器人</button>
+    <button class="chip" data-go="c4"><b>11.4</b>边缘计算</button>
+    <button class="chip" data-go="c5"><b>11.4</b>边云协同安全</button>
+    <button class="chip" data-go="c6"><b>11.4</b>边缘应用</button>
+    <button class="chip" data-go="c7"><b>11.5</b>数字孪生</button>
+    <button class="chip" data-go="c8"><b>11.6</b>云计算</button>
+    <button class="chip" data-go="c9"><b>11.6</b>大数据</button>
+    <button class="chip" data-go="c10"><b>11</b>技术融合</button>
+    <button class="chip" data-go="c11"><b>11</b>选型场景</button>
+    <button class="chip" data-go="compare"><b>汇总</b>C1–C3 对比表</button>
+  </div>
+</header>
+
+<!-- ================= 考点精讲 ================= -->
+<section id="points">
+  <div class="sec-head"><span class="no">SEC.01</span><h2>考点精讲</h2><span class="sub">按教程 13.1 – 13.7 展开 · ★ 表示考察频度</span></div>
+  <div class="sec-rule"></div>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8ba1c9" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索考点，如：MVP / DTO / 连接池 / 感知层 …">
+    </label>
+    <div class="fgroup" id="typeFilter">
+      <button class="fbtn on" data-v="all">全部题型</button>
+      <button class="fbtn" data-v="mc">选择题</button>
+      <button class="fbtn" data-v="case">案例</button>
+      <button class="fbtn" data-v="essay">论文</button>
+    </div>
+    <div class="fgroup" id="freqFilter">
+      <button class="fbtn on fa" data-v="all">全部</button>
+      <button class="fbtn fa" data-v="3">★★★</button>
+      <button class="fbtn fa" data-v="2">★★</button>
+      <button class="fbtn fa" data-v="1">★</button>
+    </div>
+    <button class="tbtn" id="unmasteredBtn">只看未掌握</button>
+    <button class="tbtn" id="expandBtn">展开全部易错点</button>
+    <button class="tbtn" id="printBtn">打印 / 存PDF</button>
+    <button class="tbtn warn" id="resetBtn">清空进度</button>
+    <span class="count-note" id="countNote">显示 11 / 11</span>
+  </div>
+
+  <div class="sec-grid">
+    <div class="sec-block wide">
+      <div class="cards">
+      <article class="card reveal" id="c1" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">01</span>
+    <div class="card-title"><h3>信息物理系统 CPS</h3><span class="ref">11.1 信息物理系统</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <p>CPS（信息物理系统）把计算、通信与物理过程深度融合，通过反馈闭环实现对物理实体的感知、计算与控制。</p><ul><li>典型：工业控制系统、智能交通、智能制造、物联网。</li><li>核心特征：感知—分析—决策—控制闭环，实时性与可靠性要求高。</li></ul>
+</article>
+      <article class="card reveal" id="c2" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">02</span>
+    <div class="card-title"><h3>人工智能概述</h3><span class="ref">11.2 人工智能</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <p>人工智能研究使机器具备感知、学习、推理与决策能力，关键技术包括机器学习、深度学习、自然语言处理、计算机视觉、知识图谱等。</p><ul><li>机器学习从数据中学习规律；深度学习用多层神经网络表征复杂特征。</li><li>AI 与大数据、云计算相互支撑。</li></ul>
+</article>
+      <article class="card reveal" id="c3" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">03</span>
+    <div class="card-title"><h3>机器人技术</h3><span class="ref">11.3 机器人技术</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <ul><li>机器人融合机械、电子、传感、控制与人工智能，按用途分工业机器人、服务机器人、特种机器人等。</li><li>机器人 4.0 依托智能感知、自主决策、人机协作与云协同等技术。</li></ul>
+</article>
+      <article class="card reveal" id="c4" data-freq="3" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">04</span>
+    <div class="card-title"><h3>边缘计算概念与特点</h3><span class="ref">11.4.1–11.4.3 边缘计算</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <p>边缘计算在<b>靠近数据源/设备的网络边缘侧</b>进行计算与存储，而非全部上传云端。</p><ul><li>特点：低时延、减轻云端与带宽压力、本地隐私保护、支持离线自治。</li><li>与云计算互补：边缘就近处理，云端做全局分析与模型训练。</li></ul>
+</article>
+      <article class="card reveal" id="c5" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">05</span>
+    <div class="card-title"><h3>边云协同与边缘安全</h3><span class="ref">11.4.4/11.4.5 边云协同与安全</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <ul><li><b>边云协同</b>：边缘负责实时就近处理，云端负责汇聚训练、全局调度与模型下发，分工互补。</li><li><b>边缘安全</b>：终端数量多、分布散，需关注身份认证、数据保护、边缘节点防护与远程可信管理。</li></ul>
+</article>
+      <article class="card reveal" id="c6" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">06</span>
+    <div class="card-title"><h3>边缘计算应用场合</h3><span class="ref">11.4.6 边缘应用</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <ul><li>低时延实时场景：工业控制、自动驾驶、视频实时分析。</li><li>数据量大、上行带宽受限：现场采集数据就地处理。</li><li>隐私敏感与离线自治：边缘侧本地存储与决策。</li></ul>
+</article>
+      <article class="card reveal" id="c7" data-freq="3" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">07</span>
+    <div class="card-title"><h3>数字孪生体</h3><span class="ref">11.5 数字孪生</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <p>数字孪生是物理实体在数字空间的<b>虚拟映射</b>，通过实时数据保持与实体同步，可仿真、预测与优化。</p><ul><li>关键技术：建模、物联网感知、数据融合、仿真分析与可视化。</li><li>应用：智能制造、设备运维、城市与交通仿真、产品全生命周期管理。</li></ul>
+</article>
+      <article class="card reveal" id="c8" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">08</span>
+    <div class="card-title"><h3>云计算概述</h3><span class="ref">11.6.1 云计算</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <p>云计算通过网络按需提供可弹性伸缩的计算资源，服务模式分 IaaS、PaaS、SaaS，部署模式分公有云、私有云、混合云。</p><ul><li>特征：资源池化、按需自助、弹性伸缩、按量计量、广域访问。</li></ul>
+</article>
+      <article class="card reveal" id="c9" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">09</span>
+    <div class="card-title"><h3>大数据概述</h3><span class="ref">11.6.2 大数据</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <p>大数据指规模大、类型多、增长快、难以用传统工具处理的数据集合，典型特征为 <b>大量、多样、快速、价值密度低</b>。</p><ul><li>处理流程：采集 → 存储 → 清洗 → 分析挖掘 → 可视化/应用。</li><li>常与云计算、AI 结合形成数据智能闭环。</li></ul>
+</article>
+      <article class="card reveal" id="c10" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">10</span>
+    <div class="card-title"><h3>新兴技术融合关系</h3><span class="ref">11 综合技术</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <ul><li>物联网感知数据，边缘就近处理，云端汇聚分析，AI 提供智能，数字孪生映射仿真。</li><li>各项技术相互衔接，共同构成智能互联系统的技术栈。</li></ul>
+</article>
+      <article class="card reveal" id="c11" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">11</span>
+    <div class="card-title"><h3>技术选型与应用场景</h3><span class="ref">11 技术应用</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+  <p>按时延、数据规模、隐私要求与实时性选择技术：低时延就近用边缘，海量汇聚分析上云，建模预测用 AI，实体映射仿真用数字孪生。</p><ul><li>架构设计需结合业务场景权衡各类新兴技术的组合与边界。</li></ul>
+</article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 对比汇总 ================= -->
+<section id="compare">
+  <div class="sec-head"><span class="no">SEC.02</span><h2>对比汇总</h2><span class="sub">全章对比表集中区 · C1 – C3 · 易混模式必背</span></div>
+  <div class="sec-rule"></div>
+  <div class="cards">
+    <article class="card wide reveal cmp">
+  <div class="card-top">
+    <span class="card-no">C1</span>
+    <div class="card-title"><h3>云计算服务模式对照</h3></div>
+  </div>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>模式</th><th>提供内容</th><th>典型例子</th></tr></thead>
+    <tbody><tr><td>IaaS</td><td>基础设施：计算/存储/网络</td><td>云主机、云存储、网络</td></tr><tr><td>PaaS</td><td>平台与开发运行环境</td><td>数据库、开发框架、中间件</td></tr><tr><td>SaaS</td><td>现成应用软件</td><td>在线办公、CRM、业务系统</td></tr></tbody>
+  </table></div>
+</article>
+    <article class="card wide reveal cmp">
+  <div class="card-top">
+    <span class="card-no">C2</span>
+    <div class="card-title"><h3>边缘计算 × 云计算对照</h3></div>
+  </div>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>对比项</th><th>边缘计算</th><th>云计算</th></tr></thead>
+    <tbody><tr><td>位置</td><td>靠近数据源/设备</td><td>集中云端数据中心</td></tr><tr><td>时延</td><td>低，就近实时处理</td><td>相对较高，需上行汇聚</td></tr><tr><td>擅长</td><td>实时控制、本地自治</td><td>全局分析、模型训练、汇聚</td></tr><tr><td>关系</td><td>边云协同、互补配合</td><td>统筹全局资源与能力</td></tr></tbody>
+  </table></div>
+</article>
+    <article class="card wide reveal cmp">
+  <div class="card-top">
+    <span class="card-no">C3</span>
+    <div class="card-title"><h3>新兴技术定位速辨</h3></div>
+  </div>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>技术</th><th>核心定位</th><th>典型场景</th></tr></thead>
+    <tbody><tr><td>CPS</td><td>物理与信息融合闭环</td><td>工控、智能制造</td></tr><tr><td>AI/机器学习</td><td>从数据学习规律并决策</td><td>识别、预测、推荐</td></tr><tr><td>数字孪生</td><td>实体虚拟映射与仿真</td><td>设备运维、城市仿真</td></tr><tr><td>大数据</td><td>海量数据处理与价值挖掘</td><td>分析挖掘、决策支持</td></tr></tbody>
+  </table></div>
+</article>
+  </div>
+</section>
+
+<!-- ================= 图解 ================= -->
+<section id="diagrams">
+  <div class="sec-head"><span class="no">SEC.03</span><h2>两张必考图</h2><span class="sub">新兴技术栈融合 · 云边分工</span></div>
+  <div class="sec-rule"></div>
+  <div class="diagrams">
+    <div class='dpanel reveal'><h3>智能互联技术栈</h3><p class='dsub'>物联感知 → 边缘就近 → 云端智能 → 孪生映射</p>
+      <svg viewBox='0 0 460 320' role='img' aria-label='智能互联技术栈'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+        <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
+        <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>物联网 / CPS</text>
+        <text x='230' y='65' text-anchor='middle' class='svg-small'>感知物理世界并闭环控制</text>
+        <line x1='230' y1='76' x2='230' y2='98' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='98' width='320' height='52' rx='10' fill='#101c33' stroke='#ffb224' stroke-width='1.5'/>
+        <text x='230' y='121' text-anchor='middle' class='svg-label' font-weight='700'>边缘计算</text>
+        <text x='230' y='139' text-anchor='middle' class='svg-small'>就近实时处理、本地自治</text>
+        <line x1='230' y1='150' x2='230' y2='172' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='172' width='320' height='52' rx='10' fill='#101c33' stroke='#8f7bff' stroke-width='1.5'/>
+        <text x='230' y='195' text-anchor='middle' class='svg-label' font-weight='700'>云 / AI / 大数据</text>
+        <text x='230' y='213' text-anchor='middle' class='svg-small'>汇聚分析、模型训练与智能决策</text>
+        <line x1='230' y1='224' x2='230' y2='246' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='246' width='320' height='52' rx='10' fill='#101c33' stroke='#3ddc97' stroke-width='1.5'/>
+        <text x='230' y='269' text-anchor='middle' class='svg-label' font-weight='700'>数字孪生</text>
+        <text x='230' y='287' text-anchor='middle' class='svg-small'>实体映射、仿真预测与优化</text>
+      </svg>
+    </div>
+    <div class='dpanel reveal'><h3>边缘计算与云计算分工</h3><p class='dsub'>边缘实时就近，云端全局统筹，边云协同</p>
+      <svg viewBox='0 0 460 320' role='img' aria-label='边缘计算与云计算分工'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+        <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
+        <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>边缘侧</text>
+        <text x='230' y='65' text-anchor='middle' class='svg-small'>低时延、本地隐私、离线自治</text>
+        <line x1='230' y1='76' x2='230' y2='98' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='98' width='320' height='52' rx='10' fill='#101c33' stroke='#ffb224' stroke-width='1.5'/>
+        <text x='230' y='121' text-anchor='middle' class='svg-label' font-weight='700'>云端侧</text>
+        <text x='230' y='139' text-anchor='middle' class='svg-small'>汇聚存储、全局分析、模型训练下发</text>
+        <line x1='230' y1='150' x2='230' y2='172' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='172' width='320' height='52' rx='10' fill='#101c33' stroke='#8f7bff' stroke-width='1.5'/>
+        <text x='230' y='195' text-anchor='middle' class='svg-label' font-weight='700'>协同边界</text>
+        <text x='230' y='213' text-anchor='middle' class='svg-small'>按时延、数据规模与隐私要求划分</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 口诀 ================= -->
+<section id="mnemonics">
+  <div class="sec-head"><span class="no">SEC.04</span><h2>考前口诀速记</h2><span class="sub">进考场前 3 分钟扫一遍</span></div>
+  <div class="sec-rule"></div>
+  <div class="mn-grid">
+    <div class="mn reveal"><h4>CPS</h4><div class="verse">感知 分析 决策 控制 闭环</div><p>信息物理系统融合计算通信与物理过程，实时可靠地闭环控制实体。</p></div>
+    <div class="mn reveal"><h4>边缘计算</h4><div class="verse">就近处理，低时延，减云端</div><p>边缘在数据源侧计算存储，与云协同；边缘实时、云端全局。</p></div>
+    <div class="mn reveal"><h4>数字孪生</h4><div class="verse">实体数字映射，同步仿真预测</div><p>靠建模、感知、数据融合与仿真，支撑全生命周期管理。</p></div>
+    <div class="mn reveal"><h4>云计算</h4><div class="verse">IaaS 设施，PaaS 平台，SaaS 软件</div><p>按需弹性资源；公有/私有/混合云部署，按量计量。</p></div>
+    <div class="mn reveal"><h4>大数据</h4><div class="verse">大量 多样 快速 价值密度低</div><p>采集存储清洗分析挖掘可视化，与云、AI 形成数据智能闭环。</p></div>
+    <div class="mn reveal"><h4>技术融合</h4><div class="verse">物联感知，边缘就近，云端智能，孪生映射</div><p>物联网、边缘、云、AI、数字孪生相互衔接，按场景组合选型。</p></div>
+  </div>
+</section>
+
+<!-- ================= 自测 ================= -->
+<section id="quiz">
+  <div class="sec-head"><span class="no">SEC.05</span><h2>考点自测 · 12 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
+  <div class="sec-rule"></div>
+  <div class="quiz-shell reveal">
+    <div class="quiz-head">
+      <span class="qno" id="quizNo">QUESTION 01 / 12</span>
+      <div class="quiz-track"><i id="quizTrack"></i></div>
+      <span class="quiz-best" id="quizBest"></span>
+    </div>
+    <div id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ================= 论文 ================= -->
+<section id="essay">
+  <div class="sec-head"><span class="no">SEC.06</span><h2>论文专题备考</h2><span class="sub">论题方向：「论新兴技术（云·边·智能·孪生）在系统架构中的融合应用」</span></div>
+  <div class="sec-rule"></div>
+  <div class="essay-grid">
+    <div class="epanel reveal"><h3><span class="eb"></span>本章与论文的关联</h3><ul><li>本章可在论文技术背景部分引用：结合业务场景说明如何选用边缘/云、AI、数字孪生等新兴技术及其在整体架构中的位置与边界。</li></ul></div>
+    <div class="epanel reveal"><h3><span class="eb"></span>写作提分要点</h3><ul>
+        <li>项目要真实具体：说明业务场景、实时性要求、数据规模与隐私约束。</li>
+        <li>说清技术组合：感知、边缘、云、AI、数字孪生各自承担什么职责，边界在哪里。</li>
+        <li>体现选型权衡：在时延、成本、可靠性与可维护性之间取舍，说明边云分工依据。</li>
+        <li>量化效果与反思：给出响应时延、处理效率等可信结果，坦承新技术落地的不足与改进方向。</li>
+      </ul></div>
+  </div>
+</section>
+
+<footer>
+  <div class="frule"></div>
+  CH.11 · EMERGING INFORMATION TECHNOLOGIES · 依据《系统架构设计师教程（第2版）》第11章整理 · 单文件离线可用 · 进度保存在本机浏览器
+</footer>
+</div>
+
+<!-- ================= 右侧笔记栏 ================= -->
+<button class="note-toggle" id="noteToggle" type="button" title="展开 / 收起笔记"><b>✎</b><span>笔记</span></button>
+<aside class="note-panel" id="notePanel" aria-label="考点笔记">
+  <div class="np-head">
+    <div class="np-title"><b>我的笔记</b></div>
+    <button class="np-close" id="npClose" type="button" title="收起">✕</button>
+  </div>
+  <div class="np-body">
+    <div class="np-item"><div class="np-label"><b>一</b></div><div class="np-note" data-note="n1"></div></div>
+    <div class="np-item"><div class="np-label"><b>二</b></div><div class="np-note" data-note="n2"></div></div>
+    <div class="np-item"><div class="np-label"><b>三</b></div><div class="np-note" data-note="n3"></div></div>
+    <div class="np-item"><div class="np-label"><b>四</b></div><div class="np-note" data-note="n4"></div></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* ---------- 掌握进度 ---------- */
+var LS_KEY="arch11-mastered", LS_BEST="arch11-quiz-best";
+function loadSet(){try{return new Set(JSON.parse(localStorage.getItem(LS_KEY)||"[]"))}catch(e){return new Set()}}
+var mastered=loadSet();
+var cards=$$("#points .card");
+function saveMastered(){try{localStorage.setItem(LS_KEY,JSON.stringify(Array.from(mastered)))}catch(e){}}
+function refreshProgress(){
+  var n=0;cards.forEach(function(c){if(mastered.has(c.id))n++});
+  var total=cards.length,pct=total?Math.round(n/total*100):0;
+  $("#navBar").style.width=pct+"%";
+  $("#navPct").textContent=pct+"%";
+  $("#ringPct").textContent=pct+"%";
+  $("#ringFg").style.strokeDashoffset=(282.7*(1-pct/100)).toFixed(1);
+}
+function syncCard(card){
+  var on=mastered.has(card.id);
+  card.classList.toggle("mastered",on);
+  var btn=card.querySelector(".mbtn");
+  if(btn)btn.textContent=on?"✓ 已掌握":"标记掌握";
+}
+cards.forEach(function(card){
+  syncCard(card);
+  var btn=card.querySelector(".mbtn");
+  btn.addEventListener("click",function(){
+    if(mastered.has(card.id)){mastered.delete(card.id)}
+    else{mastered.add(card.id);toast("已标记掌握："+card.querySelector("h3").textContent)}
+    saveMastered();syncCard(card);refreshProgress();applyFilters();
+  });
+});
+refreshProgress();
+
+/* ---------- Toast ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200);
+}
+
+/* ---------- 筛选 / 搜索 ---------- */
+var state={type:"all",freq:"all",q:"",unmastered:false};
+function applyFilters(){
+  var shown=0;
+  cards.forEach(function(c){
+    var ok=true;
+    if(state.type!=="all"&&c.dataset.type.indexOf(state.type)<0)ok=false;
+    if(ok&&state.freq!=="all"&&c.dataset.freq!==state.freq)ok=false;
+    if(ok&&state.unmastered&&mastered.has(c.id))ok=false;
+    if(ok&&state.q&&c.textContent.toLowerCase().indexOf(state.q)<0)ok=false;
+    c.style.display=ok?"":"none";
+    if(ok)shown++;
+  });
+  $$("#points .sec-block").forEach(function(b){
+    var any=Array.prototype.some.call(b.querySelectorAll(".card"),function(c){return c.style.display!=="none"});
+    b.style.display=any?"":"none";
+  });
+  $("#countNote").textContent="显示 "+shown+" / "+cards.length;
+  var es=$("#emptyState");if(es)es.style.display=shown?"none":"block";
+}
+$("#searchInput").addEventListener("input",function(e){
+  state.q=e.target.value.trim().toLowerCase();applyFilters();
+});
+function bindFilter(id,key){
+  $("#"+id).addEventListener("click",function(e){
+    var b=e.target.closest(".fbtn");if(!b)return;
+    state[key]=b.dataset.v;
+    $$("#"+id+" .fbtn").forEach(function(x){x.classList.toggle("on",x===b)});
+    applyFilters();
+  });
+}
+bindFilter("typeFilter","type");bindFilter("freqFilter","freq");
+$("#unmasteredBtn").addEventListener("click",function(){
+  state.unmastered=!state.unmastered;
+  this.classList.toggle("armed",false);
+  this.style.color=state.unmastered?"var(--cyan)":"";
+  this.style.borderColor=state.unmastered?"var(--cyan)":"";
+  this.textContent=state.unmastered?"✓ 只看未掌握":"只看未掌握";
+  applyFilters();
+});
+
+/* ---------- 展开/收起易错点 ---------- */
+var expanded=false;
+$("#expandBtn").addEventListener("click",function(){
+  expanded=!expanded;
+  $$("details.trap").forEach(function(d){d.open=expanded});
+  this.textContent=expanded?"收起全部易错点":"展开全部易错点";
+});
+
+/* ---------- 清空进度（两步确认） ---------- */
+var resetArmed=false,resetTimer=null;
+$("#resetBtn").addEventListener("click",function(){
+  var b=this;
+  if(!resetArmed){
+    resetArmed=true;b.classList.add("armed");b.textContent="确认清空？";
+    resetTimer=setTimeout(function(){resetArmed=false;b.classList.remove("armed");b.textContent="清空进度"},2600);
+    return;
+  }
+  clearTimeout(resetTimer);resetArmed=false;b.classList.remove("armed");b.textContent="清空进度";
+  mastered.clear();saveMastered();cards.forEach(syncCard);refreshProgress();applyFilters();
+  toast("复习进度已清空");
+});
+
+/* ---------- 打印 ---------- */
+var printOpenState=[];
+window.addEventListener("beforeprint",function(){
+  printOpenState=$$("details.trap").map(function(d){return d.open});
+  $$("details.trap").forEach(function(d){d.open=true});
+});
+window.addEventListener("afterprint",function(){
+  $$("details.trap").forEach(function(d,i){d.open=!!printOpenState[i]});
+});
+$("#printBtn").addEventListener("click",function(){window.print()});
+
+/* ---------- 章节地图跳转 ---------- */
+$("#chmap").addEventListener("click",function(e){
+  var chip=e.target.closest(".chip");if(!chip)return;
+  var card=document.getElementById(chip.dataset.go);if(!card)return;
+  if(card.classList.contains("card")&&card.style.display==="none"){
+    state={type:"all",freq:"all",q:"",unmastered:false};
+    $("#searchInput").value="";
+    $$("#typeFilter .fbtn,#freqFilter .fbtn").forEach(function(x){x.classList.toggle("on",x.dataset.v==="all")});
+    var ub=$("#unmasteredBtn");ub.textContent="只看未掌握";ub.style.color="";ub.style.borderColor="";
+    applyFilters();
+  }
+  card.classList.add("in");
+  var tb=document.querySelector(".toolbar"),tbH=(card.closest("#points")&&tb&&getComputedStyle(tb).position==="sticky")?tb.offsetHeight:0;
+  window.scrollTo({top:card.getBoundingClientRect().top+window.scrollY-document.querySelector("nav").offsetHeight-tbH-12,behavior:"smooth"});
+  if(card.classList.contains("card")){
+    card.style.borderColor="var(--cyan)";
+    setTimeout(function(){card.style.borderColor=""},1600);
+  }
+});
+
+/* ---------- 滚动显现 ---------- */
+if("IntersectionObserver" in window){
+  var ro=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}});
+  },{threshold:.08});
+  $$(".reveal").forEach(function(el){ro.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- 导航 scroll-spy ---------- */
+var navAs=$$("#navLinks a");
+var secs=navAs.map(function(a){return document.querySelector(a.getAttribute("href"))});
+function spy(){
+  var y=window.scrollY+90,idx=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)idx=secs.length-1;
+  navAs.forEach(function(a,i){a.classList.toggle("active",i===idx)});
+}
+window.addEventListener("scroll",spy,{passive:true});spy();
+
+/* ---------- 自测题库 ---------- */
+var QUESTIONS=[
+  {tag:"CPS",q:"把计算、通信与物理过程融合、通过反馈闭环控制物理实体的系统是（ ）。",o:["CPS","SaaS","ERP","OLTP"],a:0,e:"CPS 信息物理系统实现感知—分析—决策—控制闭环，用于工控、智能制造等场景。"},
+  {tag:"边缘计算",q:"在靠近数据源/设备的边缘侧就近计算、降低时延并减轻云端压力的是（ ）。",o:["云计算集中处理","边缘计算","大数据清洗","离线备份"],a:1,e:"边缘计算就近处理，低时延、保护本地隐私；云端负责汇聚与全局分析。"},
+  {tag:"边云协同",q:"关于边缘计算与云计算的关系，下列说法正确的是（ ）。",o:["二者相互替代","边缘实时就近、云端全局分析，互补协同","边缘只做长期存储","云不参与模型训练"],a:1,e:"边云协同：边缘实时就近处理，云端汇聚训练、全局调度并下发模型。"},
+  {tag:"数字孪生",q:"物理实体在数字空间的虚拟映射、可随实时数据同步并仿真预测，称为（ ）。",o:["数字孪生","缓存","负载均衡","消息队列"],a:0,e:"数字孪生映射实体并保持同步，用于仿真、预测与全生命周期管理。"},
+  {tag:"云计算模式",q:"向用户提供云主机、云存储与网络等基础设施的服务模式是（ ）。",o:["SaaS","PaaS","IaaS","DaaS"],a:2,e:"IaaS 提供基础设施；PaaS 提供平台与运行环境；SaaS 提供现成应用软件。"},
+  {tag:"云计算模式",q:"直接通过浏览器使用在线办公、CRM 等现成应用软件，属于（ ）。",o:["IaaS","PaaS","SaaS","硬件租用"],a:2,e:"SaaS 交付现成软件；PaaS 给开发运行平台，IaaS 给基础设施。"},
+  {tag:"大数据特征",q:"下列不属于大数据典型特征的是（ ）。",o:["数据量大","类型多样","价值密度高、单条价值高","处理速度快"],a:2,e:"大数据价值密度低、需挖掘才有价值；大量、多样、快速、价值密度低是其特征。"},
+  {tag:"大数据流程",q:"大数据处理的合理流程是（ ）。",o:["采集→存储→清洗→分析挖掘→可视化","可视化→采集→清洗","分析→采集→存储","清洗→可视化→采集"],a:0,e:"大数据先采集存储，清洗后分析挖掘，再可视化与应用。"},
+  {tag:"AI 关键技术",q:"下列属于人工智能关键技术的是（ ）。",o:["机器学习/深度学习","磁盘碎片整理","IP 地址分配","总线仲裁"],a:0,e:"机器学习、深度学习、NLP、计算机视觉、知识图谱是 AI 关键技术；其余属硬件/网络/系统管理。"},
+  {tag:"边缘场景",q:"下列最适合用边缘计算就近处理的是（ ）。",o:["全球历史数据报表统计","自动驾驶/工业实时控制","离线备份归档","月度财务汇总"],a:1,e:"低时延实时场景适合边缘；全局汇聚统计、离线归档更适合云端。"},
+  {tag:"部署模式",q:"同时使用自有私有云与外部公有云、按需互通的部署模式是（ ）。",o:["公有云","私有云","混合云","单机部署"],a:2,e:"混合云结合私有云与公有云；公有云对外提供，私有云自建专用。"},
+  {tag:"技术融合",q:"物联网感知数据、边缘就近处理、云端汇聚智能、数字孪生映射仿真，体现了（ ）。",o:["新兴技术融合衔接","各技术彼此孤立","只需单一技术即可","与架构设计无关"],a:0,e:"各项技术相互衔接构成智能互联技术栈，架构设计按场景组合并界定边界。"}
+];
+var quiz={order:[],idx:0,score:0,answered:false,wrong:[]};
+function bestScore(){try{return parseInt(localStorage.getItem(LS_BEST)||"-1",10)}catch(e){return -1}}
+function showBest(){
+  var b=bestScore();
+  $("#quizBest").textContent=b>=0?("最佳记录 "+b+" / "+QUESTIONS.length):"尚无记录";
+}
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+function startQuiz(){
+  quiz.order=shuffle(QUESTIONS.map(function(_,i){return i}));
+  quiz.idx=0;quiz.score=0;quiz.answered=false;quiz.wrong=[];
+  showBest();renderQ();
+}
+function renderQ(){
+  var q=QUESTIONS[quiz.order[quiz.idx]];
+  quiz.answered=false;
+  $("#quizNo").textContent="QUESTION "+String(quiz.idx+1).padStart(2,"0")+" / "+QUESTIONS.length;
+  $("#quizTrack").style.width=(quiz.idx/QUESTIONS.length*100)+"%";
+  var html='<div class="q-text"><span class="qtag">'+q.tag+'</span>'+q.q+'</div><div class="opts">';
+  q.o.forEach(function(opt,i){
+    html+='<button class="opt" data-i="'+i+'"><span class="ol">'+"ABCD"[i]+'</span><span>'+opt+'</span></button>';
+  });
+  html+='</div><div class="q-explain" id="qExplain"></div><button class="q-next" id="qNext">'+
+    (quiz.idx===QUESTIONS.length-1?"查看结果 →":"下一题 →")+'</button>';
+  $("#quizBox").innerHTML=html;
+}
+function renderResult(){
+  $("#quizNo").textContent="RESULT";
+  $("#quizTrack").style.width="100%";
+  var s=quiz.score,n=QUESTIONS.length,pct=Math.round(s/n*100);
+  if(s>bestScore()){try{localStorage.setItem(LS_BEST,String(s))}catch(e){}}
+  showBest();
+  var color=pct>=90?"var(--green)":pct>=70?"var(--cyan)":pct>=50?"var(--amber)":"var(--red)";
+  var msg=pct>=90?"<b>稳了！</b>本章考点已基本拿下，考前再扫一遍口诀即可。":
+          pct>=70?"<b>不错。</b>把错题对应的考点卡再过一遍，重点看易错点。":
+          pct>=50?"<b>及格边缘。</b>建议回到考点精讲，优先复习 ★★★ 卡片。":
+          "<b>需要回炉。</b>先通读考点精讲与两张必考图，再来一轮。";
+  var html='<div class="quiz-result"><div class="score" style="color:'+color+'">'+s+'<small> / '+n+'</small></div>'+
+    '<div class="rmsg">'+msg+'</div>';
+  if(quiz.wrong.length){
+    html+='<div class="rwrong">';
+    quiz.wrong.forEach(function(w){
+      html+='<div class="rw"><b>✗ '+w.tag+'</b> · '+w.q+'<br><span class="ca">正确答案：'+"ABCD"[w.a]+'. '+w.o[w.a]+'</span></div>';
+    });
+    html+='</div>';
+  }
+  html+='<button class="q-next show" id="qRestart">↻ 再练一轮（题目乱序）</button></div>';
+  $("#quizBox").innerHTML=html;
+}
+$("#quizBox").addEventListener("click",function(e){
+  var opt=e.target.closest(".opt");
+  if(opt&&!quiz.answered){
+    var q=QUESTIONS[quiz.order[quiz.idx]];
+    var pick=parseInt(opt.dataset.i,10);
+    quiz.answered=true;
+    var ok=pick===q.a;
+    if(ok)quiz.score++;else quiz.wrong.push(q);
+    $$("#quizBox .opt").forEach(function(b){
+      b.disabled=true;
+      var i=parseInt(b.dataset.i,10);
+      if(i===q.a)b.classList.add("correct");
+      else if(i===pick)b.classList.add("wrong");
+    });
+    var ex=$("#qExplain");
+    ex.innerHTML='<span class="verdict '+(ok?"ok":"no")+'">'+(ok?"✓ 回答正确":"✗ 回答错误")+'</span><b>解析：</b>'+q.e;
+    ex.classList.add("show");
+    $("#qNext").classList.add("show");
+    $("#quizTrack").style.width=((quiz.idx+1)/QUESTIONS.length*100)+"%";
+    return;
+  }
+  if(e.target.closest("#qNext")){
+    quiz.idx++;
+    if(quiz.idx>=QUESTIONS.length)renderResult();else renderQ();
+    return;
+  }
+  if(e.target.closest("#qRestart"))startQuiz();
+});
+startQuiz();
+applyFilters();
+/* ---------- 右侧笔记：仅负责展开/收起，内容直接写在 HTML 的 .np-note 里 ---------- */
+function setNotesOpen(on){document.body.classList.toggle("notes-open",on)}
+$("#noteToggle").addEventListener("click",function(){setNotesOpen(!document.body.classList.contains("notes-open"))});
+$("#npClose").addEventListener("click",function(){setNotesOpen(false)});
+setNotesOpen(window.innerWidth>=1400);
+
+})();
+</script>
+</body>
+</html>
+

@@ -453,7 +453,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <div>
       <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
       <h1>第1章<br><span class="grad">绪论</span><br>架构概念 · 角色职责 · 成长路径</h1>
-      <p class="hero-desc">本章是全书的<b>地基</b>：说清「什么是系统架构」（整体高层次结构表示：组件、连接件、约束规范与演化原理），架构的发展历程与典型分类、4+1 等建模方法，以及系统架构设计师的<b>定义、职责、任务、专业素质与知识结构</b>。分值不大，但选择题常考定义、视图与职责，论文开头立意也能复用「架构是系统的骨架」「权衡思维」。</p>
+      <p class="hero-desc">本章是全书的<b>地基</b>：按 IEEE 1471-2000 说清「什么是系统架构」（整体高层次结构表示：组件、连接件、约束规范与演化原理），发展历程四阶段与五类典型架构、结构/框架/动态/过程四类模型与 4+1 视图，以及架构设计师的<b>定义、职责、任务、专业素质（8 条）、知识结构（10 方面）与成长路径</b>。分值不大，但选择题常考 4+1 视图、模型与职责素质，论文立意可复用「架构是系统的骨架」「架构的工作主题就是权衡」。</p>
       <div class="hero-tags">
         <div class="htag mc"><span class="dot"></span>上午综合知识 · 约2~4分</div>
         <div class="htag essay"><span class="dot"></span>论文素材 · 架构师角色</div>
@@ -478,12 +478,12 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         </div>
       </div>
       <div class="hero-stats">
-        <div class="hstat"><b>9</b><span>核心考点卡</span></div>
-        <div class="hstat"><b>2</b><span>对比汇总表</span></div>
-        <div class="hstat"><b>6</b><span>速记口诀</span></div>
-        <div class="hstat"><b>12</b><span>考点仿真题</span></div>
+        <div class="hstat"><b>10</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>3</b><span>对比汇总表</span></div>
+        <div class="hstat"><b>9</b><span>速记口诀</span></div>
+        <div class="hstat"><b>16</b><span>考点仿真题</span></div>
       </div>
-      <div class="hero-note">考法提示：选择题最爱考 <em>4+1 视图各视角职责</em>、<em>架构建模四类模型</em> 与 <em>架构设计师的职责/素质</em>；论文中可引用 <em>「架构是系统的骨架」</em> 与权衡思维作为立意。</div>
+      <div class="hero-note">考法提示：选择题最爱考 <em>4+1 视图各视角职责</em>（历年 7 场考过 13 题）、<em>四类架构模型</em>、<em>典型架构分类组成</em> 与 <em>专业素质 8 条 / 知识结构 10 方面</em>；论文中可引用 <em>「架构是系统的骨架」</em> 与 <em>「架构的工作主题就是权衡」</em> 作为立意。</div>
     </div>
   </div>
   <div class="chmap" id="chmap">
@@ -495,8 +495,9 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <button class="chip" data-go="c6"><b>1.2.1</b>定义与职责</button>
     <button class="chip" data-go="c7"><b>1.2.2</b>专业素质</button>
     <button class="chip" data-go="c8"><b>1.2.3</b>知识结构</button>
+    <button class="chip" data-go="c10"><b>1.2</b>架构师分类</button>
     <button class="chip" data-go="c9"><b>1.3</b>优秀标准·演化</button>
-    <button class="chip" data-go="compare"><b>汇总</b>C1–C2 对比表</button>
+    <button class="chip" data-go="compare"><b>汇总</b>C1–C3 对比表</button>
   </div>
 </header>
 
@@ -526,7 +527,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <button class="tbtn" id="expandBtn">展开全部易错点</button>
     <button class="tbtn" id="printBtn">打印 / 存PDF</button>
     <button class="tbtn warn" id="resetBtn">清空进度</button>
-    <span class="count-note" id="countNote">显示 9 / 9</span>
+    <span class="count-note" id="countNote">显示 10 / 10</span>
   </div>
   <div class="sec-grid">
     <div class="sec-block">
@@ -542,12 +543,13 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
       <p><b>系统架构</b>（System Architecture）是系统的一种<span class="hl">整体的高层次的结构表示</span>，是系统的<b>骨架和根基</b>，支撑和链接各个部分，包括<span class="hc">组件、连接件、约束规范</span>以及指导这些内容设计与演化的原理，是刻画系统整体抽象结构的一种手段。</p>
       <ul>
-        <li>架构的优劣直接决定系统的<b>健壮性与生命周期长短</b>，影响可靠性、安全性、可移植性、可扩展性、可用性、可维护性等质量属性。</li>
-        <li>架构设计处于系统开发的<b>早期</b>：是连接<b>用户需求</b>与后续<b>设计与实现</b>的桥梁，也是早期阶段<b>质量保证</b>的关键。</li>
-        <li>软件架构是软件系统<b>结构、行为和属性</b>的高级抽象：描述阶段关注抽象组件及其交互/连接规则，实现阶段细化为具体组件、类或对象。</li>
+        <li><b>定义来源</b>：IEEE Std 1471-2000《软件密集系统架构描述的推荐实践》——<b>架构</b>是系统的基本组织，体现在组件、组件相互之间及其与环境的关系、指导设计与演化的原则中；<b>系统</b>是组织起来完成特定功能或一组功能的组件集；<b>环境（上下文）</b>是影响系统开发、运行及相关政策的条件和背景；<b>任务</b>是利益相关者为实现目标而使用系统的用途或操作。</li>
+        <li>架构的优劣直接影响系统的<b>健壮性与生命周期长短</b>，影响可靠性、安全性、可移植性、可扩展性、可用性、可维护性等质量属性。</li>
+        <li>架构设计通常作为需求分析阶段后的一个<b>关键步骤</b>、系统设计前不可或缺的工作要点：是连接<b>用户需求</b>与后续<b>设计与实现</b>的桥梁，也是早期阶段<b>质量保证</b>的关键。</li>
+        <li>软件架构（可称体系结构）是软件系统<b>结构、行为和属性</b>的高级抽象：描述阶段关注抽象组件及其交互/连接规则，实现阶段细化为具体组件、类或对象。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>整体高层次结构 · 骨架根基 · 组件+连接件+约束规范+演化原理 · 需求与实现的桥梁</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">架构≠只画模块图/组件图，还包括<b>连接件、约束规范与演化原理</b>；问「架构设计何时介入」→ 开发<b>早期</b>、需求与实现之间，而不是编码后才考虑。</div></details>
+      <div class="kbox"><span class="kl">答题关键词</span><span>IEEE 1471-2000 · 整体高层次结构 · 骨架根基 · 组件+连接件+约束规范+演化原理 · 需求与实现的桥梁</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">架构≠只画模块图/组件图，还包括<b>连接件、约束规范与演化原理</b>；问「架构设计何时介入」→ 需求分析阶段之后、系统设计之前，而不是编码后才考虑；IEEE 1471 四概念中「环境」指影响开发运行的条件与背景，别与运行环境混淆。</div></details>
     </article>
       </div>
     </div>
@@ -563,15 +565,15 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
       <ul>
-        <li>20 世纪 <b>60 年代中期</b>出现<b>软件危机</b>（规模大、复杂度高、难维护），软件架构应运而生，最早可追溯到结构化方法与模块化。</li>
-        <li><b>基础研究阶段（1968–1994）</b>：提出模块化开发方法，强调<span class="hc">高内聚、低耦合</span>、模块大小适度、控制调用深度、接口简单（扇入扇出不宜过大）、信息隐蔽、尽量复用已有模块。</li>
-        <li><b>概念体系和核心技术形成阶段（1999–2000）</b>：软件架构概念内涵与外延确定，逐步形成形式化标准，组件化技术得到提升。</li>
-        <li><b>理论体系完善与发展阶段（1996 年至今）</b>：架构描述与表示、分析、设计与测试、发现、演化与重用、架构风格、动态架构等成为研究热点。</li>
-        <li><b>普及应用阶段（2000 年至今）</b>：理论与实践良性循环，架构方法与风格被广泛使用。</li>
-        <li>企业架构可追溯到 <b>Zachman</b>「信息系统架构框架」，他是企业架构领域的开拓者。</li>
+        <li><b>危机起点</b>：20 世纪 60 年代中期爆发大规模软件危机（效率低、质量差、手工作坊式）。为解决危机，<span class="hl">NATO（北约）于 1968、1969 年召开两次软件工程会议</span>，提出并传播了软件工程概念。</li>
+        <li><b>基础研究阶段（1968–1994）</b>：1969 年罗马会议首次使用“软件架构”一词；20 世纪 80 年代起，描述软件高层次结构的方法广泛应用，形成软件架构雏形；<b>模块化开发方法</b>六大规则——<span class="hc">提高内聚度、最低耦合</span>、模块大小适度、调用链深度（嵌套层次）不可过多、接口简单精炼（扇入扇出不宜太大）且信息隐蔽、尽可能复用已有模块。</li>
+        <li><b>新一轮危机（数据）</b>：Standish Group 早期调查显示，约 16% 的项目按计划完成、约 31% 在完成前被取消、其余约 53% 遇到进度/预算/功能范围问题——软件重用与组件化成为解决危机的有效方案。</li>
+        <li><b>概念体系和核心技术形成阶段（1999–2000）</b>：Perry &amp; Wolf 概括为「元素、形式、设计理由」，1996 年 Shaw &amp; Garlan 专著对概念内涵外延详尽阐述；<span class="hl">2000 年 IEEE 1471-2000 发布</span>标志理论体系基本建立；重要成果是软件组件化技术（组件可组装、可插拔）。</li>
+        <li><b>理论体系完善与发展阶段（1996 年至今）</b>：架构描述与表示（ADL）、分析设计与测试、发现演化与重用、基于架构的开发方法、架构风格、动态架构等成为研究热点。</li>
+        <li><b>普及应用阶段（2000 年至今）</b>：1999 年召开第一届 IFIP 软件架构工作会议（WICSA），2000 年成立 IFIP 工作组，出现全球软件架构师协会（WWISA）；软件产品线成为重要分支；理论与实践形成良性循环。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>软件危机催生 · 四阶段（基础研究 / 概念与核心技术形成 / 理论完善发展 / 普及应用）· 高内聚低耦合 · Zachman</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">阶段时间有重叠（1996 与 1999/2000 并行），考试更爱考<b>阶段名称与特征/年代对应</b>：「模块化、高内聚低耦合」属于<b>基础研究阶段</b>；「Zachman 框架」属于企业架构。</div></details>
+      <div class="kbox"><span class="kl">答题关键词</span><span>软件危机+NATO 会议 · 四阶段（基础研究 / 概念与核心技术形成 / 理论完善发展 / 普及应用）· 模块化六规则 · IEEE 1471-2000 · 组件化</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">阶段时间有重叠（1996 与 1999/2000 并行），考试爱考<b>阶段名称与特征/标志事件对应</b>：「模块化、高内聚低耦合」→ <b>基础研究阶段</b>；「IEEE 1471-2000 发布」→ 概念体系形成阶段；「第一届 IFIP 会议」→ 普及应用阶段的铺垫；注意 NATO 会议提出的是<b>软件工程</b>概念（Zachman 企业架构框架属第 12 章内容，非本章考点）。</div></details>
     </article>
       </div>
     </div>
@@ -588,15 +590,16 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
       <p>常见典型架构：<b>分层架构、事件驱动架构、微核架构、微服务架构、云架构</b>。现代大型软件常<span class="hl">混合多种架构风格</span>，分别保障不同非功能属性。</p>
       <ul>
-        <li><b>分层架构</b>：按职责切层（表现 / 业务 / 数据），上层调下层，关注点分离、易扩展复用。</li>
-        <li><b>事件驱动架构</b>：事件发布 / 订阅，异步解耦，扩展性好。</li>
-        <li><b>微核架构</b>：核心系统极小且稳定 + 可插拔插件，插件独立开发部署。</li>
-        <li><b>微服务架构</b>：按业务拆成细粒度独立服务，独立部署、独立数据库。</li>
-        <li><b>云架构</b>：面向云环境（IaaS / PaaS / SaaS、容器化），弹性伸缩、按需付费。</li>
+        <li><b>分层架构</b>：最常见、事实上的标准架构，典型四层——<span class="hc">表现层（界面）、业务层（逻辑）、持久层（数据访问 / SQL）、数据库层（保存数据）</span>，层与层之间通过接口通信；严格分层时上层只访问相邻下层，有的项目在业务层与持久层之间加服务层。</li>
+        <li><b>事件驱动架构</b>：状态变化时软件发出事件通知，通过事件通信；四部件——<span class="hc">事件队列（接收事件的入口）、分发器（分发事件到业务逻辑单元）、事件通道（分发器与处理器间的联系渠道）、事件处理器（实现逻辑并触发新事件）</span>；简单项目可将前三者合并为「事件代理 + 事件处理器」。</li>
+        <li><b>微核架构</b>（插件架构）：内核只包含系统运行的最小功能且稳定，主要功能与业务逻辑由<span class="hl">互相独立的插件</span>实现，插件间通信应减到最少、避免互相依赖。</li>
+        <li><b>微服务架构</b>：每个服务是<span class="hl">独立的部署单元</span>，分布式、互相解耦，经 REST 风格 HTTP 接口或 SOAP 消息通信；三种实现模式——<b>RESTful API 模式</b>（部分云服务）、<b>RESTful 应用模式</b>（企业内部应用）、<b>集中消息模式</b>（消息代理实现消息队列/负载均衡/统一日志，注意单点故障需集群）。</li>
+        <li><b>云架构</b>：以一种基于空间的架构（Space-Based）说明扩展与并发——<span class="hc">处理单元 + 虚拟中间件</span>；数据保存在内存、按需在处理单元间复制，请求处理减少对中央数据库的同步访问（需数据持久化）；虚拟中间件含<b>消息、数据、处理、部署</b>四个组件。</li>
+        <li>此外，<b>C/S、B/S、管道-过滤器、PAC</b> 等架构也被广泛使用（详见第 7 章架构风格）。</li>
       </ul>
       <p>五类架构对比表见 <a href="#compare">对比汇总 C1</a>。</p>
-      <div class="kbox"><span class="kl">答题关键词</span><span>分层 · 事件驱动 · 微核 · 微服务 · 云架构 · 混合风格常见</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">「核心小而稳定、功能靠插件扩展」→ <b>微核</b>；「异步事件、发布订阅」→ <b>事件驱动</b>；微服务强调<b>独立部署、独立数据库</b>，不是共享统一库。</div></details>
+      <div class="kbox"><span class="kl">答题关键词</span><span>分层四层 · 事件驱动四部件 · 微核=最小内核+插件 · 微服务三模式 · 云架构=处理单元+虚拟中间件 · 混合风格常见</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">「核心小而稳定、功能靠插件扩展」→ <b>微核</b>；「事件队列→分发器→通道→处理器」→ <b>事件驱动</b>；微服务三种模式中「集中消息」用消息代理、有单点故障风险；云架构中「消息/数据/处理/部署」是<b>虚拟中间件</b>的四个组件，别与处理单元混淆。</div></details>
     </article>
       </div>
     </div>
@@ -611,8 +614,8 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
-      <p><b>四类架构模型</b>：<b>结构模型</b>（组件、连接件、层次等静态结构）、<b>框架模型</b>（与结构模型类似，更强调整体框架）、<b>动态模型</b>（与系统时序、状态相关，描述动态行为）、<b>过程模型</b>（主要规定系统各组成部分之间的交互次序）。</p>
-      <p><b>“4+1”视图模型</b>：用 5 个视角描述软件架构，4 个视图 + 1 个场景视图：</p>
+      <p><b>四类架构模型</b>（按建模侧重点划分，四种模型需有机结合）：<b>结构模型</b>（最直观、最普遍，以构件、连接件刻画结构，核心是<b>架构描述语言 ADL</b>）、<b>框架模型</b>（与结构模型类似，不侧重细节、更侧重整体结构）、<b>动态模型</b>（研究系统<span class="hl">“大颗粒”行为</span>，如重新配置或演化，常是激励型）、<b>过程模型</b>（研究<span class="hl">构造系统的步骤和过程</span>，其结构是遵循某些过程脚本的结果）。</p>
+      <p><b>“4+1”视图模型</b>：Kruchten 于 <b>1995 年</b>提出，从逻辑、进程、物理、开发四个视图描述架构，并通过场景（Scenarios）说明和验证各视图之间的联系；多视图体现了<span class="hc">关注点分离</span>的思想，“1”即统一的场景视图：</p>
       <ul>
         <li><b>逻辑视图</b>：系统功能需求，对象 / 类模型。</li>
         <li><b>开发视图</b>：模块组织与代码结构，软件管理与可重用。</li>
@@ -621,23 +624,23 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <li><b>场景视图（+1）</b>：用用例验证架构，驱动并串联四个视图，最重要。</li>
       </ul>
       <p>4+1 视图对照表见 <a href="#compare">对比汇总 C2</a>。</p>
-      <div class="kbox"><span class="kl">答题关键词</span><span>结构/框架/动态/过程 四模型 · 4+1：逻辑-开发-进程-物理 + 场景（+1，最重要）</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">易混视角：关注<b>并发、同步、性能</b>的是进程视图；关注<b>模块划分与代码、可重用</b>的是开发视图；关注<b>硬件部署与网络</b>的是物理视图；<b>场景视图</b>是“+1”，用于验证架构、串联其余视图。另外「规定交互次序」是<b>过程模型</b>，不是动态模型。</div></details>
+      <div class="kbox"><span class="kl">答题关键词</span><span>结构/框架/动态/过程 四模型有机结合 · Kruchten 1995 · 4+1：逻辑-进程-物理-开发 + 场景（+1，最重要）· 关注点分离</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">易混视角：关注<b>并发、同步、性能</b>的是进程视图；关注<b>模块划分与代码、可重用</b>的是开发视图；关注<b>硬件部署与网络</b>的是物理视图；<b>场景视图</b>是“+1”，用于验证架构、串联其余视图。模型辨析：「构造系统的步骤和过程、遵循过程脚本」是<b>过程模型</b>；「大颗粒行为、重新配置或演化」是<b>动态模型</b>；「以构件连接件刻画结构、核心是 ADL」是<b>结构模型</b>。</div></details>
     </article>
       </div>
     </div>
     <div class="sec-block">
-      <div class="group-label">1.1.3 · 应用场景：架构设计要解决的五类问题</div>
+      <div class="group-label">1.1.3 · 应用场景与架构发展未来</div>
       <div class="cards single">
 
 <article class="card reveal wide" id="c5" data-freq="2" data-type="mc case">
       <div class="card-top">
         <span class="card-no">05</span>
-        <div class="card-title"><h3>应用场景：架构设计要解决的五类问题</h3><span class="ref">1.1.3 应用场景</span></div>
+        <div class="card-title"><h3>应用场景：风格适用、混合使用与发展主线</h3><span class="ref">1.1.3 应用场景 / 1.1.4 发展未来</span></div>
         <span class="stars">★★<span class="off">★</span></span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
-      <p>架构设计是对系统进行一系列相关抽象、指导系统各方面设计与实现的过程。架构设计主要解决以下<b>五类问题</b>：</p>
+      <p>架构设计的作用——主要解决以下<b>五类问题</b>：</p>
       <ol>
         <li>相对复杂的<b>需求分析</b>问题；</li>
         <li><span class="hl">非功能属性</span>在系统中占据重要位置的设计问题；</li>
@@ -645,9 +648,16 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <li>基于<b>组件集成</b>的系统问题；</li>
         <li><b>业务流程再造</b>问题。</li>
       </ol>
-      <p>不同架构风格有各自优缺点与适用场景，选型的目标是保障系统的<b>非功能属性</b>（性能、可用、安全、可维护等）。</p>
-      <div class="kbox"><span class="kl">答题关键词</span><span>复杂需求 · 非功能属性 · 长生命周期与扩展性 · 组件集成 · 业务流程再造</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">架构设计不只解决<b>功能需求</b>，更关键的是解决<b>非功能属性</b>；「业务流程再造」也在五类问题之内。</div></details>
+      <p><b>各架构风格的适用场景</b>（1.1.3）：</p>
+      <ul>
+        <li><b>管道-过滤器</b> → 系统可分成若干独立步骤的处理；<b>主程序/子程序、面向对象</b> → 组件内部设计；</li>
+        <li><b>虚拟机风格</b> → 解释器、专家系统；<b>C/S、B/S</b> → 数据与处理分布、经网络连接构成的系统；</li>
+        <li><b>平台/插件（微核）</b> → 具有插件扩展功能的应用程序；<b>MVC</b> → 用户交互程序；</li>
+        <li><b>SOA</b> → 企业集成；<b>C2</b> → GUI 软件开发、构建灵活可扩展的应用系统。</li>
+      </ul>
+      <p>现代大型软件<b>很少使用单一架构风格</b>，而是<span class="hl">混合多种风格</span>，以保障可靠性、可扩展性、可维护性等非功能属性。架构发展主线（1.1.4）：模块化编程/面向对象编程 → 构件技术 → 面向服务开发技术 → 云技术。</p>
+      <div class="kbox"><span class="kl">答题关键词</span><span>五类问题（复杂需求·非功能·长周期·组件集成·流程再造）· 风格-场景配对 · 混合多种风格 · 四条发展主线</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">架构设计不只解决<b>功能需求</b>，更关键的是解决<b>非功能属性</b>；<b>「架构设计一定要基于某个特定架构风格」是错误说法</b>（真题考过）——大型软件常混合多种风格；虚拟机风格对应<b>解释器/专家系统</b>，不要与黑板系统混淆。</div></details>
     </article>
       </div>
     </div>
@@ -662,14 +672,14 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
-      <p><b>系统架构设计师</b>是承担系统架构设计的核心角色：他不仅是连接<span class="hc">用户需求</span>和<span class="hc">系统进一步设计与实现</span>的桥梁，也是系统开发<b>早期阶段质量保证</b>的关键角色。</p>
+      <p><b>系统架构设计师</b>（IEEE 1471-2000）是<span class="hl">负责系统架构的人、团队或组织</span>：系统或产品线的<b>设计责任人</b>，负责理解、管理并最终确认和评估<b>非功能性系统需求</b>（如可维护性、性能、复用性、可靠性、有效性和可测试性等），给出开发规范，搭建系统实现的核心构架，对整个软件架构、关键构件和接口进行总体设计并<span class="hc">澄清关键技术细节</span>的高级技术人员；也是连接<b>用户需求</b>与系统进一步<b>设计与实现</b>的桥梁、开发早期阶段<b>质量保证</b>的关键角色。</p>
       <ul>
-        <li>还要确认和评估系统需求、给出开发规范、搭建系统实现的核心构架、澄清技术细节、扫清主要难点。</li>
-        <li><b>职责</b>：技术领导（具备领导能力与专业技能）、推动技术决策、确定系统架构并<b>文档化</b>；掌握技术团队能力需求，选择合适生命周期模型与项目管理方法，在进度计划和经费分配等方面开展评估以预防风险。</li>
-        <li><b>任务</b>：领导技术活动、推动技术决策、确定系统架构并文档化，包括<b>抽象设计、非功能设计、关键技术设计</b>等。</li>
+        <li><b>职责</b>：承担<b>技术领导</b>职责，拥有进行技术决策的权威——项目经理关注资源、进度和成本的项目计划，架构设计师与项目经理分别承担技术领导和项目管理职责；为他人树立榜样、在制定方向上展现自信；指导并培养团队成员，保证其完整理解设计思路；评估开发团队实现功能需求目标的资源代价；关注交付的实际结果、赋予项目技术驱动力，做出决策并确保决策被传达、理解、始终执行。</li>
+        <li><b>任务三条</b>：① 领导与协调整个项目中的技术活动（分析、设计、实施等）；② 推动主要的技术决策并最终表达为系统架构；③ 确定系统架构，推动编写架构设计文档，涵盖<b>需求、设计、实施和部署</b>等视图。</li>
+        <li>从技术角度看，职责就是<span class="hc">抽象设计、非功能设计、关键技术设计</span>三大任务；角色可由个人或团队履行，团队履行时须有<b>首席架构设计师</b>统一协调，并辅以可信顾问弥补自身弱点。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>桥梁 · 早期质量保证 · 技术领导 · 推动决策 · 确定架构并文档化 · 抽象/非功能/关键技术设计</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">「确定系统架构并文档化」既是<b>职责</b>又是<b>任务</b>；架构师不是只画图，还要技术领导、推动决策、做风险与经费评估。任务三设计：<b>抽象设计、非功能设计、关键技术设计</b>。</div></details>
+      <div class="kbox"><span class="kl">答题关键词</span><span>负责架构的人/团队/组织 · 非功能需求确认评估 · 技术领导与决策权威 · 领导协调技术活动 · 推动决策表达为架构 · 确定架构并文档化 · 抽象/非功能/关键技术设计</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">架构师与<b>项目经理</b>分工：技术领导 vs 资源/进度/成本管理，别混为一谈；「确定系统架构并文档化」既是职责又是任务，文档涵盖<b>需求、设计、实施、部署</b>视图；定义中确认评估的是<b>非功能性</b>需求；任务三设计：<b>抽象设计、非功能设计、关键技术设计</b>。</div></details>
     </article>
       </div>
     </div>
@@ -684,14 +694,19 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <span class="stars">★★<span class="off">★</span></span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
-      <ul>
-        <li><b>技术能力</b>：熟悉架构设计方法、模式和流程，掌握系统建模技术，具备性能优化、可靠性设计和安全设计能力。</li>
-        <li><b>沟通能力</b>：与各方有效沟通，理解需求，确保架构被团队理解和执行。</li>
-        <li><b>团队协作能力</b>：与团队成员紧密合作，促进团队成长，提高团队整体技术水平。</li>
-        <li><b>学习与创新能力</b>：持续学习新技术、跟踪行业趋势、勇于创新，提升架构设计能力。</li>
-      </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>技术能力 · 沟通能力 · 团队协作 · 学习与创新</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">选择题常把「只需技术过硬，不需要沟通」「架构师不参与团队成长」设为错误项；四项素质中<b>沟通与团队协作</b>最易漏选。</div></details>
+      <p>架构设计师作为项目的技术领导，应<span class="hl">熟悉业务领域知识并熟练掌握软件开发知识</span>，并在两者之间取得平衡。应具备 <b>8 项专业素质</b>：</p>
+      <ol>
+        <li><b>掌握业务领域的知识</b>：架构受部署环境（业务领域）影响很大，懂业务才能预见可能发生的改变，在可变区域与稳定性方面做出更全面的决策；</li>
+        <li><b>掌握技术知识</b>：不必是每项技术的专家，但必须关注影响架构的重要技术因素，跟得上技术发展；</li>
+        <li><b>掌握设计技能</b>：设计过程是架构设计的核心内容，关键设计决策影响深远，设计能力是多年经验积累的结果；</li>
+        <li><b>具备编程技能</b>：承认开发人员的价值，沟通才有效；优秀的架构师会有组织地参与开发、编写一定量代码；</li>
+        <li><b>具备沟通能力</b>：所有软技能中<span class="hl">沟通最重要</span>，要有效传达系统愿景并激励团队形成共识；</li>
+        <li><b>具备决策能力</b>：情况不明确、时间不足时也要适当决策，犹豫不决会延误项目并失去信任，且要学会纠正错误决策；</li>
+        <li><b>知道组织策略</b>：对“政治”敏感、知道自己在组织中的权利，确保项目在适当的周期中获得支持；</li>
+        <li><b>应是谈判专家</b>：与利益相关者协商折中方案、尽早把风险降到最低。</li>
+      </ol>
+      <div class="kbox"><span class="kl">答题关键词</span><span>业务知识 · 技术知识 · 设计技能 · 编程技能 · 沟通能力 · 决策能力 · 组织策略 · 谈判专家</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">教材口径是 <b>8 项素质</b>，最易漏选的是「知道组织策略」与「应是谈判专家」；「只需技术过硬、不需要沟通」「架构师不写代码所以无需编程技能」都是错误表述——架构师应参与开发并编写一定量代码。</div></details>
     </article>
       </div>
     </div>
@@ -706,14 +721,44 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <span class="stars">★★<span class="off">★</span></span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
-      <p>架构设计师的知识结构是<b>多层次、复合型</b>的：既要有扎实的技术功底，也要懂业务与管理。</p>
+      <p>架构设计师综合的知识能力结构主要包括 <b>10 个方面</b>：</p>
+      <ol>
+        <li><b>战略规划</b>能力；</li>
+        <li><b>业务流程建模</b>能力；</li>
+        <li><b>信息数据架构</b>能力；</li>
+        <li><b>技术架构设计和实现</b>能力；</li>
+        <li>设计并实现<b>应用系统架构解决方案</b>的能力；</li>
+        <li>基础 <b>IT 知识</b>及基础设施、资源调配的能力；</li>
+        <li><b>信息安全技术支持与管理保障</b>能力；</li>
+        <li><b>IT 审计、治理</b>与基本需求的分析和获取能力；</li>
+        <li>面向软件系统<b>可靠性与系统生命周期的质量保障</b>服务能力；</li>
+        <li>对<b>新技术与新概念</b>的理解、掌握和分析能力。</li>
+      </ol>
+      <p>架构师应是开发团队的<b>技术引导者</b>：系统思维强，能从大量互相冲突的方法与工具中判断有效性；<span class="hc">广泛了解各种技术并精通一种特定技术</span>；知识结构多层次复合——技术上涵盖体系结构、软硬件网络、系统工程、信息系统、嵌入式、安全与可靠性等，并须在业务领域以及<b>管理、商务、财务、法律</b>等方面具备背景知识。</p>
+      <div class="kbox"><span class="kl">答题关键词</span><span>10 方面（战略规划→新技术分析）· 技术引导者 · 广泛了解+精通一种 · 技术+业务+管理商务财务法律</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">知识结构不只是计算机技术——<b>IT 审计治理、信息安全保障、质量保障服务</b>等也在 10 方面之中；「只要精通编程即可」是典型错误表述，正确口径是「广泛了解各种技术并精通一种特定技术」。</div></details>
+    </article>
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">1.2 · 架构师的类型与角色</div>
+      <div class="cards single">
+
+<article class="card reveal" id="c10" data-freq="1" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">10</span>
+        <div class="card-title"><h3>架构师的类型与角色</h3><span class="ref">1.2 系统架构设计师概述</span></div>
+        <span class="stars">★<span class="off">★★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <p>架构师（Architect）包含建筑师、设计师、创造者、缔造者等含义。系统架构设计师是项目开发活动中的角色之一，可由<span class="hl">个人、小组或团队</span>担任。从组织上通常分为 5 类，教材另参考微软公司按关注领域列出 4 种角色：</p>
       <ul>
-        <li><b>技术层面</b>：软硬件、操作系统、数据库、网络、中间件、安全、嵌入式、云计算等（第2章起逐一展开）。</li>
-        <li><b>业务与管理层面</b>：战略规划、业务流程建模、信息数据架构、技术架构、项目与架构治理等，了解多个技术和业务领域。</li>
-        <li><b>持续学习</b>：跟踪新技术新方法（如第11章未来信息综合技术）。</li>
+        <li><b>组织划分 5 类</b>：业务架构师、主题领域架构师、技术架构师、项目架构师、系统架构师。</li>
+        <li><b>微软分类 4 角色</b>：<span class="hc">企业架构师 EA、基础结构架构师 IA、特定技术架构师 TSA、解决方案架构师 SA</span>。</li>
+        <li>教程的培养内容重点围绕<b>系统架构师</b>的职责展开。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>复合型 · 多层次 · 技术 + 业务 + 管理 · 持续学习</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">架构师知识结构不只是计算机技术，还包含<b>业务流程、战略规划、管理</b>知识；「只要精通编程即可」是典型错误表述。</div></details>
+      <div class="kbox"><span class="kl">答题关键词</span><span>5 类（业务/主题领域/技术/项目/系统）· 4 角色 EA·IA·TSA·SA</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">两套分类口径分开记：<b>按组织划分是 5 类</b>，<b>微软按关注领域分是 4 种角色</b>；选项常拿「项目架构师」（5 类之一）混入微软 4 角色作干扰项。</div></details>
     </article>
       </div>
     </div>
@@ -729,12 +774,12 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
       <ul>
-        <li><b>优秀架构设计师的角色特质</b>：领导者、开发者、系统综合者、企业家思维、权衡策略思维与战术思维，以及良好的沟通能力。</li>
-        <li><b>从工程师到架构设计师的演化</b>：关注点从「具体模块与代码实现」上升到「系统全局、业务目标、非功能属性、团队协作与技术决策」；从技术深度走向<b>技术广度 + 权衡取舍</b>。</li>
-        <li>成长路径：打牢技术基础 → 参与系统设计与评审 → 培养业务理解与沟通 → 在一次次权衡中积累决策经验。</li>
+        <li><b>优秀架构设计师的 6 种角色特质</b>（Pat Kua）：作为<b>领导者</b>（借讲故事、影响力、协调分歧、构建信任，像导师一样带领团队走向技术愿景）、作为<b>开发者</b>（了解代码与系统约束，避免“象牙塔式架构师”）、作为<b>系统综合者</b>（聚焦系统整体，满足不同利益相关者需求）、具备<b>企业家思维</b>（权衡技术选型的成本与收益、做好接受失败的心理准备）、<b>权衡战略与战术思维</b>（维护技术雷达，平衡团队敏捷度与组织一致性）以及<b>良好的沟通能力</b>（用听众熟悉的术语交流）。</li>
+        <li><b>成长的三种关键能力</b>：<span class="hc">判断力</span>（判断系统复杂度所在、看出脆弱点）、<span class="hc">执行力</span>（用合适方案解决复杂度问题）、<span class="hc">创新力</span>（创造新方案解决复杂度）；<b>架构的工作主题就是权衡</b>——这是工程师成长为架构师的最大挑战，还要习惯于不完美和一定条件下的不精确。</li>
+        <li><b>成长参考路径</b>（详见对比表 C3）：工程师（1~3 年，指导下开发）→ 高级工程师（3~5 年，独立开发）→ 技术专家（4~8 年，领域专家）→ 初级架构设计师（5~8 年，独立架构一个系统）→ 中级架构设计师（8~10 年以上，复杂系统架构）→ 高级架构设计师（10 年以上，创造新的架构模式）。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>领导者 · 开发者 · 系统综合者 · 企业家思维 · 权衡/战术思维 · 沟通</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">优秀架构师不是「技术最牛的人」，而是能<b>综合权衡</b>技术、业务、成本、团队与风险的人；「系统综合者」「企业家思维」是最容易漏选的两个角色。</div></details>
+      <div class="kbox"><span class="kl">答题关键词</span><span>领导者 · 开发者 · 系统综合者 · 企业家思维 · 战略/战术权衡 · 沟通 · 判断力执行力创新力 · 架构的主题是权衡</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">优秀架构师不是「技术最牛的人」，而是能<b>综合权衡</b>技术、业务、成本、团队与风险的人；「系统综合者」「企业家思维」最易漏选；成长六阶段中「创造新的架构模式」是<b>高级</b>架构设计师的典型特征，别与中级（复杂系统）混淆。</div></details>
     </article>
       </div>
     </div>
@@ -746,7 +791,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 
 <!-- ================= 对比汇总 ================= -->
 <section id="compare">
-  <div class="sec-head"><span class="no">SEC.02</span><h2>对比汇总</h2><span class="sub">全章对比表集中区 · C1 – C2 · 易混分类与视图对照必背</span></div>
+  <div class="sec-head"><span class="no">SEC.02</span><h2>对比汇总</h2><span class="sub">全章对比表集中区 · C1 – C3 · 易混分类、视图对照与成长路径必背</span></div>
   <div class="sec-rule"></div>
   <div class="cards">
 
@@ -759,14 +804,14 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="tbl-scroll"><table>
         <thead><tr><th>架构</th><th>核心思路</th><th>典型场景 / 特点</th></tr></thead>
         <tbody>
-          <tr><td><b>分层架构</b></td><td>按职责切层（表现 / 业务 / 数据），上层调下层</td><td>关注点分离、易扩展复用；层数过多调用链变长</td></tr>
-          <tr><td><b>事件驱动</b></td><td>事件发布 / 订阅，异步解耦</td><td>松耦合、扩展性好；消息流处理、物联网</td></tr>
-          <tr><td><b>微核架构</b></td><td>核心系统极小且稳定 + 可插拔插件</td><td>插件独立开发部署；IDE、桌面软件</td></tr>
-          <tr><td><b>微服务架构</b></td><td>按业务拆成细粒度独立服务，独立部署/独立库</td><td>去中心化治理、独立伸缩；需服务治理</td></tr>
-          <tr><td><b>云架构</b></td><td>面向云环境（IaaS/PaaS/SaaS、容器化）</td><td>弹性伸缩、按需付费、高可用</td></tr>
+          <tr><td><b>分层架构</b></td><td>按职责切水平层，层间经接口通信；典型四层：表现/业务/持久/数据库，严格分层只调相邻下层</td><td>关注点分离、易扩展复用；层数过多调用链变长</td></tr>
+          <tr><td><b>事件驱动</b></td><td>事件队列→分发器→事件通道→事件处理器；异步解耦，简单项目可合并为事件代理+处理器</td><td>松耦合、扩展性好；消息流处理、物联网</td></tr>
+          <tr><td><b>微核架构</b></td><td>内核只含最小功能，业务由互相独立的插件实现，插件间通信最少化</td><td>插件独立开发部署；IDE、桌面软件</td></tr>
+          <tr><td><b>微服务架构</b></td><td>每个服务是独立部署单元，REST/SOAP 通信；三模式：RESTful API / RESTful 应用 / 集中消息</td><td>去中心化治理、独立伸缩；集中消息注意单点故障</td></tr>
+          <tr><td><b>云架构</b></td><td>基于空间的架构：处理单元+虚拟中间件（消息/数据/处理/部署），数据驻内存按需复制</td><td>弹性伸缩、无中央数据库瓶颈、需数据持久化</td></tr>
         </tbody>
       </table></div>
-      <div class="kbox"><span class="kl">口诀</span><span>分层切层、事件异步、微核插插件、微服务独立库、云架构弹性伸缩；大型系统常混合多种风格。</span></div>
+      <div class="kbox"><span class="kl">口诀</span><span>分层四层只调下、事件四件异步发、微核内核插件挂、微服务三模式独立部、云架构单元加中间件；大型系统常混合多种风格（另：C/S、B/S、管道-过滤器、PAC 也常用）。</span></div>
     </article>
 
     <article class="card wide reveal cmp">
@@ -778,14 +823,34 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="tbl-scroll"><table>
         <thead><tr><th>视图</th><th>关注点</th><th>关键词</th></tr></thead>
         <tbody>
-          <tr><td><b>逻辑视图</b></td><td>系统的功能需求，对象/类模型</td><td>设计视图、功能</td></tr>
-          <tr><td><b>开发视图</b></td><td>模块的组织与代码结构，软件管理与可重用</td><td>模块视图、代码</td></tr>
-          <tr><td><b>进程视图</b></td><td>并发、同步、性能与吞吐量</td><td>运行视图、并发</td></tr>
-          <tr><td><b>物理视图</b></td><td>软件到硬件的映射、部署与网络</td><td>部署视图、硬件</td></tr>
-          <tr><td><b>场景视图</b></td><td>用用例验证架构，驱动并串联四个视图</td><td>“+1”、最重要</td></tr>
+          <tr><td><b>逻辑视图</b></td><td>系统的功能需求，对象/类模型</td><td>又称设计视图 · 功能 · 类图</td></tr>
+          <tr><td><b>开发视图</b></td><td>模块的组织与代码结构，软件管理与可重用</td><td>又称实现视图 · 代码 · 构件图</td></tr>
+          <tr><td><b>进程视图</b></td><td>并发、同步、性能与吞吐量</td><td>又称过程视图 · 并发</td></tr>
+          <tr><td><b>物理视图</b></td><td>软件到硬件的映射、部署与网络</td><td>又称部署视图/配置视图 · 硬件 · 部署图</td></tr>
+          <tr><td><b>场景视图</b></td><td>用用例验证架构，驱动并串联四个视图</td><td>又称用例视图 · “+1”/统一场景 · 最重要</td></tr>
         </tbody>
       </table></div>
       <div class="kbox"><span class="kl">口诀</span><span>逻辑看功能、开发看代码、进程看并发、物理看部署、场景（+1）串全场——场景视图最重要。</span></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C3</span>
+        <div class="card-title"><h3>从工程师到架构设计师：成长参考路径</h3><span class="ref">1.3.2 演化</span></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag essay">论文</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>阶段</th><th>参考年限</th><th>典型特征</th><th>关键成长点</th></tr></thead>
+        <tbody>
+          <tr><td><b>工程师</b></td><td>1~3 年</td><td>在别人指导下完成开发</td><td>积累基础知识：编程语言、数据结构、环境、流程</td></tr>
+          <tr><td><b>高级工程师</b></td><td>3~5 年</td><td>独立完成开发</td><td>知道 Why：设计理论（范式、设计模式、SOLID）与方案设计经验</td></tr>
+          <tr><td><b>技术专家</b></td><td>4~8 年</td><td>某领域专家，可修改/扩展/优化架构</td><td>拓展技术宽度，深入理解原理与适用场景</td></tr>
+          <tr><td><b>初级架构设计师</b></td><td>5~8 年</td><td>独立完成一个系统的架构设计</td><td>形成自己的架构设计方法论</td></tr>
+          <tr><td><b>中级架构设计师</b></td><td>8~10 年以上</td><td>完成复杂系统的架构设计</td><td>技术深度与技术理论的积累</td></tr>
+          <tr><td><b>高级架构设计师</b></td><td>10 年以上</td><td>创造新的架构模式</td><td>创造性，开创新的技术潮流</td></tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">口诀</span><span>指导下开发→独立开发→领域专家→独立架一系→架复杂系→创造新模式；三种能力：判断力、执行力、创新力。</span></div>
     </article>
 
   </div>
@@ -799,7 +864,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 
     <div class="dpanel reveal">
       <h3>“4+1”视图模型</h3>
-      <p class="dsub">四个视图描述系统 · 一个场景视图验证并串联它们</p>
+      <p class="dsub">Kruchten 1995 · 四个视图描述系统 · 一个场景视图验证并串联它们</p>
       <svg viewBox="0 0 460 320" role="img" aria-label="4+1视图模型示意图">
         <defs>
           <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c7099"/></marker>
@@ -841,7 +906,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <text x="16" y="123" class="svg-small" fill="#ffb224" font-weight="700">1999–2000</text>
         <rect x="122" y="90" width="320" height="56" rx="8" fill="#101c33" stroke="#1c3054"/>
         <text x="136" y="112" class="svg-label" font-weight="700">概念体系和核心技术形成阶段</text>
-        <text x="136" y="132" class="svg-tiny">概念内涵外延确定 · 形式化标准 · 组件化技术提升</text>
+        <text x="136" y="132" class="svg-tiny">IEEE 1471-2000 发布 · 形式化标准 · 组件化技术提升</text>
         <circle cx="104" cy="184" r="5" fill="#3ddc97"/>
         <text x="16" y="189" class="svg-small" fill="#ffb224" font-weight="700">1996 至今</text>
         <rect x="122" y="156" width="320" height="56" rx="8" fill="#101c33" stroke="#1c3054"/>
@@ -852,7 +917,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <rect x="122" y="222" width="320" height="56" rx="8" fill="#101c33" stroke="#1c3054"/>
         <text x="136" y="244" class="svg-label" font-weight="700">普及应用阶段</text>
         <text x="136" y="264" class="svg-tiny">理论与实践良性循环 · 架构方法与风格被广泛应用</text>
-        <text x="230" y="308" text-anchor="middle" class="svg-tiny">软件危机催生架构研究 · 企业架构代表：Zachman 框架</text>
+        <text x="230" y="308" text-anchor="middle" class="svg-tiny">危机催生架构 · NATO 会议(1968/1969)提出软件工程 · 2000 年 IEEE 1471-2000</text>
       </svg>
     </div>
   </div>
@@ -868,17 +933,20 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <div class="mn reveal"><h4>4+1 视图</h4><div class="verse">逻辑开发进程物理，场景加一最要紧</div><p>逻辑=功能；开发=模块代码；进程=并发性能；物理=硬件部署；场景=验证串联。</p></div>
     <div class="mn reveal"><h4>视图职责</h4><div class="verse">场景串联，逻辑功能，开发模块，进程性能，物理部署</div><p>五个最容易混的对应关系，一次记清。</p></div>
     <div class="mn reveal"><h4>架构师三件事</h4><div class="verse">领导决策定架构，抽象非功关键设计</div><p>职责：技术领导、推动决策、确定架构并文档化；任务三设计：抽象/非功能/关键技术。</p></div>
-    <div class="mn reveal"><h4>发展四阶段</h4><div class="verse">基础研究打地基，概念核心成体系，理论完善到至今，普及应用零一年</div><p>1968–1994 / 1999–2000 / 1996–至今 / 2000–至今。</p></div>
+    <div class="mn reveal"><h4>发展四阶段</h4><div class="verse">基础研究打地基，概念核心成体系，理论完善到至今，普及应用零一年</div><p>1968–1994 / 1999–2000 / 1996–至今 / 2000–至今；标志事件：NATO 会议（1968/1969）→ IEEE 1471-2000 发布（2000）→ 第一届 IFIP 会议（1999）。</p></div>
+    <div class="mn reveal"><h4>素质八条</h4><div class="verse">业务技术设计编程，沟通决策策略谈判</div><p>教材 1.2.2 八项专业素质：掌握业务领域知识、掌握技术知识、掌握设计技能、具备编程技能、具备沟通能力、具备决策能力、知道组织策略、应是谈判专家。</p></div>
+    <div class="mn reveal"><h4>知识结构十条</h4><div class="verse">战业信技用，基安审可新</div><p>战略规划 / 业务流程建模 / 信息数据架构 / 技术架构设计与实现 / 应用系统架构方案 / 基础 IT 与资源调配 / 信息安全保障 / IT 审计治理与需求获取 / 可靠性与生命周期质量保障 / 新技术新概念分析。</p></div>
+    <div class="mn reveal"><h4>成长六级</h4><div class="verse">指导独立做领域，独立架构复杂创</div><p>工程师→高级工程师→技术专家→初级→中级→高级架构设计师，特征依次是：指导下开发、独立开发、领域专家、独立架构一个系统、架构复杂系统、创造新的架构模式。</p></div>
   </div>
 </section>
 
 <!-- ================= 自测 ================= -->
 <section id="quiz">
-  <div class="sec-head"><span class="no">SEC.05</span><h2>考点自测 · 12 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
+  <div class="sec-head"><span class="no">SEC.05</span><h2>考点自测 · 16 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
   <div class="sec-rule"></div>
   <div class="quiz-shell reveal">
     <div class="quiz-head">
-      <span class="qno" id="quizNo">QUESTION 01 / 12</span>
+      <span class="qno" id="quizNo">QUESTION 01 / 16</span>
       <div class="quiz-track"><i id="quizTrack"></i></div>
       <span class="quiz-best" id="quizBest"></span>
     </div>
@@ -894,10 +962,10 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <div class="epanel reveal">
       <h3><span class="eb"></span>本章怎么考（题型与分值）</h3>
       <ul class="essay-frame">
-        <li><b>综合知识</b>约 2~4 分：高频是 <b>4+1 视图各视角职责</b>、<b>四类架构模型</b>、<b>架构定义要素</b>、<b>发展四阶段</b>，以及<b>架构设计师职责/素质/优秀特质</b>。</li>
+        <li><b>综合知识</b>约 2~4 分：高频是 <b>4+1 视图各视角职责</b>（历年 7 场考过 13 题）、<b>四类架构模型</b>、<b>架构定义要素</b>、<b>发展四阶段</b>，以及<b>架构设计师职责、专业素质 8 条、知识结构 10 方面、成长路径</b>。</li>
         <li><b>案例分析</b>很少单独出题，但「架构风格选型、架构师角色、权衡取舍」常作为案例题的背景表述出现。</li>
         <li><b>论文</b>不单独命题，但「架构是系统的骨架」「早期质量保证的桥梁」「综合权衡」可作为开头立意或项目背景的加分句。</li>
-        <li>复习顺序：先背 4+1 视图与四类模型（最易出题），再刷架构分类与四阶段，最后过职责、素质与知识结构。</li>
+        <li>复习顺序：先背 4+1 视图与四类模型（最易出题），再刷五类架构组成与四阶段，最后过职责、素质 8 条、知识结构 10 方面与成长六阶段。</li>
       </ul>
     </div>
     <div class="epanel reveal">
@@ -908,6 +976,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <li><b>描述架构</b>：用 4+1 视图组织论文的架构设计段落——逻辑视图讲功能拆分、开发视图讲模块与复用、进程视图讲并发性能、物理视图讲部署，再用场景串联。</li>
         <li><b>论证动机</b>：用架构设计解决的「五类问题」说明为什么要做架构设计，尤其强调非功能属性与长生命周期扩展。</li>
         <li><b>体现成长</b>：结尾可提架构师需要技术+业务+管理复合知识结构与权衡思维，呼应优秀架构师标准。</li>
+        <li><b>印证真题</b>：《论软件系统建模方法及其应用》《论软件架构风格》《论微服务架构及其应用》等历年论题均可用 4+1 视图组织架构设计段落；「架构的工作主题就是权衡」适合作为技术选型类论文的论证主线。</li>
       </ul>
     </div>
   </div>
@@ -1086,13 +1155,17 @@ var QUESTIONS=[
  {"tag": "4+1 视图", "q": "在“4+1”视图模型中，用于验证架构、驱动并串联其余四个视图的是（ ）。", "o": ["逻辑视图", "进程视图", "场景视图", "物理视图"], "a": 2, "e": "场景视图即“+1”视图，用用例描述系统功能场景，用于验证架构并串联逻辑、开发、进程、物理四个视图，是最重要的视图。"},
  {"tag": "视图对应", "q": "某架构视图主要关注并发、同步、性能与吞吐量，该视图是（ ）。", "o": ["开发视图", "进程视图", "逻辑视图", "物理视图"], "a": 1, "e": "进程视图（运行视图）关注并发、同步、性能与吞吐量；开发视图关注模块组织与代码；逻辑视图关注功能需求与对象模型。"},
  {"tag": "视图对应", "q": "关注模块的划分、代码组织以及软件可重用性的是（ ）。", "o": ["逻辑视图", "开发视图", "物理视图", "场景视图"], "a": 1, "e": "开发视图（模块视图）描述模块组织和代码结构，主要服务于软件管理与可重用性；物理视图关注软件到硬件的部署与网络。"},
- {"tag": "建模模型", "q": "某模型主要规定系统各组成部分之间的交互次序，它属于（ ）。", "o": ["结构模型", "框架模型", "动态模型", "过程模型"], "a": 3, "e": "过程模型主要规定系统各组成部分之间的交互次序；动态模型侧重系统时序、状态等动态行为；结构/框架模型描述静态组成。"},
+ {"tag": "建模模型", "q": "某模型主要研究构造系统的步骤和过程，其结构是遵循某些过程脚本的结果，它属于（ ）。", "o": ["结构模型", "框架模型", "动态模型", "过程模型"], "a": 3, "e": "过程模型研究构造系统的步骤和过程（遵循过程脚本）；动态模型研究系统的“大颗粒”行为（如重新配置或演化）；结构/框架模型描述静态组成，结构模型的核心是架构描述语言。"},
  {"tag": "发展历程", "q": "20 世纪 60 年代中期出现的（ ）直接催生了软件架构研究。", "o": ["软件危机", "互联网泡沫", "PC 普及", "云计算兴起"], "a": 0, "e": "20 世纪 60 年代中期出现软件危机：系统规模大、复杂度高、难以维护，软件架构应运而生。"},
  {"tag": "发展历程", "q": "强调高内聚、低耦合、信息隐蔽的模块化开发方法，属于架构发展历程中的（ ）。", "o": ["基础研究阶段", "概念体系和核心技术形成阶段", "普及应用阶段", "云化阶段"], "a": 0, "e": "基础研究阶段（1968–1994）提出模块化开发方法：高内聚低耦合、模块大小适度、控制调用深度、接口简单、信息隐蔽、尽量复用。"},
  {"tag": "架构分类", "q": "核心系统极小且稳定，业务功能通过可插拔的插件扩展，这种架构属于（ ）。", "o": ["分层架构", "事件驱动架构", "微核架构", "微服务架构"], "a": 2, "e": "微核架构＝极小稳定的核心 + 可插拔插件，插件可独立开发与部署，常见于 IDE 与桌面软件。事件驱动强调异步发布订阅。"},
  {"tag": "五类问题", "q": "下列哪项<b>不属于</b>系统架构设计主要解决的问题？", "o": ["非功能属性占据重要位置的设计问题", "基于组件集成的系统问题", "业务流程再造问题", "服务器机房日常照明布置"], "a": 3, "e": "架构设计解决五类问题：复杂需求分析、非功能属性、生命周期长且扩展性要求高的整体结构、组件集成、业务流程再造。"},
  {"tag": "职责素质", "q": "下列关于系统架构设计师的说法，错误的是（ ）。", "o": ["是连接用户需求与系统进一步设计与实现的桥梁", "需要确定系统架构并文档化", "只需要技术能力强，不需要沟通与团队协作", "任务包括抽象设计、非功能设计和关键技术设计"], "a": 2, "e": "架构设计师的专业素质包括技术能力、沟通能力、团队协作能力、学习与创新能力，软技能不可缺。"},
- {"tag": "优秀标准", "q": "下列哪项不属于优秀系统架构设计师的角色特质？", "o": ["领导者与开发者", "系统综合者", "企业家思维与权衡思维", "只关注单模块编码、忽视全局"], "a": 3, "e": "优秀架构师应兼具领导者、开发者、系统综合者、企业家思维、权衡策略思维与战术思维以及良好沟通能力，要从全局看问题。"}
+ {"tag": "优秀标准", "q": "下列哪项不属于优秀系统架构设计师的角色特质？", "o": ["领导者与开发者", "系统综合者", "企业家思维与权衡思维", "只关注单模块编码、忽视全局"], "a": 3, "e": "优秀架构师应兼具领导者、开发者、系统综合者、企业家思维、权衡策略思维与战术思维以及良好沟通能力，要从全局看问题。"},
+ {"tag": "专业素质", "q": "下列关于系统架构设计师应具备的专业素质的描述中，错误的是（ ）。", "o": ["掌握业务领域的知识，能预见可能发生的改变", "具备沟通能力，软技能中沟通最重要", "知道组织策略，确保项目在适当周期中获得支持", "只需精通编程技术，不必具备谈判与决策能力"], "a": 3, "e": "教材列出八项专业素质：掌握业务领域知识、技术知识、设计技能，具备编程技能、沟通能力、决策能力，知道组织策略、应是谈判专家。「只需精通编程」违背复合素质要求。"},
+ {"tag": "架构师分类", "q": "按照微软公司的分类，架构师分为企业架构师、基础结构架构师、特定技术架构师和（ ）。", "o": ["业务架构师", "解决方案架构师", "项目架构师", "主题领域架构师"], "a": 1, "e": "微软分类 4 种角色：企业架构师 EA、基础结构架构师 IA、特定技术架构师 TSA、解决方案架构师 SA；按组织划分则是业务、主题领域、技术、项目、系统架构师 5 类。"},
+ {"tag": "成长路径", "q": "从工程师到系统架构设计师的成长过程中，「创造新的架构模式」是（ ）的典型特征。", "o": ["高级架构设计师", "技术专家", "初级架构设计师", "高级工程师"], "a": 0, "e": "成长参考路径：工程师（指导下开发）→高级工程师（独立开发）→技术专家（领域专家）→初级架构设计师（独立架构一个系统）→中级架构设计师（复杂系统）→高级架构设计师（10 年以上，创造新的架构模式）。"},
+ {"tag": "架构分类", "q": "事件驱动架构中，负责「将不同的事件分发到不同的业务逻辑单元」的部件是（ ）。", "o": ["事件队列", "事件通道", "分发器", "事件处理器"], "a": 2, "e": "事件驱动架构四部件：事件队列（接收事件入口）、分发器（分发事件）、事件通道（分发器与处理器间的联系渠道）、事件处理器（实现业务逻辑并触发新事件）。"}
 ];
 var quiz={order:[],idx:0,score:0,answered:false,wrong:[]};
 function bestScore(){try{return parseInt(localStorage.getItem(LS_BEST)||"-1",10)}catch(e){return -1}}

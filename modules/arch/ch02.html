@@ -386,6 +386,66 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 .hero-grid>*{animation:fadeUp .7s ease backwards}
 .hero-grid>*:nth-child(2){animation-delay:.15s}
 .chmap{animation:fadeUp .7s .3s ease backwards}
+/* ---------- 右侧笔记栏 ---------- */
+.note-panel{
+  position:fixed; top:calc(var(--nav-h) + 14px); right:14px; bottom:14px; z-index:90;
+  width:330px; max-height:calc(100vh - var(--nav-h) - 28px);
+  display:flex; flex-direction:column;
+  background:linear-gradient(170deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2); border-radius:14px;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);
+  transform:translateX(calc(100% + 24px)); opacity:0; pointer-events:none;
+  transition:transform .28s ease, opacity .28s ease;
+}
+body.notes-open .note-panel{transform:none;opacity:1;pointer-events:auto}
+.np-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.np-title{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.np-title b{font-size:13px;letter-spacing:1px;color:var(--ink)}
+.np-close{border:1px solid var(--line);background:none;color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;font-size:12px;flex-shrink:0}
+.np-close:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+.np-body{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:12px}
+.np-item{display:flex;flex-direction:column;flex:1;min-height:132px}
+.np-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.np-label b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.3)}
+.np-note{
+  flex:1;min-height:110px;overflow-y:auto;
+  background:var(--bg); border:1px solid var(--line); border-radius:9px;
+  padding:8px 10px; font-size:12.5px; line-height:1.7; color:var(--muted);
+}
+.np-note:empty{
+  border:1.5px dashed rgba(47,212,245,.55);
+  background:
+    repeating-linear-gradient(135deg, rgba(47,212,245,.05) 0 10px, transparent 10px 20px),
+    var(--bg);
+  display:grid; place-items:center; text-align:center; padding:14px 12px;
+}
+.np-note:empty::before{
+  content:"✎ 空白笔记\A在 HTML 里此 div 内填写";
+  white-space:pre-line;
+  color:rgba(47,212,245,.72);
+  font-family:var(--mono); font-size:11px; line-height:1.9; letter-spacing:.5px;
+}
+.np-note p{font-size:12.5px;margin:0 0 6px}
+.np-note p:last-child{margin-bottom:0}
+.np-note b{color:var(--ink)}
+.np-note ul{margin:0 0 6px 2px;list-style:none}
+.np-note li{font-size:12.5px;padding:2px 0 2px 16px;position:relative}
+.np-note li::before{content:"▸";position:absolute;left:2px;color:var(--blue)}
+.np-note a{color:var(--cyan)}
+.note-toggle{
+  position:fixed; top:50%; right:0; transform:translateY(-50%); z-index:91;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:12px 6px; border-radius:10px 0 0 10px;
+  border:1px solid var(--line2); border-right:none;
+  background:rgba(16,28,51,.92); color:var(--muted); font-size:12px; letter-spacing:2px;
+  transition:right .28s ease, color .18s, border-color .18s;
+}
+.note-toggle:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+body.notes-open .note-toggle{right:344px}
+.note-toggle span{writing-mode:vertical-rl}
+@media (min-width:1360px){
+  body.notes-open{padding-right:356px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -410,6 +470,8 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 @media print{
   body{background:#fff;color:#111;font-size:12px}
   body::before,body::after,nav,.toolbar,.toast,.mbtn,.q-next,.quiz-shell,.hero-panel{display:none!important}
+  body.notes-open{padding-right:0}
+  .note-panel,.note-toggle{display:none!important}
   .card,.dpanel,.mn,.epanel{border:1px solid #bbb;background:#fff;break-inside:avoid;box-shadow:none}
   .card p,.card li,td,.epanel li,.mn p{color:#333}
   .card p b,.card li b,td b,h1,h2,h3,.mn .verse{color:#000}
@@ -453,7 +515,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <div>
       <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
       <h1>第2章<br><span class="grad">计算机系统基础知识</span><br>硬件 · 软件 · 网络 · 性能</h1>
-      <p class="hero-desc">本章是架构师的「物理底座」：冯·诺依曼五大部件、处理器与指令系统、<b>存储层次</b>、总线与接口；操作系统、文件系统、网络协议、中间件与软件构件；嵌入式系统、计算机网络、计算机语言、多媒体、系统工程，最后落到<b>系统性能</b>（指标、阿姆达尔定律、RASIS）。内容多、选择题密集，以理解 + 记忆为主。</p>
+      <p class="hero-desc">本章是架构师的「物理底座」：冯·诺依曼五大部件、处理器与指令系统、<b>存储层次</b>、总线与接口；操作系统（含存储管理与设备管理）、文件系统、数据库、网络协议、中间件与软件构件；嵌入式系统、计算机网络（含网络存储与网络工程）、计算机语言、多媒体、系统工程，最后落到<b>系统性能</b>（指标、阿姆达尔定律、RASIS）。内容多、选择题密集，以理解 + 记忆为主。</p>
       <div class="hero-tags">
         <div class="htag mc"><span class="dot"></span>上午综合知识 · 约5~8分</div>
         <div class="htag case"><span class="dot"></span>案例 · 常作选型依据</div>
@@ -479,12 +541,12 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         </div>
       </div>
       <div class="hero-stats">
-        <div class="hstat"><b>13</b><span>核心考点卡</span></div>
-        <div class="hstat"><b>2</b><span>对比汇总表</span></div>
-        <div class="hstat"><b>6</b><span>速记口诀</span></div>
+        <div class="hstat"><b>15</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>3</b><span>对比汇总表</span></div>
+        <div class="hstat"><b>7</b><span>速记口诀</span></div>
         <div class="hstat"><b>12</b><span>考点仿真题</span></div>
       </div>
-      <div class="hero-note">考法提示：选择题最爱考 <em>存储层次与断电特性</em>、<em>总线方向与寻址空间</em>、<em>OSI/TCP-IP 与设备所在层次</em>、<em>编译/解释</em>、<em>RASIS 与阿姆达尔定律</em>。</div>
+      <div class="hero-note">考法提示：选择题最爱考 <em>存储层次与 SRAM/DRAM</em>、<em>总线方向与寻址空间</em>、<em>页面置换与磁盘调度</em>、<em>OSI/TCP-IP 与设备层次</em>、<em>DAS/NAS/SAN</em>、<em>编译/解释</em>、<em>RASIS 与阿姆达尔定律</em>。</div>
     </div>
   </div>
   <div class="chmap" id="chmap">
@@ -494,14 +556,16 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <button class="chip" data-go="c4"><b>2.2</b>总线·接口</button>
     <button class="chip" data-go="c5"><b>2.3.2</b>操作系统</button>
     <button class="chip" data-go="c6"><b>2.3.2</b>进程·死锁</button>
+    <button class="chip" data-go="c14"><b>2.3.2</b>存储·设备</button>
     <button class="chip" data-go="c7"><b>2.3.3</b>文件·数据库</button>
     <button class="chip" data-go="c8"><b>2.3.5</b>协议·中间件·构件</button>
     <button class="chip" data-go="c9"><b>2.4</b>嵌入式系统</button>
     <button class="chip" data-go="c10"><b>2.5</b>网络与设备</button>
+    <button class="chip" data-go="c15"><b>2.5</b>网络存储·工程</button>
     <button class="chip" data-go="c11"><b>2.6</b>语言·多媒体</button>
     <button class="chip" data-go="c12"><b>2.8</b>系统工程</button>
     <button class="chip" data-go="c13"><b>2.9</b>系统性能</button>
-    <button class="chip" data-go="compare"><b>汇总</b>C1–C2 对比表</button>
+    <button class="chip" data-go="compare"><b>汇总</b>C1–C3 对比表</button>
   </div>
 </header>
 
@@ -531,7 +595,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
     <button class="tbtn" id="expandBtn">展开全部易错点</button>
     <button class="tbtn" id="printBtn">打印 / 存PDF</button>
     <button class="tbtn warn" id="resetBtn">清空进度</button>
-    <span class="count-note" id="countNote">显示 13 / 13</span>
+    <span class="count-note" id="countNote">显示 15 / 15</span>
   </div>
   <div class="sec-grid">
     <div class="sec-block">
@@ -568,18 +632,20 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <span class="stars">★★<span class="off">★</span></span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
-      <p><b>指令集体系结构</b>分两类：</p>
+      <p>处理器（CPU）由控制单元 CU、运算器 ALU 与寄存器组成，现代处理器还集成 <b>MMU（内存管理单元）</b>：负责虚拟地址到物理地址的转换、访问权限控制与缓存管理。<b>指令集体系结构</b>按复杂度分两类：</p>
       <ul>
         <li><b>CISC（复杂指令集）</b>：代表 x86 / x86-64；指令多、功能复杂、寻址方式多、变长指令；多数指令可直接访存；微程序控制为主。</li>
         <li><b>RISC（精简指令集）</b>：代表 ARM、MIPS、RISC-V、PowerPC；指令少而规整、定长、寻址少；Load / Store 访存；硬布线控制为主、通用寄存器多、易深度流水线。</li>
       </ul>
-      <p>完整对比表见 <a href="#compare">对比汇总 C1</a>。</p>
       <ul>
-        <li><b>指令流水线</b>：取指、译码、执行等阶段重叠进行，提升<b>吞吐量</b>；理想加速比接近流水段数，需处理数据/控制/结构冒险。</li>
-        <li>并行层次：指令级并行（流水线/超标量）、线程级并行（多核/多线程）、数据级并行（SIMD/向量）。</li>
+        <li><b>专用处理器</b>：<b>GPU</b>（大量核心，图形渲染与深度学习并行计算）、<b>DSP</b>（实时数字信号处理，乘积累加与 FFT 专用指令）、<b>FPGA</b>（现场可编程门阵列：硬件可编程、并行、能效好，用于图像 / 视频处理）。</li>
+        <li><b>指令流水线</b>：取指、译码、执行等阶段重叠进行，提升<b>吞吐量</b>；理想加速比接近流水段数，需处理数据 / 控制 / 结构冒险。</li>
+        <li>并行层次：指令级并行（流水线 / 超标量）、线程级并行（多核 / 多线程）、数据级并行（SIMD / 向量）。</li>
+        <li><b>性能公式</b>：执行时间 = 指令数 × CPI × 时钟周期；主频 = 1 / 时钟周期；MIPS = 主频 / (CPI × 10⁶)。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>CISC 复杂 x86 · RISC 精简 ARM/RISC-V · 定长指令 · Load/Store · 流水线提吞吐量</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">RISC 以寄存器运算为主、只保留 Load/Store 访存、指令定长、更利于流水线；流水线提高的是<b>吞吐量</b>而非单条指令的执行时间（不缩短延迟）。</div></details>
+      <p>完整对比表见 <a href="#compare">对比汇总 C1</a>。</p>
+      <div class="kbox"><span class="kl">答题关键词</span><span>CISC 复杂 x86 · RISC 精简 ARM/RISC-V · 定长指令 · Load/Store · 流水线提吞吐量 · GPU/DSP/FPGA 专用 · MMU 地址转换</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">RISC 以寄存器运算为主、只保留 Load/Store 访存、指令定长、更利于流水线；流水线提高的是<b>吞吐量</b>而非单条指令的执行时间（不缩短延迟）；GPU / DSP / FPGA 是专用处理器，不要与 CISC/RISC 的分类混为一谈；MMU 负责地址转换而非运算。</div></details>
     </article>
       </div>
     </div>
@@ -595,16 +661,16 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
       <ul>
-        <li>存储层次越靠近 CPU：速度越快、容量越小、每位价格越高；<b>Cache-主存</b>层次解决速度矛盾，<b>主存-外存</b>层次解决容量矛盾。</li>
+        <li>教材按与处理器物理距离把存储器分 <b>4 层</b>：<span class="hc">片上缓存 → 片外缓存 → 主存 → 外存</span>；越靠近 CPU 越快、容量越小、每位价格越高。<b>Cache-主存</b>层次解决速度矛盾，<b>主存-外存</b>层次解决容量矛盾。</li>
+        <li><b>片上缓存</b>（CPU 核心内，SRAM，L1/L2，几十 KB~MB）→ <b>片外缓存</b>（核心外、平台 Cache，SRAM，L2/L3，MB 级）→ <b>主存</b>（内存，DRAM，通过总线与 CPU 相连，需持续供电刷新）→ <b>外存</b>（磁盘、磁带、光盘、Flash，速度慢、容量大、掉电保持）。</li>
+        <li><b>按硬件结构分</b>：SRAM（快、无需刷新、成本高，用作 Cache）、DRAM（容量大、成本低、需刷新，用作主存）、NVRAM、Flash、EPROM、Disk 等。</li>
+        <li><b>寄存器</b>位于 CPU 内（最快、最小、最贵），一般不列入上述按物理距离划分的四层。</li>
         <li><b>局部性原理</b>：时间局部性（刚访问的数据很可能再次访问）与空间局部性（相邻数据很可能被访问），是 Cache 与虚拟存储的理论基础。</li>
         <li>虚拟存储：把主存与外存统一编址，由操作系统和硬件（MMU）自动换入换出，对用户表现为更大的逻辑内存。</li>
       </ul>
-      <ul>
-        <li><b>寄存器</b>（CPU 内，最快、最小、最贵）→ <b>Cache</b>（CPU 内 / 片外，对程序员透明）→ <b>主存</b>（RAM 断电丢失，ROM 断电不丢）→ <b>外存</b>（磁盘 / SSD / 光盘，容量最大、最慢、断电不丢）。</li>
-      </ul>
       <p>存储层次对比表见 <a href="#compare">对比汇总 C2</a>。</p>
-      <div class="kbox"><span class="kl">答题关键词</span><span>寄存器→Cache→主存→外存 · 速度↓容量↑成本↓ · Cache 透明 · RAM 断电丢、ROM/外存不丢 · 局部性原理</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">Cache 由硬件自动管理，对程序员<b>透明</b>；断电后数据仍保留的是 <b>ROM、Flash、外存</b>，RAM 断电即失。Cache 速度<b>快于</b>主存但容量更小。</div></details>
+      <div class="kbox"><span class="kl">答题关键词</span><span>片上缓存→片外缓存→主存→外存 · SRAM 做 Cache / DRAM 做主存 / 外存掉电不丢 · Cache 透明 · 局部性原理 · 虚拟存储</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">教材按与处理器物理距离分 <b>4 层</b>：片上缓存 → 片外缓存 → 主存 → 外存（寄存器在 CPU 内但不列入这四层）；Cache 由硬件自动管理、对程序员<b>透明</b>；SRAM 无需刷新用作 Cache，DRAM 需刷新用作主存；RAM 断电即失，ROM / Flash / 外存断电仍保留。</div></details>
     </article>
       </div>
     </div>
@@ -628,10 +694,12 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
             <li><b>控制总线</b>：传输控制、时序与状态信号，有单向也有双向。</li>
           </ul>
         </li>
-        <li>按传输方式分：<b>并行总线</b>（多位同时传，距离短、成本高、易串扰）与<b>串行总线</b>（逐位传，距离远、成本低、布线简，现代高速接口 PCIe/SATA/USB 多为串行）。</li>
-        <li>接口是主机与外设之间的连接电路，负责数据缓冲、格式转换、状态与控制信号交换。</li>
+        <li>按传输方式分：<b>并行总线</b>（多位同时传，距离短、成本高、易串扰）与<b>串行总线</b>（逐位传，距离远、成本低、布线简单）。教材举例：并行 PCI、PCIe、ATA（IDE）；串行 USB、SATA、CAN、RS-232、RS-485、RapidIO、以太网。</li>
+        <li><b>总线性能指标</b>：总线带宽、服务质量 QoS、总线时延、总线抖动；总线桥用于不同总线间的协议转换。</li>
+        <li><b>接口</b>：同一计算机不同功能层之间的通信规则；常见有显示接口 HDMI / DVI、音频接口 RCA、USB、SATA、RJ-45 等，负责连接主机与外设、数据缓冲与格式转换。</li>
+        <li><b>外部设备</b>：输入设备（键盘、鼠标、扫描仪）、输出设备（显示器、打印机）、外存设备（磁盘、光盘、U 盘）；移动 / 穿戴设备还包含加速计、GPS、陀螺仪、指纹识别等传感设备。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>内部/系统/外部 · 数据双向、地址单向、控制混合 · 地址线 n 根→寻址 2ⁿ · 并行短距 / 串行长距</span></div>
+      <div class="kbox"><span class="kl">答题关键词</span><span>内部/系统/外部 · 数据双向、地址单向、控制混合 · 地址线 n 根→寻址 2ⁿ · 并行 PCI/PCIe/ATA、串行 USB/SATA/以太网 · 带宽/QoS/时延/抖动</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">地址总线是<b>单向</b>的（由 CPU 发出），数据总线双向。32 根地址线按字节寻址 → 2³² B = 4 GB；总线宽度指数据线位数。</div></details>
     </article>
       </div>
@@ -648,13 +716,15 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
       <ul>
-        <li><b>地位</b>：操作系统是最核心的系统软件，管理软硬件资源并为用户/应用提供接口。</li>
+        <li><b>软件分类（2.3.1）</b>：系统软件（操作系统、语言处理程序、数据库管理系统、网络软件等，为整个系统配置、不依赖特定应用领域）与应用软件（面向特定应用需求）。</li>
+        <li><b>组成与地位</b>：操作系统是最核心的系统软件，由<b>内核（Kernel）</b>（进程管理、存储管理、文件管理、设备管理）与配套软件（GUI、常用应用、实用程序、开发工具）组成。</li>
+        <li><b>三大作用</b>：管理运行的程序并分配软硬件资源；提供友善的人机界面；为应用开发和运行提供高效率平台。</li>
         <li><b>五大功能</b>：<span class="hc">处理机（进程）管理、存储管理、设备管理、文件管理、作业管理</span>（用户接口）。</li>
         <li><b>四大特征</b>：<b>并发性、共享性、虚拟性、异步性（不确定性）</b>。并发≠并行：并发是宏观同时、微观交替；并行是同一时刻同时执行。</li>
-        <li><b>分类</b>：批处理系统（单道/多道，成批提交、自动依次执行）；<b>分时系统</b>（时间片轮转，特点：多路性、独立性、交互性、及时性）；<b>实时系统</b>（在允许的时间范围内响应，可靠性要求高，如 VxWorks）；网络 OS、分布式 OS、嵌入式 OS、个人计算机 OS。</li>
+        <li><b>分类</b>：批处理系统（单道 / 多道，成批提交、自动依次执行）；<b>分时系统</b>（时间片轮转，四特点：多路性、独立性、交互性、及时性）；<b>实时系统</b>（在允许时间范围内响应，可靠性要求高，分实时控制 / 实时信息处理）；<b>网络 OS</b>（硬件独立性、多用户支持）；<b>分布式 OS</b>（多机无主次、可任意通信，透明性、可靠性、高性能）；<b>微机 OS</b>（Windows / Mac OS / Linux）；<b>嵌入式 OS</b>（微型化、可定制、实时性、可靠性、易移植）。</li>
         <li><b>多道程序设计</b>：内存同时放多道程序，使 CPU 与 I/O 并行工作，提高 CPU、内存和 I/O 利用率（单 CPU 仍是交替执行，不是并行）。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>五大功能「处理·存储·设备·文件·作业」· 四特征「并发·共享·虚拟·异步」· 分时四特点「多路·独立·交互·及时」</span></div>
+      <div class="kbox"><span class="kl">答题关键词</span><span>组成「内核+配套软件」· 三作用「管资源·人机界面·开发平台」· 五大功能「处理·存储·设备·文件·作业」· 四特征「并发·共享·虚拟·异步」· 分时四特点「多路·独立·交互·及时」</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">并发≠并行；分时系统的四个特点是多路性、独立性、交互性、及时性；实时系统强调在<b>规定时限内</b>响应且<b>可靠性高</b>。多道程序设计提高利用率，不等于多个任务在同一时刻运行。</div></details>
     </article>
       </div>
@@ -671,6 +741,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
       <ul>
+        <li><b>进程与线程</b>：进程由程序、数据、<b>PCB（进程控制块，进程存在的唯一标志）</b>组成；线程是轻量级进程，共享进程地址空间与资源，切换开销小。</li>
         <li><b>进程三态</b>：<span class="hc">就绪、执行、阻塞（等待）</span>。允许的转换：就绪→执行、执行→就绪、执行→阻塞、阻塞→就绪；<b>没有</b>阻塞→执行。</li>
         <li><b>调度算法</b>：先来先服务 FCFS；短作业优先 SJF（平均等待时间最短，但要预知运行时间、可能饥饿）；时间片轮转 RR；优先级调度；多级反馈队列。</li>
         <li><b>同步与互斥</b>：临界区、信号量（P/V 操作）、管程；进程间通信（共享存储、消息传递、管道）。</li>
@@ -679,6 +750,28 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </ul>
       <div class="kbox"><span class="kl">答题关键词</span><span>三态：阻塞→就绪→执行 · 阻塞不能直接到执行 · 死锁四条件 · 预防/避免/检测 · n(k−1)+1</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">「阻塞→执行」不合法，必须先变为就绪再被调度；SJF 平均等待最短但会饥饿；预防死锁<b>不能破坏互斥条件</b>（资源本身需互斥使用）；n(k−1)+1 是最坏情况下每进程先占 k−1 个、再多 1 个即可推进。</div></details>
+    </article>
+      </div>
+    </div>
+    <div class="sec-block">
+      <div class="group-label">2.3.2 · 操作系统：存储管理与设备管理</div>
+      <div class="cards single">
+
+<article class="card reveal wide" id="c14" data-freq="3" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">14</span>
+        <div class="card-title"><h3>存储管理与设备管理（操作系统）</h3><span class="ref">2.3.2 操作系统 · 存储 / 设备</span></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>存储管理</b>：主存分配与回收、地址转换、存储保护与扩充；<b>页式</b>（等长页面 + 页表，逻辑页号 → 物理页框号）、<b>段式</b>（按逻辑模块分段 + 段表，便于共享与保护）、<b>段页式</b>（先分段再分页）。</li>
+        <li><b>虚拟存储（请求分页）</b>：程序不必全部装入内存，缺页时由缺页中断按需调入；<b>页面置换算法</b>：OPT（最佳，理论最优）、FIFO（先进先出，可能出现 <b>Belady 异常</b>）、LRU（最近最少使用，常考）、CLOCK（时钟）；抖动（颠簸）与工作集。</li>
+        <li><b>设备管理</b>：设备分配与回收、缓冲（单缓冲 / 双缓冲）、设备驱动；常用技术：<b>通道</b>、<b>DMA</b>、<b>SPOOLing</b>（假脱机，把独占设备虚拟为共享设备）。</li>
+        <li><b>磁盘调度算法</b>：FCFS（先来先服务）、SSTF（最短寻道时间优先）、SCAN（电梯算法，来回扫描）、CSCAN（循环扫描）；<b>磁盘存取时间 = 寻道时间 + 旋转延迟 + 传输时间</b>。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>页式 / 段式 / 段页式 · 缺页中断 · OPT / LRU / FIFO（Belady 异常）· 通道 / DMA / SPOOLing · FCFS / SSTF / SCAN / CSCAN</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">FIFO 可能出现 Belady 异常（增加页框反而缺页更多），OPT 与 LRU 不会；SPOOLing 是把独占设备改造为共享设备，不是缓存；磁盘调度 SSTF 是「最短寻道」不是「最短剩余时间」；SCAN 才像电梯来回，CSCAN 是循环扫描。</div></details>
     </article>
       </div>
     </div>
@@ -697,10 +790,13 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <li><b>文件系统</b>：负责文件的<span class="hc">按名存取</span>，管理外存空间；<b>文件控制块 FCB</b> 记录文件属性与磁盘位置，<b>首次打开文件时</b>从外存读入（或读索引节点），之后由内存表维护。</li>
         <li>目录结构：树形目录等；路径分为绝对路径与相对路径；索引节点（inode）把文件名与文件描述信息分离。</li>
         <li>文件逻辑结构：无结构（流式）与有结构（记录式）；物理结构：连续、链接、索引。</li>
-        <li><b>数据库管理系统 DBMS</b>：位于用户与操作系统之间；<b>三级模式</b>（外模式/概念模式/内模式）与<b>两级映像</b>（外-概念、概念-内）保证数据的<b>逻辑独立性与物理独立性</b>。</li>
+        <li><b>文件存储空间管理</b>：空闲表、位示图、空闲块链、成组链接法。</li>
+        <li><b>数据库管理系统 DBMS</b>：位于用户与操作系统之间；<b>三级模式</b>（外模式 / 概念模式 / 内模式）与<b>两级映像</b>（外-概念、概念-内）保证数据的<b>逻辑独立性与物理独立性</b>。</li>
+        <li><b>数据库设计步骤</b>：需求分析 → 概念结构设计（E-R 模型）→ 逻辑结构设计（转关系模式）→ 物理结构设计 → 数据库实施 → 运行维护。</li>
+        <li><b>分布式数据库</b>：数据分片与复制；模式透明性包括<b>分片透明、位置透明、复制透明</b>，全局事务常用两阶段提交协调。</li>
         <li>事务特性 <b>ACID</b>：原子性、一致性、隔离性、持久性；NoSQL 四类：键值、列族、文档、图。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>按名存取 · FCB 首次打开读入 · inode · 三级模式两级映像 · ACID · NoSQL 四类</span></div>
+      <div class="kbox"><span class="kl">答题关键词</span><span>按名存取 · FCB 首次打开读入 · inode · 三级模式两级映像 · 数据库设计步骤 · 分布式透明性 · ACID · NoSQL 四类</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">打开文件时<b>第一次</b>才需要从外存读 FCB/inode；逻辑独立性由<b>外模式/概念模式</b>映像保证，物理独立性由<b>概念模式/内模式</b>映像保证——两级映像方向别弄反。</div></details>
     </article>
       </div>
@@ -717,13 +813,14 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
       <ul>
-        <li><b>网络协议</b>：为数据交换制定的规则、标准或约定，三要素：<b>语法</b>（格式）、<b>语义</b>（含义/动作）、<b>时序/同步</b>（顺序）。</li>
-        <li><b>中间件</b>：位于硬件/OS 与应用程序之间，屏蔽异构与分布细节的通用服务；分类：<b>事务式中间件、过程式中间件（RPC）、面向消息中间件（MOM）、分布式对象中间件、Web/数据库访问中间件</b>。</li>
-        <li><b>软件构件</b>：系统中可复用、可替换的部分，对外只暴露接口；构件＝<b>接口 + 实现</b>。三大构件模型流派：OMG 的 <b>CORBA</b>、Sun 的 <b>EJB / JavaBeans</b>、Microsoft 的 <b>COM / DCOM / .NET</b>。</li>
-        <li>构件组装方式：定制、胶合代码、适配器（包装器）、脚本；<b>应用软件</b>是为解决特定问题而开发的软件（办公软件、ERP、CAD 等）。</li>
+        <li><b>网络协议</b>：为数据交换制定的规则、标准或约定，三要素：<b>语法</b>（格式）、<b>语义</b>（含义 / 动作）、<b>时序 / 同步</b>（顺序）。常见端口：FTP 20/21、SSH 22、Telnet 23、SMTP 25、DNS 53、DHCP 67/68、HTTP 80、POP3 110、IMAP 143、SNMP 161、HTTPS 443、NTP 123。</li>
+        <li><b>中间件</b>：位于应用软件与操作系统之间，提供标准化编程接口与协议，屏蔽异构与分布细节、承上启下；代表产品 IBM MQSeries、BEA Tuxedo。分类（教材）：<b>通信处理（消息）中间件、事务处理（交易）中间件、数据存取管理中间件、Web 服务器中间件、安全中间件、跨平台和架构中间件（CORBA / JavaBeans / COM+）、专用平台中间件、网络中间件</b>。</li>
+        <li><b>软件构件</b>：自包容、可复用的程序集，对外只暴露接口（<b>构件 = 接口 + 实现</b>）。组装模型优点：易扩展、易重用、降低开发成本、灵活安排任务；代价：设计不良的构件难以重用、对架构设计经验要求高、第三方构件质量影响系统质量。</li>
+        <li><b>商用构件标准规范</b>：OMG 的 <b>CORBA</b>、Sun 的 <b>J2EE</b>（EJB / JavaBeans）、Microsoft 的 <b>DNA</b>（COM / DCOM / .NET）；构件组装方式：定制、胶合代码、适配器（包装器）、脚本等。</li>
+        <li><b>应用软件</b>：为满足用户不同领域、不同问题需求而提供的软件；按适用范围分<b>通用应用软件</b>与<b>定制应用软件</b>（如办公软件、ERP、CAD、教务系统）。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>协议三要素 语法/语义/时序 · 中间件屏蔽异构 · 构件=接口+实现 · CORBA / EJB / COM</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">中间件是<b>独立的系统软件层</b>，不是某个具体业务程序；构件对外只暴露接口，实现可替换（信息隐蔽）。协议三要素里「格式」是语法，「顺序/同步」是时序，别混。</div></details>
+      <div class="kbox"><span class="kl">答题关键词</span><span>协议三要素 语法/语义/时序 · 中间件八类（通信/事务/数据存取/Web/安全/跨平台/专用平台/网络）· 构件=接口+实现 · CORBA / J2EE / DNA · 通用/定制应用软件</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">中间件是<b>独立的系统软件层</b>，不是某个具体业务程序；教材分类是八类（通信处理、事务处理、数据存取管理、Web 服务器、安全、跨平台和架构、专用平台、网络），不要写成旧资料里的「过程式 / 分布式对象」分法；构件对外只暴露接口、实现可替换（信息隐蔽）；协议三要素里「格式」是语法，「顺序 / 同步」是时序。</div></details>
     </article>
       </div>
     </div>
@@ -738,14 +835,17 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
-      <p><b>四层组成</b>（由下到上）：<b>硬件层</b>（嵌入式处理器、存储器、I/O、电源等）→ <b>中间层</b>（板级支持包 BSP、硬件抽象 HAL、设备驱动）→ <b>系统软件层</b>（嵌入式 OS、文件系统、网络协议栈、GUI）→ <b>应用层</b>。</p>
+      <p><b>嵌入式系统</b>：以应用为中心、以计算机技术为基础，软硬件可配置、可裁剪，将<b>信息处理过程和物理过程紧密结合</b>的专用计算机系统。</p>
       <ul>
-        <li><b>嵌入式 OS 特点</b>：微型化、实时性、可裁剪/可定制、高可靠、易移植。常见：VxWorks、FreeRTOS、μC/OS-II、嵌入式 Linux；Android / iOS 属于移动终端 OS，非硬实时。</li>
-        <li><b>分类</b>：按实时性分硬实时系统与软实时系统；按应用分工业控制、信息家电、移动终端、汽车电子、医疗设备等。</li>
-        <li><b>安全攸关软件</b>：失效可能造成人员伤亡或重大损失（航空航天、核电、医疗等）；安全性设计常用失效-安全（fail-safe）、失效-可控、冗余、看门狗、分区隔离等手段，并贯穿全过程的安全分析与验证。</li>
+        <li><b>系统组成</b>：嵌入式处理器 + 相关支撑硬件 + 嵌入式操作系统 + 支撑软件 + 应用软件。</li>
+        <li><b>系统特点</b>：专用性强、技术融合、软硬一体软件为主、比通用计算机资源少、程序代码固化在非易失存储器中、需专门开发工具和环境、体积小 / 价格低 / 实时性强、对安全性与可靠性要求高。</li>
+        <li><b>软件五层</b>（教材 2.4.3）：<b>硬件层 → 抽象层（硬件抽象层 HAL、板级支持包 BSP / 驱动）→ 操作系统层（嵌入式 OS、文件系统、GUI、网络系统、通用组件）→ 中间件层 → 应用层</b>。</li>
+        <li><b>开发方式</b>：宿主机（开发环境，PC / 工作站）与目标机（运行环境）分离，通过串口 / 网络 / JTAG 连接；使用<b>交叉编译器、交叉链接器、源代码调试器</b>等交叉开发工具。</li>
+        <li><b>嵌入式 OS 特点</b>：微型化、可定制、实时性、可靠性、易移植（常用 HAL / BSP 提高可移植性）；常见 VxWorks、μC/OS-II、μClinux、eCos、FreeRTOS 等；Android / iOS 属移动终端 OS。</li>
+        <li><b>分类</b>：按实时性分实时系统（强实时 / 弱实时）与非实时系统；按安全性分安全攸关系统与非安全攸关系统。<b>安全攸关软件</b>：失效可能造成人员伤亡或重大损失（航空航天、核电、医疗等）；常用失效-安全（fail-safe）、失效-可控、冗余、看门狗、分区隔离，并贯穿全过程的安全分析与验证；航空软件按 <b>DO-178B</b> 分 A（灾难级）~ E（无影响）五级。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>硬件层 → 中间层（BSP/HAL/驱动）→ 系统软件层 → 应用层 · 微型/实时/可裁剪/可靠/易移植</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">BSP 与驱动程序属于<b>中间层</b>，不是应用层；VxWorks 是典型实时 OS；硬实时强调「必须在截止时间前完成」，软实时允许偶尔超时。</div></details>
+      <div class="kbox"><span class="kl">答题关键词</span><span>硬件层→抽象层（HAL/BSP）→操作系统层→中间件层→应用层 · 宿主机-目标机 / 交叉编译 · 专用 / 技术融合 / 固化非易失 · DO-178B A~E</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">教材五层里 BSP / HAL 属于<b>抽象层</b>（不是中间件层、也不是应用层）；宿主机是开发环境、目标机是运行环境，交叉编译在宿主机生成目标机代码；硬实时强调「必须在截止时间前完成」，软实时允许偶尔超时；「微型化 / 可定制 / 实时 / 可靠 / 易移植」是嵌入式 OS 特点，不要与嵌入式系统 8 条特点混淆。</div></details>
     </article>
       </div>
     </div>
@@ -774,6 +874,30 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </div>
     </div>
     <div class="sec-block">
+      <div class="group-label">2.5 · 计算机网络：性能指标、交换技术与网络存储</div>
+      <div class="cards single">
+
+<article class="card reveal wide" id="c15" data-freq="2" data-type="mc">
+      <div class="card-top">
+        <span class="card-no">15</span>
+        <div class="card-title"><h3>网络性能、交换技术与网络存储</h3><span class="ref">2.5.1 – 2.5.5 计算机网络</span></div>
+        <span class="stars">★★<span class="off">★</span></span>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <ul>
+        <li><b>网络功能</b>：数据通信、资源共享、管理集中化、分布式处理、负荷均衡。</li>
+        <li><b>网络性能指标</b>：速率（b/s）、带宽（频带宽度 / 最高数据率）、吞吐量、时延（发送 + 传播 + 处理 + 排队）、往返时间 RTT、利用率；非性能指标：费用、质量、标准化、可靠性、可扩展性、易管理、可维护等。</li>
+        <li><b>交换方式</b>：电路交换（专用通路）、报文交换（整报文存储转发）、分组交换（拆成小分组，主流，分数据报 / 虚电路）；<b>复用</b>：FDM（频分）、TDM（时分）、WDM（波分）、CDM（码分）。</li>
+        <li><b>网络存储三架构</b>：<b>DAS</b>（直连，SCSI / SATA / SAS，块级、单机独占）；<b>NAS</b>（以太网 + 文件级协议 NFS / CIFS，自带操作系统与文件系统，可跨平台共享文件）；<b>SAN</b>（专用存储网络、块级；FC SAN 光纤通道 / IP SAN iSCSI 以太网）。完整对比见 <a href="#compare">对比汇总 C3</a>。</li>
+        <li><b>网络工程</b>：网络规划 → 网络设计 → 网络实施；网络设计分层：<b>接入层 → 汇聚层 → 核心层</b>；网络管理五大功能：配置、性能、故障、安全、计费。</li>
+        <li><b>负载均衡与集群</b>：负载均衡分本地 / 全局；常用手段：链路聚合、更高层网络交换技术、服务器集群策略；集群对外提供统一名称，节点故障时业务可由其他节点接管（高可用）。</li>
+      </ul>
+      <div class="kbox"><span class="kl">答题关键词</span><span>速率 / 带宽 / 吞吐量 / 时延 / RTT / 利用率 · 电路 / 报文 / 分组 · DAS 直连块级 · NAS 文件级 · SAN 块级专用网 · 规划-设计-实施 · 接入-汇聚-核心</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">NAS 是<b>文件级</b>共享、自带文件系统，并非通过 SCSI 直连；DAS 是块级、单机独占、不支持跨平台文件共享；SAN 是<b>块级</b>、文件系统由服务器管理（FC SAN 用光纤通道，IP SAN 用 iSCSI + 以太网）；不要把交换方式（电路 / 报文 / 分组）与复用（FDM / TDM / WDM / CDM）混在一起。</div></details>
+    </article>
+      </div>
+    </div>
+    <div class="sec-block">
       <div class="group-label">2.6 – 2.7 · 计算机语言与多媒体</div>
       <div class="cards single">
 
@@ -785,14 +909,15 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
       <ul>
-        <li><b>语言三要素</b>：语法（形式规则）、语义（含义）、语用（使用语境）。</li>
-        <li><b>语言层次</b>：机器语言（二进制指令，直接执行、难写难移植）→ 汇编语言（助记符，需汇编程序翻译）→ 高级语言（面向问题，需编译或解释）。</li>
+        <li><b>计算机语言的组成</b>（教材 2.6.1）：由一套指令组成，指令一般包括<b>表达式、流程控制、集合</b>三大部分；通常所说的语言三要素是语法（形式规则）、语义（含义）、语用（使用语境）。</li>
+        <li><b>语言分类</b>（教材 2.6.2）：<b>机器语言</b>（二进制指令，直接执行、难写难移植）→ <b>汇编语言</b>（助记符，需汇编程序翻译）→ <b>高级语言</b>（面向问题，需编译或解释）→ <b>建模语言（UML）</b>（定义良好、易于表达、功能强大且普遍适用的建模语言）与 <b>形式化语言</b>（用严格数学符号与形式语义描述系统，便于推理验证）。</li>
         <li><b>翻译程序</b>：<b>汇编程序</b>把汇编语言翻译为机器语言；<b>编译程序</b>把源程序整体翻译成目标程序后再执行（速度快、需编译时间、不参与运行）；<b>解释程序</b>逐句翻译并立即执行、不生成目标程序（灵活、可跨平台、较慢）。</li>
         <li><b>编译过程</b>：词法分析 → 语法分析 → 语义分析 → 中间代码生成 → 代码优化 → 目标代码生成（符号表管理、出错处理贯穿始终）。</li>
-        <li><b>媒体五类</b>：感觉媒体、表示媒体（编码，如文本/图像/音频编码）、显示媒体（输入输出设备）、存储媒体（存储介质）、传输媒体（传输介质）。多媒体关键技术：数据压缩/解压缩、多媒体同步、多媒体网络、虚拟现实等；压缩分无损（如 PNG、ZIP）与有损（如 JPEG、MPEG）。</li>
+        <li><b>媒体五类</b>（ITU-T）：感觉媒体、表示媒体（编码，如文本 / 图像 / 音频编码）、显示媒体（输入输出设备）、存储媒体（存储介质）、传输媒体（传输介质）；多媒体特征：多样性、集成性、交互性、实时性。</li>
+        <li><b>多媒体关键技术</b>（教材 2.7.2）：<b>视音频技术、通信技术、数据压缩技术、虚拟现实（VR）/ 增强现实（AR）技术</b>；压缩分无损（如 PNG、ZIP）与有损（如 JPEG、MPEG、MP3）。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>机器/汇编/高级 · 汇编/编译/解释 · 编译六步「词法-语法-语义-中间-优化-目标」 · 媒体五类「感觉-表示-显示-存储-传输」</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">编译程序生成独立目标程序、<b>不参与运行</b>；解释程序<b>边翻译边执行</b>、不生成目标程序。表示媒体是「编码」，显示媒体是「输入输出设备」，别把两者对调。</div></details>
+      <div class="kbox"><span class="kl">答题关键词</span><span>组成「表达式-流程控制-集合」· 机器/汇编/高级/UML/形式化 · 汇编/编译/解释 · 编译六步「词法-语法-语义-中间-优化-目标」· 媒体五类「感觉-表示-显示-存储-传输」· 四大关键技术</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">编译程序生成独立目标程序、<b>不参与运行</b>；解释程序<b>边翻译边执行</b>、不生成目标程序；教材 2.6.1 的「语言组成」是表达式 / 流程控制 / 集合，不要写成语法 / 语义 / 语用（那是语言三要素）；表示媒体是「编码」，显示媒体是「输入输出设备」；VR / AR 属于多媒体关键技术之一。</div></details>
     </article>
       </div>
     </div>
@@ -810,11 +935,14 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <ul>
         <li><b>系统工程</b>：从系统整体出发、跨学科的方法论，研究系统全生命周期，追求<span class="hl">整体最优</span>（允许局部/子系统次优）。</li>
         <li><b>霍尔三维结构</b>：<b>时间维</b>（规划、设计、研制、生产、运行、更新等阶段）、<b>逻辑维</b>（明确问题、确定目标、系统综合、系统分析、评价决策等步骤）、<b>知识维</b>（所需专业知识）。</li>
-        <li><b>切克兰德软系统方法论</b>：面向难以量化、涉及人的因素的社会/管理问题，核心是「比较、学习」，而非寻找唯一最优解。</li>
+        <li><b>切克兰德软系统方法论</b>：面向难以量化、涉及人的因素的社会 / 管理问题，核心是「比较、学习」，而非寻找唯一最优解。</li>
+        <li><b>并行工程</b>：面向产品全生命周期，在设计阶段并行考虑制造、装配、测试、维护等下游环节，缩短开发周期、降低成本。</li>
+        <li><b>综合集成方法</b>：定性与定量相结合、专家经验与数据 / 模型相结合（钱学森提出的从定性到定量综合集成方法）。</li>
+        <li><b>WSR（物理-事理-人理）</b>：处理复杂系统问题时兼顾物理（技术 / 自然规律）、事理（组织 / 方法）、人理（人际关系 / 价值）三个维度。</li>
         <li><b>系统工程生命周期</b>：探索性研究 → 概念阶段 → 开发阶段 → 生产阶段 → 使用阶段 → 保障阶段 → 退役阶段。</li>
-        <li><b>MBSE（基于模型的系统工程）</b>：以形式化<b>模型</b>而非文档为核心，贯穿需求、设计、分析、验证全过程（常用 SysML）。</li>
+        <li><b>MBSE（基于模型的系统工程）</b>：以形式化<b>模型</b>而非文档为核心，贯穿需求、设计、分析、验证全过程（常用 SysML）；三阶段：需求分析（需求图 / 用例图）→ 功能分析与分配（包图 / 顺序图 / 活动图 / 状态机图）→ 设计综合（模块定义图 / 内部块图 / 参数图）。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>整体最优 · 霍尔三维「时间-逻辑-知识」· 软系统方法论 · 寿命周期七阶段 · MBSE 模型驱动</span></div>
+      <div class="kbox"><span class="kl">答题关键词</span><span>整体最优 · 霍尔三维「时间-逻辑-知识」· 软系统方法论 · 并行工程 / 综合集成 / WSR · 寿命周期七阶段 · MBSE 模型驱动三阶段</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">系统工程追求<b>整体最优</b>不是局部最优；霍尔三维结构是「时间维、逻辑维、知识维」，不是「信息维/物理维」；MBSE 核心是用模型贯穿生命周期，不是用 CAD 画工程图。</div></details>
     </article>
       </div>
@@ -835,9 +963,11 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
         <li><b>阿姆达尔定律（Amdahl）</b>：<span class="hl">S = 1 / ((1 − P) + P/N)</span>，P 为可优化（可并行）部分占比，N 为加速倍数。N→∞ 时 S→1/(1−P)：<b>整体加速受串行部分限制</b>。</li>
         <li><b>RASIS 特性</b>：可靠性 Reliability、可用性 Availability、可维护性 Serviceability、完整性 Integrity、安全性 Security。</li>
         <li>可用性 = MTBF / (MTBF + MTTR)（MTBF 平均无故障时间，MTTR 平均修复时间）；MTTR 越小可用性越高。</li>
-        <li><b>性能计算法</b>：定义法、公式法、程序检测法、仪器检测法；<b>性能设计</b>常用缓存、负载均衡、异步、空间换时间、池化等；<b>性能评估</b>用基准测试、模拟、解析模型等。</li>
+        <li><b>性能计算法</b>：定义法、公式法、程序检测法、仪器检测法；典型公式：CPU 时间 = 指令数 × CPI × 时钟周期，MIPS = 主频 / (CPI × 10⁶)。</li>
+        <li><b>性能设计</b>：性能调整（查找并消除瓶颈）＋常用手段（缓存、负载均衡、异步、空间换时间、池化等）；<b>性能评估</b>：基准测试程序（<b>Dhrystone</b> 整数、<b>Linpack</b> 浮点、<b>Whetstone</b>、<b>SPEC</b>、<b>TPC</b>）、压力测试、模拟 / 解析模型、系统监视。</li>
+        <li><b>可靠性计算</b>：串联系统 R = R₁ × R₂ × … × Rn；并联系统 R = 1 − (1−R₁)(1−R₂)…；混合结构先并后串 / 先串后并分别代入。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>Amdahl S=1/((1−P)+P/N) · 串行部分决定上限 · RASIS · 可用性=MTBF/(MTBF+MTTR) · 指标/计算/设计/评估</span></div>
+      <div class="kbox"><span class="kl">答题关键词</span><span>Amdahl S=1/((1−P)+P/N) · 串行部分决定上限 · RASIS · 可用性=MTBF/(MTBF+MTTR) · 基准测试 Dhrystone/Linpack/SPEC/TPC · 串并联可靠性</span></div>
       <details class="trap"><summary>易错点</summary><div class="trap-body">Amdahl 中 N 再大也跨不过 1/(1−P) 的天花板，只优化占比很小的部分收益有限；RASIS 的 I 是完整性 Integrity、S 是安全性 Security，不是性能或可测试性；可用性用 MTBF 占 MTBF+MTTR 的比例计算。</div></details>
     </article>
       </div>
@@ -850,7 +980,7 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
 
 <!-- ================= 对比汇总 ================= -->
 <section id="compare">
-  <div class="sec-head"><span class="no">SEC.02</span><h2>对比汇总</h2><span class="sub">全章对比表集中区 · C1 – C2 · 易混硬件概念对照必背</span></div>
+  <div class="sec-head"><span class="no">SEC.02</span><h2>对比汇总</h2><span class="sub">全章对比表集中区 · C1 – C3 · 易混硬件与网络存储对照必背</span></div>
   <div class="sec-rule"></div>
   <div class="cards">
 
@@ -872,22 +1002,66 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
       <div class="kbox"><span class="kl">口诀</span><span>CISC 复杂 x86、变长多寻址；RISC 精简定长 ARM / RISC-V、Load/Store 访存、硬布线 + 寄存器多 + 易流水线。</span></div>
     </article>
 
-    <article class="card wide reveal cmp">
+        <article class="card wide reveal cmp">
       <div class="card-top">
         <span class="card-no">C2</span>
-        <div class="card-title"><h3>存储层次与存储器：速度 / 容量 / 断电特性</h3><span class="ref">2.2 计算机硬件 · 存储器</span></div>
+        <div class="card-title"><h3>存储层次与存储器：速度 / 容量 / 断电特性</h3><span class="ref">2.2.3 存储器 · Memory Hierarchy</span></div>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span></div>
       <div class="tbl-scroll"><table>
-        <thead><tr><th>层次（由快到慢）</th><th>位置 / 归属</th><th>关键特性</th></tr></thead>
+        <thead><tr><th>层次（按与处理器物理距离）</th><th>典型介质 / 位置</th><th>关键特性</th></tr></thead>
         <tbody>
-          <tr><td><b>寄存器</b></td><td>CPU 内部</td><td>最快、容量最小、成本最高</td></tr>
-          <tr><td><b>Cache 高速缓存</b></td><td>CPU 内 / 片外（L1/L2/L3）</td><td>对程序员<b>透明</b>，由硬件按局部性原理自动缓存主存数据</td></tr>
-          <tr><td><b>主存（内存）</b></td><td>RAM / ROM</td><td>RAM 断电丢失；ROM 断电不丢（PROM/EPROM/EEPROM 可擦写性不同）</td></tr>
-          <tr><td><b>外存</b></td><td>磁盘、SSD、光盘、U 盘</td><td>容量最大、速度最慢、断电不丢；磁盘存取时间＝寻道＋旋转延迟＋传输</td></tr>
+          <tr><td><b>片上缓存 L1 / L2</b></td><td>处理器核心内，SRAM</td><td>最快、容量最小、成本最高</td></tr>
+          <tr><td><b>片外缓存 L2 / L3</b></td><td>处理器核心外（平台 Cache），SRAM</td><td>经交换互联访问；对程序员<b>透明</b>，按局部性原理缓存主存数据</td></tr>
+          <tr><td><b>主存（内存）</b></td><td>DRAM，独立芯片 / 部件，通过总线连接</td><td>需持续供电刷新；断电丢失数据</td></tr>
+          <tr><td><b>外存</b></td><td>磁盘、磁带、光盘、Flash / SSD</td><td>速度最慢、容量最大、成本最低、断电保持数据；磁盘存取时间 = 寻道 + 旋转延迟 + 传输时间</td></tr>
         </tbody>
       </table></div>
-      <div class="kbox"><span class="kl">口诀</span><span>寄存器→Cache→主存→外存：越靠近 CPU 越快、越小、越贵；Cache 对程序员透明，RAM 断电丢、ROM / 外存不丢。</span></div>
+      <div class="kbox"><span class="kl">口诀</span><span>片上缓存→片外缓存→主存→外存：越靠近 CPU 越快、越小、越贵；SRAM 做 Cache、DRAM 做主存、外存掉电不丢；寄存器在 CPU 内但不列入这四层。</span></div>
+    </article>
+
+
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C3</span>
+        <div class="card-title"><h3>网络存储三架构：DAS vs NAS vs SAN</h3><span class="ref">2.5.4 组网技术 · 网络存储</span></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>架构</th><th>连接方式 / 协议</th><th>访问粒度</th><th>文件系统归属</th><th>特点与典型场景</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>DAS</b><br>直接附加存储</td>
+            <td>SCSI / SAS / SATA 直连单台服务器</td>
+            <td><b>块级</b></td>
+            <td>由宿主服务器管理</td>
+            <td>简单、延迟低、成本低；存储孤岛、单机独占、扩容难、<b>不支持跨平台文件共享</b>；适合单机本地存储</td>
+          </tr>
+          <tr>
+            <td><b>NAS</b><br>网络附加存储</td>
+            <td>标准以太网（TCP/IP）+ NFS / CIFS（SMB）</td>
+            <td><b>文件级</b></td>
+            <td>NAS 设备<b>自带操作系统与文件系统</b></td>
+            <td>跨平台文件共享、即插即用、易管理；性能受网络带宽限制；适合办公文件共享、素材库</td>
+          </tr>
+          <tr>
+            <td><b>FC SAN</b><br>存储区域网络</td>
+            <td>专用光纤通道（FC）网络 + HBA 卡</td>
+            <td><b>块级</b></td>
+            <td>由客户端服务器管理</td>
+            <td>高带宽、低延迟、高可靠，成本高；适合核心数据库、虚拟化资源池</td>
+          </tr>
+          <tr>
+            <td><b>IP SAN</b><br>（iSCSI）</td>
+            <td>标准以太网 + iSCSI（SCSI over TCP/IP）</td>
+            <td><b>块级</b></td>
+            <td>由客户端服务器管理</td>
+            <td>复用现有以太网、性价比高；性能略低于 FC SAN；适合中小型虚拟化 / 存储池</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <div class="kbox"><span class="kl">口诀</span><span>DAS 直连块级单机独占；NAS 以太网 + 文件级 + 自带文件系统；SAN 专用网 + 块级（FC 光纤通道 / IP iSCSI 以太网）；文件级找 NAS、块级高可靠找 SAN。</span></div>
     </article>
 
   </div>
@@ -982,11 +1156,12 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
   <div class="sec-rule"></div>
   <div class="mn-grid">
     <div class="mn reveal"><h4>冯·诺依曼五部件</h4><div class="verse">运算控制存储，输入输出</div><p>五大部件：运算器、控制器、存储器、输入设备、输出设备；CPU=运算器+控制器；二进制+存储程序。</p></div>
-    <div class="mn reveal"><h4>存储层次</h4><div class="verse">寄缓主外，越近越快；RAM 断电丢，ROM 不会坏</div><p>寄存器→Cache→主存→外存，速度降容量升；Cache 对程序员透明，靠局部性原理工作。</p></div>
+    <div class="mn reveal"><h4>存储层次</h4><div class="verse">片上片外，主存外存；越近越快，掉电外存留</div><p>按物理距离 4 层：片上缓存（SRAM）→片外缓存（SRAM）→主存（DRAM）→外存；SRAM 做 Cache、DRAM 做主存；Cache 对程序员透明，靠局部性原理工作。</p></div>
     <div class="mn reveal"><h4>总线方向</h4><div class="verse">地址单向数据双，控制有来又有往</div><p>地址线 n 根决定寻址空间 2ⁿ；数据线宽度＝一次传送位数；并行短距贵，串行长距省。</p></div>
     <div class="mn reveal"><h4>操作系统</h4><div class="verse">处理存储设备文件作业，并发共享虚拟异步</div><p>五大功能 + 四大特征；分时四特点「多路、独立、交互、及时」；实时系统重时限与可靠。</p></div>
     <div class="mn reveal"><h4>进程三态与死锁</h4><div class="verse">就绪执行来回跑，执行阻塞单向桥，阻塞只能回就绪</div><p>三态转换：就绪⇄执行、执行→阻塞、阻塞→就绪；死锁四条件：互斥、请求保持、不可剥夺、循环等待。</p></div>
     <div class="mn reveal"><h4>网络与公式</h4><div class="verse">物理集线，链路交换，网络路由，应用网关；奈氏 2Wlog₂M，香农 Wlog₂(1+S/N)</div><p>设备层次四句；香农中 S/N 是比值不是 dB；阿姆达尔 S=1/((1−P)+P/N)。</p></div>
+    <div class="mn reveal"><h4>存储管理与磁盘</h4><div class="verse">OPT 最优 LRU 近，FIFO 异常；先来最短电梯循环</div><p>页面置换：OPT / FIFO（Belady 异常）/ LRU / CLOCK；磁盘调度：FCFS / SSTF / SCAN / CSCAN；SPOOLing 把独占设备虚拟为共享设备。</p></div>
   </div>
 </section>
 
@@ -1036,6 +1211,42 @@ footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gr
   CH.02 · COMPUTER SYSTEM FUNDAMENTALS · 依据《系统架构设计师教程（第2版）》第2章整理 · 单文件离线可用 · 进度保存在本机浏览器
 </footer>
 </div>
+
+<!-- ================= 右侧笔记栏 ================= -->
+<button class="note-toggle" id="noteToggle" type="button" title="展开 / 收起笔记"><b>✎</b><span>笔记</span></button>
+<aside class="note-panel" id="notePanel" aria-label="考点笔记">
+  <div class="np-head">
+    <div class="np-title"><b>我的笔记</b></div>
+    <button class="np-close" id="npClose" type="button" title="收起">✕</button>
+  </div>
+  <div class="np-body">
+
+    <!-- ===== 笔记 一：直接在下面 .np-note 里写 HTML 内容 ===== -->
+    <div class="np-item">
+      <div class="np-label"><b>一</b></div>
+      <div class="np-note" data-note="n1"><!-- 笔记一内容写在这里 --></div>
+    </div>
+
+    <!-- ===== 笔记 二 ===== -->
+    <div class="np-item">
+      <div class="np-label"><b>二</b></div>
+      <div class="np-note" data-note="n2"><!-- 笔记二内容写在这里 --></div>
+    </div>
+
+    <!-- ===== 笔记 三 ===== -->
+    <div class="np-item">
+      <div class="np-label"><b>三</b></div>
+      <div class="np-note" data-note="n3"><!-- 笔记三内容写在这里 --></div>
+    </div>
+
+    <!-- ===== 笔记 四 ===== -->
+    <div class="np-item">
+      <div class="np-label"><b>四</b></div>
+      <div class="np-note" data-note="n4"><!-- 笔记四内容写在这里 --></div>
+    </div>
+
+  </div>
+</aside>
 
 <div class="toast" id="toast"></div>
 
@@ -1293,6 +1504,11 @@ $("#quizBox").addEventListener("click",function(e){
 });
 startQuiz();
 applyFilters();
+/* ---------- 右侧笔记：仅负责展开/收起，内容直接写在 HTML 的 .np-note 里 ---------- */
+function setNotesOpen(on){document.body.classList.toggle("notes-open",on)}
+$("#noteToggle").addEventListener("click",function(){setNotesOpen(!document.body.classList.contains("notes-open"))});
+$("#npClose").addEventListener("click",function(){setNotesOpen(false)});
+setNotesOpen(window.innerWidth>=1400);
 })();
 </script>
 </body>

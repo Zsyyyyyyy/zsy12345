@@ -234,6 +234,16 @@ h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--vio
 .card ul,.card ol{margin:0 0 10px 2px;list-style:none}
 .card li{font-size:13.5px;color:var(--muted);padding:3px 0 3px 20px;position:relative}
 .card li::before{content:"▸";position:absolute;left:4px;color:var(--blue)}
+.card .sub-h{
+  display:flex;align-items:center;gap:8px;margin:16px 0 7px;padding-bottom:5px;
+  border-bottom:1px dashed var(--line2);font-family:var(--mono);font-size:11.5px;
+  letter-spacing:1.4px;color:var(--cyan);
+}
+.card .sub-h:first-child{margin-top:0}
+.card .sub-h i{
+  font-style:normal;font-size:10px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:4px;padding:1px 6px;letter-spacing:0;
+}
 .card ol{counter-reset:oli}
 .card ol li{counter-increment:oli;padding-left:26px}
 .card ol li::before{content:counter(oli,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--cyan);left:0;top:6px}
@@ -243,6 +253,13 @@ h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--vio
 }
 .kbox .kl{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:2px;display:block;margin-bottom:2px}
 .kbox span{color:var(--ink)}
+.srcbox{
+  border-left:3px solid var(--violet);background:rgba(143,123,255,.07);
+  border-radius:0 9px 9px 0;padding:9px 14px;margin:0 0 14px;font-size:12.8px;color:var(--muted);
+}
+.srcbox .sl{font-family:var(--mono);font-size:10.5px;color:var(--violet);letter-spacing:2px;display:block;margin-bottom:3px}
+.srcbox b{color:var(--ink)}
+.srcbox .pt{color:var(--cyan)}
 details.trap{border:1px dashed rgba(255,107,107,.35);border-radius:9px;margin-top:10px;background:rgba(255,107,107,.04)}
 details.trap summary{
   cursor:pointer;list-style:none;padding:8px 14px;font-size:12.5px;color:var(--red);
@@ -515,7 +532,7 @@ body.notes-open .note-toggle{right:344px}
     <div>
       <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
       <h1>第2章<br><span class="grad">计算机系统基础知识</span><br>硬件 · 软件 · 网络 · 性能</h1>
-      <p class="hero-desc">本章是架构师的「物理底座」：冯·诺依曼五大部件、处理器与指令系统、<b>存储层次</b>、总线与接口；操作系统（含存储管理与设备管理）、文件系统、数据库、网络协议、中间件与软件构件；嵌入式系统、计算机网络（含网络存储与网络工程）、计算机语言、多媒体、系统工程，最后落到<b>系统性能</b>（指标、阿姆达尔定律、RASIS）。内容多、选择题密集，以理解 + 记忆为主。</p>
+      <p class="hero-desc">本章是架构师的「物理底座」：冯·诺依曼五大部件、处理器与指令系统、<b>存储层次</b>、总线与接口；操作系统、文件系统、数据库、网络协议、中间件与软件构件；嵌入式系统、计算机网络（含网络存储与网络工程）、计算机语言、多媒体、系统工程，最后落到<b>系统性能</b>（指标、阿姆达尔定律、RASIS）。内容多、选择题密集，以理解 + 记忆为主。</p>
       <div class="hero-tags">
         <div class="htag mc"><span class="dot"></span>上午综合知识 · 约5~8分</div>
         <div class="htag case"><span class="dot"></span>案例 · 常作选型依据</div>
@@ -541,12 +558,12 @@ body.notes-open .note-toggle{right:344px}
         </div>
       </div>
       <div class="hero-stats">
-        <div class="hstat"><b>15</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>13</b><span>核心考点卡</span></div>
         <div class="hstat"><b>3</b><span>对比汇总表</span></div>
-        <div class="hstat"><b>7</b><span>速记口诀</span></div>
+        <div class="hstat"><b>5</b><span>速记口诀</span></div>
         <div class="hstat"><b>12</b><span>考点仿真题</span></div>
       </div>
-      <div class="hero-note">考法提示：选择题最爱考 <em>存储层次与 SRAM/DRAM</em>、<em>总线方向与寻址空间</em>、<em>页面置换与磁盘调度</em>、<em>OSI/TCP-IP 与设备层次</em>、<em>DAS/NAS/SAN</em>、<em>编译/解释</em>、<em>RASIS 与阿姆达尔定律</em>。</div>
+      <div class="hero-note">考法提示：选择题最爱考 <em>存储层次与 SRAM/DRAM</em>、<em>总线方向与寻址空间</em>、<em>操作系统四特征与七类分类</em>、<em>OSI/TCP-IP 与设备层次</em>、<em>DAS/NAS/SAN</em>、<em>编译/解释</em>、<em>RASIS 与阿姆达尔定律</em>。</div>
     </div>
   </div>
   <div class="chmap" id="chmap">
@@ -555,8 +572,6 @@ body.notes-open .note-toggle{right:344px}
     <button class="chip" data-go="c3"><b>2.2</b>存储层次</button>
     <button class="chip" data-go="c4"><b>2.2</b>总线·接口</button>
     <button class="chip" data-go="c5"><b>2.3.2</b>操作系统</button>
-    <button class="chip" data-go="c6"><b>2.3.2</b>进程·死锁</button>
-    <button class="chip" data-go="c14"><b>2.3.2</b>存储·设备</button>
     <button class="chip" data-go="c7"><b>2.3.3</b>文件·数据库</button>
     <button class="chip" data-go="c8"><b>2.3.5</b>协议·中间件·构件</button>
     <button class="chip" data-go="c9"><b>2.4</b>嵌入式系统</button>
@@ -577,7 +592,7 @@ body.notes-open .note-toggle{right:344px}
   <div class="toolbar">
     <label class="search">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8ba1c9" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="searchInput" type="text" placeholder="搜索考点，如：Cache / 总线 / 死锁 / 香农 …">
+      <input id="searchInput" type="text" placeholder="搜索考点，如：Cache / 总线 / 分时 / 香农 …">
     </label>
     <div class="fgroup" id="typeFilter">
       <button class="fbtn on" data-v="all">全部题型</button>
@@ -595,7 +610,7 @@ body.notes-open .note-toggle{right:344px}
     <button class="tbtn" id="expandBtn">展开全部易错点</button>
     <button class="tbtn" id="printBtn">打印 / 存PDF</button>
     <button class="tbtn warn" id="resetBtn">清空进度</button>
-    <span class="count-note" id="countNote">显示 15 / 15</span>
+    <span class="count-note" id="countNote">显示 13 / 13</span>
   </div>
   <div class="sec-grid">
     <div class="sec-block">
@@ -705,73 +720,46 @@ body.notes-open .note-toggle{right:344px}
       </div>
     </div>
     <div class="sec-block">
-      <div class="group-label">2.3.2 · 操作系统：功能、特征与分类</div>
+      <div class="group-label">2.3.2 · 操作系统：定义、组成、特征与分类</div>
       <div class="cards single">
 
 <article class="card reveal wide" id="c5" data-freq="3" data-type="mc">
       <div class="card-top">
         <span class="card-no">05</span>
-        <div class="card-title"><h3>操作系统：功能 · 特征 · 分类</h3><span class="ref">2.3.2 操作系统</span></div>
+        <div class="card-title"><h3>操作系统：定义 · 组成 · 特征 · 分类</h3><span class="ref">2.3.2 操作系统</span></div>
         <span class="stars">★★★</span>
       </div>
       <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
-      <ul>
-        <li><b>软件分类（2.3.1）</b>：系统软件（操作系统、语言处理程序、数据库管理系统、网络软件等，为整个系统配置、不依赖特定应用领域）与应用软件（面向特定应用需求）。</li>
-        <li><b>组成与地位</b>：操作系统是最核心的系统软件，由<b>内核（Kernel）</b>（进程管理、存储管理、文件管理、设备管理）与配套软件（GUI、常用应用、实用程序、开发工具）组成。</li>
-        <li><b>三大作用</b>：管理运行的程序并分配软硬件资源；提供友善的人机界面；为应用开发和运行提供高效率平台。</li>
-        <li><b>五大功能</b>：<span class="hc">处理机（进程）管理、存储管理、设备管理、文件管理、作业管理</span>（用户接口）。</li>
-        <li><b>四大特征</b>：<b>并发性、共享性、虚拟性、异步性（不确定性）</b>。并发≠并行：并发是宏观同时、微观交替；并行是同一时刻同时执行。</li>
-        <li><b>分类</b>：批处理系统（单道 / 多道，成批提交、自动依次执行）；<b>分时系统</b>（时间片轮转，四特点：多路性、独立性、交互性、及时性）；<b>实时系统</b>（在允许时间范围内响应，可靠性要求高，分实时控制 / 实时信息处理）；<b>网络 OS</b>（硬件独立性、多用户支持）；<b>分布式 OS</b>（多机无主次、可任意通信，透明性、可靠性、高性能）；<b>微机 OS</b>（Windows / Mac OS / Linux）；<b>嵌入式 OS</b>（微型化、可定制、实时性、可靠性、易移植）。</li>
-        <li><b>多道程序设计</b>：内存同时放多道程序，使 CPU 与 I/O 并行工作，提高 CPU、内存和 I/O 利用率（单 CPU 仍是交替执行，不是并行）。</li>
-      </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>组成「内核+配套软件」· 三作用「管资源·人机界面·开发平台」· 五大功能「处理·存储·设备·文件·作业」· 四特征「并发·共享·虚拟·异步」· 分时四特点「多路·独立·交互·及时」</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">并发≠并行；分时系统的四个特点是多路性、独立性、交互性、及时性；实时系统强调在<b>规定时限内</b>响应且<b>可靠性高</b>。多道程序设计提高利用率，不等于多个任务在同一时刻运行。</div></details>
-    </article>
-      </div>
-    </div>
-    <div class="sec-block">
-      <div class="group-label">2.3.2 · 进程管理与死锁</div>
-      <div class="cards single">
 
-<article class="card reveal wide" id="c6" data-freq="3" data-type="mc">
-      <div class="card-top">
-        <span class="card-no">06</span>
-        <div class="card-title"><h3>进程管理与死锁</h3><span class="ref">2.3.2 操作系统 · 进程/死锁</span></div>
-        <span class="stars">★★★</span>
-      </div>
-      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <div class="sub-h"><i>01</i>定义 · 地位 · 组成</div>
       <ul>
-        <li><b>进程与线程</b>：进程由程序、数据、<b>PCB（进程控制块，进程存在的唯一标志）</b>组成；线程是轻量级进程，共享进程地址空间与资源，切换开销小。</li>
-        <li><b>进程三态</b>：<span class="hc">就绪、执行、阻塞（等待）</span>。允许的转换：就绪→执行、执行→就绪、执行→阻塞、阻塞→就绪；<b>没有</b>阻塞→执行。</li>
-        <li><b>调度算法</b>：先来先服务 FCFS；短作业优先 SJF（平均等待时间最短，但要预知运行时间、可能饥饿）；时间片轮转 RR；优先级调度；多级反馈队列。</li>
-        <li><b>同步与互斥</b>：临界区、信号量（P/V 操作）、管程；进程间通信（共享存储、消息传递、管道）。</li>
-        <li><b>死锁四个必要条件</b>：互斥、请求与保持、不可剥夺、循环等待。处理策略：预防（破坏条件，<b>互斥不能破坏</b>）、避免（银行家算法）、检测与解除、忽略。</li>
-        <li><b>不死锁资源数</b>：n 个进程，每个进程最多需要 k 个同类资源，保证不死锁至少需要 <b>n×(k−1)+1</b> 个资源。</li>
+        <li>操作系统是<b>计算机系统的资源管理者</b>，包含对系统软、硬件资源实施管理的一组程序；是配置在硬件上的<b>第 1 层软件</b>，向下管理裸机及其中的文件，向上为其它系统软件与应用软件提供支持，并为用户提供方便使用系统的接口。</li>
+        <li><b>组成 = 内核（Kernel）+ 配套软件</b>：内核提供<span class="hc">进程（任务）、存储、文件、设备管理</span>功能，是 OS 最基本的部分，为应用程序访问硬件提供服务；此外有辅导用户操作、处理软硬件错误、监控系统性能、保护系统安全等作用。</li>
+        <li><span class="hl">前置 2.3.1</span>：软件系统＝程序 + 相关文档资料 + 数据；分<b>系统软件</b>（不依赖特定应用领域的通用软件）与<b>应用软件</b>。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>三态：阻塞→就绪→执行 · 阻塞不能直接到执行 · 死锁四条件 · 预防/避免/检测 · n(k−1)+1</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">「阻塞→执行」不合法，必须先变为就绪再被调度；SJF 平均等待最短但会饥饿；预防死锁<b>不能破坏互斥条件</b>（资源本身需互斥使用）；n(k−1)+1 是最坏情况下每进程先占 k−1 个、再多 1 个即可推进。</div></details>
-    </article>
-      </div>
-    </div>
-    <div class="sec-block">
-      <div class="group-label">2.3.2 · 操作系统：存储管理与设备管理</div>
-      <div class="cards single">
 
-<article class="card reveal wide" id="c14" data-freq="3" data-type="mc">
-      <div class="card-top">
-        <span class="card-no">14</span>
-        <div class="card-title"><h3>存储管理与设备管理（操作系统）</h3><span class="ref">2.3.2 操作系统 · 存储 / 设备</span></div>
-        <span class="stars">★★★</span>
-      </div>
-      <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+      <div class="sub-h"><i>02</i>三条作用 · 四大特征</div>
       <ul>
-        <li><b>存储管理</b>：主存分配与回收、地址转换、存储保护与扩充；<b>页式</b>（等长页面 + 页表，逻辑页号 → 物理页框号）、<b>段式</b>（按逻辑模块分段 + 段表，便于共享与保护）、<b>段页式</b>（先分段再分页）。</li>
-        <li><b>虚拟存储（请求分页）</b>：程序不必全部装入内存，缺页时由缺页中断按需调入；<b>页面置换算法</b>：OPT（最佳，理论最优）、FIFO（先进先出，可能出现 <b>Belady 异常</b>）、LRU（最近最少使用，常考）、CLOCK（时钟）；抖动（颠簸）与工作集。</li>
-        <li><b>设备管理</b>：设备分配与回收、缓冲（单缓冲 / 双缓冲）、设备驱动；常用技术：<b>通道</b>、<b>DMA</b>、<b>SPOOLing</b>（假脱机，把独占设备虚拟为共享设备）。</li>
-        <li><b>磁盘调度算法</b>：FCFS（先来先服务）、SSTF（最短寻道时间优先）、SCAN（电梯算法，来回扫描）、CSCAN（循环扫描）；<b>磁盘存取时间 = 寻道时间 + 旋转延迟 + 传输时间</b>。</li>
+        <li><b>三作用</b>：管理运行中的程序并分配软硬件资源 · 提供友善的人机界面 · 为应用开发和运行提供高效率平台。</li>
+        <li><b>四特征</b>：<span class="hl">并发</span>（一段时间内宏观同时运行、微观轮流执行）、<b>共享</b>（资源可被多个并发进程/线程共同使用）、<b>虚拟</b>（物理一个实体↔逻辑多个对应物，或物理多个实体↔逻辑一个对应物）、<b>不确定</b>（进程以不确定方式运行，直接后果是<span class="hl">程序执行结果可能不唯一</span>）。</li>
       </ul>
-      <div class="kbox"><span class="kl">答题关键词</span><span>页式 / 段式 / 段页式 · 缺页中断 · OPT / LRU / FIFO（Belady 异常）· 通道 / DMA / SPOOLing · FCFS / SSTF / SCAN / CSCAN</span></div>
-      <details class="trap"><summary>易错点</summary><div class="trap-body">FIFO 可能出现 Belady 异常（增加页框反而缺页更多），OPT 与 LRU 不会；SPOOLing 是把独占设备改造为共享设备，不是缓存；磁盘调度 SSTF 是「最短寻道」不是「最短剩余时间」；SCAN 才像电梯来回，CSCAN 是循环扫描。</div></details>
+
+      <div class="sub-h"><i>03</i>七类操作系统</div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>类型</th><th>教材要点</th></tr></thead>
+        <tbody>
+          <tr><td><b>批处理</b></td><td>单道（一次一个作业入内存）/ 多道（多个作业入内存）；作业＝用户程序 + 数据 + 作业说明书（作业控制语言）</td></tr>
+          <tr><td><b>分时</b></td><td>CPU 工作时间划为很短的<b>时间片</b>，轮流服务各终端；四特点 <span class="c">多路性、独立性、交互性、及时性</span></td></tr>
+          <tr><td><b>实时</b></td><td>外来信息以足够快速度处理，在<span class="a">被控对象允许的时间范围内</span>响应；交互要求不高但可靠性有保障；分实时控制 / 实时信息处理</td></tr>
+          <tr><td><b>网络</b></td><td>使联网计算机共享网络资源、为网络用户提供服务的<b>软件和有关协议的集合</b>；特征 <span class="c">硬件独立性、多用户支持</span></td></tr>
+          <tr><td><b>分布式</b></td><td>多机互联、<b>无主次之分</b>；是<b>网络 OS 的更高级形式</b>，具 <span class="c">透明性、可靠性、高性能</span></td></tr>
+          <tr><td><b>微机</b></td><td>Windows、Mac OS、Linux</td></tr>
+          <tr><td><b>嵌入式</b></td><td>五特点 <span class="a">微型化、可定制、实时性、可靠性、易移植性</span>（易移植靠 <b>HAL + BSP</b>）；常见 VxWorks、μClinux、PalmOS、Windows CE、μC/OS-Ⅱ、eCos</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="kbox"><span class="kl">答题关键词</span><span>资源管理者 · 第 1 层软件 · 内核（进程·存储·文件·设备）+ 配套软件 · 三作用 · 四特征「并发·共享·虚拟·不确定」· 分时四特点 · 嵌入式五特点「微·定·实·靠·移」</span></div>
+      <details class="trap"><summary>易错点</summary><div class="trap-body">① 第四特征是<b>不确定性</b>（也称异步性），后果是<b>程序执行结果可能不唯一</b>；② 分时四特点「多路、独立、交互、及时」，实时系统重时限与可靠；③ 分布式 OS 是<b>网络 OS 的更高级形式</b>；④ 嵌入式易移植靠 <b>HAL + BSP</b>，内核四功能不含「作业管理」。</div></details>
     </article>
       </div>
     </div>
@@ -781,7 +769,7 @@ body.notes-open .note-toggle{right:344px}
 
 <article class="card reveal" id="c7" data-freq="2" data-type="mc">
       <div class="card-top">
-        <span class="card-no">07</span>
+        <span class="card-no">06</span>
         <div class="card-title"><h3>文件系统与数据库基础</h3><span class="ref">2.3.3 – 2.3.4</span></div>
         <span class="stars">★★<span class="off">★</span></span>
       </div>
@@ -807,7 +795,7 @@ body.notes-open .note-toggle{right:344px}
 
 <article class="card reveal wide" id="c8" data-freq="2" data-type="mc">
       <div class="card-top">
-        <span class="card-no">08</span>
+        <span class="card-no">07</span>
         <div class="card-title"><h3>网络协议 · 中间件 · 软件构件</h3><span class="ref">2.3.5 – 2.3.8</span></div>
         <span class="stars">★★<span class="off">★</span></span>
       </div>
@@ -830,7 +818,7 @@ body.notes-open .note-toggle{right:344px}
 
 <article class="card reveal wide" id="c9" data-freq="3" data-type="mc case">
       <div class="card-top">
-        <span class="card-no">09</span>
+        <span class="card-no">08</span>
         <div class="card-title"><h3>嵌入式系统及软件</h3><span class="ref">2.4 嵌入式系统及软件</span></div>
         <span class="stars">★★★</span>
       </div>
@@ -855,7 +843,7 @@ body.notes-open .note-toggle{right:344px}
 
 <article class="card reveal wide" id="c10" data-freq="3" data-type="mc">
       <div class="card-top">
-        <span class="card-no">10</span>
+        <span class="card-no">09</span>
         <div class="card-title"><h3>计算机网络：分层、设备与信道容量</h3><span class="ref">2.5 计算机网络</span></div>
         <span class="stars">★★★</span>
       </div>
@@ -879,7 +867,7 @@ body.notes-open .note-toggle{right:344px}
 
 <article class="card reveal wide" id="c15" data-freq="2" data-type="mc">
       <div class="card-top">
-        <span class="card-no">15</span>
+        <span class="card-no">10</span>
         <div class="card-title"><h3>网络性能、交换技术与网络存储</h3><span class="ref">2.5.1 – 2.5.5 计算机网络</span></div>
         <span class="stars">★★<span class="off">★</span></span>
       </div>
@@ -1064,6 +1052,8 @@ body.notes-open .note-toggle{right:344px}
       <div class="kbox"><span class="kl">口诀</span><span>DAS 直连块级单机独占；NAS 以太网 + 文件级 + 自带文件系统；SAN 专用网 + 块级（FC 光纤通道 / IP iSCSI 以太网）；文件级找 NAS、块级高可靠找 SAN。</span></div>
     </article>
 
+
+
   </div>
 </section>
 
@@ -1158,10 +1148,8 @@ body.notes-open .note-toggle{right:344px}
     <div class="mn reveal"><h4>冯·诺依曼五部件</h4><div class="verse">运算控制存储，输入输出</div><p>五大部件：运算器、控制器、存储器、输入设备、输出设备；CPU=运算器+控制器；二进制+存储程序。</p></div>
     <div class="mn reveal"><h4>存储层次</h4><div class="verse">片上片外，主存外存；越近越快，掉电外存留</div><p>按物理距离 4 层：片上缓存（SRAM）→片外缓存（SRAM）→主存（DRAM）→外存；SRAM 做 Cache、DRAM 做主存；Cache 对程序员透明，靠局部性原理工作。</p></div>
     <div class="mn reveal"><h4>总线方向</h4><div class="verse">地址单向数据双，控制有来又有往</div><p>地址线 n 根决定寻址空间 2ⁿ；数据线宽度＝一次传送位数；并行短距贵，串行长距省。</p></div>
-    <div class="mn reveal"><h4>操作系统</h4><div class="verse">处理存储设备文件作业，并发共享虚拟异步</div><p>五大功能 + 四大特征；分时四特点「多路、独立、交互、及时」；实时系统重时限与可靠。</p></div>
-    <div class="mn reveal"><h4>进程三态与死锁</h4><div class="verse">就绪执行来回跑，执行阻塞单向桥，阻塞只能回就绪</div><p>三态转换：就绪⇄执行、执行→阻塞、阻塞→就绪；死锁四条件：互斥、请求保持、不可剥夺、循环等待。</p></div>
+    <div class="mn reveal"><h4>操作系统</h4><div class="verse">内核管进程存储文件设备，并发共享虚拟不确定</div><p>内核四功能 + 四大特征（第四特征教材称「不确定性」，也称异步性）；分时四特点「多路、独立、交互、及时」；实时系统重时限与可靠；嵌入式五特点「微型化·可定制·实时性·可靠性·易移植」。</p></div>
     <div class="mn reveal"><h4>网络与公式</h4><div class="verse">物理集线，链路交换，网络路由，应用网关；奈氏 2Wlog₂M，香农 Wlog₂(1+S/N)</div><p>设备层次四句；香农中 S/N 是比值不是 dB；阿姆达尔 S=1/((1−P)+P/N)。</p></div>
-    <div class="mn reveal"><h4>存储管理与磁盘</h4><div class="verse">OPT 最优 LRU 近，FIFO 异常；先来最短电梯循环</div><p>页面置换：OPT / FIFO（Belady 异常）/ LRU / CLOCK；磁盘调度：FCFS / SSTF / SCAN / CSCAN；SPOOLing 把独占设备虚拟为共享设备。</p></div>
   </div>
 </section>
 
@@ -1413,9 +1401,9 @@ var QUESTIONS=[
  {"tag": "存储层次", "q": "下列关于存储层次的叙述，正确的是（ ）。", "o": ["Cache 需要程序员显式管理，对程序员不透明", "寄存器速度比 Cache 更慢", "断电后 RAM 中的数据会丢失，ROM 中的数据不会丢失", "外存的速度一般比主存快"], "a": 2, "e": "RAM 断电丢失，ROM 断电不丢；Cache 由硬件自动管理对程序员透明；寄存器快于 Cache；外存慢于主存但容量大、断电不丢。"},
  {"tag": "总线", "q": "某计算机地址总线宽度为 32 位，按字节编址，其最大可寻址内存空间为（ ）。", "o": ["4 GB", "32 MB", "2 GB", "4 MB"], "a": 0, "e": "n 根地址线可寻址 2ⁿ 个单元；按字节编址即 2³² B = 4 GB。地址总线单向，数据总线双向。"},
  {"tag": "流水线", "q": "关于指令流水线，下列说法正确的是（ ）。", "o": ["流水线缩短了每条指令的执行时间（延迟）", "流水线提高了单位时间内完成指令的数量（吞吐量）", "流水线只能在 CISC 处理器中使用", "流水线不会出现任何冒险问题"], "a": 1, "e": "流水线让取指、译码、执行等阶段重叠，提高吞吐量而非缩短单条指令延迟；RISC 更利于流水线；存在结构、数据、控制冒险。"},
- {"tag": "操作系统", "q": "下列关于操作系统的说法，错误的是（ ）。", "o": ["并发性指两个或多个事件在同一时间段内发生", "分时系统具有多路性、独立性、交互性、及时性", "实时系统要求在规定时间内响应且可靠性高", "单 CPU 多道程序设计中各程序在同一时刻并行执行"], "a": 3, "e": "单 CPU 上多道程序宏观同时、微观交替，是并发而非并行；并行要求同一时刻同时发生，需要多个处理器/核心。"},
- {"tag": "进程三态", "q": "在进程三态模型中，下列状态转换不可能直接发生的是（ ）。", "o": ["就绪 → 执行", "执行 → 就绪", "执行 → 阻塞", "阻塞 → 执行"], "a": 3, "e": "阻塞进程必须等事件发生后先回到就绪态，再由调度程序选中才进入执行态；阻塞→执行不合法。"},
- {"tag": "死锁", "q": "某系统有 3 个进程，每个进程最多需要 4 个同类资源，为保证系统不会发生死锁，至少需要该类资源（ ）个。", "o": ["9", "10", "12", "13"], "a": 1, "e": "最坏情况每个进程都拿到 k−1=3 个资源，再多 1 个即可保证有一个进程能完成，公式 n×(k−1)+1 = 3×3+1 = 10。"},
+ {"tag": "操作系统", "q": "下列关于操作系统四大特征的叙述，错误的是（ ）。", "o": ["并发性指在一段时间内宏观上多个程序同时运行、微观上轮流执行", "共享性指资源可被多个并发执行的进程（线程）共同使用", "虚拟性是把物理上的一个实体变成逻辑上的多个对应物，或把多个实体变成一个对应物的技术", "不确定性是指程序执行结果必然唯一、可完全预知"], "a": 3, "e": "教材：由于资源有限，多个进程执行时是以不确定的方式运行的，其直接后果是程序执行结果可能不唯一。"},
+ {"tag": "操作系统分类", "q": "关于操作系统分类，下列叙述错误的是（ ）。", "o": ["分时系统把 CPU 工作时间划分为许多很短的时间片，轮流为各终端用户服务", "分时系统具有多路性、独立性、交互性、及时性四个特点", "实时系统对交互能力要求不高，但要求可靠性有保障", "网络操作系统的特征是硬件独立性和单用户支持"], "a": 3, "e": "教材：网络操作系统是使联网计算机共享网络资源、为网络用户提供各种服务的软件和有关协议的集合，特征包括硬件独立性和多用户支持。"},
+ {"tag": "嵌入式OS", "q": "关于嵌入式操作系统的特点，下列说法错误的是（ ）。", "o": ["微型化：占用的资源和系统代码量尽可能少", "可定制：能针对硬件变化进行结构与功能上的配置", "易移植性：通常采用 HAL 和 BSP 的底层设计技术", "为提高可靠性，应尽可能增加系统代码量并禁用容错措施"], "a": 3, "e": "教材嵌入式 OS 五大特点：微型化、可定制、实时性、可靠性（关键要害应用还要提供容错和防故障措施）、易移植性（HAL + BSP）。"},
  {"tag": "网络设备", "q": "下列网络设备中，主要依据 MAC 地址转发数据帧、工作在数据链路层的是（ ）。", "o": ["集线器", "二层交换机", "路由器", "网关"], "a": 1, "e": "二层交换机/网桥工作在数据链路层，基于 MAC 地址转发；集线器在物理层；路由器在网络层基于 IP 地址；网关工作在应用层及以上。"},
  {"tag": "信道容量", "q": "某无噪声理想信道的带宽为 3 kHz，采用 4 种码元状态，其奈奎斯特信道容量为（ ）。", "o": ["6 kbps", "9 kbps", "12 kbps", "18 kbps"], "a": 2, "e": "奈奎斯特公式 C = 2W·log₂M = 2×3000×log₂4 = 2×3000×2 = 12000 bps = 12 kbps。"},
  {"tag": "阿姆达尔", "q": "某系统可并行化部分占 80%，将该部分加速 4 倍，按阿姆达尔定律，系统整体加速比约为（ ）。", "o": ["1.82", "2.5", "4.0", "5.0"], "a": 1, "e": "S = 1/((1−P)+P/N) = 1/(0.2+0.8/4) = 1/0.4 = 2.5。即使 N→∞，加速比上限也只是 1/(1−0.8)=5。"},

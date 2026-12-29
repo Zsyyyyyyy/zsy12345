@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第16章 · 嵌入式系统架构设计理论与实践考点手册 — 系统架构设计师</title>
+<meta name="description" content="系统架构设计师第16章嵌入式系统架构设计理论与实践考点手册。">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+:root{
+  --bg:#070d1a; --surface:#0c1526; --surface2:#101c33; --overlay:#152441;
+  --line:#1c3054; --line2:#27406e;
+  --ink:#dce8ff; --muted:#8ba1c9; --faint:#5c7099;
+  --blue:#3f8cff; --cyan:#2fd4f5; --amber:#ffb224; --magenta:#f46bcb;
+  --green:#3ddc97; --red:#ff6b6b; --violet:#8f7bff;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --nav-h:58px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.75; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 12% -6%, rgba(63,140,255,.16), transparent 60%),
+    radial-gradient(760px 460px at 92% 4%, rgba(47,212,245,.10), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(143,123,255,.10), transparent 62%),
+    var(--bg);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background:
+    repeating-linear-gradient(0deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px);
+  mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+  -webkit-mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+}
+::selection{background:rgba(63,140,255,.4)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--surface)}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--surface)}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+section{scroll-margin-top:calc(var(--nav-h) + 18px)}
+
+/* ---------- 顶部导航 ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:100;
+  display:flex; align-items:center; gap:14px; padding:0 20px;
+  background:rgba(9,15,29,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  font-family:var(--mono);font-weight:700;font-size:13px;color:#fff;
+  box-shadow:0 0 18px rgba(63,140,255,.45);
+}
+.brand-txt{font-weight:700;font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.brand-txt small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:400;letter-spacing:1.5px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  padding:6px 12px;border-radius:7px;font-size:13px;color:var(--muted);
+  white-space:nowrap;transition:.18s;border:1px solid transparent;
+}
+.nav-links a:hover{color:var(--ink);background:var(--overlay)}
+.nav-links a.active{color:var(--cyan);background:rgba(47,212,245,.1);border-color:rgba(47,212,245,.3)}
+.nav-progress{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-progress .bar{width:86px;height:6px;border-radius:3px;background:var(--overlay);overflow:hidden}
+.nav-progress .bar i{display:block;height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .4s}
+.nav-progress span{font-family:var(--mono);font-size:11px;color:var(--green);min-width:38px;text-align:right}
+.nav-back{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+  padding:6px 10px;border-radius:7px;border:1px solid var(--line);
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  background:transparent;transition:.18s;white-space:nowrap;
+}
+.nav-back:hover{color:var(--cyan);border-color:rgba(47,212,245,.5);background:rgba(47,212,245,.08)}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:64px 0 8px;flex-wrap:wrap}
+.sec-head .no{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:2px}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:1px}
+.sec-head .sub{font-size:13px;color:var(--muted)}
+.sec-rule{height:2px;margin-bottom:24px;border-radius:1px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan) 30%,var(--violet) 60%,transparent)}
+
+/* ---------- Hero ---------- */
+header.hero{padding:calc(var(--nav-h) + 54px) 0 10px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:36px;align-items:center}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--amber)}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.22;font-weight:900;letter-spacing:1px}
+h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{margin-top:16px;color:var(--muted);font-size:15px;max-width:56ch}
+.hero-desc b{color:var(--ink)}
+.hero-tags{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.htag{
+  padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid;
+  display:flex;align-items:center;gap:8px;
+}
+.htag .dot{width:7px;height:7px;border-radius:50%}
+.htag.mc{color:var(--cyan);border-color:rgba(47,212,245,.35);background:rgba(47,212,245,.07)}
+.htag.mc .dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.htag.case{color:var(--amber);border-color:rgba(255,178,36,.35);background:rgba(255,178,36,.07)}
+.htag.case .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.htag.essay{color:var(--magenta);border-color:rgba(244,107,203,.35);background:rgba(244,107,203,.07)}
+.htag.essay .dot{background:var(--magenta);box-shadow:0 0 8px var(--magenta)}
+.hero-panel{
+  background:linear-gradient(160deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:16px;padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+  position:relative;overflow:hidden;
+}
+.hero-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green))}
+.ring-row{display:flex;align-items:center;gap:20px}
+.ring-box{position:relative;width:104px;height:104px;flex-shrink:0}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-box .ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-txt b{font-family:var(--mono);font-size:22px;color:var(--green)}
+.ring-txt small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
+.ring-info h3{font-size:15px;margin-bottom:4px}
+.ring-info p{font-size:12.5px;color:var(--muted)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.hstat{background:var(--overlay);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.hstat b{font-family:var(--mono);font-size:20px;display:block}
+.hstat:nth-child(1) b{color:var(--cyan)} .hstat:nth-child(2) b{color:var(--amber)} .hstat:nth-child(3) b{color:var(--magenta)} .hstat:nth-child(4) b{color:var(--violet)}
+.hstat span{font-size:11px;color:var(--muted)}
+.hero-note{margin-top:16px;font-size:12px;color:var(--faint);border-top:1px dashed var(--line2);padding-top:12px}
+.hero-note em{color:var(--amber);font-style:normal}
+
+/* 章节地图 */
+.chmap{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{
+  font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:99px;
+  border:1px solid var(--line2);color:var(--muted);background:var(--surface);
+  transition:.18s;cursor:pointer;
+}
+.chip:hover{border-color:var(--blue);color:var(--cyan);transform:translateY(-1px)}
+.chip b{color:var(--blue);margin-right:6px;font-weight:600}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  position:sticky;top:var(--nav-h);z-index:60;margin:26px 0 20px;
+  background:rgba(12,21,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line2);border-radius:12px;padding:12px 14px;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.search{
+  flex:1;min-width:180px;display:flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;
+}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,212,245,.12)}
+.search svg{flex-shrink:0;opacity:.6}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-size:13.5px;font-family:inherit;min-width:0}
+.search input::placeholder{color:var(--faint)}
+.fgroup{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px}
+.fbtn{border:none;background:none;color:var(--muted);font-size:12.5px;padding:5px 11px;border-radius:6px;transition:.15s;white-space:nowrap}
+.fbtn:hover{color:var(--ink)}
+.fbtn.on{background:var(--overlay);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(47,212,245,.35)}
+.fbtn.on.fa{color:var(--amber);box-shadow:inset 0 0 0 1px rgba(255,178,36,.35)}
+.tbtn{
+  border:1px solid var(--line2);background:var(--surface2);color:var(--muted);
+  font-size:12.5px;padding:7px 13px;border-radius:8px;transition:.15s;white-space:nowrap;
+}
+.tbtn:hover{color:var(--ink);border-color:var(--blue)}
+.tbtn.warn:hover{color:var(--red);border-color:var(--red)}
+.tbtn.armed{color:var(--red);border-color:var(--red);background:rgba(255,107,107,.1)}
+.count-note{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+
+/* ---------- 考点卡片 ---------- */
+.group-label{
+  display:flex;align-items:center;gap:12px;margin:30px 0 14px;
+  font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--violet);
+}
+.group-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px;align-items:stretch}
+.sec-block{display:flex;flex-direction:column;min-width:0}
+.sec-block.wide{grid-column:1/-1}
+.sec-block>.group-label{margin:0 0 12px}
+.sec-block>.cards{flex:1}
+.sec-block>.cards.single{grid-template-columns:1fr}
+.sec-block>.cards.single>.card{height:100%}
+.card{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));
+  border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+  transition:border-color .2s, transform .2s, box-shadow .2s;position:relative;overflow:hidden;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.card.wide{grid-column:1/-1}
+.card.mastered{border-color:rgba(61,220,151,.4)}
+.card.mastered::after{
+  content:"已掌握";position:absolute;top:10px;right:-30px;transform:rotate(38deg);
+  background:rgba(61,220,151,.16);color:var(--green);font-size:10.5px;font-family:var(--mono);
+  padding:2px 30px;border-top:1px solid rgba(61,220,151,.35);border-bottom:1px solid rgba(61,220,151,.35);
+  letter-spacing:2px;pointer-events:none;z-index:0;
+}
+.card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-no{
+  font-family:var(--mono);font-size:12px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:7px;padding:3px 8px;flex-shrink:0;margin-top:2px;
+}
+.card-title{flex:1;min-width:0}
+.card-title h3{font-size:17px;font-weight:800;letter-spacing:.5px}
+.card-title .ref{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:1px}
+.stars{font-size:12px;letter-spacing:2px;color:var(--amber);white-space:nowrap;margin-top:3px;position:relative;z-index:1}
+.stars .off{color:var(--line2)}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tag{font-size:10.5px;font-family:var(--mono);padding:2px 9px;border-radius:99px;border:1px solid;letter-spacing:1px}
+.tag.mc{color:var(--cyan);border-color:rgba(47,212,245,.4)}
+.tag.case{color:var(--amber);border-color:rgba(255,178,36,.4)}
+.tag.essay{color:var(--magenta);border-color:rgba(244,107,203,.4)}
+.mbtn{
+  margin-left:auto;font-size:11.5px;padding:4px 12px;border-radius:99px;
+  border:1px solid var(--line2);background:none;color:var(--muted);transition:.18s;
+}
+.mbtn:hover{border-color:var(--green);color:var(--green)}
+.card.mastered .mbtn{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.5);color:var(--green)}
+.card p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.card p b,.card li b{color:var(--ink)}
+.card p .hl,.card li .hl{color:var(--amber);font-weight:600}
+.card p .hc,.card li .hc{color:var(--cyan);font-weight:600}
+.card ul,.card ol{margin:0 0 10px 2px;list-style:none}
+.card li{font-size:13.5px;color:var(--muted);padding:3px 0 3px 20px;position:relative}
+.card li::before{content:"▸";position:absolute;left:4px;color:var(--blue)}
+.card ol{counter-reset:oli}
+.card ol li{counter-increment:oli;padding-left:26px}
+.card ol li::before{content:counter(oli,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--cyan);left:0;top:6px}
+.kbox{
+  border-left:3px solid var(--amber);background:rgba(255,178,36,.06);
+  border-radius:0 9px 9px 0;padding:9px 14px;margin:12px 0;font-size:13px;
+}
+.kbox .kl{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:2px;display:block;margin-bottom:2px}
+.kbox span{color:var(--ink)}
+details.trap{border:1px dashed rgba(255,107,107,.35);border-radius:9px;margin-top:10px;background:rgba(255,107,107,.04)}
+details.trap summary{
+  cursor:pointer;list-style:none;padding:8px 14px;font-size:12.5px;color:var(--red);
+  display:flex;align-items:center;gap:8px;user-select:none;
+}
+details.trap summary::-webkit-details-marker{display:none}
+details.trap summary::before{content:"▸";transition:transform .2s;font-size:11px}
+details.trap[open] summary::before{transform:rotate(90deg)}
+details.trap .trap-body{padding:0 14px 10px;font-size:12.8px;color:var(--muted)}
+details.trap .trap-body b{color:var(--red)}
+.tbl-scroll{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:420px}
+th{
+  font-family:var(--mono);font-size:11px;letter-spacing:1px;text-align:left;
+  background:var(--overlay);color:var(--cyan);padding:9px 13px;border-bottom:1px solid var(--line2);white-space:nowrap;
+}
+td{padding:8px 13px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)} td .c{color:var(--cyan)} td .a{color:var(--amber)} td .m{color:var(--magenta)}
+tbody tr:hover td{background:rgba(63,140,255,.045)}
+.code-ish{
+  font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:12px 15px;margin:10px 0;color:var(--muted);overflow-x:auto;line-height:1.9;white-space:pre;
+}
+.code-ish .t{color:var(--cyan)} .code-ish .at{color:var(--amber)} .code-ish .cm{color:var(--faint)}
+.empty-state{
+  display:none;text-align:center;padding:56px 20px;color:var(--faint);
+  border:1px dashed var(--line2);border-radius:14px;font-size:14px;
+}
+.empty-state b{color:var(--muted)}
+
+/* ---------- 图解 ---------- */
+.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dpanel{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);
+  border-radius:14px;padding:20px 22px;
+}
+.dpanel.wide{grid-column:1/-1}
+.dpanel h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.dpanel .dsub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.dpanel svg{width:100%;height:auto;display:block}
+.svg-label{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.svg-small{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.svg-tiny{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+
+/* ---------- 口诀 ---------- */
+.mn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mn{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  transition:.2s;position:relative;overflow:hidden;
+}
+.mn:hover{border-color:rgba(255,178,36,.45);transform:translateY(-2px)}
+.mn::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--magenta))}
+.mn h4{font-size:13px;color:var(--amber);margin-bottom:6px;font-family:var(--mono);letter-spacing:1px}
+.mn .verse{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:1px;margin-bottom:6px}
+.mn p{font-size:12px;color:var(--muted)}
+
+/* ---------- 自测 ---------- */
+.quiz-shell{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line2);
+  border-radius:16px;padding:26px 28px;position:relative;overflow:hidden;
+}
+.quiz-shell::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--magenta),var(--violet),var(--blue))}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.quiz-head .qno{font-family:var(--mono);font-size:12px;color:var(--violet);letter-spacing:2px}
+.quiz-track{flex:1;min-width:120px;height:6px;background:var(--overlay);border-radius:3px;overflow:hidden}
+.quiz-track i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--magenta));transition:width .35s;border-radius:3px}
+.quiz-best{font-family:var(--mono);font-size:11.5px;color:var(--amber)}
+.q-text{font-size:16.5px;font-weight:700;margin-bottom:18px;line-height:1.7}
+.q-text .qtag{font-size:10.5px;font-family:var(--mono);color:var(--cyan);border:1px solid rgba(47,212,245,.4);border-radius:99px;padding:2px 9px;vertical-align:3px;margin-right:10px;letter-spacing:1px}
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:var(--bg);border:1px solid var(--line2);border-radius:10px;
+  padding:11px 15px;color:var(--muted);font-size:14px;transition:.16s;line-height:1.6;
+}
+.opt .ol{font-family:var(--mono);font-weight:700;color:var(--blue);flex-shrink:0}
+.opt:not(:disabled):hover{border-color:var(--cyan);color:var(--ink);transform:translateX(4px)}
+.opt:disabled{cursor:default;opacity:.75}
+.opt.correct{border-color:var(--green);background:rgba(61,220,151,.1);color:var(--ink);opacity:1}
+.opt.correct .ol{color:var(--green)}
+.opt.wrong{border-color:var(--red);background:rgba(255,107,107,.1);color:var(--ink);opacity:1}
+.opt.wrong .ol{color:var(--red)}
+.q-explain{
+  display:none;margin-top:16px;border-left:3px solid var(--violet);background:rgba(143,123,255,.07);
+  border-radius:0 10px 10px 0;padding:12px 16px;font-size:13.5px;color:var(--muted);
+}
+.q-explain.show{display:block;animation:fadeUp .3s ease}
+.q-explain b{color:var(--ink)}
+.q-explain .verdict{font-weight:800;margin-right:8px}
+.q-explain .verdict.ok{color:var(--green)} .q-explain .verdict.no{color:var(--red)}
+.q-next{
+  display:none;margin-top:16px;background:linear-gradient(100deg,var(--blue),var(--violet));
+  border:none;color:#fff;font-size:14px;font-weight:700;padding:10px 26px;border-radius:9px;
+  transition:.18s;letter-spacing:1px;
+}
+.q-next.show{display:inline-block;animation:fadeUp .3s ease}
+.q-next:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(63,140,255,.4)}
+.quiz-result{text-align:center;padding:14px 0}
+.quiz-result .score{font-family:var(--mono);font-size:56px;font-weight:800;line-height:1.1}
+.quiz-result .score small{font-size:20px;color:var(--faint)}
+.quiz-result .rmsg{font-size:15px;color:var(--muted);margin:10px 0 18px}
+.quiz-result .rmsg b{color:var(--ink)}
+.rwrong{text-align:left;max-width:640px;margin:0 auto 18px;display:grid;gap:8px}
+.rwrong .rw{
+  font-size:12.8px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:9px 14px;
+}
+.rwrong .rw b{color:var(--red)} .rwrong .rw .ca{color:var(--green)}
+
+/* ---------- 论文 ---------- */
+.essay-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.epanel{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.epanel h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.epanel h3 .eb{width:8px;height:8px;border-radius:2px;background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
+.epanel li{font-size:13.5px;color:var(--muted);padding:4px 0 4px 20px;position:relative;list-style:none}
+.epanel li::before{content:"◆";position:absolute;left:2px;color:var(--magenta);font-size:9px;top:9px}
+.epanel li b{color:var(--ink)}
+.essay-frame{counter-reset:ef}
+.essay-frame li{counter-increment:ef;padding-left:34px;margin-bottom:8px}
+.essay-frame li::before{
+  content:counter(ef);font-family:var(--mono);font-size:11px;color:var(--magenta);
+  border:1px solid rgba(244,107,203,.45);border-radius:6px;width:20px;height:20px;
+  display:grid;place-items:center;top:6px;left:0;
+}
+
+/* ---------- 页脚 / 其他 ---------- */
+footer{margin:70px 0 40px;text-align:center;color:var(--faint);font-size:12px;font-family:var(--mono);letter-spacing:1px}
+footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);z-index:200;
+  background:var(--overlay);border:1px solid var(--green);color:var(--green);
+  font-size:13px;padding:10px 22px;border-radius:99px;transition:transform .3s;pointer-events:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-grid>*{animation:fadeUp .7s ease backwards}
+.hero-grid>*:nth-child(2){animation-delay:.15s}
+.chmap{animation:fadeUp .7s .3s ease backwards}
+/* ---------- 右侧笔记栏 ---------- */
+.note-panel{
+  position:fixed; top:calc(var(--nav-h) + 14px); right:14px; bottom:14px; z-index:90;
+  width:330px; max-height:calc(100vh - var(--nav-h) - 28px);
+  display:flex; flex-direction:column;
+  background:linear-gradient(170deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2); border-radius:14px;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);
+  transform:translateX(calc(100% + 24px)); opacity:0; pointer-events:none;
+  transition:transform .28s ease, opacity .28s ease;
+}
+body.notes-open .note-panel{transform:none;opacity:1;pointer-events:auto}
+.np-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.np-title{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.np-title b{font-size:13px;letter-spacing:1px;color:var(--ink)}
+.np-close{border:1px solid var(--line);background:none;color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;font-size:12px;flex-shrink:0}
+.np-close:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+.np-body{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:12px}
+.np-item{display:flex;flex-direction:column;flex:1;min-height:132px}
+.np-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.np-label b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.3)}
+.np-note{
+  flex:1;min-height:110px;overflow-y:auto;
+  background:var(--bg); border:1px solid var(--line); border-radius:9px;
+  padding:8px 10px; font-size:12.5px; line-height:1.7; color:var(--muted);
+}
+.np-note:empty{
+  border:1.5px dashed rgba(47,212,245,.55);
+  background:
+    repeating-linear-gradient(135deg, rgba(47,212,245,.05) 0 10px, transparent 10px 20px),
+    var(--bg);
+  display:grid; place-items:center; text-align:center; padding:14px 12px;
+}
+.np-note:empty::before{
+  content:"✎ 空白笔记\A在 HTML 里此 div 内填写";
+  white-space:pre-line;
+  color:rgba(47,212,245,.72);
+  font-family:var(--mono); font-size:11px; line-height:1.9; letter-spacing:.5px;
+}
+.np-note p{font-size:12.5px;margin:0 0 6px}
+.np-note p:last-child{margin-bottom:0}
+.np-note b{color:var(--ink)}
+.np-note ul{margin:0 0 6px 2px;list-style:none}
+.np-note li{font-size:12.5px;padding:2px 0 2px 16px;position:relative}
+.np-note li::before{content:"▸";position:absolute;left:2px;color:var(--blue)}
+.np-note a{color:var(--cyan)}
+.note-toggle{
+  position:fixed; top:50%; right:0; transform:translateY(-50%); z-index:91;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:12px 6px; border-radius:10px 0 0 10px;
+  border:1px solid var(--line2); border-right:none;
+  background:rgba(16,28,51,.92); color:var(--muted); font-size:12px; letter-spacing:2px;
+  transition:right .28s ease, color .18s, border-color .18s;
+}
+.note-toggle:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+body.notes-open .note-toggle{right:344px}
+.note-toggle span{writing-mode:vertical-rl}
+@media (min-width:1360px){
+  body.notes-open{padding-right:356px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-width:960px){
+  .hero-grid,.cards,.sec-grid,.diagrams,.essay-grid{grid-template-columns:1fr}
+  .mn-grid{grid-template-columns:1fr 1fr}
+  .brand-txt small{display:none}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 14px}
+  .mn-grid{grid-template-columns:1fr}
+  .nav-progress .bar{width:52px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .toolbar{position:static}
+  .count-note{margin-left:0;width:100%}
+  .card{padding:16px}
+  .quiz-shell{padding:18px 16px}
+}
+@media print{
+  body{background:#fff;color:#111;font-size:12px}
+  body::before,body::after,nav,.toolbar,.toast,.mbtn,.q-next,.quiz-shell,.hero-panel{display:none!important}
+  body.notes-open{padding-right:0}
+  .note-panel,.note-toggle{display:none!important}
+  .card,.dpanel,.epanel,.mn,.quiz-shell{break-inside:avoid;border-color:#ccc!important}
+  .card,.dpanel,.epanel{box-shadow:none}
+  .reveal{opacity:1!important;transform:none!important}
+  a{color:#111}
+}
+
+.card .sub-h{
+  display:flex;align-items:center;gap:8px;margin:16px 0 7px;padding-bottom:5px;
+  border-bottom:1px dashed var(--line2);font-family:var(--mono);font-size:11.5px;
+  letter-spacing:1.4px;color:var(--cyan);
+}
+.card .sub-h:first-child{margin-top:0}
+.card .sub-h i{
+  font-style:normal;font-size:10px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:4px;padding:1px 6px;letter-spacing:0;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="brand-mark">16</div>
+    <div class="brand-txt">嵌入式架构考点手册<small>SYSTEM ARCHITECT · CH.16</small></div>
+  </div>
+  <a class="nav-back" href="arch.html" title="返回章节列表">← 目录</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#overview" class="active">考情</a>
+    <a href="#points">考点精讲</a>
+    <a href="#compare">对比汇总</a>
+    <a href="#diagrams">图解</a>
+    <a href="#mnemonics">口诀</a>
+    <a href="#quiz">自测</a>
+    <a href="#essay">论文</a>
+  </div>
+  <div class="nav-progress" title="考点掌握进度">
+    <div class="bar"><i id="navBar"></i></div>
+    <span id="navPct">0%</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 考情总览 ================= -->
+<header class="hero" id="overview">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
+      <h1>第16章<br><span class="grad">嵌入式系统架构设计</span><br>理论与实践 · 考点全解</h1>
+      <p class="hero-desc">本章从<b>嵌入式系统硬件</b>讲起：发展历程五阶段、硬件体系结构与处理器分类、嵌入式软件架构与 GOA 框架；进而展开<b>软件架构原理与特征</b>——两种典型架构模式、嵌入式操作系统（内核/任务调度）、嵌入式数据库、嵌入式中间件与开发环境；再落到 ABSD / ADD / DARTS 三种架构设计方法；最后是鸿蒙、GENESYS、物联网操作系统三个案例。全章按 <b>16.1 – 16.4 目录顺序</b>罗列，对比表统一收在文末「对比汇总」。</p>
+      <div class="hero-tags">
+        <div class="htag mc"><span class="dot"></span>上午综合知识 · 约3~5分</div><div class="htag case"><span class="dot"></span>下午案例分析 · 25分</div><div class="htag essay"><span class="dot"></span>论文可用素材</div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="ring-row">
+        <div class="ring-box">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="45" fill="none" stroke="#152441" stroke-width="8"/>
+            <circle id="ringFg" cx="52" cy="52" r="45" fill="none" stroke="url(#ringGrad)" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#2fd4f5"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="ring-txt"><div><b id="ringPct">0%</b><small>已掌握</small></div></div>
+        </div>
+        <div class="ring-info">
+          <h3>复习进度</h3>
+          <p>点击每张考点卡右上角的「标记掌握」，进度自动保存在本机，下次打开继续。</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>17</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>3</b><span>对比汇总表</span></div>
+        <div class="hstat"><b>8</b><span>速记口诀</span></div>
+        <div class="hstat"><b>22</b><span>考点仿真题</span></div>
+      </div>
+      <div class="hero-note">考法提示：选择题最爱考 <em>发展五阶段与处理器分类</em>、<em>层次化/递归两种架构模式</em>、<em>EOS 特点与宏内核/微内核</em>、<em>实时调度算法 EDF/LLF/RMS</em>、<em>嵌入式数据库三类与中间件三功能</em>、<em>ABSD/ADD/DARTS 三方法区分</em>；案例题常给实时控制场景要求选架构模式与设计方法；论文可用鸿蒙四层架构与 DARTS 任务划分做主体结构。</div>
+    </div>
+  </div>
+  <div class="chmap" id="chmap">
+    <button class="chip" data-go="c1"><b>16.1.1</b>发展五阶段</button>
+    <button class="chip" data-go="c2"><b>16.1.2</b>硬件组成</button>
+    <button class="chip" data-go="c3"><b>16.1.2</b>处理器五类</button>
+    <button class="chip" data-go="c4"><b>16.1.2</b>存储器·总线</button>
+    <button class="chip" data-go="c5"><b>16.1.3</b>软件架构·GOA</button>
+    <button class="chip" data-go="c6"><b>16.2.1</b>两种架构模式</button>
+    <button class="chip" data-go="c7"><b>16.2.2</b>EOS 特点·架构</button>
+    <button class="chip" data-go="c8"><b>16.2.2</b>内核·任务调度</button>
+    <button class="chip" data-go="c9"><b>16.2.3</b>嵌入式数据库</button>
+    <button class="chip" data-go="c10"><b>16.2.4</b>嵌入式中间件</button>
+    <button class="chip" data-go="c11"><b>16.2.5</b>软件开发环境</button>
+    <button class="chip" data-go="c12"><b>16.3.1</b>ABSD</button>
+    <button class="chip" data-go="c13"><b>16.3.2</b>ADD 属性驱动</button>
+    <button class="chip" data-go="c14"><b>16.3.3</b>DARTS 实时</button>
+    <button class="chip" data-go="c15"><b>16.4.1</b>鸿蒙案例</button>
+    <button class="chip" data-go="c16"><b>16.4.2</b>GENESYS 案例</button>
+    <button class="chip" data-go="c17"><b>16.4.3</b>物联网 OS</button>
+    <button class="chip" data-go="compare"><b>汇总</b>C1–C3 对比表</button>
+  </div>
+</header>
+
+<!-- ================= 考点精讲 ================= -->
+<section id="points">
+  <div class="sec-head"><span class="no">SEC.01</span><h2>考点精讲</h2><span class="sub">按教程 16.1 – 16.4 展开 · ★ 表示考察频度</span></div>
+  <div class="sec-rule"></div>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8ba1c9" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索考点，如：层次化 / 递归 / 宏内核 / EDF / MMDB / DARTS / 鸿蒙 …">
+    </label>
+    <div class="fgroup" id="typeFilter">
+      <button class="fbtn on" data-v="all">全部题型</button>
+      <button class="fbtn" data-v="mc">选择题</button>
+      <button class="fbtn" data-v="case">案例</button>
+      <button class="fbtn" data-v="essay">论文</button>
+    </div>
+    <div class="fgroup" id="freqFilter">
+      <button class="fbtn on fa" data-v="all">全部</button>
+      <button class="fbtn fa" data-v="3">★★★</button>
+      <button class="fbtn fa" data-v="2">★★</button>
+      <button class="fbtn fa" data-v="1">★</button>
+    </div>
+    <button class="tbtn" id="unmasteredBtn">只看未掌握</button>
+    <button class="tbtn" id="expandBtn">展开全部易错点</button>
+    <button class="tbtn" id="printBtn">打印 / 存PDF</button>
+    <button class="tbtn warn" id="resetBtn">清空进度</button>
+    <span class="count-note" id="countNote">显示 17 / 17</span>
+  </div>
+
+  <div class="sec-grid">
+    <div class="sec-block wide">
+      <div class="group-label">16.1.1 · 嵌入式系统发展历程</div>
+      <div class="cards single">
+      <article class="card reveal" id="c1" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">01</span>
+    <div class="card-title"><h3>嵌入式系统发展历程五阶段</h3><span class="ref">16.1.1 嵌入式系统发展历程</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p><b>嵌入式系统（Embedded System）是为了特定应用而专门构建的计算机系统</b>，其架构随嵌入式系统的逐步应用而发展形成。教材把发展历程划分为<span class="hl">五个阶段</span>。</p>
+<div class="sub-h"><i>01</i> 五阶段对照</div>
+<div class="tbl-scroll"><table><thead><tr><th>阶段</th><th>硬件 / 软件</th><th>主要特点</th></tr></thead><tbody>
+<tr><td><b>一 · 单片微型计算机 SCM</b></td><td>单片机 / 无操作系统、汇编语言</td><td>结构和功能相对单一，处理效率低、存储容量十分有限，几乎没有用户接口</td></tr>
+<tr><td><b>二 · 微控制器 MCU</b></td><td>嵌入式微处理器 + 外围/接口电路 / 简单操作系统为核心</td><td>种类繁多、通用性弱、系统开销小、效率高；不断扩展外围电路，突显智能化控制能力</td></tr>
+<tr><td><b>三 · 片上系统 SoC</b></td><td>嵌入式微处理器 / 嵌入式操作系统</td><td>能运行于各种不同类型的微处理器上，兼容性好，操作系统内核小、效率高</td></tr>
+<tr><td><b>四 · 以 Internet 为基础</b></td><td>处理器集成网络接口 / 嵌入式操作系统</td><td>嵌入式网络化，设备应用于网络环境中</td></tr>
+<tr><td><b>五 · 智能化、云技术推动</b></td><td>微型传感器设备 / 智能服务设备</td><td>低能耗、高速度、高集成、高可信、适用环境广；向端-端系统微型传感设备与智能服务设备两个方向发展</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>SCM → MCU → SoC → Internet → 智能化云技术；第一阶段「无操作系统 + 汇编」，第三阶段「兼容性好 + 内核小」。</span></div>
+<details class="trap"><summary>易错点：阶段序号与特征对不上</summary><div class="trap-body">「简单操作系统」出现在<b>第二阶段</b>，「嵌入式操作系统」作为阶段特征出现在第三、四阶段；网络化是<b>第四阶段</b>，智能化与云技术是<b>第五阶段</b>。别把第 2 章 2.4 的嵌入式系统组成及特点与本节五阶段混答。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">16.1.2 · 嵌入式系统硬件体系结构</div>
+      <div class="cards">
+      <article class="card reveal" id="c2" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">02</span>
+    <div class="card-title"><h3>嵌入式系统硬件体系结构组成</h3><span class="ref">16.1.2 嵌入式系统硬件体系结构</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>传统嵌入式系统主要由下列部件组成，教材图 16-1 给出典型硬件组成结构。选择处理器芯片时还要考虑使用环境的<b>温度、湿度、震动和加速度</b>等因素。</p>
+<div class="sub-h"><i>01</i> 七类部件</div>
+<div class="tbl-scroll"><table><thead><tr><th>部件</th><th>说明</th></tr></thead><tbody>
+<tr><td><b>嵌入式微处理器（控制器）</b></td><td>处理相关任务，是系统核心</td></tr>
+<tr><td><b>存储器</b></td><td>RAM / ROM，存储程序与各种数据信息</td></tr>
+<tr><td><b>内（外）总线逻辑</b></td><td>功能部件间传输信息的公共通信干线</td></tr>
+<tr><td><b>定时/计数器 Timer</b></td><td>定时与计数</td></tr>
+<tr><td><b>看门狗电路 WatchDog</b></td><td>嵌入式系统<b>必须具备</b>的一种系统恢复能力：程序跑飞或死机后自动复位重启</td></tr>
+<tr><td><b>I/O 接口</b></td><td>串口、网络、USB、JTAG；串行/并行、AD/DA、中断、DMA 等</td></tr>
+<tr><td><b>外部设备</b></td><td>UART、LED；键盘、鼠标、显示、打印、传感器、JTAG 调试</td></tr>
+</tbody></table></div>
+<ul><li>按芯片可适应的工作环境温度分<b>民用级（0~70℃）、工业级（−40~85℃）、军用级（−55~150℃）</b>。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>微处理器 + 存储器 + 内(外)总线 + Timer + 看门狗 + I/O 接口 + 外部设备；看门狗 = 系统恢复能力。</span></div>
+<details class="trap"><summary>易错点：看门狗不是可选模块</summary><div class="trap-body">教材明确「看门狗电路是嵌入式系统<b>必须具备</b>的一种系统恢复能力」；其原理是计数器正常工作时自动计数、程序流程定期复位，卡死或跑飞时定时器溢出进入中断处理、保留关键数据后复位重启。</div></details>
+</article>
+      <article class="card reveal" id="c3" data-freq="3" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">03</span>
+    <div class="card-title"><h3>嵌入式处理器五种类型</h3><span class="ref">16.1.2 嵌入式系统硬件体系结构</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 按使用场景划分的五类处理器</div>
+<div class="tbl-scroll"><table><thead><tr><th>类型</th><th>核心特点</th><th>典型代表</th></tr></thead><tbody>
+<tr><td><b>MPU 微处理器</b></td><td>由通用 CPU 演变而来，装配在专门设计的电路板上，只保留与嵌入式应用有关的母板功能；体积小、重量轻、成本低、可靠性高，但<b>必须外接 ROM/RAM/总线接口/外设</b>，技术保密性较差</td><td>Am186/88、386EX、SC-400、PowerPC、68000、MIPS、ARM 系列</td></tr>
+<tr><td><b>MCU 微控制器</b></td><td>又称<b>单片机</b>，以某一种微处理器内核为核心，芯片内集成 Flash/RAM/EEPROM/总线逻辑/定时器/串口等；单片化、体积小、功耗低、成本低、可靠性更高</td><td>51 系列、AVR、PIC、ARM Cortex-M</td></tr>
+<tr><td><b>DSP 数字信号处理器</b></td><td>对系统结构和指令特殊设计，通常采用<b>哈佛结构</b>，适合执行 DSP 算法，编译效率高、指令执行速度高</td><td>TI TMS320 系列（C2000/C5000/C6000/C8000）、Freescale DSP56000</td></tr>
+<tr><td><b>GPU 图形处理器</b></td><td>并行渲染，分担 CPU 图形运算，3D 加速能力强</td><td>各类嵌入式 GPU 核心</td></tr>
+<tr><td><b>SoC 片上系统</b></td><td>高集成度，用标准 VHDL 等语言描述整个应用系统，大部分系统功能集成到单芯片</td><td>手机/物联网主流芯片方案</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>MPU / MCU / DSP / GPU / SoC；MPU 需外接存储器且保密性差；MCU = 单片机；DSP = 哈佛结构；SoC = 单芯片系统。</span></div>
+<details class="trap"><summary>易错点：MPU 与 MCU 互换、DSP 结构记错</summary><div class="trap-body">题干出现「装配在专门设计的电路板上、必须包括 ROM/RAM/总线接口/各种外设、降低系统可靠性、技术保密性较差」→ <b>MPU</b>；出现「单片化、芯片内部集成 Flash/RAM/定时器/串口」→ <b>MCU</b>；「哈佛结构」属于 <b>DSP</b> 而非 MCU。</div></details>
+</article>
+      <article class="card reveal" id="c4" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">04</span>
+    <div class="card-title"><h3>存储器、总线与接口</h3><span class="ref">16.1.2 嵌入式系统硬件体系结构</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 存储器：ROM 掉电不丢 / RAM 断电丢失</div>
+<div class="tbl-scroll"><table><thead><tr><th>类别</th><th>细分</th><th>要点</th></tr></thead><tbody>
+<tr><td rowspan="3"><b>RAM</b></td><td>DRAM / SDRAM / DDR SDRAM</td><td>需刷新、成本低容量大作主存；SDRAM 与 CPU 时钟同步；DDR 双倍速率</td></tr>
+<tr><td>SRAM</td><td>速度快、无需刷新、成本高，作 Cache</td></tr>
+<tr><td>VRAM / SGRAM / WRAM</td><td>双端口/绘图优化，用于显存</td></tr>
+<tr><td rowspan="2"><b>ROM</b></td><td>MASK ROM / PROM / EPROM / EEPROM</td><td>掩膜出厂不可改 / 一次性可编程 / 紫外线擦除 / 电可擦除按字节改写</td></tr>
+<tr><td>Flash Memory</td><td>块擦除、容量大速度较快，断电不丢、可直接在板上改写；写前须先清除原有资料</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 总线两套分类</div>
+<div class="tbl-scroll"><table><thead><tr><th>分类维度</th><th>类型</th></tr></thead><tbody>
+<tr><td><b>按传输信息种类</b></td><td>数据总线（CPU 与 RAM 间传送数据）、地址总线（指定 RAM 中数据地址）、控制总线（控制单元信号送周边设备）</td></tr>
+<tr><td><b>按连接部件</b></td><td>片内总线（芯片内 ALU/寄存器/指令部件）、系统总线（板级总线，连处理器/主存/I/O）、局部总线（少数组件间交换数据）、通信总线（外部总线/外设总线，连外部设备或其他系统）</td></tr>
+<tr><td><b>拓扑结构</b></td><td>星形、树状、环形、总线型、交叉开关型等 5 种</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>总线三信息类型、四连接部件、五拓扑；常见标准 PCI、cPCI、I2C、CAN、SCI、IEEE 1394、1553B。</span></div>
+<details class="trap"><summary>易错点：局部总线 vs 通信总线</summary><div class="trap-body"><b>系统总线与局部总线都是内部总线</b>；通信总线是<b>外部总线</b>。教材还指出：在体系结构较简单的计算机系统中，局部总线和系统总线可为同一条总线。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">16.1.3 · 嵌入式软件架构概述</div>
+      <div class="cards single">
+      <article class="card reveal" id="c5" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">05</span>
+    <div class="card-title"><h3>嵌入式软件架构概述与 GOA 框架</h3><span class="ref">16.1.3 嵌入式软件架构概述</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>简单的嵌入式软件架构由<b>应用软件 → 嵌入式（实时）操作系统 RTOS → 板级支持包 BSP → 硬件层</b>构成。BSP 介于主板硬件与操作系统驱动层之间，含 BootLoader 与设备驱动程序，具备<b>硬件相关性</b>与<b>操作系统相关性</b>。</p>
+<div class="sub-h"><i>01</i> 通用开放式架构 GOA（SAE AS4893）</div>
+<ul><li>是一种<b>架构框架</b>，用来解决嵌入式系统的开放性、软件可移植性等问题；以<span class="hl">层次化架构风格</span>为主要思想，采用抽象方法规定软件、硬件和接口的结构，方便在不同应用领域实现系统功能。</li><li>规定 <b>4 种直接接口</b>（上下层程序间功能可直接调用）与 <b>4 种逻辑接口</b>（同层间功能调用采用基于消息的逻辑接口），用于支持系统移植和升级。</li></ul>
+<div class="sub-h"><i>02</i> GOA 四个主要特点</div>
+<div class="tbl-scroll"><table><thead><tr><th>特点</th><th>含义</th></tr></thead><tbody>
+<tr><td><b>可移植性</b></td><td>应用可在不同型号、不同机型的开放结构计算机间移植</td></tr>
+<tr><td><b>可互操作性</b></td><td>网络中各开放结构节点可互操作、实现资源共享</td></tr>
+<tr><td><b>可剪裁性</b></td><td>低档机应用可在高档机运行；高档机应用剪裁后可在低档机运行</td></tr>
+<tr><td><b>易获得性</b></td><td>软件环境可从多方获取，不被单一来源控制</td></tr>
+</tbody></table></div>
+<ul><li>架构设计目的应充分考虑系统的<b>可靠性、安全性、可伸缩性、可定制性、可维护性、客户体验和市场时机</b>等因素。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>GOA = Generic Open Architecture；层次化风格 + 抽象方法；4 直接接口 / 4 逻辑接口；可移植/可互操作/可剪裁/易获得。</span></div>
+<details class="trap"><summary>易错点：GOA 与 16.2.1 层次化模式不是一回事</summary><div class="trap-body">GOA 是<b>架构框架</b>（规定软硬件与接口结构、解决开放性与可移植性）；16.2.1 的层次化模式是<b>架构模式</b>（域包 + 接口 + 约束、封闭型/开放型）。BSP 也别与 16.2.2 的 ASP（结构支持包，与处理器硬件相关的驱动）混淆。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">16.2.1 · 两种典型的嵌入式系统架构模式</div>
+      <div class="cards single">
+      <article class="card reveal" id="c6" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">06</span>
+    <div class="card-title"><h3>两种典型的嵌入式系统架构模式</h3><span class="ref">16.2.1 两种典型的嵌入式系统架构模式</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>大多数嵌入式系统都具备<b>实时特征</b>，其典型架构可概括为两种模式：<span class="hl">层次化模式架构</span>与<span class="hl">递归模式架构</span>。</p>
+<div class="sub-h"><i>01</i> 层次化模式架构</div>
+<ul><li>设计思想：当一个系统存在高层次的抽象（一个个抽象概念），而这些抽象概念需要<b>具体的低层概念</b>进行实现时，采用层次化模式。高层抽象概念与低层更具体概念之间存在依赖关系；域可认为由一组带语义、位于特定抽象层次的概念构成。</li><li>模式结构只包含<b>一个主要元素（域包）和它的接口</b>，以及说明模式结构的约束条件；不同使用者可关注架构不同层面的细节。</li></ul>
+<div class="tbl-scroll"><table><thead><tr><th>类型</th><th>调用规则</th><th>优缺点</th></tr></thead><tbody>
+<tr><td><b>封闭型</b></td><td>一层中的对象只能调用<b>同一层或下一个底层</b>的对象提供的方法</td><td>封装性好、<b>移植性强</b></td></tr>
+<tr><td><b>开放型</b></td><td>一层中的对象可调用<b>同一层或低于该层的任意一层</b>的方法</td><td><b>性能较好</b>；但破坏封装，移植性不如封闭型</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 递归模式架构</div>
+<ul><li>解决的问题：需要将非常复杂的系统分解，并确保<b>分解过程可扩展</b>（只要有必要就可持续下去）。</li><li>好处：可将需求阶段得到的复杂用例用<b>逐步求精</b>的方法映射到设计架构，并在每步求精细化时进行系统<b>可靠性和实时性</b>的验证。</li><li>本质是对系统的抽象：交互协作可在不同层次上抽象，每层反映细节不同；实现靠<b>重复应用简单的包含关系</b>。</li></ul>
+<div class="tbl-scroll"><table><thead><tr><th>工作流</th><th>核心思路</th><th>特点</th></tr></thead><tbody>
+<tr><td><b>自顶向下</b></td><td>从系统层级开始并标识结构对象，由这些对象提供实现协作的服务，逐步降低抽象层级</td><td>贴合需求、不易偏离用例，适合实时/嵌入式系统</td></tr>
+<tr><td><b>自底向上</b></td><td>专注于域的构造，首先确定域中的<b>关键类和关系</b>，再向上抽象</td><td>要求开发者以往有丰富的开发经验，依赖复用</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>层次化 = 概念抽象 + 域包/接口/约束 + 封闭型/开放型；递归 = 复杂系统分解可扩展 + 逐步求精 + 可靠性实时性验证 + 自顶向下/自底向上。</span></div>
+<details class="trap"><summary>易错点：封闭型与开放型的性能/移植性方向</summary><div class="trap-body"><b>开放型性能好但破坏封装、移植性差；封闭型封装好、移植性强</b>。考试常把两者对调出题。另外「核心层/汇聚层/接入层」是第 17 章的层次化网络模型，不是本节的分层模式。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">16.2.2 · 嵌入式操作系统</div>
+      <div class="cards">
+      <article class="card reveal" id="c7" data-freq="3" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">07</span>
+    <div class="card-title"><h3>嵌入式操作系统 EOS 的特点与一般架构</h3><span class="ref">16.2.2 嵌入式操作系统</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p><b>EOS（Embedded Operating System）</b>是用途广泛的系统软件，负责嵌入式系统全部软、硬件资源分配、任务调度、控制、协调并行活动等工作；通常包括底层驱动软件、系统内核、设备驱动接口、通信协议、图形界面、标准化浏览器等。</p>
+<div class="sub-h"><i>01</i> EOS 主要特点（与通用 OS 相比）</div>
+<div class="tbl-scroll"><table><thead><tr><th>特点</th><th>说明</th></tr></thead><tbody>
+<tr><td><b>可剪裁性 / 可移植性</b></td><td>支持开放性和可伸缩性体系结构；可运行在不同体系结构的处理器和开发板上</td></tr>
+<tr><td><b>强实时性 / 强确定性</b></td><td>可用于各种设备控制；任务调度与资源管理可确保时限与容量要求</td></tr>
+<tr><td><b>强紧凑性 / 高质量代码 / 强定制性</b></td><td>代码精炼适配资源受限；可靠适合安全攸关系统；可按目标系统需求专业定制</td></tr>
+<tr><td><b>标准接口 / 强硬件适应性 / 可固化性</b></td><td>统一设备驱动接口；移植性好；系统与应用可固化在 ROM 中运行</td></tr>
+<tr><td><b>强稳定性、弱交互性 / 操作简洁方便</b></td><td>运行后少人工干预，通过系统调用提供服务；提供友好 GUI</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 一般架构与 4 种体系结构</div>
+<ul><li>通常由<b>硬件驱动程序、调试代理、操作系统内核、文件系统和可配置组件</b>等功能组成，为应用软件提供标准 API 接口服务。</li><li>体系架构主要存在 4 种结构：<b>整体结构（模块/无序结构）、层次结构、客户/服务器结构、面向对象结构</b>；教材重点讲整体结构。</li><li>与处理器硬件相关的驱动称 <b>ASP（结构支持包）</b>，与处理器外围芯片相关的驱动称 <b>BSP（板级支持包）</b>；特殊硬件配置（SCSI 盘、图形处理芯片）驱动程序应单独设计。</li><li>核心 = <b>操作系统内核 + 操作系统可配置库</b>：内核完成任务管理、内存管理、任务间通信管理、时钟管理和中断管理；可配置库是可裁剪库代码，含运行时库、设备管理、人机接口、图形图像及 API 扩展。</li><li>必须支持的组件：<b>文件系统</b>（如 DosFS、VxWorks 的 RT11FS/TSFS/TFFS）、<b>I/O 系统</b>、<b>网络系统</b>（TCP/IP、UDP）。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>EOS 十二特点；整体/层次/客户服务器/面向对象 4 结构；ASP vs BSP；内核 + 可配置库；文件系统/I/O/网络三组件。</span></div>
+<details class="trap"><summary>易错点：ASP 与 BSP 的作用域</summary><div class="trap-body">ASP 对应<b>处理器硬件</b>相关驱动，BSP 对应<b>处理器外围芯片</b>相关驱动。选择 EOS 产品前需考虑该产品<b>覆盖处理器的能力</b>（支持多种处理器类型）。</div></details>
+</article>
+      <article class="card reveal" id="c8" data-freq="3" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">08</span>
+    <div class="card-title"><h3>EOS 内核架构、任务管理与实时调度</h3><span class="ref">16.2.2 嵌入式操作系统</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 宏内核 vs 微内核</div>
+<div class="tbl-scroll"><table><thead><tr><th>内核架构</th><th>空间与通信</th><th>优缺点 / 典型</th></tr></thead><tbody>
+<tr><td><b>宏内核 Monolithic</b></td><td>用户服务与内核服务在<b>同一空间</b>实现；内核功能组件代码可互相调用</td><td>代码耦合度非常高；VxWorks 5.5、VRTX 采用</td></tr>
+<tr><td><b>微内核 Micro</b></td><td>用户服务与内核服务在<b>不同地址空间</b>实现；内核只提供进程/内存管理等极小服务，客户端与用户空间服务通过<b>消息传递</b>通信</td><td>结构清晰利于协作开发、移植性好、代码量少、伸缩扩展性好；<b>执行速度相对慢、性能偏低</b>；L4 采用</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 任务管理与调度算法分类</div>
+<ul><li><b>任务是 EOS 调度的最小单位</b>（类似通用 OS 中进程的概念），3 种状态：执行态、就绪态、阻塞态。</li><li>EOS 大都支持<b>优先级抢占调度算法</b>和<b>时间片轮转调度算法</b>。</li></ul>
+<div class="tbl-scroll"><table><thead><tr><th>分类维度</th><th>两类</th><th>要点</th></tr></thead><tbody>
+<tr><td>调度信息获得时机</td><td><b>离线 / 在线</b></td><td>离线运行前确定、确定性但缺灵活性；在线运行中动态获得（优先级驱动如 EDF/RMS），灵活性大</td></tr>
+<tr><td>运行能否被打断</td><td><b>抢占 / 非抢占</b></td><td>实时内核大多采用抢占式，确保关键任务截止时间；抢占更复杂耗资源，可能导致低优先级任务长期得不到执行</td></tr>
+<tr><td>优先级确定时机</td><td><b>静态 / 动态</b></td><td>静态设计时确定不变化（RMS），简单但缺灵活性；动态运行中确定可能变化（EDF），灵活但耗资源</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>03</i> 三种典型强实时调度算法</div>
+<div class="tbl-scroll"><table><thead><tr><th>算法</th><th>优先级依据</th><th>归类</th></tr></thead><tbody>
+<tr><td><b>EDF 最早截止时间优先</b></td><td>截止时间愈早优先级愈高</td><td>动态优先级</td></tr>
+<tr><td><b>LLF 最低松弛度优先</b></td><td>任务紧急/松弛程度，愈紧急优先级愈高</td><td>动态优先级</td></tr>
+<tr><td><b>RMS 单调速率调度</b></td><td>任务周期（速率），经典周期性任务调度算法</td><td><b>静态</b>优先级调度算法</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>宏内核同空间耦合高 / 微内核异空间消息传递性能低；任务三状态；离线在线、抢占非抢占、静态动态；EDF/LLF/RMS。</span></div>
+<details class="trap"><summary>易错点：RMS 是静态、EDF 是动态</summary><div class="trap-body">教材明确「在静态调度算法中，任务优先级在设计时已确定且运行中不变化（<b>如 RMS</b>）；动态调度算法中优先级在运行中确定并可能不断变化（<b>如 EDF</b>）」。存储管理 5 法（分区/分页/分段/段页/虚拟存储）与可变分区三算法（首次适应/最佳适应/最坏适应）同属本节补充内容。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">16.2.3 · 嵌入式数据库</div>
+      <div class="cards single">
+      <article class="card reveal" id="c9" data-freq="3" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">09</span>
+    <div class="card-title"><h3>嵌入式数据库：特点、分类与功能</h3><span class="ref">16.2.3 嵌入式数据库</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>嵌入式数据库得名于其独特运行模式：嵌入到应用程序进程中，<b>消除了与客户机/服务器配置相关的开销</b>；运行时需要较少内存、用精简代码编写、提供零配置运行模式，可通过 SQL 管理应用程序数据而不依靠原始文本文件。</p>
+<div class="sub-h"><i>01</i> 四个主要特点</div>
+<div class="tbl-scroll"><table><thead><tr><th>特点</th><th>核心说明</th></tr></thead><tbody>
+<tr><td><b>嵌入式</b></td><td>基本特性；不仅可嵌入其他软件，也可嵌入硬件设备</td></tr>
+<tr><td><b>实时性</b></td><td>能快速获取资源、及时响应系统请求，需专门设计保障</td></tr>
+<tr><td><b>移动性</b></td><td>适配移动设备，可嵌入的数据库通常移动性好</td></tr>
+<tr><td><b>伸缩性</b></td><td>适应多样化软硬件平台，可按需求灵活配置</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 分类口径（按存储位置是广泛采用的分类）</div>
+<ul><li>按<b>嵌入对象</b>：软件嵌入数据库、设备嵌入数据库、内存数据库；按<b>系统结构</b>：嵌入数据库、移动数据库、小型 C/S 结构数据库等。</li><li>按<b>存储位置</b>：<span class="hl">MMDB 基于内存、FDB 基于文件、NDB 基于网络</span>（详见 C2 对比表）。</li></ul>
+<div class="sub-h"><i>03</i> 嵌入式数据库四大特殊功能</div>
+<ul><li><b>足够高效的数据存储机制</b>；<b>数据安全控制（锁机制）</b>；<b>实时事务管理机制</b>；<b>数据库恢复机制（历史数据存储）</b>。</li><li>一般可划分成数据库运行处理、数据库存取、数据管理、数据库维护和数据库定义五类功能。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>嵌入式/实时性/移动性/伸缩性；MMDB·FDB·NDB；高效存储 + 锁 + 实时事务 + 恢复；SQLite / Berkeley DB / Firebird / eXtremeDB。</span></div>
+<details class="trap"><summary>易错点：MMDB 与 SQLite 归属</summary><div class="trap-body"><b>eXtremeDB 是内存数据库（MMDB）典型产品</b>（实时事务最佳技术）；<b>SQLite 是基于文件的 FDB</b>（开源内嵌式关系型、服务器客户端同进程、支持 ACID）；NDB 三部分是客户端、通信协议、远程服务端。别把 NDB 与「分布式数据库分片」概念混淆。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">16.2.4 · 嵌入式中间件</div>
+      <div class="cards single">
+      <article class="card reveal" id="c10" data-freq="3" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">10</span>
+    <div class="card-title"><h3>嵌入式中间件：特点、分类与三大功能</h3><span class="ref">16.2.4 嵌入式中间件</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>中间件属于<b>可复用软件</b>范畴，处于操作系统、网络和数据库之上、应用软件之下，为上层应用提供运行与开发环境。<b>嵌入式中间件</b>是处于嵌入式应用和操作系统之间的中间软件，主要作用是对嵌入式应用<span class="hl">屏蔽底层操作系统的异构性</span>。</p>
+<div class="sub-h"><i>01</i> 共性特点与嵌入式特有特点</div>
+<div class="tbl-scroll"><table><thead><tr><th>类别</th><th>特点</th></tr></thead><tbody>
+<tr><td><b>中间件共性</b></td><td>通用性、异构性（运行于多种硬件/OS 平台）、分布性（跨网络/硬件/OS 透明交互）、协议规范性、接口标准化</td></tr>
+<tr><td><b>嵌入式特有</b></td><td>网络化（移动/无线环境）、支持流媒体应用（适应变化的访问流量与带宽约束）、<b>QoS 质量品质</b>（强 QoS 软硬件约束）、适应性（未来可预见的新增应用需求）</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 分类与典型架构</div>
+<ul><li>IDC 六类：终端仿真/屏幕转换、数据访问、远程过程调用、消息中间件、交易中间件、对象中间件。</li><li>现代通用中间件：ESB 企业服务总线、TP 监控器、DCE 分布式计算环境、RPC、ORB 对象请求代理、数据库访问中间件、消息传递中间件、基于 XML 的中间件。</li><li>一般架构代表：<b>OMG CORBA</b>、Microsoft <b>DCOM</b>、Java <b>EJB</b>；嵌入式系统使用最广泛的两个产品是 <b>CORBA</b> 与 <b>DDS（数据分发服务）</b>。CORBA 提供软件总线机制、客户端与服务器完全分离、对象内部细节完整封装、实时性强；DDS 采用灵活的<b>发布/订阅</b>模式。</li></ul>
+<div class="sub-h"><i>03</i> 三大常用功能</div>
+<div class="tbl-scroll"><table><thead><tr><th>功能</th><th>核心作用</th></tr></thead><tbody>
+<tr><td><b>网络通信</b></td><td>实现整个系统的框架结构和基本通信接口功能，屏蔽底层 OS 与硬件差异</td></tr>
+<tr><td><b>存储管理</b></td><td>实现数据跨平台、跨介质的存储接口功能，基于嵌入式数据库/文件系统实现共享与互操作</td></tr>
+<tr><td><b>数据处理</b></td><td>实现分布式系统框架结构和事务间基本互操作的接口功能</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>屏蔽底层 OS 异构性；网络化/流媒体/QoS/适应性；网络通信 + 存储管理 + 数据处理；CORBA 与 DDS。</span></div>
+<details class="trap"><summary>易错点：中间件三功能别答成数据库四功能</summary><div class="trap-body">嵌入式中间件功能是「网络通信、存储管理、数据处理」；嵌入式数据库四大特殊功能是「高效存储、锁机制、实时事务、恢复」。消息中间件的作用是<b>消息容器</b>，队列提供路由并保证消息传递，接收者不可用时保留消息直至成功传递（有期限）。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">16.2.5 · 嵌入式系统软件开发环境</div>
+      <div class="cards single">
+      <article class="card reveal" id="c11" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">11</span>
+    <div class="card-title"><h3>嵌入式系统软件开发环境</h3><span class="ref">16.2.5 嵌入式系统软件开发环境</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>嵌入式系统软件开发环境是帮助用户开发嵌入式软件的一组工具集合，集成为一体形成一套<b>交叉平台开发方法（Cross Platform Development, CPD）</b>。大多数开发环境建立在 <b>Eclipse 框架</b>之上，采用层次化架构，具备开放式、构件化、即插即用特征。</p>
+<div class="sub-h"><i>01</i> 四种调试方法对比</div>
+<div class="tbl-scroll"><table><thead><tr><th>方法</th><th>核心原理</th><th>特点</th></tr></thead><tbody>
+<tr><td><b>模拟器方法</b></td><td>调试工具与嵌入式软件均在主机运行，软件模拟目标处理器执行</td><td>纯软件模拟，无需目标硬件，方便前期调试</td></tr>
+<tr><td><b>在线仿真器 ICE</b></td><td>完全仿造目标 CPU，通过仿真头连接目标板，主机控制</td><td>对目标系统完全透明、可控，硬件级仿真</td></tr>
+<tr><td><b>监控器方法</b></td><td>主机通过接口（如串口）与目标机监控程序通信，被调试程序下载到目标机板运行</td><td>目标机运行监控程序，配合主机调试器</td></tr>
+<tr><td><b>JTAG 仿真器</b></td><td>利用目标板 <b>JTAG 边界扫描接口</b>进行软件调试</td><td>基于硬件调试接口，通用性强，广泛用于芯片调试</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 三种典型开发环境</div>
+<div class="tbl-scroll"><table><thead><tr><th>环境</th><th>编译器</th><th>主要优势</th></tr></thead><tbody>
+<tr><td><b>GCC 开源工具环境</b></td><td>GCC、AS、LD、AR 等</td><td>通用开源交叉编译；支持语言多、可移植性强、配置丰富、代码高效可靠</td></tr>
+<tr><td><b>Workbench</b>（基于 Eclipse，面向 VxWorks）</td><td>Diab（高效安全）+ GCC</td><td>覆盖全开发周期；调试能力强、可定制、适合复杂目标系统</td></tr>
+<tr><td><b>MULTI</b>（高端商用 IDE，支持 INTEGRITY/嵌入式 Linux）</td><td>GreenHills 优化编译器</td><td>代码质量高、执行更快更小；<b>追踪与反向追踪</b>、可视化呈现程序时间行为、代码覆盖工具、测试完备、可通过高等级认证</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>CPD 交叉平台开发；模拟器/ICE/监控器/JTAG 四调试法；GCC/Workbench/MULTI 三环境；Eclipse 层次化架构。</span></div>
+<details class="trap"><summary>易错点：监控器方法与 JTAG 方法</summary><div class="trap-body">监控器方法<b>需要在目标机上运行监控程序</b>并下载被调试程序；JTAG 仿真器<b>利用目标板 JTAG 边界扫描接口</b>，属硬件调试接口。两者常被互换出题。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">16.3.1 · 基于架构的软件设计开发方法的应用</div>
+      <div class="cards single">
+      <article class="card reveal" id="c12" data-freq="2" data-type="mc essay">
+  <div class="card-top">
+    <span class="card-no">12</span>
+    <div class="card-title"><h3>ABSD 基于架构的软件设计开发方法</h3><span class="ref">16.3.1 基于架构的软件设计开发方法的应用</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>嵌入式系统设计通常采用<b>自顶向下</b>的设计方法，<b>ABSD（Architecture-Based Software Design）</b>正可适应嵌入式系统的软件设计。</p>
+<ul><li>核心：强调由<span class="hl">业务、质量和功能需求的组合</span>驱动软件架构设计。</li><li>是一个<b>自顶向下、递归细化</b>的软件开发方法，以<b>系统功能的分解</b>为基础，通过<b>选择架构风格</b>实现质量和业务需求，并强调在架构设计过程中使用<b>软件架构模板</b>。</li><li>ABSD 方法是递归的，并不是说需求抽取和分析活动可以终止，而是应该<b>与设计活动并行</b>：设计可从项目总体功能框架明确后就开始，逐步迭代逐步完善；不管设计是否完成，<b>架构总是清晰的</b>，有利于降低架构设计的随意性。</li></ul>
+<div class="sub-h"><i>01</i> 架构设计的目的与软件架构的价值</div>
+<div class="tbl-scroll"><table><thead><tr><th>架构设计目的</th><th>软件架构（非可运行软件，是一种表达）使工程师能够</th></tr></thead><tbody>
+<tr><td>保证应用代码逻辑清晰、避免重复设计</td><td>分析设计在满足规定需求方面的有效性</td></tr>
+<tr><td>实现软件的可移植性</td><td>考虑体系结构可能的选择方案</td></tr>
+<tr><td>最大限度实现软件复用</td><td>降低与软件构造相关联的风险</td></tr>
+<tr><td>实现代码的高内聚、低耦合</td><td>—</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>业务+质量+功能需求组合驱动；自顶向下递归细化；功能分解 + 选架构风格 + 架构模板；需求与设计并行、架构总是清晰。</span></div>
+<details class="trap"><summary>易错点：ABSD 与第 7 章 ABSD 同源但落点不同</summary><div class="trap-body">第 7 章讲的 ABSD 六步骤（体系结构需求/设计/文档化/复审/实现/演化）是通用方法；本节 16.3.1 只讲<b>它在嵌入式系统中的应用</b>，重点在自顶向下、递归细化与模板复用。别把 ADD 的七阶段、DARTS 的五部分记到 ABSD 头上。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">16.3.2 · 属性驱动的软件设计方法</div>
+      <div class="cards single">
+      <article class="card reveal" id="c13" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">13</span>
+    <div class="card-title"><h3>ADD 属性驱动的软件设计方法</h3><span class="ref">16.3.2 属性驱动的软件设计方法</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p><b>ADD（Attribute-Driven Design）</b>是把一组<span class="hl">质量属性场景作为输入</span>，利用对质量属性实现与架构设计之间关系的了解（如体系结构风格、质量战术等）对软件架构进行设计的一种方法。它将<b>模块分解过程建立在软件必须满足的质量属性之上</b>，是一个递归的分解过程：每个阶段选择体系结构模式和战术来满足一组质量属性场景，然后对功能进行分配。</p>
+<div class="sub-h"><i>01</i> 重点关注的质量属性与质量场景 6 要素</div>
+<div class="tbl-scroll"><table><thead><tr><th>质量属性</th><th>可靠性、安全性、可用性、可修改性、性能、可测试性、易用性、可维护性等</th></tr></thead><tbody>
+<tr><td><b>刺激源</b></td><td>产生刺激的实体（人、系统、外部设备等）</td></tr>
+<tr><td><b>刺激</b></td><td>到达系统并需要处理的事件/问题</td></tr>
+<tr><td><b>环境</b></td><td>刺激发生时系统所处状态与条件</td></tr>
+<tr><td><b>制品</b></td><td>被影响的系统组件（处理器、信道、持久存储、进程等）</td></tr>
+<tr><td><b>响应</b></td><td>系统收到刺激后采取的处理动作</td></tr>
+<tr><td><b>响应度量</b></td><td>可量化衡量响应效果的指标</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> ADD 开发过程七阶段</div>
+<ul><li><b>评审 → 选择驱动因子 → 选择系统元素 → 选择设计概念 → 实体化元素和定义接口 → 草拟视图 → 分析评价</b>。</li><li>教材给出的嵌入式可用性场景示例：刺激源为系统内部/外部；刺激为未响应、崩溃、超时、结果不正确；制品为处理器、信道、持久存储、进程；响应为记录故障、通知相关方、限制事件源、临时降级/不可用；响应度量为可用时长、修复时间、降级运行时长、不可用间隔。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>输入 = 质量属性场景（刺激源/刺激/环境/制品/响应/响应度量）；递归分解；七阶段口诀「评因元概接图析」。</span></div>
+<details class="trap"><summary>易错点：ADD 与第 8 章质量属性场景 6 要素</summary><div class="trap-body">ADD 的七阶段是本节的独特考点；质量属性场景 6 要素与第 8 章 8.1.3 一致，但本节给出的是<b>嵌入式可用性场景</b>具体取值，案例题会要求按此表填空。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">16.3.3 · 实时系统设计方法</div>
+      <div class="cards single">
+      <article class="card reveal" id="c14" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">14</span>
+    <div class="card-title"><h3>DARTS 实时系统设计方法</h3><span class="ref">16.3.3 实时系统设计方法</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p><b>DARTS（Design Approach for Real-Time System）</b>基于传统结构化分析方法，<b>扩展了行为建模部分</b>，是嵌入式实时系统设计的典型方法。</p>
+<div class="sub-h"><i>01</i> 五个组成部分</div>
+<div class="tbl-scroll"><table><thead><tr><th>#</th><th>步骤</th><th>要点</th></tr></thead><tbody>
+<tr><td>1</td><td><b>用实时结构化分析方法（RTSA）开发系统规范</b></td><td>形成规格说明，是后续划分的基础</td></tr>
+<tr><td>2</td><td><b>将系统划分为多个并发任务</b></td><td>提供确认任务的标准</td></tr>
+<tr><td>3</td><td><b>定义任务间接口</b></td><td>提供定义任务间接口的指南</td></tr>
+<tr><td>4</td><td><b>设计每个任务</b></td><td>强调任务架构图的重要性</td></tr>
+<tr><td>5</td><td><b>设计过程的成果</b></td><td>提供从 RTSA 规格到实时结构化设计的转换</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 优势与不足</div>
+<div class="tbl-scroll"><table><thead><tr><th>优势</th><th>不足</th></tr></thead><tbody>
+<tr><td>强调将系统分解为并发任务，并提供确认任务的标准</td><td>使用<b>信息隐藏技术封装数据存储，封装性不好</b></td></tr>
+<tr><td>提供定义任务间接口的指南</td><td>如果 <b>RTSA 阶段完成得不好</b>，任务的结构化工作会更加困难（高度依赖前期规范）</td></tr>
+<tr><td>强调用任务架构图的重要性</td><td>—</td></tr>
+<tr><td>提供从实时结构化分析规格到实时结构化设计的转换</td><td>—</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>DARTS = 结构化分析 + 行为建模扩展；RTSA → 并发任务 → 任务间接口 → 任务设计 → 成果；封装性不好、依赖 RTSA。</span></div>
+<details class="trap"><summary>易错点：低功耗设计不属于三种架构设计方法</summary><div class="trap-body">教材在 16.3 附近提到的低功耗设计（软硬件协同设计、编译优化、减少持续运行时间与算法优化、用中断代替查询、电源有效管理）是设计要点，<b>不是</b> ABSD/ADD/DARTS 之一。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">16.4.1 · 鸿蒙操作系统架构案例分析</div>
+      <div class="cards single">
+      <article class="card reveal" id="c15" data-freq="2" data-type="mc essay">
+  <div class="card-top">
+    <span class="card-no">15</span>
+    <div class="card-title"><h3>鸿蒙操作系统架构案例分析</h3><span class="ref">16.4.1 鸿蒙操作系统架构案例分析</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>鸿蒙（HarmonyOS）整体采用<b>分层的层次化设计</b>，并采用<span class="hl">分布式设计理念</span>，实现四种分布式能力。</p>
+<div class="sub-h"><i>01</i> 四种分布式能力</div>
+<ul><li><b>分布式软总线</b>、<b>分布式设备系统的虚拟化</b>、<b>分布式数据管理</b>、<b>分布式任务调度</b>。</li></ul>
+<div class="sub-h"><i>02</i> 由下至上的四层架构</div>
+<div class="tbl-scroll"><table><thead><tr><th>层</th><th>内容</th></tr></thead><tbody>
+<tr><td><b>内核层</b></td><td>内核子系统（多内核设计，可按场景选合适内核）+ 驱动子系统 HDF</td></tr>
+<tr><td><b>系统服务层</b></td><td>系统基本能力子系统集、基础软件服务子系统集、增强软件服务子系统集、硬件服务子系统集</td></tr>
+<tr><td><b>应用框架层</b></td><td>UI 框架、用户程序框架、多模输入、图形、安全、事件通知、多媒体等子系统</td></tr>
+<tr><td><b>应用层</b></td><td>系统应用（桌面、控制栏、设置、电话等）+ 扩展应用/三方应用</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>层次式架构：内核层 → 系统服务层 → 应用框架层 → 应用层；四大分布式能力「软总线 / 设备虚拟化 / 数据管理 / 任务调度」。</span></div>
+<details class="trap"><summary>易错点：别把服务层子系统集答成框架层</summary><div class="trap-body"><b>子系统集属于系统服务层</b>；UI 框架、用户程序框架、多模输入属于<b>应用框架层</b>。另：鸿蒙是本章案例，不是第 14 章云原生架构内容。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">16.4.2 · 面向安全攸关系统的跨领域 GENESYS 系统架构案例分析</div>
+      <div class="cards single">
+      <article class="card reveal" id="c16" data-freq="1" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">16</span>
+    <div class="card-title"><h3>GENESYS 跨领域系统架构案例</h3><span class="ref">16.4.2 面向安全攸关系统的跨领域 GENESYS 系统架构案例分析</span></div>
+    <span class="stars">★<span class="off">★★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>GENESYS 是<b>面向安全攸关系统的跨领域</b>系统架构案例，教材用它说明嵌入式架构如何在不同应用领域之间实现复用与可组合性。</p>
+<ul><li>定位：针对<b>安全攸关（Safety-Critical）</b>系统，解决跨领域（航空、汽车、工业控制等）架构不统一、组件难以复用的问题。</li><li>核心思路：以<b>构件化、层次化、可组合</b>的架构风格为基础，把系统分解为具有明确接口与时序/资源约束的构件，通过统一的架构服务与接口规范支持跨领域集成。</li><li>与 16.1.3 GOA 的开放性/可移植性、16.2.1 层次化与递归模式呼应：先抽象出通用架构框架，再按领域逐步求精；每步都要验证<b>可靠性与实时性</b>。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>面向安全攸关系统；跨领域 GENESYS；构件化 + 层次化 + 可组合；架构复用与可靠性/实时性验证。</span></div>
+<details class="trap"><summary>易错点：与鸿蒙、物联网 OS 三案例别串</summary><div class="trap-body">16.4 三个案例的关键词分别是：<b>鸿蒙 = 四层层次式 + 4 种分布式能力</b>；<b>GENESYS = 安全攸关 + 跨领域复用</b>；<b>物联网 OS = 内核尺寸伸缩性 + 整体架构可扩展性</b>。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">16.4.3 · 物联网操作系统软件架构案例分析</div>
+      <div class="cards single">
+      <article class="card reveal" id="c17" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">17</span>
+    <div class="card-title"><h3>物联网操作系统软件架构案例</h3><span class="ref">16.4.3 物联网操作系统软件架构案例分析</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>物联网操作系统（IoTOS）已成为<b>嵌入式操作系统的一个核心分支</b>；教材 16.4.3 以其软件架构作为案例，重点在架构对多样化物联网设备的适应能力。</p>
+<div class="sub-h"><i>01</i> 主要特征</div>
+<div class="tbl-scroll"><table><thead><tr><th>特征</th><th>说明</th></tr></thead><tbody>
+<tr><td><b>内核尺寸伸缩性</b></td><td>内核可按资源受限程度裁剪，适配从微型传感节点到智能服务设备的不同硬件</td></tr>
+<tr><td><b>整体架构的可扩展性</b></td><td>架构可扩展以支持新增设备类型、通信协议与业务能力</td></tr>
+</tbody></table></div>
+<ul><li>呼应 16.1.1 第五阶段「向端-端系统微型传感器设备和智能服务设备两个方向发展」，以及 16.2.2 EOS 的<b>可剪裁性、可移植性、强紧凑性</b>。</li><li>典型 EOS 补充：VRTX、VxWorks、LynxOS、Nucleus、QNX 属嵌入式实时 OS（工业控制、医疗、军事装备、轨道交通）；Android、iOS 属移动操作系统；ROS 是面向机器人系统的开源嵌入式 OS；国产有天脉 AcoreOS、瑞华 ReWorks、麒麟 Kirin、鸿蒙 HarmonyOS。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>IoTOS = 嵌入式操作系统核心分支；内核尺寸伸缩性 + 整体架构可扩展性；可剪裁/可移植/强紧凑。</span></div>
+<details class="trap"><summary>易错点：ROS / LynxOS 归类</summary><div class="trap-body"><b>LynxOS 是分布式嵌入式实时操作系统</b>、<b>VRTX 是实时多任务操作系统</b>、<b>ROS 是面向机器人的开源嵌入式 OS</b>；Android/iOS 是嵌入式 OS 也是移动 OS，但不属于「嵌入式实时操作系统」范畴。</div></details>
+</article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 对比汇总 ================= -->
+<section id="compare">
+  <div class="sec-head"><span class="no">SEC.02</span><h2>对比汇总</h2><span class="sub">全章对比表集中区 · C1 – C3 · 架构模式、数据库与设计方法必背</span></div>
+  <div class="sec-rule"></div>
+  <div class="cards">
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C1</span>
+        <div class="card-title"><h3>层次化模式 × 递归模式 × 分层两型（16.2.1 高频）</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>模式/类型</th><th>核心思想</th><th>关键特征</th><th>易错提示</th></tr></thead>
+        <tbody><tr><td>层次化模式架构</td><td>系统存在高层抽象概念，需由低层更具体的概念实现时采用分层结构</td><td>只含一个主元素（域包）、接口及约束条件；不同使用者可关注架构不同层面细节</td><td>不是「核心/汇聚/接入」网络三层，那是第17章</td></tr><tr><td>封闭型分层</td><td>一层中的对象只能调用同一层或下一个底层的对象提供的方法</td><td>封装性好、移植性强</td><td>性能不如开放型</td></tr><tr><td>开放型分层</td><td>一层中的对象可调用同一层或低于该层的任意一层的方法</td><td>性能较好</td><td>破坏封装，移植性较差</td></tr><tr><td>递归模式架构</td><td>将非常复杂的系统分解，并确保分解过程可扩展、可持续下去</td><td>靠重复应用简单的包含关系实现；每步求精细化时进行系统可靠性和实时性验证</td><td>复杂用例用逐步求精映射到设计架构</td></tr><tr><td>自顶向下工作流</td><td>从系统层级开始并标识结构对象，逐步细化到低层实现</td><td>贴合需求、不易偏离用例，适合实时/嵌入式系统</td><td>与 ABSD 自顶向下呼应</td></tr><tr><td>自底向上工作流</td><td>先确定域中的关键类和关系，再向上抽象到子系统层级</td><td>依赖开发者以往丰富的经验与领域复用</td><td>教材明确要求经验</td></tr></tbody>
+      </table></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C2</span>
+        <div class="card-title"><h3>嵌入式数据库按存储位置三类 × 典型产品（16.2.3）</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>类型</th><th>存储/访问方式</th><th>特点</th><th>典型产品</th></tr></thead>
+        <tbody><tr><td>MMDB 基于内存</td><td>数据常驻内存，无磁盘 I/O</td><td>执行时间可预测，实时性极强；实时系统与数据库系统的有机结合</td><td>eXtremeDB（层次化设计：应用 → 静态/生成接口 → 内核模块 → 存储管理器）</td></tr><tr><td>FDB 基于文件</td><td>以文件方式存储数据于磁盘</td><td>访问简单、安全性低；服务器与客户端同进程，无需配置管理</td><td>SQLite、Berkeley DB、Firebird 嵌入服务器版</td></tr><tr><td>NDB 基于网络</td><td>客户端 + 通信协议 + 远程服务端</td><td>无需解析 SQL、支持更多 SQL 操作、客户端小、利于代码重用</td><td>C/S、B/S 架构数据库及云数据库</td></tr><tr><td>数据库服务器（对照）</td><td>数据与程序分离，独立安装部署管理</td><td>允许非开发人员操作，便于访问控制</td><td>Oracle、SQL Server 等</td></tr><tr><td>嵌入式数据库（对照）</td><td>与应用一起发布，无独立服务</td><td>访问控制完全交给应用程序，程序携带性</td><td>SQLite、eXtremeDB</td></tr></tbody>
+      </table></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C3</span>
+        <div class="card-title"><h3>三种架构设计方法 ABSD / ADD / DARTS（16.3）</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>方法</th><th>输入与驱动</th><th>过程/步骤</th><th>特点与局限</th></tr></thead>
+        <tbody><tr><td>ABSD 基于架构的软件设计</td><td>业务、质量和功能需求的组合驱动</td><td>自顶向下、递归细化；以系统功能分解为基础，选择架构风格实现质量和业务需求，强调使用软件架构模板</td><td>需求抽取分析与设计活动并行；不管设计是否完成，架构总是清晰，降低设计随意性</td></tr><tr><td>ADD 属性驱动的软件设计</td><td>一组质量属性场景作为输入</td><td>7 阶段：评审 → 选择驱动因子 → 选择系统元素 → 选择设计概念 → 实体化元素和定义接口 → 草拟视图 → 分析评价</td><td>递归分解过程；每阶段选择体系结构模式和战术满足质量属性场景，再分配功能</td></tr><tr><td>DARTS 实时系统设计</td><td>实时结构化分析（RTSA）规格</td><td>5 部分：RTSA 开发系统规范 → 划分多个并发任务 → 定义任务间接口 → 设计每个任务 → 设计过程成果</td><td>强调并发任务分解、任务架构图与接口指南；不足：信息隐藏封装性不好，高度依赖 RTSA 阶段成果</td></tr></tbody>
+      </table></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 图解 ================= -->
+<section id="diagrams">
+  <div class="sec-head"><span class="no">SEC.03</span><h2>两张必考图</h2><span class="sub">简单嵌入式软件架构 · 鸿蒙操作系统四层架构</span></div>
+  <div class="sec-rule"></div>
+  <div class="diagrams">
+    <div class='dpanel reveal'><h3>简单嵌入式软件架构</h3><p class='dsub'>应用软件 → RTOS → BSP → 硬件层 · GOA 以层次化架构风格为主要思想</p>
+      <svg viewBox='0 0 460 320' role='img' aria-label='简单嵌入式软件架构'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+        <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
+        <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>应用软件</text>
+        <text x='230' y='65' text-anchor='middle' class='svg-small'>面向特定应用的任务与业务逻辑</text>
+        <line x1='230' y1='76' x2='230' y2='98' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='98' width='320' height='52' rx='10' fill='#101c33' stroke='#ffb224' stroke-width='1.5'/>
+        <text x='230' y='121' text-anchor='middle' class='svg-label' font-weight='700'>嵌入式（实时）操作系统 RTOS</text>
+        <text x='230' y='139' text-anchor='middle' class='svg-small'>任务调度、内存/中断/时钟管理、文件系统与 I/O</text>
+        <line x1='230' y1='150' x2='230' y2='172' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='172' width='320' height='52' rx='10' fill='#101c33' stroke='#8f7bff' stroke-width='1.5'/>
+        <text x='230' y='195' text-anchor='middle' class='svg-label' font-weight='700'>板级支持包 BSP</text>
+        <text x='230' y='213' text-anchor='middle' class='svg-small'>BootLoader + 设备驱动；硬件相关性与操作系统相关性</text>
+        <line x1='230' y1='224' x2='230' y2='246' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='246' width='320' height='52' rx='10' fill='#101c33' stroke='#3ddc97' stroke-width='1.5'/>
+        <text x='230' y='269' text-anchor='middle' class='svg-label' font-weight='700'>硬件层</text>
+        <text x='230' y='287' text-anchor='middle' class='svg-small'>MCU/MPU、RAM/ROM、总线、看门狗、I/O 接口与外设</text>
+      </svg>
+    </div>
+
+    <div class='dpanel reveal'><h3>鸿蒙操作系统四层架构</h3><p class='dsub'>分布式软总线 · 分布式设备虚拟化 · 分布式数据管理 · 分布式任务调度</p>
+      <svg viewBox='0 0 460 320' role='img' aria-label='鸿蒙操作系统四层架构'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+        <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
+        <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>应用层</text>
+        <text x='230' y='65' text-anchor='middle' class='svg-small'>系统应用（桌面/控制栏/设置/电话）+ 扩展/三方应用</text>
+        <line x1='230' y1='76' x2='230' y2='98' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='98' width='320' height='52' rx='10' fill='#101c33' stroke='#ffb224' stroke-width='1.5'/>
+        <text x='230' y='121' text-anchor='middle' class='svg-label' font-weight='700'>应用框架层</text>
+        <text x='230' y='139' text-anchor='middle' class='svg-small'>UI 框架、用户程序框架、多模输入、Ability 等</text>
+        <line x1='230' y1='150' x2='230' y2='172' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='172' width='320' height='52' rx='10' fill='#101c33' stroke='#8f7bff' stroke-width='1.5'/>
+        <text x='230' y='195' text-anchor='middle' class='svg-label' font-weight='700'>系统服务层</text>
+        <text x='230' y='213' text-anchor='middle' class='svg-small'>系统基本能力/基础软件服务/增强软件服务/硬件服务子系统集</text>
+        <line x1='230' y1='224' x2='230' y2='246' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='246' width='320' height='52' rx='10' fill='#101c33' stroke='#3ddc97' stroke-width='1.5'/>
+        <text x='230' y='269' text-anchor='middle' class='svg-label' font-weight='700'>内核层</text>
+        <text x='230' y='287' text-anchor='middle' class='svg-small'>内核子系统（多内核设计）+ 驱动子系统 HDF</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 口诀 ================= -->
+<section id="mnemonics">
+  <div class="sec-head"><span class="no">SEC.04</span><h2>考前口诀速记</h2><span class="sub">进考场前 3 分钟扫一遍</span></div>
+  <div class="sec-rule"></div>
+  <div class="mn-grid">
+    <div class="mn reveal"><h4>发展五阶段</h4><div class="verse">单片微控片上，网路智能云</div><p>SCM 单片机无操作系统 → MCU 简单 OS → SoC 兼容性好 → 基于 Internet 网络化 → 智能化云技术（低能耗高速度高集成高可信，向微型传感设备与智能服务设备两个方向发展）。</p></div>
+    <div class="mn reveal"><h4>硬件组成</h4><div class="verse">处理存储总线，看门狗 IO 外设</div><p>嵌入式微处理器（控制器）、存储器 RAM/ROM、内（外）总线逻辑、定时/计数器、看门狗电路、I/O 接口（串口/网络/USB/JTAG）、外部设备（UART/LED）。</p></div>
+    <div class="mn reveal"><h4>处理器五类</h4><div class="verse">MPU MCU DSP，GPU SoC</div><p>微处理器装在专门电路板需外接 ROM/RAM；微控制器=单片机集成度高；DSP 哈佛结构擅长密集算法；GPU 并行渲染；SoC 单芯片集成整个系统。</p></div>
+    <div class="mn reveal"><h4>两模式两型</h4><div class="verse">层次抽象递归拆，封闭下层开放任意</div><p>层次化：高层抽象由低层概念实现，含域包+接口+约束；封闭型只调同层/下一层（移植性好），开放型可调用任意下层（性能好破坏封装）。递归：重复应用包含关系，自顶向下/自底向上。</p></div>
+    <div class="mn reveal"><h4>EOS 特点</h4><div class="verse">剪裁移植实时，紧凑定制固化</div><p>可剪裁性、可移植性、强实时性、强紧凑性、高质量代码、强定制性、标准接口、强稳定性弱交互性、强确定性、操作简洁、强硬件适应性、可固化性。</p></div>
+    <div class="mn reveal"><h4>内核与调度</h4><div class="verse">宏核同空间，微核消息传；EDF LLF RMS</div><p>宏内核用户服务与内核服务同一空间、耦合高（VxWorks 5.5、VRTX）；微内核不同地址空间、消息通信、清晰可移植但性能低（L4）。调度：离线/在线、抢占/非抢占、静态/动态；强实时 EDF 最早截止时间优先、LLF 最低松弛度优先、RMS 单调速率（静态）。</p></div>
+    <div class="mn reveal"><h4>数据库中间件</h4><div class="verse">内存文件网络，网通存管数处</div><p>嵌入式数据库按存储位置分 MMDB/FDB/NDB；四大特殊功能=高效数据存储、数据安全控制（锁）、实时事务管理、数据库恢复。嵌入式中间件三大功能=网络通信、存储管理、数据处理。</p></div>
+    <div class="mn reveal"><h4>设计三法</h4><div class="verse">ABSD 顶向下，ADD 七步场景，DARTS 并发任务</div><p>ABSD 自顶向下递归细化用架构模板；ADD 以质量属性场景为输入，七阶段递归分解；DARTS 基于 RTSA，五部分、强调并发任务与任务架构图。</p></div>
+  </div>
+</section>
+
+<!-- ================= 自测 ================= -->
+<section id="quiz">
+  <div class="sec-head"><span class="no">SEC.05</span><h2>考点自测 · 22 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
+  <div class="sec-rule"></div>
+  <div class="quiz-shell reveal">
+    <div class="quiz-head">
+      <span class="qno" id="quizNo">QUESTION 01 / 22</span>
+      <div class="quiz-track"><i id="quizTrack"></i></div>
+      <span class="quiz-best" id="quizBest"></span>
+    </div>
+    <div id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ================= 论文 ================= -->
+<section id="essay">
+  <div class="sec-head"><span class="no">SEC.06</span><h2>论文专题备考</h2><span class="sub">论题方向：「论嵌入式系统架构设计及其应用」</span></div>
+  <div class="sec-rule"></div>
+  <div class="essay-grid">
+    <div class="epanel reveal"><h3><span class="eb"></span>本章与论文的关联</h3><ul><li>本章可作为「论嵌入式系统架构设计」类论题的主体素材：用发展五阶段与硬件体系结构交代项目背景与资源约束，用层次化/递归模式说明架构选型，用 EOS 的强实时性、可剪裁性与 EDF/RMS 调度说明实时性设计，用 ABSD/ADD/DARTS 说明设计过程与质量属性场景，最后以鸿蒙四层架构与分布式能力或 GENESYS 的跨领域复用谈落地效果与不足。</li></ul></div>
+    <div class="epanel reveal"><h3><span class="eb"></span>写作提分要点</h3><ul>
+        <li><b>项目要真实具体</b>：给出行业（工业控制/汽车电子/医疗设备）、硬件资源约束（处理器型号、内存容量、功耗预算）、实时性指标（截止时间、抖动上限）与安全攸关等级。</li>
+        <li><b>术语要用教材口径</b>：MPU/MCU/DSP/GPU/SoC、BSP/ASP、GOA 四特点、层次化/递归模式、封闭型/开放型、宏内核/微内核、EDF/LLF/RMS、MMDB/FDB/NDB、ABSD/ADD/DARTS，避免通篇只谈 FreeRTOS 移植等具体工程细节。</li>
+        <li><b>体现架构师权衡</b>：写清为何选封闭型还是开放型分层、宏内核还是微内核、抢占式还是非抢占式调度、内存数据库还是文件数据库，以及实时性、功耗、成本、可移植性之间的取舍依据。</li>
+        <li><b>过程要可追溯</b>：用 ABSD 自顶向下递归细化与 ADD 的质量属性场景（刺激源/刺激/环境/制品/响应/响应度量）对应需求，用 DARTS 的 RTSA → 并发任务划分 → 任务间接口 → 任务设计对应实现与验证。</li>
+        <li><b>量化效果与反思</b>：给出任务截止时间满足率、中断响应时延、内存占用、功耗、代码复用率等可信数字；坦承 1~2 点不足（如 DARTS 封装性不好、微内核性能偏低）与改进方向。</li>
+      </ul></div>
+  </div>
+</section>
+
+<footer>
+  <div class="frule"></div>
+  CH.16 · EMBEDDED SYSTEM ARCHITECTURE · 依据《系统架构设计师教程（第2版）》第16章整理 · 单文件离线可用 · 进度保存在本机浏览器
+</footer>
+</div>
+
+<!-- ================= 右侧笔记栏 ================= -->
+<button class="note-toggle" id="noteToggle" type="button" title="展开 / 收起笔记"><b>✎</b><span>笔记</span></button>
+<aside class="note-panel" id="notePanel" aria-label="考点笔记">
+  <div class="np-head">
+    <div class="np-title"><b>我的笔记</b></div>
+    <button class="np-close" id="npClose" type="button" title="收起">✕</button>
+  </div>
+  <div class="np-body">
+    <div class="np-item"><div class="np-label"><b>一</b></div><div class="np-note" data-note="n1"></div></div>
+    <div class="np-item"><div class="np-label"><b>二</b></div><div class="np-note" data-note="n2"></div></div>
+    <div class="np-item"><div class="np-label"><b>三</b></div><div class="np-note" data-note="n3"></div></div>
+    <div class="np-item"><div class="np-label"><b>四</b></div><div class="np-note" data-note="n4"></div></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* ---------- 掌握进度 ---------- */
+var LS_KEY="arch16-mastered", LS_BEST="arch16-quiz-best";
+function loadSet(){try{return new Set(JSON.parse(localStorage.getItem(LS_KEY)||"[]"))}catch(e){return new Set()}}
+var mastered=loadSet();
+var cards=$$("#points .card");
+function saveMastered(){try{localStorage.setItem(LS_KEY,JSON.stringify(Array.from(mastered)))}catch(e){}}
+function refreshProgress(){
+  var n=0;cards.forEach(function(c){if(mastered.has(c.id))n++});
+  var total=cards.length,pct=total?Math.round(n/total*100):0;
+  $("#navBar").style.width=pct+"%";
+  $("#navPct").textContent=pct+"%";
+  $("#ringPct").textContent=pct+"%";
+  $("#ringFg").style.strokeDashoffset=(282.7*(1-pct/100)).toFixed(1);
+}
+function syncCard(card){
+  var on=mastered.has(card.id);
+  card.classList.toggle("mastered",on);
+  var btn=card.querySelector(".mbtn");
+  if(btn)btn.textContent=on?"✓ 已掌握":"标记掌握";
+}
+cards.forEach(function(card){
+  syncCard(card);
+  var btn=card.querySelector(".mbtn");
+  btn.addEventListener("click",function(){
+    if(mastered.has(card.id)){mastered.delete(card.id)}
+    else{mastered.add(card.id);toast("已标记掌握："+card.querySelector("h3").textContent)}
+    saveMastered();syncCard(card);refreshProgress();applyFilters();
+  });
+});
+refreshProgress();
+
+/* ---------- Toast ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200);
+}
+
+/* ---------- 筛选 / 搜索 ---------- */
+var state={type:"all",freq:"all",q:"",unmastered:false};
+function applyFilters(){
+  var shown=0;
+  cards.forEach(function(c){
+    var ok=true;
+    if(state.type!=="all"&&c.dataset.type.indexOf(state.type)<0)ok=false;
+    if(ok&&state.freq!=="all"&&c.dataset.freq!==state.freq)ok=false;
+    if(ok&&state.unmastered&&mastered.has(c.id))ok=false;
+    if(ok&&state.q&&c.textContent.toLowerCase().indexOf(state.q)<0)ok=false;
+    c.style.display=ok?"":"none";
+    if(ok)shown++;
+  });
+  $$("#points .sec-block").forEach(function(b){
+    var any=Array.prototype.some.call(b.querySelectorAll(".card"),function(c){return c.style.display!=="none"});
+    b.style.display=any?"":"none";
+  });
+  $("#countNote").textContent="显示 "+shown+" / "+cards.length;
+  var es=$("#emptyState");if(es)es.style.display=shown?"none":"block";
+}
+$("#searchInput").addEventListener("input",function(e){
+  state.q=e.target.value.trim().toLowerCase();applyFilters();
+});
+function bindFilter(id,key){
+  $("#"+id).addEventListener("click",function(e){
+    var b=e.target.closest(".fbtn");if(!b)return;
+    state[key]=b.dataset.v;
+    $$("#"+id+" .fbtn").forEach(function(x){x.classList.toggle("on",x===b)});
+    applyFilters();
+  });
+}
+bindFilter("typeFilter","type");bindFilter("freqFilter","freq");
+$("#unmasteredBtn").addEventListener("click",function(){
+  state.unmastered=!state.unmastered;
+  this.classList.toggle("armed",false);
+  this.style.color=state.unmastered?"var(--cyan)":"";
+  this.style.borderColor=state.unmastered?"var(--cyan)":"";
+  this.textContent=state.unmastered?"✓ 只看未掌握":"只看未掌握";
+  applyFilters();
+});
+
+/* ---------- 展开/收起易错点 ---------- */
+var expanded=false;
+$("#expandBtn").addEventListener("click",function(){
+  expanded=!expanded;
+  $$("details.trap").forEach(function(d){d.open=expanded});
+  this.textContent=expanded?"收起全部易错点":"展开全部易错点";
+});
+
+/* ---------- 清空进度（两步确认） ---------- */
+var resetArmed=false,resetTimer=null;
+$("#resetBtn").addEventListener("click",function(){
+  var b=this;
+  if(!resetArmed){
+    resetArmed=true;b.classList.add("armed");b.textContent="确认清空？";
+    resetTimer=setTimeout(function(){resetArmed=false;b.classList.remove("armed");b.textContent="清空进度"},2600);
+    return;
+  }
+  clearTimeout(resetTimer);resetArmed=false;b.classList.remove("armed");b.textContent="清空进度";
+  mastered.clear();saveMastered();cards.forEach(syncCard);refreshProgress();applyFilters();
+  toast("复习进度已清空");
+});
+
+/* ---------- 打印 ---------- */
+var printOpenState=[];
+window.addEventListener("beforeprint",function(){
+  printOpenState=$$("details.trap").map(function(d){return d.open});
+  $$("details.trap").forEach(function(d){d.open=true});
+});
+window.addEventListener("afterprint",function(){
+  $$("details.trap").forEach(function(d,i){d.open=!!printOpenState[i]});
+});
+$("#printBtn").addEventListener("click",function(){window.print()});
+
+/* ---------- 章节地图跳转 ---------- */
+$("#chmap").addEventListener("click",function(e){
+  var chip=e.target.closest(".chip");if(!chip)return;
+  var card=document.getElementById(chip.dataset.go);if(!card)return;
+  if(card.classList.contains("card")&&card.style.display==="none"){
+    state={type:"all",freq:"all",q:"",unmastered:false};
+    $("#searchInput").value="";
+    $$("#typeFilter .fbtn,#freqFilter .fbtn").forEach(function(x){x.classList.toggle("on",x.dataset.v==="all")});
+    var ub=$("#unmasteredBtn");ub.textContent="只看未掌握";ub.style.color="";ub.style.borderColor="";
+    applyFilters();
+  }
+  card.classList.add("in");
+  var tb=document.querySelector(".toolbar"),tbH=(card.closest("#points")&&tb&&getComputedStyle(tb).position==="sticky")?tb.offsetHeight:0;
+  window.scrollTo({top:card.getBoundingClientRect().top+window.scrollY-document.querySelector("nav").offsetHeight-tbH-12,behavior:"smooth"});
+  if(card.classList.contains("card")){
+    card.style.borderColor="var(--cyan)";
+    setTimeout(function(){card.style.borderColor=""},1600);
+  }
+});
+
+/* ---------- 滚动显现 ---------- */
+if("IntersectionObserver" in window){
+  var ro=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}});
+  },{threshold:.08});
+  $$(".reveal").forEach(function(el){ro.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- 导航 scroll-spy ---------- */
+var navAs=$$("#navLinks a");
+var secs=navAs.map(function(a){return document.querySelector(a.getAttribute("href"))});
+function spy(){
+  var y=window.scrollY+90,idx=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)idx=secs.length-1;
+  navAs.forEach(function(a,i){a.classList.toggle("active",i===idx)});
+}
+window.addEventListener("scroll",spy,{passive:true});spy();
+
+/* ---------- 自测题库 ---------- */
+var QUESTIONS=[
+ {"tag": "发展五阶段", "q": "嵌入式系统发展历程中，「以简单操作系统为核心、硬件使用嵌入式微处理器、通用性比较弱、系统开销小、效率高」描述的是（ ）。", "o": ["单片微型计算机 SCM 阶段", "微控制器 MCU 阶段", "片上系统 SoC 阶段", "以 Internet 为基础的嵌入式系统阶段"], "a": 1, "e": "第二阶段 MCU：以嵌入式微处理器为基础、以简单操作系统为核心，不断扩展外围与接口电路突显智能化控制能力；特点是种类繁多、通用性弱、系统开销小、效率高。第一阶段无操作系统用汇编；第三阶段兼容性好、内核小效率高。"},
+ {"tag": "发展五阶段", "q": "关于嵌入式系统发展第五阶段（智能化、云技术推动下），下列说法错误的是（ ）。", "o": ["特点是低能耗、高速度、高集成、高可信、适用环境广", "向端-端系统微型传感器设备和智能服务设备两个方向发展", "操作系统内核小、效率高、兼容性好", "是在云技术与智能化推动下形成的"], "a": 2, "e": "「能运行于各种不同类型微处理器、兼容性好、操作系统内核小效率高」是第三阶段片上系统 SoC 的特点；第五阶段特征是低能耗、高速度、高集成、高可信、适用环境广，并向微型传感设备与智能服务设备两个方向发展。"},
+ {"tag": "硬件组成", "q": "下列哪一项被教材称为「嵌入式系统必须具备的一种系统恢复能力」（ ）。", "o": ["定时/计数器 Timer", "看门狗电路 WatchDog", "JTAG 接口", "总线仲裁器"], "a": 1, "e": "看门狗电路是嵌入式系统必须具备的一种系统恢复能力，在系统发生软件问题和程序跑飞后使系统重新启动：计数器正常工作时自动计数、程序流程定期复位，卡死时定时器溢出进入中断处理并复位。"},
+ {"tag": "处理器分类", "q": "「装配在专门设计的电路板上，只保留与嵌入式应用有关的母板功能，必须外接 ROM、RAM、总线接口与各种外设，技术保密性较差」描述的是（ ）。", "o": ["MPU 微处理器", "MCU 微控制器", "DSP 数字信号处理器", "SoC 片上系统"], "a": 0, "e": "MPU 由通用 CPU 演变而来，优点是体积小、重量轻、成本低、可靠性高，但电路板上必须包括 ROM/RAM/总线接口/各种外设，降低系统可靠性、技术保密性较差。MCU 是单片化集成这些部件。"},
+ {"tag": "处理器分类", "q": "关于 DSP 数字信号处理器，下列说法正确的是（ ）。", "o": ["又称单片机，芯片内集成 Flash/RAM/定时器/串口", "通常对系统结构和指令特殊设计，采用哈佛结构，适合执行 DSP 算法", "用标准 VHDL 描述整个应用系统，大部分功能集成到单芯片", "主要负责并行渲染与 3D 加速"], "a": 1, "e": "DSP 对系统结构和指令进行了特殊设计（通常采用哈佛结构），适合执行 DSP 算法，编译效率高、指令执行速度高，代表为 TI TMS320 系列。A 是 MCU，C 是 SoC，D 是 GPU。"},
+ {"tag": "总线", "q": "按连接部件分类，「连接外部输入输出设备或其他不同计算机系统、又称外部总线或外设总线」的是（ ）。", "o": ["片内总线", "系统总线", "局部总线", "通信总线"], "a": 3, "e": "按连接部件分四类：片内总线（芯片内部元件）、系统总线（板级总线，连 CPU/主存/I/O）、局部总线（少数组件间交换数据）、通信总线（外部总线/外设总线，连外部设备或其他计算机系统）。片内/系统/局部都是内部总线。"},
+ {"tag": "GOA", "q": "通用开放式架构 GOA 的主要特点不包括（ ）。", "o": ["可移植性", "可互操作性", "可剪裁性", "强实时性"], "a": 3, "e": "GOA 四特点为可移植性、可互操作性、可剪裁性、易获得性。强实时性是嵌入式操作系统 EOS 的特点，且 GOA 是架构框架（以层次化架构风格为主要思想，规定 4 种直接接口与 4 种逻辑接口）。"},
+ {"tag": "层次化模式", "q": "关于层次化模式架构的封闭型与开放型，正确的是（ ）。", "o": ["封闭型只能调用同层或下一层，封装性好、移植性强", "开放型只能调用同层或下一层，性能较差", "封闭型可调用任意下层，性能较好", "开放型封装性好、移植性强"], "a": 0, "e": "封闭型：一层对象只能调用同一层或下一个底层的对象方法，封装性好、移植性强；开放型可调用同层或低于该层的任意一层方法，性能较好但破坏封装、移植性不如封闭型。"},
+ {"tag": "递归模式", "q": "递归模式架构的主要好处是（ ）。", "o": ["把复杂用例用逐步求精映射到设计架构，并在每步求精细化时验证可靠性与实时性", "提高开放型分层的性能", "消除所有层间调用约束", "替代 BSP 完成硬件驱动"], "a": 0, "e": "递归模式解决「复杂系统分解且分解过程可扩展」的问题，靠重复应用简单的包含关系实现；好处是复杂用例用逐步求精映射到设计架构，每步求精细化时进行系统可靠性和实时性的验证，含自顶向下与自底向上两种工作流。"},
+ {"tag": "EOS 特点", "q": "下列不属于嵌入式操作系统 EOS 特点的是（ ）。", "o": ["可剪裁性、可移植性", "强实时性、强确定性", "强稳定性、弱交互性", "强交互性、弱确定性"], "a": 3, "e": "EOS 特点含可剪裁性、可移植性、强实时性、强紧凑性、高质量代码、强定制性、标准接口、强稳定性弱交互性、强确定性、操作简洁、强硬件适应性、可固化性。「强交互性、弱确定性」正好反了。"},
+ {"tag": "EOS 架构", "q": "在嵌入式操作系统一般架构中，与处理器硬件相关的驱动和与处理器外围芯片相关的驱动分别称为（ ）。", "o": ["BSP 与 ASP", "ASP 与 BSP", "API 与 HDF", "BootLoader 与 Driver"], "a": 1, "e": "与处理器硬件相关的驱动称 ASP（结构支持包），与处理器外围芯片相关的驱动称 BSP（板级支持包）。操作系统核心由内核与可配置库组成；内核完成任务管理、内存管理、任务间通信管理、时钟管理和中断管理。"},
+ {"tag": "内核架构", "q": "关于微内核架构，下列说法错误的是（ ）。", "o": ["用户服务与内核服务在不同地址空间中实现", "客户端程序与用户空间服务通过消息传递建立通信", "结构清晰、代码量少、移植性与伸缩扩展性好", "执行速度快、性能高于宏内核"], "a": 3, "e": "微内核中用户服务和内核服务在不同地址空间实现，通过消息传递通信，因此执行速度相对较慢、性能偏低是其缺点；宏内核用户服务与内核服务在同一空间实现，代码耦合度非常高。"},
+ {"tag": "实时调度", "q": "下列调度算法中属于静态优先级调度算法的是（ ）。", "o": ["EDF 最早截止时间优先", "LLF 最低松弛度优先", "RMS 单调速率调度", "在线优先级驱动调度"], "a": 2, "e": "教材明确：静态调度算法中任务优先级设计时已确定且运行中不变（如 RMS）；动态调度算法中优先级运行中确定并可能不断变化（如 EDF）。RMS 是经典的周期性任务静态优先级调度算法。"},
+ {"tag": "实时调度", "q": "在 EOS 任务管理中，任务是调度的最小单位，其三种工作状态是（ ）。", "o": ["新建、就绪、终止", "执行、就绪、阻塞", "运行、挂起、睡眠", "提交、后备、完成"], "a": 1, "e": "任务有 3 种工作状态：执行状态（获得处理机）、就绪状态（已获处理机以外资源，待获得处理机即可执行）、阻塞状态（因等待事件发生无法执行而放弃处理机）。EOS 大都支持优先级抢占调度与时间片轮转调度。"},
+ {"tag": "嵌入式数据库", "q": "「数据常驻内存、无磁盘 I/O、执行时间可预测，是实时系统和数据库系统的有机结合」描述的是（ ）。", "o": ["MMDB 基于内存的数据库", "FDB 基于文件的数据库", "NDB 基于网络的数据库", "数据库服务器"], "a": 0, "e": "按存储位置分类：MMDB（内存，实时性极强，典型 eXtremeDB）、FDB（文件，访问简单安全性低，典型 SQLite）、NDB（客户端+通信协议+远程服务端，无需解析 SQL、客户端小、利于代码重用）。"},
+ {"tag": "嵌入式数据库", "q": "下列不属于嵌入式数据库四大特殊功能的是（ ）。", "o": ["足够高效的数据存储机制", "数据安全控制（锁机制）", "实时事务管理机制", "分布式查询优化与分片透明"], "a": 3, "e": "嵌入式数据库四大特殊功能为高效数据存储机制、数据安全控制（锁机制）、实时事务管理机制、数据库恢复机制（历史数据存储）。分片透明属于分布式数据库内容，不是第2版 16.2.3 教材内容。"},
+ {"tag": "嵌入式中间件", "q": "嵌入式中间件的主要作用与三大常用功能分别是（ ）。", "o": ["屏蔽底层操作系统异构性；网络通信、存储管理、数据处理", "提供 SQL 解析；高效存储、锁、实时事务、恢复", "替代 RTOS 完成任务调度；EDF、LLF、RMS", "管理编译器；GCC、Workbench、MULTI"], "a": 0, "e": "嵌入式中间件处于嵌入式应用与操作系统之间，主要作用是对应用屏蔽底层操作系统的异构性；三大常用功能是网络通信（框架与基本通信接口）、存储管理（跨平台跨介质存储接口）、数据处理（分布式框架与事务间互操作接口）。"},
+ {"tag": "开发环境", "q": "利用目标板上 JTAG 边界扫描接口进行的软件调试方法称为（ ）。", "o": ["模拟器方法", "在线仿真器 ICE", "监控器方法", "JTAG 仿真器"], "a": 3, "e": "四种调试方法：模拟器（纯软件，均在主机运行）、ICE（完全仿造目标 CPU、仿真头连接目标板）、监控器（主机经串口与目标机监控程序通信、被调试程序下载到目标机运行）、JTAG 仿真器（利用目标板 JTAG 边界扫描接口）。"},
+ {"tag": "ABSD", "q": "关于 ABSD 方法，下列说法正确的是（ ）。", "o": ["由业务、质量和功能需求的组合驱动，自顶向下递归细化，强调使用软件架构模板", "以一组质量属性场景为输入，经历七个开发阶段", "基于实时结构化分析方法，把系统划分为多个并发任务", "把模块分解建立在软件必须满足的功能需求之上"], "a": 0, "e": "ABSD 强调由业务、质量和功能需求组合驱动；自顶向下递归细化，以系统功能分解为基础，通过选择架构风格实现质量和业务需求，强调使用软件架构模板，需求抽取分析与设计活动并行。B 是 ADD，C 是 DARTS。"},
+ {"tag": "ADD", "q": "采用 ADD 方法进行软件开发时，不经历下列哪一阶段（ ）。", "o": ["选择驱动因子", "实体化元素和定义接口", "草拟视图和分析评价", "用 RTSA 开发系统规范"], "a": 3, "e": "ADD 七阶段为评审、选择驱动因子、选择系统元素、选择设计概念、实体化元素和定义接口、草拟视图、分析评价。「用 RTSA 开发系统规范」是 DARTS 五部分的第一步。"},
+ {"tag": "DARTS", "q": "关于 DARTS 方法的不足，正确的是（ ）。", "o": ["不支持并发任务划分", "使用信息隐藏技术封装数据存储，封装性不好", "完全不依赖前期分析结果", "不提供任务间接口指南"], "a": 1, "e": "DARTS 优势是强调并发任务分解、提供确认任务标准与接口指南、强调任务架构图、提供 RTSA 规格到实时结构化设计的转换；不足是信息隐藏封装数据存储导致封装性不好，且高度依赖 RTSA 阶段成果。"},
+ {"tag": "鸿蒙案例", "q": "鸿蒙操作系统架构由下至上依次为（ ）。", "o": ["内核层、系统服务层、应用框架层、应用层", "应用层、应用框架层、系统服务层、内核层", "硬件层、BSP、RTOS、应用软件", "内核层、驱动层、中间件层、应用层"], "a": 0, "e": "鸿蒙采用层次式架构：内核层 → 系统服务层 → 应用框架层 → 应用层；采用分布式设计理念，实现分布式软总线、分布式设备系统虚拟化、分布式数据管理、分布式任务调度四种分布式能力。"}
+];
+var quiz={order:[],idx:0,score:0,answered:false,wrong:[]};
+function bestScore(){try{return parseInt(localStorage.getItem(LS_BEST)||"-1",10)}catch(e){return -1}}
+function showBest(){
+  var b=bestScore();
+  $("#quizBest").textContent=b>=0?("最佳记录 "+b+" / "+QUESTIONS.length):"尚无记录";
+}
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+function startQuiz(){
+  quiz.order=shuffle(QUESTIONS.map(function(_,i){return i}));
+  quiz.idx=0;quiz.score=0;quiz.answered=false;quiz.wrong=[];
+  showBest();renderQ();
+}
+function renderQ(){
+  var q=QUESTIONS[quiz.order[quiz.idx]];
+  quiz.answered=false;
+  $("#quizNo").textContent="QUESTION "+String(quiz.idx+1).padStart(2,"0")+" / "+QUESTIONS.length;
+  $("#quizTrack").style.width=(quiz.idx/QUESTIONS.length*100)+"%";
+  var html='<div class="q-text"><span class="qtag">'+q.tag+'</span>'+q.q+'</div><div class="opts">';
+  q.o.forEach(function(opt,i){
+    html+='<button class="opt" data-i="'+i+'"><span class="ol">'+"ABCD"[i]+'</span><span>'+opt+'</span></button>';
+  });
+  html+='</div><div class="q-explain" id="qExplain"></div><button class="q-next" id="qNext">'+
+    (quiz.idx===QUESTIONS.length-1?"查看结果 →":"下一题 →")+'</button>';
+  $("#quizBox").innerHTML=html;
+}
+function renderResult(){
+  $("#quizNo").textContent="RESULT";
+  $("#quizTrack").style.width="100%";
+  var s=quiz.score,n=QUESTIONS.length,pct=Math.round(s/n*100);
+  if(s>bestScore()){try{localStorage.setItem(LS_BEST,String(s))}catch(e){}}
+  showBest();
+  var color=pct>=90?"var(--green)":pct>=70?"var(--cyan)":pct>=50?"var(--amber)":"var(--red)";
+  var msg=pct>=90?"<b>稳了！</b>本章考点已基本拿下，考前再扫一遍口诀即可。":
+          pct>=70?"<b>不错。</b>把错题对应的考点卡再过一遍，重点看易错点。":
+          pct>=50?"<b>及格边缘。</b>建议回到考点精讲，优先复习 ★★★ 卡片。":
+          "<b>需要回炉。</b>先通读考点精讲与两张必考图，再来一轮。";
+  var html='<div class="quiz-result"><div class="score" style="color:'+color+'">'+s+'<small> / '+n+'</small></div>'+
+    '<div class="rmsg">'+msg+'</div>';
+  if(quiz.wrong.length){
+    html+='<div class="rwrong">';
+    quiz.wrong.forEach(function(w){
+      html+='<div class="rw"><b>✗ '+w.tag+'</b> · '+w.q+'<br><span class="ca">正确答案：'+"ABCD"[w.a]+'. '+w.o[w.a]+'</span></div>';
+    });
+    html+='</div>';
+  }
+  html+='<button class="q-next show" id="qRestart">↻ 再练一轮（题目乱序）</button></div>';
+  $("#quizBox").innerHTML=html;
+}
+$("#quizBox").addEventListener("click",function(e){
+  var opt=e.target.closest(".opt");
+  if(opt&&!quiz.answered){
+    var q=QUESTIONS[quiz.order[quiz.idx]];
+    var pick=parseInt(opt.dataset.i,10);
+    quiz.answered=true;
+    var ok=pick===q.a;
+    if(ok)quiz.score++;else quiz.wrong.push(q);
+    $$("#quizBox .opt").forEach(function(b){
+      b.disabled=true;
+      var i=parseInt(b.dataset.i,10);
+      if(i===q.a)b.classList.add("correct");
+      else if(i===pick)b.classList.add("wrong");
+    });
+    var ex=$("#qExplain");
+    ex.innerHTML='<span class="verdict '+(ok?"ok":"no")+'">'+(ok?"✓ 回答正确":"✗ 回答错误")+'</span><b>解析：</b>'+q.e;
+    ex.classList.add("show");
+    $("#qNext").classList.add("show");
+    $("#quizTrack").style.width=((quiz.idx+1)/QUESTIONS.length*100)+"%";
+    return;
+  }
+  if(e.target.closest("#qNext")){
+    quiz.idx++;
+    if(quiz.idx>=QUESTIONS.length)renderResult();else renderQ();
+    return;
+  }
+  if(e.target.closest("#qRestart"))startQuiz();
+});
+startQuiz();
+applyFilters();
+/* ---------- 右侧笔记：仅负责展开/收起，内容直接写在 HTML 的 .np-note 里 ---------- */
+function setNotesOpen(on){document.body.classList.toggle("notes-open",on)}
+$("#noteToggle").addEventListener("click",function(){setNotesOpen(!document.body.classList.contains("notes-open"))});
+$("#npClose").addEventListener("click",function(){setNotesOpen(false)});
+setNotesOpen(window.innerWidth>=1400);
+
+})();
+</script>
+</body>
+</html>

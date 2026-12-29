@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第20章 · 系统架构设计师论文写作要点考点手册 — 系统架构设计师</title>
+<meta name="description" content="系统架构设计师第20章系统架构设计师论文写作要点考点手册。">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+:root{
+  --bg:#070d1a; --surface:#0c1526; --surface2:#101c33; --overlay:#152441;
+  --line:#1c3054; --line2:#27406e;
+  --ink:#dce8ff; --muted:#8ba1c9; --faint:#5c7099;
+  --blue:#3f8cff; --cyan:#2fd4f5; --amber:#ffb224; --magenta:#f46bcb;
+  --green:#3ddc97; --red:#ff6b6b; --violet:#8f7bff;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --nav-h:58px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.75; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 12% -6%, rgba(63,140,255,.16), transparent 60%),
+    radial-gradient(760px 460px at 92% 4%, rgba(47,212,245,.10), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(143,123,255,.10), transparent 62%),
+    var(--bg);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background:
+    repeating-linear-gradient(0deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px);
+  mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+  -webkit-mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+}
+::selection{background:rgba(63,140,255,.4)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--surface)}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--surface)}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+section{scroll-margin-top:calc(var(--nav-h) + 18px)}
+
+/* ---------- 顶部导航 ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:100;
+  display:flex; align-items:center; gap:14px; padding:0 20px;
+  background:rgba(9,15,29,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  font-family:var(--mono);font-weight:700;font-size:13px;color:#fff;
+  box-shadow:0 0 18px rgba(63,140,255,.45);
+}
+.brand-txt{font-weight:700;font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.brand-txt small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:400;letter-spacing:1.5px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  padding:6px 12px;border-radius:7px;font-size:13px;color:var(--muted);
+  white-space:nowrap;transition:.18s;border:1px solid transparent;
+}
+.nav-links a:hover{color:var(--ink);background:var(--overlay)}
+.nav-links a.active{color:var(--cyan);background:rgba(47,212,245,.1);border-color:rgba(47,212,245,.3)}
+.nav-progress{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-progress .bar{width:86px;height:6px;border-radius:3px;background:var(--overlay);overflow:hidden}
+.nav-progress .bar i{display:block;height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .4s}
+.nav-progress span{font-family:var(--mono);font-size:11px;color:var(--green);min-width:38px;text-align:right}
+.nav-back{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+  padding:6px 10px;border-radius:7px;border:1px solid var(--line);
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  background:transparent;transition:.18s;white-space:nowrap;
+}
+.nav-back:hover{color:var(--cyan);border-color:rgba(47,212,245,.5);background:rgba(47,212,245,.08)}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:64px 0 8px;flex-wrap:wrap}
+.sec-head .no{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:2px}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:1px}
+.sec-head .sub{font-size:13px;color:var(--muted)}
+.sec-rule{height:2px;margin-bottom:24px;border-radius:1px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan) 30%,var(--violet) 60%,transparent)}
+
+/* ---------- Hero ---------- */
+header.hero{padding:calc(var(--nav-h) + 54px) 0 10px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:36px;align-items:center}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--amber)}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.22;font-weight:900;letter-spacing:1px}
+h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{margin-top:16px;color:var(--muted);font-size:15px;max-width:56ch}
+.hero-desc b{color:var(--ink)}
+.hero-tags{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.htag{
+  padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid;
+  display:flex;align-items:center;gap:8px;
+}
+.htag .dot{width:7px;height:7px;border-radius:50%}
+.htag.mc{color:var(--cyan);border-color:rgba(47,212,245,.35);background:rgba(47,212,245,.07)}
+.htag.mc .dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.htag.case{color:var(--amber);border-color:rgba(255,178,36,.35);background:rgba(255,178,36,.07)}
+.htag.case .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.htag.essay{color:var(--magenta);border-color:rgba(244,107,203,.35);background:rgba(244,107,203,.07)}
+.htag.essay .dot{background:var(--magenta);box-shadow:0 0 8px var(--magenta)}
+.hero-panel{
+  background:linear-gradient(160deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:16px;padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+  position:relative;overflow:hidden;
+}
+.hero-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green))}
+.ring-row{display:flex;align-items:center;gap:20px}
+.ring-box{position:relative;width:104px;height:104px;flex-shrink:0}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-box .ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-txt b{font-family:var(--mono);font-size:22px;color:var(--green)}
+.ring-txt small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
+.ring-info h3{font-size:15px;margin-bottom:4px}
+.ring-info p{font-size:12.5px;color:var(--muted)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.hstat{background:var(--overlay);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.hstat b{font-family:var(--mono);font-size:20px;display:block}
+.hstat:nth-child(1) b{color:var(--cyan)} .hstat:nth-child(2) b{color:var(--amber)} .hstat:nth-child(3) b{color:var(--magenta)} .hstat:nth-child(4) b{color:var(--violet)}
+.hstat span{font-size:11px;color:var(--muted)}
+.hero-note{margin-top:16px;font-size:12px;color:var(--faint);border-top:1px dashed var(--line2);padding-top:12px}
+.hero-note em{color:var(--amber);font-style:normal}
+
+/* 章节地图 */
+.chmap{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{
+  font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:99px;
+  border:1px solid var(--line2);color:var(--muted);background:var(--surface);
+  transition:.18s;cursor:pointer;
+}
+.chip:hover{border-color:var(--blue);color:var(--cyan);transform:translateY(-1px)}
+.chip b{color:var(--blue);margin-right:6px;font-weight:600}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  position:sticky;top:var(--nav-h);z-index:60;margin:26px 0 20px;
+  background:rgba(12,21,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line2);border-radius:12px;padding:12px 14px;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.search{
+  flex:1;min-width:180px;display:flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;
+}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,212,245,.12)}
+.search svg{flex-shrink:0;opacity:.6}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-size:13.5px;font-family:inherit;min-width:0}
+.search input::placeholder{color:var(--faint)}
+.fgroup{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px}
+.fbtn{border:none;background:none;color:var(--muted);font-size:12.5px;padding:5px 11px;border-radius:6px;transition:.15s;white-space:nowrap}
+.fbtn:hover{color:var(--ink)}
+.fbtn.on{background:var(--overlay);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(47,212,245,.35)}
+.fbtn.on.fa{color:var(--amber);box-shadow:inset 0 0 0 1px rgba(255,178,36,.35)}
+.tbtn{
+  border:1px solid var(--line2);background:var(--surface2);color:var(--muted);
+  font-size:12.5px;padding:7px 13px;border-radius:8px;transition:.15s;white-space:nowrap;
+}
+.tbtn:hover{color:var(--ink);border-color:var(--blue)}
+.tbtn.warn:hover{color:var(--red);border-color:var(--red)}
+.tbtn.armed{color:var(--red);border-color:var(--red);background:rgba(255,107,107,.1)}
+.count-note{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+
+/* ---------- 考点卡片 ---------- */
+.group-label{
+  display:flex;align-items:center;gap:12px;margin:30px 0 14px;
+  font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--violet);
+}
+.group-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px;align-items:stretch}
+.sec-block{display:flex;flex-direction:column;min-width:0}
+.sec-block.wide{grid-column:1/-1}
+.sec-block>.group-label{margin:0 0 12px}
+.sec-block>.cards{flex:1}
+.sec-block>.cards.single{grid-template-columns:1fr}
+.sec-block>.cards.single>.card{height:100%}
+.card{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));
+  border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+  transition:border-color .2s, transform .2s, box-shadow .2s;position:relative;overflow:hidden;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.card.wide{grid-column:1/-1}
+.card.mastered{border-color:rgba(61,220,151,.4)}
+.card.mastered::after{
+  content:"已掌握";position:absolute;top:10px;right:-30px;transform:rotate(38deg);
+  background:rgba(61,220,151,.16);color:var(--green);font-size:10.5px;font-family:var(--mono);
+  padding:2px 30px;border-top:1px solid rgba(61,220,151,.35);border-bottom:1px solid rgba(61,220,151,.35);
+  letter-spacing:2px;pointer-events:none;z-index:0;
+}
+.card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-no{
+  font-family:var(--mono);font-size:12px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:7px;padding:3px 8px;flex-shrink:0;margin-top:2px;
+}
+.card-title{flex:1;min-width:0}
+.card-title h3{font-size:17px;font-weight:800;letter-spacing:.5px}
+.card-title .ref{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:1px}
+.stars{font-size:12px;letter-spacing:2px;color:var(--amber);white-space:nowrap;margin-top:3px;position:relative;z-index:1}
+.stars .off{color:var(--line2)}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tag{font-size:10.5px;font-family:var(--mono);padding:2px 9px;border-radius:99px;border:1px solid;letter-spacing:1px}
+.tag.mc{color:var(--cyan);border-color:rgba(47,212,245,.4)}
+.tag.case{color:var(--amber);border-color:rgba(255,178,36,.4)}
+.tag.essay{color:var(--magenta);border-color:rgba(244,107,203,.4)}
+.mbtn{
+  margin-left:auto;font-size:11.5px;padding:4px 12px;border-radius:99px;
+  border:1px solid var(--line2);background:none;color:var(--muted);transition:.18s;
+}
+.mbtn:hover{border-color:var(--green);color:var(--green)}
+.card.mastered .mbtn{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.5);color:var(--green)}
+.card p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.card p b,.card li b{color:var(--ink)}
+.card p .hl,.card li .hl{color:var(--amber);font-weight:600}
+.card p .hc,.card li .hc{color:var(--cyan);font-weight:600}
+.card ul,.card ol{margin:0 0 10px 2px;list-style:none}
+.card li{font-size:13.5px;color:var(--muted);padding:3px 0 3px 20px;position:relative}
+.card li::before{content:"▸";position:absolute;left:4px;color:var(--blue)}
+.card ol{counter-reset:oli}
+.card ol li{counter-increment:oli;padding-left:26px}
+.card ol li::before{content:counter(oli,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--cyan);left:0;top:6px}
+.kbox{
+  border-left:3px solid var(--amber);background:rgba(255,178,36,.06);
+  border-radius:0 9px 9px 0;padding:9px 14px;margin:12px 0;font-size:13px;
+}
+.kbox .kl{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:2px;display:block;margin-bottom:2px}
+.kbox span{color:var(--ink)}
+details.trap{border:1px dashed rgba(255,107,107,.35);border-radius:9px;margin-top:10px;background:rgba(255,107,107,.04)}
+details.trap summary{
+  cursor:pointer;list-style:none;padding:8px 14px;font-size:12.5px;color:var(--red);
+  display:flex;align-items:center;gap:8px;user-select:none;
+}
+details.trap summary::-webkit-details-marker{display:none}
+details.trap summary::before{content:"▸";transition:transform .2s;font-size:11px}
+details.trap[open] summary::before{transform:rotate(90deg)}
+details.trap .trap-body{padding:0 14px 10px;font-size:12.8px;color:var(--muted)}
+details.trap .trap-body b{color:var(--red)}
+.tbl-scroll{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:420px}
+th{
+  font-family:var(--mono);font-size:11px;letter-spacing:1px;text-align:left;
+  background:var(--overlay);color:var(--cyan);padding:9px 13px;border-bottom:1px solid var(--line2);white-space:nowrap;
+}
+td{padding:8px 13px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)} td .c{color:var(--cyan)} td .a{color:var(--amber)} td .m{color:var(--magenta)}
+tbody tr:hover td{background:rgba(63,140,255,.045)}
+.code-ish{
+  font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:12px 15px;margin:10px 0;color:var(--muted);overflow-x:auto;line-height:1.9;white-space:pre;
+}
+.code-ish .t{color:var(--cyan)} .code-ish .at{color:var(--amber)} .code-ish .cm{color:var(--faint)}
+.empty-state{
+  display:none;text-align:center;padding:56px 20px;color:var(--faint);
+  border:1px dashed var(--line2);border-radius:14px;font-size:14px;
+}
+.empty-state b{color:var(--muted)}
+
+/* ---------- 图解 ---------- */
+.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dpanel{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);
+  border-radius:14px;padding:20px 22px;
+}
+.dpanel.wide{grid-column:1/-1}
+.dpanel h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.dpanel .dsub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.dpanel svg{width:100%;height:auto;display:block}
+.svg-label{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.svg-small{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.svg-tiny{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+
+/* ---------- 口诀 ---------- */
+.mn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mn{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  transition:.2s;position:relative;overflow:hidden;
+}
+.mn:hover{border-color:rgba(255,178,36,.45);transform:translateY(-2px)}
+.mn::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--magenta))}
+.mn h4{font-size:13px;color:var(--amber);margin-bottom:6px;font-family:var(--mono);letter-spacing:1px}
+.mn .verse{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:1px;margin-bottom:6px}
+.mn p{font-size:12px;color:var(--muted)}
+
+/* ---------- 自测 ---------- */
+.quiz-shell{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line2);
+  border-radius:16px;padding:26px 28px;position:relative;overflow:hidden;
+}
+.quiz-shell::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--magenta),var(--violet),var(--blue))}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.quiz-head .qno{font-family:var(--mono);font-size:12px;color:var(--violet);letter-spacing:2px}
+.quiz-track{flex:1;min-width:120px;height:6px;background:var(--overlay);border-radius:3px;overflow:hidden}
+.quiz-track i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--magenta));transition:width .35s;border-radius:3px}
+.quiz-best{font-family:var(--mono);font-size:11.5px;color:var(--amber)}
+.q-text{font-size:16.5px;font-weight:700;margin-bottom:18px;line-height:1.7}
+.q-text .qtag{font-size:10.5px;font-family:var(--mono);color:var(--cyan);border:1px solid rgba(47,212,245,.4);border-radius:99px;padding:2px 9px;vertical-align:3px;margin-right:10px;letter-spacing:1px}
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:var(--bg);border:1px solid var(--line2);border-radius:10px;
+  padding:11px 15px;color:var(--muted);font-size:14px;transition:.16s;line-height:1.6;
+}
+.opt .ol{font-family:var(--mono);font-weight:700;color:var(--blue);flex-shrink:0}
+.opt:not(:disabled):hover{border-color:var(--cyan);color:var(--ink);transform:translateX(4px)}
+.opt:disabled{cursor:default;opacity:.75}
+.opt.correct{border-color:var(--green);background:rgba(61,220,151,.1);color:var(--ink);opacity:1}
+.opt.correct .ol{color:var(--green)}
+.opt.wrong{border-color:var(--red);background:rgba(255,107,107,.1);color:var(--ink);opacity:1}
+.opt.wrong .ol{color:var(--red)}
+.q-explain{
+  display:none;margin-top:16px;border-left:3px solid var(--violet);background:rgba(143,123,255,.07);
+  border-radius:0 10px 10px 0;padding:12px 16px;font-size:13.5px;color:var(--muted);
+}
+.q-explain.show{display:block;animation:fadeUp .3s ease}
+.q-explain b{color:var(--ink)}
+.q-explain .verdict{font-weight:800;margin-right:8px}
+.q-explain .verdict.ok{color:var(--green)} .q-explain .verdict.no{color:var(--red)}
+.q-next{
+  display:none;margin-top:16px;background:linear-gradient(100deg,var(--blue),var(--violet));
+  border:none;color:#fff;font-size:14px;font-weight:700;padding:10px 26px;border-radius:9px;
+  transition:.18s;letter-spacing:1px;
+}
+.q-next.show{display:inline-block;animation:fadeUp .3s ease}
+.q-next:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(63,140,255,.4)}
+.quiz-result{text-align:center;padding:14px 0}
+.quiz-result .score{font-family:var(--mono);font-size:56px;font-weight:800;line-height:1.1}
+.quiz-result .score small{font-size:20px;color:var(--faint)}
+.quiz-result .rmsg{font-size:15px;color:var(--muted);margin:10px 0 18px}
+.quiz-result .rmsg b{color:var(--ink)}
+.rwrong{text-align:left;max-width:640px;margin:0 auto 18px;display:grid;gap:8px}
+.rwrong .rw{
+  font-size:12.8px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:9px 14px;
+}
+.rwrong .rw b{color:var(--red)} .rwrong .rw .ca{color:var(--green)}
+
+/* ---------- 论文 ---------- */
+.essay-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.epanel{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.epanel h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.epanel h3 .eb{width:8px;height:8px;border-radius:2px;background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
+.epanel li{font-size:13.5px;color:var(--muted);padding:4px 0 4px 20px;position:relative;list-style:none}
+.epanel li::before{content:"◆";position:absolute;left:2px;color:var(--magenta);font-size:9px;top:9px}
+.epanel li b{color:var(--ink)}
+.essay-frame{counter-reset:ef}
+.essay-frame li{counter-increment:ef;padding-left:34px;margin-bottom:8px}
+.essay-frame li::before{
+  content:counter(ef);font-family:var(--mono);font-size:11px;color:var(--magenta);
+  border:1px solid rgba(244,107,203,.45);border-radius:6px;width:20px;height:20px;
+  display:grid;place-items:center;top:6px;left:0;
+}
+
+/* ---------- 页脚 / 其他 ---------- */
+footer{margin:70px 0 40px;text-align:center;color:var(--faint);font-size:12px;font-family:var(--mono);letter-spacing:1px}
+footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);z-index:200;
+  background:var(--overlay);border:1px solid var(--green);color:var(--green);
+  font-size:13px;padding:10px 22px;border-radius:99px;transition:transform .3s;pointer-events:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-grid>*{animation:fadeUp .7s ease backwards}
+.hero-grid>*:nth-child(2){animation-delay:.15s}
+.chmap{animation:fadeUp .7s .3s ease backwards}
+/* ---------- 右侧笔记栏 ---------- */
+.note-panel{
+  position:fixed; top:calc(var(--nav-h) + 14px); right:14px; bottom:14px; z-index:90;
+  width:330px; max-height:calc(100vh - var(--nav-h) - 28px);
+  display:flex; flex-direction:column;
+  background:linear-gradient(170deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2); border-radius:14px;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);
+  transform:translateX(calc(100% + 24px)); opacity:0; pointer-events:none;
+  transition:transform .28s ease, opacity .28s ease;
+}
+body.notes-open .note-panel{transform:none;opacity:1;pointer-events:auto}
+.np-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.np-title{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.np-title b{font-size:13px;letter-spacing:1px;color:var(--ink)}
+.np-close{border:1px solid var(--line);background:none;color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;font-size:12px;flex-shrink:0}
+.np-close:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+.np-body{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:12px}
+.np-item{display:flex;flex-direction:column;flex:1;min-height:132px}
+.np-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.np-label b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.3)}
+.np-note{
+  flex:1;min-height:110px;overflow-y:auto;
+  background:var(--bg); border:1px solid var(--line); border-radius:9px;
+  padding:8px 10px; font-size:12.5px; line-height:1.7; color:var(--muted);
+}
+.np-note:empty{
+  border:1.5px dashed rgba(47,212,245,.55);
+  background:
+    repeating-linear-gradient(135deg, rgba(47,212,245,.05) 0 10px, transparent 10px 20px),
+    var(--bg);
+  display:grid; place-items:center; text-align:center; padding:14px 12px;
+}
+.np-note:empty::before{
+  content:"✎ 空白笔记\A在 HTML 里此 div 内填写";
+  white-space:pre-line;
+  color:rgba(47,212,245,.72);
+  font-family:var(--mono); font-size:11px; line-height:1.9; letter-spacing:.5px;
+}
+.np-note p{font-size:12.5px;margin:0 0 6px}
+.np-note p:last-child{margin-bottom:0}
+.np-note b{color:var(--ink)}
+.np-note ul{margin:0 0 6px 2px;list-style:none}
+.np-note li{font-size:12.5px;padding:2px 0 2px 16px;position:relative}
+.np-note li::before{content:"▸";position:absolute;left:2px;color:var(--blue)}
+.np-note a{color:var(--cyan)}
+.note-toggle{
+  position:fixed; top:50%; right:0; transform:translateY(-50%); z-index:91;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:12px 6px; border-radius:10px 0 0 10px;
+  border:1px solid var(--line2); border-right:none;
+  background:rgba(16,28,51,.92); color:var(--muted); font-size:12px; letter-spacing:2px;
+  transition:right .28s ease, color .18s, border-color .18s;
+}
+.note-toggle:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+body.notes-open .note-toggle{right:344px}
+.note-toggle span{writing-mode:vertical-rl}
+@media (min-width:1360px){
+  body.notes-open{padding-right:356px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-width:960px){
+  .hero-grid,.cards,.sec-grid,.diagrams,.essay-grid{grid-template-columns:1fr}
+  .mn-grid{grid-template-columns:1fr 1fr}
+  .brand-txt small{display:none}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 14px}
+  .mn-grid{grid-template-columns:1fr}
+  .nav-progress .bar{width:52px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .toolbar{position:static}
+  .count-note{margin-left:0;width:100%}
+  .card{padding:16px}
+  .quiz-shell{padding:18px 16px}
+}
+@media print{
+  body{background:#fff;color:#111;font-size:12px}
+  body::before,body::after,nav,.toolbar,.toast,.mbtn,.q-next,.quiz-shell,.hero-panel{display:none!important}
+  body.notes-open{padding-right:0}
+  .note-panel,.note-toggle{display:none!important}
+  .card,.dpanel,.epanel,.mn,.quiz-shell{break-inside:avoid;border-color:#ccc!important}
+  .card,.dpanel,.epanel{box-shadow:none}
+  .reveal{opacity:1!important;transform:none!important}
+  a{color:#111}
+}
+
+.card .sub-h{
+  display:flex;align-items:center;gap:8px;margin:16px 0 7px;padding-bottom:5px;
+  border-bottom:1px dashed var(--line2);font-family:var(--mono);font-size:11.5px;
+  letter-spacing:1.4px;color:var(--cyan);
+}
+.card .sub-h:first-child{margin-top:0}
+.card .sub-h i{
+  font-style:normal;font-size:10px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:4px;padding:1px 6px;letter-spacing:0;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="brand-mark">20</div>
+    <div class="brand-txt">论文写作考点手册<small>SYSTEM ARCHITECT · CH.20</small></div>
+  </div>
+  <a class="nav-back" href="arch.html" title="返回章节列表">← 目录</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#overview" class="active">考情</a>
+    <a href="#points">考点精讲</a>
+    <a href="#compare">对比汇总</a>
+    <a href="#diagrams">图解</a>
+    <a href="#mnemonics">口诀</a>
+    <a href="#quiz">自测</a>
+    <a href="#essay">论文</a>
+  </div>
+  <div class="nav-progress" title="考点掌握进度">
+    <div class="bar"><i id="navBar"></i></div>
+    <span id="navPct">0%</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 考情总览 ================= -->
+<header class="hero" id="overview">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
+      <h1>第20章<br><span class="grad">架构设计师论文写作</span><br>要点全解 · 应试总纲</h1>
+      <p class="hero-desc">本章是<b>论文科目本身的应试总纲</b>，不对应上午综合知识或下午案例：先讲写作注意事项（准备工作与论文写作格式），再讲如何解答试题（解答步骤与解答实例），然后是如何写好摘要、写好正文与摘要和正文的关系，最后列出常见问题及解决办法。全章按 <b>20.1 – 20.4 目录顺序</b>罗列，格式与字数红线统一收在文末「对比汇总」。</p>
+      <div class="hero-tags">
+        <div class="htag essay"><span class="dot"></span>论文科目 · 120 分钟</div><div class="htag mc"><span class="dot"></span>满分 75 分 · 45 分合格</div><div class="htag case"><span class="dot"></span>4 选 1 作答</div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="ring-row">
+        <div class="ring-box">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="45" fill="none" stroke="#152441" stroke-width="8"/>
+            <circle id="ringFg" cx="52" cy="52" r="45" fill="none" stroke="url(#ringGrad)" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#2fd4f5"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="ring-txt"><div><b id="ringPct">0%</b><small>已掌握</small></div></div>
+        </div>
+        <div class="ring-info">
+          <h3>复习进度</h3>
+          <p>点击每张考点卡右上角的「标记掌握」，进度自动保存在本机，下次打开继续。</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>12</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>3</b><span>对比汇总表</span></div>
+        <div class="hstat"><b>8</b><span>速记口诀</span></div>
+        <div class="hstat"><b>22</b><span>考点仿真题</span></div>
+      </div>
+      <div class="hero-note">考法提示：本章内容不会出现在选择题里，但<b>直接决定论文成败</b>。务必死守三条红线：<em>摘要 300~400 字（少于 120 字「给予不及格」）</em>、<em>正文 2000~3000 字</em>、<em>必须有某年某月参加的具体主题项目并指明自己的角色</em>；正文以「我」为中心、图文并茂、绝对服从论点不节外生枝，选 2~3 个措施深入展开。</div>
+    </div>
+  </div>
+  <div class="chmap" id="chmap">
+    <button class="chip" data-go="c1"><b>20.1.1</b>准备工作</button>
+    <button class="chip" data-go="c2"><b>20.1.2</b>写作格式·字数</button>
+    <button class="chip" data-go="c3"><b>20.2.1</b>解答步骤·时间</button>
+    <button class="chip" data-go="c4"><b>20.2.1</b>选题与构思</button>
+    <button class="chip" data-go="c5"><b>20.2.2</b>解答实例两则</button>
+    <button class="chip" data-go="c6"><b>20.3.1</b>摘要红线</button>
+    <button class="chip" data-go="c7"><b>20.3.1</b>摘要四写法</button>
+    <button class="chip" data-go="c8"><b>20.3.2</b>以自我为中心</button>
+    <button class="chip" data-go="c9"><b>20.3.2</b>架构师角度·画图</button>
+    <button class="chip" data-go="c10"><b>20.3.2</b>组织与首尾一致</button>
+    <button class="chip" data-go="c11"><b>20.3.3</b>摘要与正文关系</button>
+    <button class="chip" data-go="c12"><b>20.4</b>常见问题</button>
+    <button class="chip" data-go="compare"><b>汇总</b>C1–C3 对比表</button>
+  </div>
+</header>
+
+<!-- ================= 考点精讲 ================= -->
+<section id="points">
+  <div class="sec-head"><span class="no">SEC.01</span><h2>考点精讲</h2><span class="sub">按教程 20.1 – 20.4 展开 · ★ 表示考察频度</span></div>
+  <div class="sec-rule"></div>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8ba1c9" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索考点，如：摘要 300 / 120 字 / 正文 2500 / 主题项目 / 忠实论点 / 图文并茂 …">
+    </label>
+    <div class="fgroup" id="typeFilter">
+      <button class="fbtn on" data-v="all">全部题型</button>
+      <button class="fbtn" data-v="mc">选择题</button>
+      <button class="fbtn" data-v="case">案例</button>
+      <button class="fbtn" data-v="essay">论文</button>
+    </div>
+    <div class="fgroup" id="freqFilter">
+      <button class="fbtn on fa" data-v="all">全部</button>
+      <button class="fbtn fa" data-v="3">★★★</button>
+      <button class="fbtn fa" data-v="2">★★</button>
+      <button class="fbtn fa" data-v="1">★</button>
+    </div>
+    <button class="tbtn" id="unmasteredBtn">只看未掌握</button>
+    <button class="tbtn" id="expandBtn">展开全部易错点</button>
+    <button class="tbtn" id="printBtn">打印 / 存PDF</button>
+    <button class="tbtn warn" id="resetBtn">清空进度</button>
+    <span class="count-note" id="countNote">显示 12 / 12</span>
+  </div>
+
+  <div class="sec-grid">
+    <div class="sec-block wide">
+      <div class="group-label">20.1.1 · 做好准备工作</div>
+      <div class="cards single">
+      <article class="card reveal" id="c1" data-freq="2" data-type="essay">
+  <div class="card-top">
+    <span class="card-no">01</span>
+    <div class="card-title"><h3>论文题型本质与做好准备工作</h3><span class="ref">20.1.1 做好准备工作</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>系统架构设计师的论文题目相对较难：一方面需要掌握题目中的<b>系统架构设计专业知识</b>，另一方面论文撰写需要<b>结合考生自身的项目经历</b>。如何将项目经历和专业知识有机结合、把专业知识和工程实践相结合，是一项需要<b>前期积累和提前做好准备</b>的工作。</p>
+<div class="sub-h"><i>01</i> 教材给出的准备动作</div>
+<div class="tbl-scroll"><table><thead><tr><th>准备</th><th>做法</th></tr></thead><tbody>
+<tr><td><b>练字与提速</b></td><td>现在 IT 人常用计算机办公、写字能力退化，考试必须用笔写论文；考前 <b>2~3 个月</b>按 20.1.2 答题纸格式打印 <b>4 张方格纸</b>，选定一个论文项目，按考试要求时间（2 小时）实际练习，<b>每周至少 1 次、最好 2 次</b></td></tr>
+<tr><td><b>以不变应万变</b></td><td>论文试题考核内容都是系统架构设计中的<b>共性问题、通用性问题，与具体应用领域无关</b>；「不变」= 考生所参与开发的软件项目不变，考前总结<b>最近所参与的最有代表性的项目</b>，不管题目为何，项目概要情况与所承担角色不变</td></tr>
+<tr><td><b>检查项目选择</b></td><td>若有好几个项目可选，应检查所选项目<b>规模是否能证明自己的实力</b>、项目是否年代久远（一般需要<b>近 3 年内</b>做的项目）</td></tr>
+<tr><td><b>应付万变</b></td><td>靠平时的<b>全面总结和积累</b>；专业技术知识如经典架构风格及应用场景、质量属性设计与提升策略、架构评估过程/方法/技术、架构建模和描述方式等（详见本书前面章节），可根据自身情况查缺补漏</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>专业知识 + 项目经历有机结合；考前 2~3 个月、4 张方格纸、每周 1~2 次限时练习；共性问题与具体应用领域无关；近 3 年项目。</span></div>
+<details class="trap"><summary>易错点：把「机考」写进教材口径</summary><div class="trap-body">教材 20.1.1/20.1.2 原文按<b>纸考、方格答题纸、用笔书写</b>描述（作者建议黑色中性笔）；2023 年下半年起论文已改机考，这是<b>考试形式变化</b>，不是本章教材内容。备考时按教材记格式与字数红线，实际作答按当年考试要求。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">20.1.2 · 论文写作格式</div>
+      <div class="cards single">
+      <article class="card reveal" id="c2" data-freq="3" data-type="essay">
+  <div class="card-top">
+    <span class="card-no">02</span>
+    <div class="card-title"><h3>论文写作格式与字数红线</h3><span class="ref">20.1.2 论文写作格式</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>论文考试时间为下午 <b>120 分钟</b>，备选论文题目通常包含 <b>4 道</b>，考生可根据自己从事的工作内容选比较接近的题目；若没有相关内容，可选自己比较熟悉技术的相关题目，<b>完全根据自己的特长选做 1 题</b>。答题纸印好格子，<span class="hl">摘要和正文要分开写</span>。</p>
+<div class="sub-h"><i>01</i> 格式与字数（详见 C1）</div>
+<div class="tbl-scroll"><table><thead><tr><th>项目</th><th>规定</th></tr></thead><tbody>
+<tr><td><b>摘要</b></td><td><b>300~400 字</b>；第 1 页摘要有 16 行（16×25=400）格</td></tr>
+<tr><td><b>正文</b></td><td><b>2000~3000 字</b>；第 1 页正文有 12 行（12×25=300）格；第 2~4 页每页 36 行（36×25=900），每 12 行有 300/600/900 字数提示</td></tr>
+<tr><td><b>稿纸</b></td><td>一般 4 页，每行 25 格，每 4 行 100 字；文字写在格子里，每格一个字或标点；英文字母不必考虑格子</td></tr>
+<tr><td><b>用笔</b></td><td>建议<b>黑色中性笔</b>；钢笔遇劣质纸张墨迹会渗到背面甚至下一页</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 三条硬红线</div>
+<ul><li>凡是没有写论文摘要、摘要过于简略、或<b>摘要中没有实质性内容</b>的论文将<b>扣 5~10 分</b>。</li><li>如果摘要的字数<b>少于 120 字</b>，论文将<b>「给予不及格」</b>。</li><li>正文少于 2000 字显得没有内容；多于 3000 字答题纸上无法写完；作者建议正文最佳字数<b>约 2500 字</b>。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>摘要 300~400 / 少于 120 字不及格 / 无摘要或过简扣 5~10 分；正文 2000~3000（最佳 2500）；4 页格纸、摘要与正文分开。</span></div>
+<details class="trap"><summary>易错点：120 字与 300 字两个门槛</summary><div class="trap-body"><b>300 字是摘要合格下限</b>（低于此属「过于简略」扣 5~10 分），<b>120 字是不及格红线</b>。两个数字常被互换出题。另：摘要超过 350 字、正文超过 3000 字属于字数太多。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">20.2.1 · 论文解答步骤</div>
+      <div class="cards">
+      <article class="card reveal" id="c3" data-freq="3" data-type="essay">
+  <div class="card-top">
+    <span class="card-no">03</span>
+    <div class="card-title"><h3>论文解答步骤与时间分配</h3><span class="ref">20.2.1 论文解答步骤</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>如果做好了充分的论文准备、平常按既有格式练习，临场即可从容自如；<b>如果试题准备的内容出入很大也不要紧张，选定自己把握最大的论题，按平时的速度写下去</b>。本节给出的是通用框架，可根据题目情况和自己实际解答，<b>不必拘泥于本框架的约束</b>。</p>
+<div class="sub-h"><i>01</i> 时间分配（详见 C2）</div>
+<div class="tbl-scroll"><table><thead><tr><th>步骤</th><th>时间</th></tr></thead><tbody>
+<tr><td>试题选择</td><td><b>3 分钟</b></td></tr>
+<tr><td>论文构思</td><td><b>12 分钟</b></td></tr>
+<tr><td>摘要</td><td><b>15 分钟</b></td></tr>
+<tr><td>正文</td><td><b>80 分钟</b></td></tr>
+<tr><td>检查修改</td><td><b>10 分钟</b></td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 六步动作</div>
+<ul><li><b>选择题目</b>：选自己最熟悉、把握最大的题目；不要忘记在答题卷上画圈和填写考号。</li><li><b>论文构思</b>：构思论点（主张）和下过功夫的地方；将构思的项目内容与论点相结合；决定写入摘要的内容；划分章节，把内容写成简单草稿（几字带过，无须繁枝细节）；大体字数分配。</li><li><b>写摘要</b>：以用语简洁、明快，阐清自己的论点为上策。</li><li><b>正文撰写</b>：按草稿构思、追忆项目素材（包括收集的素材）编写；控制好内容篇幅；与构思有出入的地方注意不要前后矛盾。</li><li><b>检查纠正</b>：主要查有无遗漏、有无错字；卷面保持整洁、格式整齐、字迹工整；<b>力求写完论文，切忌有头无尾</b>。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>3/12/15/80/10 分钟；选最熟悉题目 + 画圈填考号；构思 5 项；检查三项（整洁/整齐/工整）。</span></div>
+<details class="trap"><summary>易错点：时间数字串位</summary><div class="trap-body">正文占 80 分钟、构思 12 分钟、摘要 15 分钟、检查 10 分钟、选题 3 分钟，合计 120。<b>构思比摘要时间短</b>，常被对调设置干扰。</div></details>
+</article>
+      <article class="card reveal" id="c4" data-freq="2" data-type="essay">
+  <div class="card-top">
+    <span class="card-no">04</span>
+    <div class="card-title"><h3>选题、构思与提纲</h3><span class="ref">20.2.1 论文解答步骤</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>教材 20.2.1 与 20.3.2 共同给出论文构思与组织的方法，核心是<b>先把素材与论点对齐，再动笔</b>。</p>
+<div class="sub-h"><i>01</i> 构思与提纲要点</div>
+<div class="tbl-scroll"><table><thead><tr><th>环节</th><th>要点</th></tr></thead><tbody>
+<tr><td><b>素材外化</b></td><td>将能想到的素材都写在草稿纸上；迅速整理掌握的素材，列出提纲（打算谈几个方面、每个方面怎么做、收效如何），简明扼要写在草稿纸上</td></tr>
+<tr><td><b>拟定论点</b></td><td>在草稿纸上使用思维导图拟定<b>总论点和分论点</b>，<b>分论点回答试题中提到的问题</b></td></tr>
+<tr><td><b>划分章节</b></td><td>层次不要太深；避免满篇「一、二、三 / 1、2、3 / (1)(2)(3)」；避免大段文字，每段最好不超过 8 行</td></tr>
+<tr><td><b>估计字数</b></td><td>大体字数分配；正文结构可参考：项目概述 400~600 字、采用的手段 1000~1400 字、手段的效果 200~300 字、不足之处和改进方案 200~300 字、总结 100~200 字</td></tr>
+<tr><td><b>提纲不求全面</b></td><td>千万不要试图覆盖论文题目的全部内涵而不懂装懂，以专家姿态高谈阔论；<b>侧重点放在汇报自己在项目中所做的与论题相关的工作</b>，提纲不要求全面，关键列出自己做过的工作</td></tr>
+</tbody></table></div>
+<ul><li>写作方式要<b>结构化</b>，避免博客式、口语化与网络用语；要有自己的见解，但避免过于求新标异，内容要<b>忠实于论点</b>、围绕论点写。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>素材上草稿纸、思维导图拟总论点与分论点、分论点回答试题问题；层次不要太深；提纲不求全面、关键列出自己做过的工作。</span></div>
+<details class="trap"><summary>易错点：把「三段论」当成不看题的万能模板</summary><div class="trap-body">20.4 明确「走题」源于<b>不认真阅读试题的 3 个问题就按三段论写</b>；构思阶段的分论点必须逐条对应试题三问，而不是套固定模板。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">20.2.2 · 论文解答实例</div>
+      <div class="cards single">
+      <article class="card reveal" id="c5" data-freq="2" data-type="essay">
+  <div class="card-top">
+    <span class="card-no">05</span>
+    <div class="card-title"><h3>论文解答实例与三段式应答</h3><span class="ref">20.2.2 论文解答实例</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>教材给出两个实际论文题目及面向该题目的写作要点，帮助考生形成直观认识。两例共同呈现「<span class="hl">论 XXX</span> + 依次从三个方面论述」的固定结构。</p>
+<div class="sub-h"><i>01</i> 两个实例</div>
+<div class="tbl-scroll"><table><thead><tr><th>实例 / 论题</th><th>三个论述方面</th></tr></thead><tbody>
+<tr><td><b>实例一：论软件系统建模方法及其应用</b></td><td>① 概要叙述你参与的软件系统开发项目以及你所担任的主要工作；② 说明软件系统开发中常用的建模方法有哪几类？阐述每种方法的特点及其适用范围；③ 详细说明你所参与的项目中采用了哪些软件系统建模方法，具体实施效果如何</td></tr>
+<tr><td><b>实例二：论软件架构风格</b></td><td>① 概要叙述你参与分析和设计的软件系统开发项目以及你所担任的主要工作；② 软件系统开发中常用的软件架构风格有哪些？详细阐述每种风格的具体含义；③ 详细说明你所参与分析和设计的软件系统是采用什么软件架构风格的，并分析<b>采用该架构风格设计的原因</b></td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 三段式的通用抽象</div>
+<ul><li><b>第一问</b>：项目背景 + 我的角色与主要工作（对应 20.4 的「主题项目」致命项）；<b>第二问</b>：教材知识的分类、特点、含义、适用范围（对应全书各章的「弹药库」）；<b>第三问</b>：本项目具体做了什么、为什么这样选、实施效果如何。</li><li>常考方向还包括架构设计中的质量属性设计（可用性、性能、安全性、可修改性、可测试性、易用性）与提升策略、架构评估的过程方法和技术、架构的建模和描述方式等；下篇各架构章（信息系统、层次式、云原生、SOA、嵌入式、通信、安全、大数据）也都是论文素材来源。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>「论 XXX」+ 依次从三个方面论述；项目与角色 → 方法/风格分类 → 本项目实践与原因/效果；实例一建模方法、实例二架构风格。</span></div>
+<details class="trap"><summary>易错点：第二问与第三问写反比例</summary><div class="trap-body">第二问考的是<b>通用知识分类</b>（教材内容），第三问考的是<b>自己项目中的落地与取舍</b>；论文是经验总结，重心必须落在第三问与「我」的贡献上，不能通篇讲理论。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">20.3.1 · 如何写好摘要</div>
+      <div class="cards">
+      <article class="card reveal" id="c6" data-freq="3" data-type="essay">
+  <div class="card-top">
+    <span class="card-no">06</span>
+    <div class="card-title"><h3>如何写好摘要：要求与扣分</h3><span class="ref">20.3.1 如何写好摘要</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>摘要应控制在 <b>300~400 字</b>范围内。凡是没有写论文摘要、摘要过于简略、或者<span class="hl">摘要中没有实质性内容</span>的论文将<b>扣 5~10 分</b>；如果摘要字数<b>少于 120 字</b>，论文将<b>「给予不及格」</b>。</p>
+<div class="sub-h"><i>01</i> 摘要的写法标准</div>
+<div class="tbl-scroll"><table><thead><tr><th>要点</th><th>说明</th></tr></thead><tbody>
+<tr><td><b>概括反映正文全貌</b></td><td>要引人入胜、给人好的初步印象；标准是「<b>读者不看正文，就知道文章的全部内容</b>」</td></tr>
+<tr><td><b>包含重点词句</b></td><td>摘要中应简单包括<b>正文的重点词句</b>；把正文中论述的每个方法（技术、工具、措施、手段）要点用一两句话概括写进摘要</td></tr>
+<tr><td><b>慎戴帽子</b></td><td>一般不要在摘要中「戴帽子」；若觉得字数可能不够（少于 300 字），可适当加 <b>50 字左右</b>的帽子</td></tr>
+<tr><td><b>忌空谈大道理</b></td><td>千万不要只谈大道理而不牵涉到具体内容，否则变成「摘要中没有实质性内容」</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>300~400 字；<120 字不及格；无/过简/无实质扣 5~10 分；概括正文全貌、含重点词句、慎戴帽子、不空谈大道理。</span></div>
+<details class="trap"><summary>易错点：「扣 5~10 分」与「给予不及格」的触发条件不同</summary><div class="trap-body"><b>没写摘要、过于简略、无实质性内容 → 扣 5~10 分</b>；<b>摘要少于 120 字 → 给予不及格</b>。两者是不同档次的处罚，别混答。</div></details>
+</article>
+      <article class="card reveal" id="c7" data-freq="2" data-type="essay">
+  <div class="card-top">
+    <span class="card-no">07</span>
+    <div class="card-title"><h3>摘要的四种写法</h3><span class="ref">20.3.1 如何写好摘要</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>教材给出摘要的几种写法供考生参考，共同结构为：<b>本文讨论……（论文主题）→ 项目背景与功能 → 首先讨论了……（技术、方法、工具、措施、手段）→ 最后……（不足之处/如何改进、特色之处、发展趋势）→ 我担任了……（作者的工作角色）</b>。</p>
+<div class="sub-h"><i>01</i> 四种模板化表述</div>
+<div class="tbl-scroll"><table><thead><tr><th>#</th><th>句式要点</th></tr></thead><tbody>
+<tr><td><b>写法一</b></td><td>「本文讨论……系统项目的……（论文主题）。该系统……（项目背景、简单功能介绍）。在本文中首先讨论了……（技术、方法、工具、措施、手段），最后……（不足之处/如何改进、特色之处、发展趋势）。在本项目的开发过程中，我担任了……（作者的工作角色）。」</td></tr>
+<tr><td><b>写法二</b></td><td>先交代项目与主题，再依次概括正文各方法要点，最后点明本人角色</td></tr>
+<tr><td><b>写法三</b></td><td>「……月，我参加……项目的开发，担任……（角色）。该项目……（项目背景、简单功能介绍）。本文结合作者的实践，以……项目为例，讨论……（论文主题），包括……（技术、方法、工具、措施、手段）。」</td></tr>
+<tr><td><b>写法四（戴帽子）</b></td><td>「……（戴帽子，讲论文主题的重要性）。本文结合作者的实践，以……项目为例，讨论……（论文主题），包括……（技术、方法、工具、措施、手段）。在本项目的开发过程中，我担任了……（角色）。」</td></tr>
+</tbody></table></div>
+<ul><li>上述「技术、方法、工具、措施、手段」即<b>论文正文中论述的内容</b>，把每个方法要点用一两句话概括写进摘要即可。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>四种写法都含项目背景、论文主题、技术/方法/工具/措施/手段、本人角色；写法四才「戴帽子」。</span></div>
+<details class="trap"><summary>易错点：摘要里漏掉本人角色</summary><div class="trap-body">四种写法<b>都要求出现作者的工作角色</b>；这与 20.4「文章缺乏主题项目是致命缺点」一致——必须说明某年某月参加的具体项目并指明自己的角色。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">20.3.2 · 如何写好正文</div>
+      <div class="cards">
+      <article class="card reveal" id="c8" data-freq="3" data-type="essay">
+  <div class="card-top">
+    <span class="card-no">08</span>
+    <div class="card-title"><h3>写好正文：字数与「以自我为中心」</h3><span class="ref">20.3.2 如何写好正文</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>正文首先应做到<b>字数合宜</b>：要求 2000~3000 字，少于 2000 字显得没有内容，多于 3000 字答题纸无法写完；作者建议最佳字数 <b>2500 字左右</b>。两个小时内写将近 3000 字不易，必须<b>逻辑清晰并保持一定写作速度</b>。</p>
+<div class="sub-h"><i>01</i> 写作技巧一：以自我为中心</div>
+<ul><li>论文考核的是<b>以考生作为系统架构设计师的角度对系统的认知能力</b>，只把自己做过的事情罗列出来不够；必须清楚说明针对具体项目<b>自己所做事情的由来、遇到的问题、解决方法和实施效果</b>。<b>不要炫耀所参加的工程项目，体现实力的是考生做了些什么</b>。</li></ul>
+<div class="tbl-scroll"><table><thead><tr><th>#</th><th>教材六条建议</th></tr></thead><tbody>
+<tr><td>1</td><td>体现实际经验，<b>不要罗列课本上的内容</b></td></tr>
+<tr><td>2</td><td>条理性地说明实际经验</td></tr>
+<tr><td>3</td><td>写明项目开发体制和规模</td></tr>
+<tr><td>4</td><td><b>明确「我」的工作任务和所起的作用</b></td></tr>
+<tr><td>5</td><td><b>以「我」在项目中的贡献为重点</b>说明</td></tr>
+<tr><td>6</td><td><b>以「我」的努力（怎样做出贡献的）为中心</b>说明</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>2000~3000（最佳 2500）；以自我为中心六条；说清由来/问题/解决方法/效果；不要罗列课本内容。</span></div>
+<details class="trap"><summary>易错点：把论文写成知识点罗列</summary><div class="trap-body">20.4 明确「系统架构设计师考试论文实际上就是<b>经验总结</b>，一般不需要讲理论，只要讲自己在某个项目中是如何做的」。罗列课本内容属于「缺少特色、泛泛而谈」。</div></details>
+</article>
+      <article class="card reveal" id="c9" data-freq="3" data-type="essay">
+  <div class="card-top">
+    <span class="card-no">09</span>
+    <div class="card-title"><h3>站在架构师角度与图文并茂</h3><span class="ref">20.3.2 如何写好正文</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 写作技巧二：站在架构师的角度</div>
+<ul><li>很多考生平时一直跟程序打交道，甚至根本没从事过架构设计工作，思考问题往往<b>单纯从程序实现方面</b>考虑；而论文考核的是<b>以考生作为架构师的角度对系统的认知能力</b>，要求全面、详尽地考虑问题，这类考生在论文上落败在所难免。</li><li>可能涉及的关键技术：经典架构风格及应用场景（面向对象、面向过程、SOA、微服务等）、架构设计中的质量属性设计（可用性、性能、安全性、可修改性、可测试性、易用性）及质量属性提升策略、架构评估的过程/方法/技术、架构的建模和描述方式等。</li></ul>
+<div class="sub-h"><i>02</i> 写作技巧三：图文并茂</div>
+<ul><li><b>系统架构设计总是离不开图形</b>；论文紧要地方如能画个草图表示，往往收到奇效——图形比文字更能吸引注意力，更简洁明了，能让评卷专家直观了解考生所设计的架构。</li><li>但<b>图形不要画得太「草」，也不宜过大；图中的线条、箭头等要保持整洁</b>。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>架构师角度 ≠ 程序实现角度；架构风格/质量属性及提升策略/架构评估/架构建模描述；紧要处画草图，不太草、不宜过大、线条箭头整洁。</span></div>
+<details class="trap"><summary>易错点：图越详细越好？</summary><div class="trap-body">教材明确「<b>不宜过大</b>」「<b>不要画得太草</b>」，图的价值在于让评卷专家直观了解所设计的架构，不是堆砌细节。图形线条、箭头整洁是明确要求。</div></details>
+</article>
+      <article class="card reveal" id="c10" data-freq="2" data-type="essay">
+  <div class="card-top">
+    <span class="card-no">10</span>
+    <div class="card-title"><h3>正文组织、忠实论点与首尾一致</h3><span class="ref">20.3.2 如何写好正文</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 组织与忠实论点</div>
+<div class="tbl-scroll"><table><thead><tr><th>要点</th><th>说明</th></tr></thead><tbody>
+<tr><td><b>条理清晰、主次分明</b></td><td>单有内容、组织不好也会影响得分；题目选定后迅速整理素材列出提纲；要把握好主次关系，让专家短时间内了解并认可论文内容</td></tr>
+<tr><td><b>忠实于论点</b></td><td>论述要<b>绝对服从论点，回答试题的问题，就试题的问题进行展开，不要节外生枝</b>；教材指出这往往是大多数考生最容易出错的地方</td></tr>
+<tr><td><b>避免层次过深</b></td><td>控制字数、条理清晰，但避免层次太深、满篇「一、二、三 / 1、2、3 / (1)(2)(3)」；避免大段文字，每段最好不超过 8 行</td></tr>
+<tr><td><b>结构化写作</b></td><td>避免博客式写作、避免太口语化，网络用语最好不要使用</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 首尾一致与检查</div>
+<ul><li>正文写作要做到<b>开头与结尾互相呼应，言词的意思忌途中变卦</b>；言词若与论文试题提法不一致导致论文内部不一致，阅卷专家会怀疑考生是否如所说那样、甚至认为有造假嫌疑，影响得分。</li><li>与首尾一致相关的检查事项还有<b>错字、漏字</b>；若写完还有时间，要做必要修正，这也是合格论文的必需条件之一。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>绝对服从论点、回答试题问题、不节外生枝；开头结尾呼应、言词忌途中变卦；层次不要深、段落不超 8 行、结构化写作。</span></div>
+<details class="trap"><summary>易错点：节外生枝是「最容易出错的地方」</summary><div class="trap-body">教材原话：「阐述时要绝对服从论点，回答试题的问题，就试题的问题进行展开，不要节外生枝……这往往是<b>大多数考生最容易出错的地方</b>」。与 20.4 的「走题」是同一类问题。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">20.3.3 · 摘要和正文的关系</div>
+      <div class="cards single">
+      <article class="card reveal" id="c11" data-freq="3" data-type="essay">
+  <div class="card-top">
+    <span class="card-no">11</span>
+    <div class="card-title"><h3>摘要和正文的关系</h3><span class="ref">20.3.3 摘要和正文的关系</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>拿到论文考题时，很多考生纠结先写摘要还是先写正文。<b>没有一种固定法则</b>，需根据考生实际情况决定。</p>
+<div class="sub-h"><i>01</i> 两种顺序的取舍</div>
+<div class="tbl-scroll"><table><thead><tr><th>顺序</th><th>适用</th><th>优点</th><th>缺点</th></tr></thead><tbody>
+<tr><td><b>先写正文、后写摘要</b></td><td>写作速度较快且自信对论文把握较好</td><td>便于正文正常发挥，正文写完归纳摘要水到渠成</td><td>万一时间不够来不及写摘要，损失大（可能因摘要没写而不及格）</td></tr>
+<tr><td><b>先写摘要、后写正文</b></td><td>写作速度较慢，担心最后没时间写摘要</td><td>在摘要指导下写正文；万一后面时间不足可简单收尾正文，避免「有尾无头」</td><td>可能限制正文发挥，使正文只能在摘要的圈子里扩写</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 核心结论</div>
+<ul><li><b>正文不是摘要的延伸，而是摘要的扩展；摘要不是正文的部分，而是正文的抽象。因此，不要把正文「接」着摘要写。</b></li><li>由 20.4 与备考实践补充：论文写完后一定要<b>回头检查摘要</b>，若最后正文内容与摘要有出入（如摘要说层次结构正文却写构件、时间不一致），及时修改调整对应部分；摘要内容必须和正文内容相对应。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>无固定法则；快者先正文、慢者先摘要；摘要是正文的抽象、正文是摘要的扩展；不能把正文接着摘要写。</span></div>
+<details class="trap"><summary>易错点：把正文当摘要的续写</summary><div class="trap-body">「正文不是摘要的延伸，而是摘要的扩展」是本节原文核心；若把正文直接接在摘要后面，会造成内容重复与结构失衡，也不符合「摘要和正文分开写」的格式要求。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">20.4 · 常见问题及解决办法</div>
+      <div class="cards single">
+      <article class="card reveal" id="c12" data-freq="3" data-type="essay">
+  <div class="card-top">
+    <span class="card-no">12</span>
+    <div class="card-title"><h3>常见问题及解决办法</h3><span class="ref">20.4 常见问题及解决办法</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>撰写论文时经常性出现的问题归纳如下（详见 C3 对比表），其中<b>走题</b>与<b>缺乏主题项目</b>最致命。</p>
+<div class="sub-h"><i>01</i> 七类问题</div>
+<div class="tbl-scroll"><table><thead><tr><th>问题</th><th>解决办法（教材口径）</th></tr></thead><tbody>
+<tr><td><b>走题</b></td><td>须按试题的 3 个问题组织内容；同一主题 3 个问题可以完全不一样，考查侧重点不同，同一篇文章一次高分、另一次可能不及格</td></tr>
+<tr><td><b>字数不够 / 字数太多</b></td><td>摘要 300~400、正文 2000~3000；摘要超过 350 字、正文超过 3000 字即太多；练习时严格按考试时间写作，不要写成 4000~8000 字</td></tr>
+<tr><td><b>摘要归纳欠妥</b></td><td>摘要是总结和归纳，考查概括、归纳和抽象能力；标准是「读者不看正文就知道文章全部内容」；简单包括正文重点词句，把正文直接<b>压缩</b>，尽量不加「帽子性」语句</td></tr>
+<tr><td><b>文章深度不够</b></td><td>选择自己觉得有特色的 <b>2~3 个措施（方法、技术）深入展开讨论</b>即可，不要企图面面俱到</td></tr>
+<tr><td><b>缺少特色、泛泛而谈</b></td><td>考试论文实际上就是<b>经验总结</b>，一般不需要讲理论，只要讲自己在某个项目中是如何做的</td></tr>
+<tr><td><b>文章缺乏主题项目（致命）</b></td><td>一定要说明作者<b>在某年某月参加的某个具体项目</b>的开发情况，并<b>指明作者在该项目中的角色</b></td></tr>
+<tr><td><b>有头无尾 / 卷面问题</b></td><td>控制速度力求写完；卷面整洁、格式整齐、字迹工整；写完检查错字漏字并复查摘要与正文一致性</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>按试题三问组织内容；选 2~3 个措施深谈；讲自己怎么做的；某年某月具体项目 + 我的角色 = 致命项；摘要是正文的压缩。</span></div>
+<details class="trap"><summary>易错点：「文章缺乏主题项目」被明确为致命缺点</summary><div class="trap-body">教材原话：「这是一个<b>致命缺点</b>，系统架构设计师考试论文一定要说明作者在某年某月参加的某个具体项目的开发情况，并指明作者在该项目中的角色」。与「缺少特色、泛泛而谈」不是同一条。</div></details>
+</article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 对比汇总 ================= -->
+<section id="compare">
+  <div class="sec-head"><span class="no">SEC.02</span><h2>对比汇总</h2><span class="sub">全章对比表集中区 · C1 – C3 · 格式字数、解答步骤与常见问题必背</span></div>
+  <div class="sec-rule"></div>
+  <div class="cards">
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C1</span>
+        <div class="card-title"><h3>论文格式与字数红线（20.1.2 / 20.3.1，最重要）</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>项目</th><th>教材规定</th><th>违规后果 / 说明</th></tr></thead>
+        <tbody><tr><td>考试时间</td><td>下午 120 分钟（2 小时）</td><td>备选论文题目通常 4 道，考生选做 1 题</td></tr><tr><td>答题纸</td><td>印好格子，摘要和正文<b>要分开写</b>；稿纸一般 4 页，每行 25 格，每 4 行 100 字</td><td>文字写在格子里，每格一个字或标点；英文字母不必考虑格子</td></tr><tr><td>第 1 页</td><td>分摘要和正文两部分：摘要 16 行（16×25=400）格，正文 12 行（12×25=300）格</td><td>—</td></tr><tr><td>第 2~4 页</td><td>格式一样，每页 36 行（36×25=900）</td><td>每 12 行有字数提示（300、600、900）</td></tr><tr><td>摘要字数</td><td><b>300~400 字</b>；最佳做法是直接压缩正文内容</td><td>凡是没有写摘要、摘要过于简略或摘要中没有实质性内容扣 <b>5~10 分</b></td></tr><tr><td>摘要致命红线</td><td><b>少于 120 字</b></td><td>论文将「<b>给予不及格</b>」</td></tr><tr><td>正文字数</td><td><b>2000~3000 字</b>，作者建议最佳约 <b>2500 字</b></td><td>少于 2000 字显得没有内容；多于 3000 字答题纸写不完；摘要超过 350 字、正文超过 3000 字即太多</td></tr><tr><td>用笔</td><td>建议黑色中性笔</td><td>钢笔遇劣质纸张墨迹会渗到背面甚至下一页，影响书写速度与卷面</td></tr></tbody>
+      </table></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C2</span>
+        <div class="card-title"><h3>论文解答步骤 × 时间分配 × 构思要点（20.2.1）</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>步骤</th><th>时间</th><th>关键动作</th></tr></thead>
+        <tbody><tr><td>1 试题选择</td><td>3 分钟</td><td>选择自己最熟悉、把握最大的题目；不要忘记在答题卷上画圈和填写考号</td></tr><tr><td>2 论文构思</td><td>12 分钟</td><td>构思论点（主张）和下过功夫的地方；把项目内容与论点结合；决定写入摘要的内容；划分章节写成简单草稿；大体字数分配</td></tr><tr><td>3 写摘要</td><td>15 分钟</td><td>以用语简洁、明快，阐清自己的论点为上策</td></tr><tr><td>4 正文撰写</td><td>80 分钟</td><td>按草稿构思、追忆项目素材（含收集的素材）编写；控制好内容篇幅；与构思有出入处注意不要前后矛盾</td></tr><tr><td>5 检查纠正</td><td>10 分钟</td><td>检查有无遗漏、错字；卷面整洁、格式整齐、字迹工整；力求写完，切忌有头无尾</td></tr><tr><td>通用框架说明</td><td>—</td><td>本节给出的是通用框架，考生可根据题目情况和自己实际解答，不必拘泥于本框架约束</td></tr></tbody>
+      </table></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C3</span>
+        <div class="card-title"><h3>常见问题及解决办法（20.4 高频致命伤）</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>问题</th><th>表现</th><th>教材对策</th></tr></thead>
+        <tbody><tr><td><b>走题</b></td><td>一看试题标题不认真读 3 个问题就按三段论写</td><td>须按试题的 3 个问题组织内容；同一篇文章在一次考试高分、另一次可能不及格，因考查侧重点不同</td></tr><tr><td><b>字数不够 / 太多</b></td><td>摘要少于 300、正文少于 2000；或练习时写 4000~8000 字</td><td>严格按摘要 300~400、正文 2000~3000；平常练习要严格按考试要求时间写作</td></tr><tr><td><b>摘要归纳欠妥</b></td><td>摘要「戴帽子」空谈大道理、无实质内容</td><td>写摘要的标准是「读者不看正文，就知道文章全部内容」；摘要应简单包括正文重点词句，把正文直接压缩即可</td></tr><tr><td><b>文章深度不够</b></td><td>企图面面俱到、什么都点到</td><td>选择自己觉得有特色的 <b>2~3 个措施（方法、技术）深入展开</b>讨论即可</td></tr><tr><td><b>缺少特色、泛泛而谈</b></td><td>通篇讲理论、堆知识点</td><td>考试论文实际上就是<b>经验总结</b>，一般不需要讲理论，只要讲自己在某个项目中是如何做的</td></tr><tr><td><b>文章缺乏主题项目（致命）</b></td><td>没有具体项目、没有自己的角色</td><td>一定要说明作者<b>在某年某月参加的某个具体项目</b>的开发情况，并指明作者在该项目中的角色</td></tr><tr><td><b>有头无尾 / 卷面差</b></td><td>速度慢未写完、字迹潦草</td><td>控制时间力求写完；卷面整洁、格式整齐、字迹工整</td></tr></tbody>
+      </table></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 图解 ================= -->
+<section id="diagrams">
+  <div class="sec-head"><span class="no">SEC.03</span><h2>两张必考图</h2><span class="sub">论文解答步骤 · 论文三段式应答结构</span></div>
+  <div class="sec-rule"></div>
+  <div class="diagrams">
+    <div class='dpanel reveal'><h3>论文解答五步与时间分配</h3><p class='dsub'>120 分钟 · 通用框架可按题目与自身实际调整</p>
+      <svg viewBox='0 0 460 394' role='img' aria-label='论文解答五步与时间分配'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+        <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
+        <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>试题选择 · 3 分钟</text>
+        <text x='230' y='65' text-anchor='middle' class='svg-small'>选最熟悉把握最大的题目；画圈填考号</text>
+        <line x1='230' y1='76' x2='230' y2='98' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='98' width='320' height='52' rx='10' fill='#101c33' stroke='#ffb224' stroke-width='1.5'/>
+        <text x='230' y='121' text-anchor='middle' class='svg-label' font-weight='700'>论文构思 · 12 分钟</text>
+        <text x='230' y='139' text-anchor='middle' class='svg-small'>构思论点、结合项目、定摘要内容、划章节、估字数</text>
+        <line x1='230' y1='150' x2='230' y2='172' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='172' width='320' height='52' rx='10' fill='#101c33' stroke='#8f7bff' stroke-width='1.5'/>
+        <text x='230' y='195' text-anchor='middle' class='svg-label' font-weight='700'>写摘要 · 15 分钟</text>
+        <text x='230' y='213' text-anchor='middle' class='svg-small'>用语简洁明快，阐清论点</text>
+        <line x1='230' y1='224' x2='230' y2='246' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='246' width='320' height='52' rx='10' fill='#101c33' stroke='#3ddc97' stroke-width='1.5'/>
+        <text x='230' y='269' text-anchor='middle' class='svg-label' font-weight='700'>正文撰写 · 80 分钟</text>
+        <text x='230' y='287' text-anchor='middle' class='svg-small'>按草稿追忆素材，控制篇幅，避免前后矛盾</text>
+        <line x1='230' y1='298' x2='230' y2='320' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='320' width='320' height='52' rx='10' fill='#101c33' stroke='#f46bcb' stroke-width='1.5'/>
+        <text x='230' y='343' text-anchor='middle' class='svg-label' font-weight='700'>检查纠正 · 10 分钟</text>
+        <text x='230' y='361' text-anchor='middle' class='svg-small'>查遗漏错字，卷面整洁，力求写完</text>
+      </svg>
+    </div>
+
+    <div class='dpanel reveal'><h3>论文三段式应答结构</h3><p class='dsub'>「论 XXX」+ 依次从三个方面论述 · 摘要与正文分开写</p>
+      <svg viewBox='0 0 460 394' role='img' aria-label='论文三段式应答结构'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+        <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
+        <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>摘要 300~400 字</text>
+        <text x='230' y='65' text-anchor='middle' class='svg-small'>正文的抽象；读者不看正文即知全文内容</text>
+        <line x1='230' y1='76' x2='230' y2='98' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='98' width='320' height='52' rx='10' fill='#101c33' stroke='#ffb224' stroke-width='1.5'/>
+        <text x='230' y='121' text-anchor='middle' class='svg-label' font-weight='700'>一 · 项目概述与我的角色</text>
+        <text x='230' y='139' text-anchor='middle' class='svg-small'>概要叙述参与的项目及担任的主要工作（主题项目，致命项）</text>
+        <line x1='230' y1='150' x2='230' y2='172' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='172' width='320' height='52' rx='10' fill='#101c33' stroke='#8f7bff' stroke-width='1.5'/>
+        <text x='230' y='195' text-anchor='middle' class='svg-label' font-weight='700'>二 · 常用方法/风格分类</text>
+        <text x='230' y='213' text-anchor='middle' class='svg-small'>有几类，各自特点、含义与适用范围</text>
+        <line x1='230' y1='224' x2='230' y2='246' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='246' width='320' height='52' rx='10' fill='#101c33' stroke='#3ddc97' stroke-width='1.5'/>
+        <text x='230' y='269' text-anchor='middle' class='svg-label' font-weight='700'>三 · 本项目实践与效果</text>
+        <text x='230' y='287' text-anchor='middle' class='svg-small'>采用哪些方法/风格、为何这样选、具体实施效果</text>
+        <line x1='230' y1='298' x2='230' y2='320' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='320' width='320' height='52' rx='10' fill='#101c33' stroke='#f46bcb' stroke-width='1.5'/>
+        <text x='230' y='343' text-anchor='middle' class='svg-label' font-weight='700'>不足与总结</text>
+        <text x='230' y='361' text-anchor='middle' class='svg-small'>坦承不足与改进方向，呼应论点</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 口诀 ================= -->
+<section id="mnemonics">
+  <div class="sec-head"><span class="no">SEC.04</span><h2>考前口诀速记</h2><span class="sub">进考场前 3 分钟扫一遍</span></div>
+  <div class="sec-rule"></div>
+  <div class="mn-grid">
+    <div class="mn reveal"><h4>字数红线</h4><div class="verse">摘要三四百，少百二不及格；正文两三千，两千五最佳</div><p>摘要 300~400 字（无/过简/无实质扣 5~10 分，<120 字给予不及格）；正文 2000~3000 字，最佳约 2500 字；答题纸 4 页、摘要与正文分开写。</p></div>
+    <div class="mn reveal"><h4>时间分配</h4><div class="verse">三十二，十五八十又十</div><p>试题选择 3 分钟、论文构思 12 分钟、摘要 15 分钟、正文 80 分钟、检查修改 10 分钟（合计 120 分钟）。</p></div>
+    <div class="mn reveal"><h4>准备与不变</h4><div class="verse">方格纸每周练，以不变应万变</div><p>考前 2~3 个月按格式打印 4 张方格纸、每周至少 1 次限时实练；论文考核共性问题与具体应用领域无关，考前总结最近（近 3 年内）最有代表性的项目，项目与角色不变。</p></div>
+    <div class="mn reveal"><h4>三段式</h4><div class="verse">项目概述与角色，常用方法分类，本项目实践与效果</div><p>20.2.2 两实例都是「论 XXX」+ 依次从三个方面论述：①概要叙述参与的项目及担任的主要工作 ②常用方法/风格有几类及特点/含义 ③项目中采用什么、为什么/效果如何。</p></div>
+    <div class="mn reveal"><h4>摘要四写法</h4><div class="verse">本文讨论，首先讨论最后，我担任了</div><p>四种写法围绕「本文讨论…系统项目的…（主题）→ 项目背景与功能 → 首先讨论了技术/方法/工具/措施/手段 → 最后不足之处或特色/趋势 → 我担任了…角色」；不要只谈大道理不牵涉具体内容。</p></div>
+    <div class="mn reveal"><h4>正文技巧</h4><div class="verse">以我为中心，架构师角度，图文并茂，忠实论点</div><p>明确「我」的工作任务与所起作用、以贡献与努力为中心；站在架构师角度全面考虑；紧要处画草图（不要太草、不宜过大、线条箭头整洁）；绝对服从论点、回答试题问题、不节外生枝。</p></div>
+    <div class="mn reveal"><h4>摘要正文关系</h4><div class="verse">摘要是抽象，正文是扩展，不能接着写</div><p>正文不是摘要的延伸而是摘要的扩展，摘要不是正文的部分而是正文的抽象；不要把正文「接」着摘要写。写作快慢决定先写正文还是先写摘要。</p></div>
+    <div class="mn reveal"><h4>常见问题</h4><div class="verse">走题字数深，特色主题项目</div><p>走题、字数不够/太多、摘要归纳欠妥、文章深度不够（选 2~3 个措施深谈）、缺少特色泛泛而谈、文章缺乏主题项目（致命）、有头无尾与卷面差。</p></div>
+  </div>
+</section>
+
+<!-- ================= 自测 ================= -->
+<section id="quiz">
+  <div class="sec-head"><span class="no">SEC.05</span><h2>考点自测 · 22 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
+  <div class="sec-rule"></div>
+  <div class="quiz-shell reveal">
+    <div class="quiz-head">
+      <span class="qno" id="quizNo">QUESTION 01 / 22</span>
+      <div class="quiz-track"><i id="quizTrack"></i></div>
+      <span class="quiz-best" id="quizBest"></span>
+    </div>
+    <div id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ================= 论文 ================= -->
+<section id="essay">
+  <div class="sec-head"><span class="no">SEC.06</span><h2>论文专题备考</h2><span class="sub">本章即论文科目本身 · 20.1 – 20.4 应试要点</span></div>
+  <div class="sec-rule"></div>
+  <div class="essay-grid">
+    <div class="epanel reveal"><h3><span class="eb"></span>本章与论文的关联</h3><ul><li>本章不是「用某章知识写论文」，而是「怎样写论文」：它给出论文题型的本质（专业知识 + 自身项目经历有机结合）、答题纸格式与字数红线、解答步骤与时间分配、摘要四种写法与正文写作技巧、以及走题/字数不够/深度不够/缺乏主题项目等常见致命伤。全书各架构章（架构风格、质量属性、云原生、大数据、安全、嵌入式等）是论文的「弹药库」，本章是把弹药组织成文的框架。</li></ul></div>
+    <div class="epanel reveal"><h3><span class="eb"></span>写作提分要点</h3><ul>
+        <li><b>考前按格式实练</b>：教材建议在考前 2~3 个月按 20.1.2 的答题纸格式打印 4 张方格纸，选定一个论文项目，严格按考试时间（2 小时）实际练习，每周至少 1 次、最好 2 次，以提高写字速度与卷面质量（用黑色中性笔）。</li>
+        <li><b>以不变应万变</b>：论文试题考核的是系统架构设计中的<b>共性问题、通用性问题，与具体应用领域无关</b>；考前总结最近参与的最有代表性的项目（一般需近 3 年内），不管题目为何，项目概要情况与自己承担的角色不变。</li>
+        <li><b>审题先读三问</b>：不要一看标题就按三段论动笔，必须按试题的三个问题组织内容；同一篇文章在不同考试中可能高分也可能不及格，因为考查侧重点不同。</li>
+        <li><b>先定框架再成文</b>：把素材写在草稿纸上、用思维导图拟定总论点与分论点、划分章节（层次不要太深）、大体估计字数；正文按项目概述 → 采用的手段 → 效果 → 不足与改进 → 总结组织。</li>
+        <li><b>写完复查摘要</b>：论文写完后回头检查摘要，若正文与摘要有出入（如摘要说层次结构正文却写构件、时间不一致）必须修改调整；卷面整洁、格式整齐、字迹工整，力求写完，切忌有头无尾。</li>
+      </ul></div>
+  </div>
+</section>
+
+<footer>
+  <div class="frule"></div>
+  CH.20 · ARCHITECT ESSAY WRITING · 依据《系统架构设计师教程（第2版）》第20章整理 · 单文件离线可用 · 进度保存在本机浏览器
+</footer>
+</div>
+
+<!-- ================= 右侧笔记栏 ================= -->
+<button class="note-toggle" id="noteToggle" type="button" title="展开 / 收起笔记"><b>✎</b><span>笔记</span></button>
+<aside class="note-panel" id="notePanel" aria-label="考点笔记">
+  <div class="np-head">
+    <div class="np-title"><b>我的笔记</b></div>
+    <button class="np-close" id="npClose" type="button" title="收起">✕</button>
+  </div>
+  <div class="np-body">
+    <div class="np-item"><div class="np-label"><b>一</b></div><div class="np-note" data-note="n1"></div></div>
+    <div class="np-item"><div class="np-label"><b>二</b></div><div class="np-note" data-note="n2"></div></div>
+    <div class="np-item"><div class="np-label"><b>三</b></div><div class="np-note" data-note="n3"></div></div>
+    <div class="np-item"><div class="np-label"><b>四</b></div><div class="np-note" data-note="n4"></div></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* ---------- 掌握进度 ---------- */
+var LS_KEY="arch20-mastered", LS_BEST="arch20-quiz-best";
+function loadSet(){try{return new Set(JSON.parse(localStorage.getItem(LS_KEY)||"[]"))}catch(e){return new Set()}}
+var mastered=loadSet();
+var cards=$$("#points .card");
+function saveMastered(){try{localStorage.setItem(LS_KEY,JSON.stringify(Array.from(mastered)))}catch(e){}}
+function refreshProgress(){
+  var n=0;cards.forEach(function(c){if(mastered.has(c.id))n++});
+  var total=cards.length,pct=total?Math.round(n/total*100):0;
+  $("#navBar").style.width=pct+"%";
+  $("#navPct").textContent=pct+"%";
+  $("#ringPct").textContent=pct+"%";
+  $("#ringFg").style.strokeDashoffset=(282.7*(1-pct/100)).toFixed(1);
+}
+function syncCard(card){
+  var on=mastered.has(card.id);
+  card.classList.toggle("mastered",on);
+  var btn=card.querySelector(".mbtn");
+  if(btn)btn.textContent=on?"✓ 已掌握":"标记掌握";
+}
+cards.forEach(function(card){
+  syncCard(card);
+  var btn=card.querySelector(".mbtn");
+  btn.addEventListener("click",function(){
+    if(mastered.has(card.id)){mastered.delete(card.id)}
+    else{mastered.add(card.id);toast("已标记掌握："+card.querySelector("h3").textContent)}
+    saveMastered();syncCard(card);refreshProgress();applyFilters();
+  });
+});
+refreshProgress();
+
+/* ---------- Toast ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200);
+}
+
+/* ---------- 筛选 / 搜索 ---------- */
+var state={type:"all",freq:"all",q:"",unmastered:false};
+function applyFilters(){
+  var shown=0;
+  cards.forEach(function(c){
+    var ok=true;
+    if(state.type!=="all"&&c.dataset.type.indexOf(state.type)<0)ok=false;
+    if(ok&&state.freq!=="all"&&c.dataset.freq!==state.freq)ok=false;
+    if(ok&&state.unmastered&&mastered.has(c.id))ok=false;
+    if(ok&&state.q&&c.textContent.toLowerCase().indexOf(state.q)<0)ok=false;
+    c.style.display=ok?"":"none";
+    if(ok)shown++;
+  });
+  $$("#points .sec-block").forEach(function(b){
+    var any=Array.prototype.some.call(b.querySelectorAll(".card"),function(c){return c.style.display!=="none"});
+    b.style.display=any?"":"none";
+  });
+  $("#countNote").textContent="显示 "+shown+" / "+cards.length;
+  var es=$("#emptyState");if(es)es.style.display=shown?"none":"block";
+}
+$("#searchInput").addEventListener("input",function(e){
+  state.q=e.target.value.trim().toLowerCase();applyFilters();
+});
+function bindFilter(id,key){
+  $("#"+id).addEventListener("click",function(e){
+    var b=e.target.closest(".fbtn");if(!b)return;
+    state[key]=b.dataset.v;
+    $$("#"+id+" .fbtn").forEach(function(x){x.classList.toggle("on",x===b)});
+    applyFilters();
+  });
+}
+bindFilter("typeFilter","type");bindFilter("freqFilter","freq");
+$("#unmasteredBtn").addEventListener("click",function(){
+  state.unmastered=!state.unmastered;
+  this.classList.toggle("armed",false);
+  this.style.color=state.unmastered?"var(--cyan)":"";
+  this.style.borderColor=state.unmastered?"var(--cyan)":"";
+  this.textContent=state.unmastered?"✓ 只看未掌握":"只看未掌握";
+  applyFilters();
+});
+
+/* ---------- 展开/收起易错点 ---------- */
+var expanded=false;
+$("#expandBtn").addEventListener("click",function(){
+  expanded=!expanded;
+  $$("details.trap").forEach(function(d){d.open=expanded});
+  this.textContent=expanded?"收起全部易错点":"展开全部易错点";
+});
+
+/* ---------- 清空进度（两步确认） ---------- */
+var resetArmed=false,resetTimer=null;
+$("#resetBtn").addEventListener("click",function(){
+  var b=this;
+  if(!resetArmed){
+    resetArmed=true;b.classList.add("armed");b.textContent="确认清空？";
+    resetTimer=setTimeout(function(){resetArmed=false;b.classList.remove("armed");b.textContent="清空进度"},2600);
+    return;
+  }
+  clearTimeout(resetTimer);resetArmed=false;b.classList.remove("armed");b.textContent="清空进度";
+  mastered.clear();saveMastered();cards.forEach(syncCard);refreshProgress();applyFilters();
+  toast("复习进度已清空");
+});
+
+/* ---------- 打印 ---------- */
+var printOpenState=[];
+window.addEventListener("beforeprint",function(){
+  printOpenState=$$("details.trap").map(function(d){return d.open});
+  $$("details.trap").forEach(function(d){d.open=true});
+});
+window.addEventListener("afterprint",function(){
+  $$("details.trap").forEach(function(d,i){d.open=!!printOpenState[i]});
+});
+$("#printBtn").addEventListener("click",function(){window.print()});
+
+/* ---------- 章节地图跳转 ---------- */
+$("#chmap").addEventListener("click",function(e){
+  var chip=e.target.closest(".chip");if(!chip)return;
+  var card=document.getElementById(chip.dataset.go);if(!card)return;
+  if(card.classList.contains("card")&&card.style.display==="none"){
+    state={type:"all",freq:"all",q:"",unmastered:false};
+    $("#searchInput").value="";
+    $$("#typeFilter .fbtn,#freqFilter .fbtn").forEach(function(x){x.classList.toggle("on",x.dataset.v==="all")});
+    var ub=$("#unmasteredBtn");ub.textContent="只看未掌握";ub.style.color="";ub.style.borderColor="";
+    applyFilters();
+  }
+  card.classList.add("in");
+  var tb=document.querySelector(".toolbar"),tbH=(card.closest("#points")&&tb&&getComputedStyle(tb).position==="sticky")?tb.offsetHeight:0;
+  window.scrollTo({top:card.getBoundingClientRect().top+window.scrollY-document.querySelector("nav").offsetHeight-tbH-12,behavior:"smooth"});
+  if(card.classList.contains("card")){
+    card.style.borderColor="var(--cyan)";
+    setTimeout(function(){card.style.borderColor=""},1600);
+  }
+});
+
+/* ---------- 滚动显现 ---------- */
+if("IntersectionObserver" in window){
+  var ro=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}});
+  },{threshold:.08});
+  $$(".reveal").forEach(function(el){ro.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- 导航 scroll-spy ---------- */
+var navAs=$$("#navLinks a");
+var secs=navAs.map(function(a){return document.querySelector(a.getAttribute("href"))});
+function spy(){
+  var y=window.scrollY+90,idx=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)idx=secs.length-1;
+  navAs.forEach(function(a,i){a.classList.toggle("active",i===idx)});
+}
+window.addEventListener("scroll",spy,{passive:true});spy();
+
+/* ---------- 自测题库 ---------- */
+var QUESTIONS=[
+ {"tag": "题型本质", "q": "系统架构设计师论文题目相对较难，教材指出的两方面原因是（ ）。", "o": ["字数太多、时间太短", "需掌握论文题目中的系统架构设计专业知识，且论文撰写需结合考生自身的项目经历", "需背诵教材全文，且需掌握编程语法", "阅卷标准不公开，且题目每年全变"], "a": 1, "e": "章首指出：一方面需要掌握论文题目中的系统架构设计的专业知识；另一方面论文撰写需要结合考生自身的项目经历。如何将项目经历和专业知识有机结合是需前期积累和提前准备的工作。"},
+ {"tag": "准备工作", "q": "关于 20.1.1「做好准备工作」，下列说法正确的是（ ）。", "o": ["考前 2~3 个月按答题纸格式打印 4 张方格纸，每周至少 1 次按 2 小时限时实练", "只需在考场上临时构思项目素材", "论文考核的是与具体应用领域紧密相关的专门问题", "所选项目越久远越好，一般需 10 年以上"], "a": 0, "e": "教材建议考前 2~3 个月按 20.1.2 格式打印 4 张方格纸，选定一个论文项目，按考试要求时间（2 小时）实际练习，每周至少 1 次、最好 2 次；「以不变应万变」因为试题考核的是与具体应用领域无关的共性问题；项目一般需近 3 年内。"},
+ {"tag": "写作格式", "q": "论文试题答题纸的格式要求是（ ）。", "o": ["摘要和正文写在同一区域，连续书写", "摘要和正文要分开写，稿纸一般 4 页，每行 25 格", "只需写正文，摘要可选", "每页 36 行，第 1 页全部用于摘要"], "a": 1, "e": "答题纸印好格子，摘要和正文要分开写；稿纸一般 4 页，每行 25 格（每 4 行 100 字）；第 1 页分摘要和正文两部分，摘要 16 行（400 格）、正文 12 行（300 格），第 2~4 页每页 36 行（900）。"},
+ {"tag": "字数红线", "q": "论文摘要的字数要求与不及格红线分别是（ ）。", "o": ["300~400 字；少于 120 字给予不及格", "200~300 字；少于 100 字给予不及格", "300~400 字；少于 300 字给予不及格", "400~500 字；少于 200 字扣 5~10 分"], "a": 0, "e": "摘要需 300~400 字；凡没有写摘要、摘要过于简略或摘要中没有实质性内容扣 5~10 分；若摘要字数少于 120 字，论文将「给予不及格」。注意 120 字与 300 字两个门槛不同。"},
+ {"tag": "字数红线", "q": "论文正文的字数要求，以及教材建议的最佳字数分别是（ ）。", "o": ["2000~3000 字；约 2500 字", "1500~2500 字；约 2000 字", "3000~4000 字；约 3500 字", "2000~3000 字；越多越好"], "a": 0, "e": "正文需 2000~3000 字，少于 2000 字显得没有内容、多于 3000 字答题纸无法写完；作者建议最佳约 2500 字。摘要超过 350 字、正文超过 3000 字属字数太多。"},
+ {"tag": "扣分规则", "q": "下列哪种情况会被「给予不及格」，而非仅扣 5~10 分（ ）。", "o": ["没有写论文摘要", "摘要过于简略", "摘要中没有实质性内容", "摘要字数少于 120 字"], "a": 3, "e": "教材：凡没有写摘要、摘要过于简略或摘要中没有实质性内容的论文将扣 5~10 分；如果摘要字数少于 120 字，论文将「给予不及格」。"},
+ {"tag": "解答步骤", "q": "教材 20.2.1 给出的时间分配，正确的是（ ）。", "o": ["选题 3 / 构思 12 / 摘要 15 / 正文 80 / 检查 10 分钟", "选题 5 / 构思 10 / 摘要 20 / 正文 75 / 检查 10 分钟", "选题 3 / 构思 15 / 摘要 12 / 正文 80 / 检查 10 分钟", "选题 10 / 构思 20 / 摘要 20 / 正文 60 / 检查 10 分钟"], "a": 0, "e": "试题选择 3 分钟、论文构思 12 分钟、摘要 15 分钟、正文 80 分钟、检查修改 10 分钟，合计 120 分钟；本节给出的是通用框架，可按题目情况与自己实际调整。"},
+ {"tag": "解答步骤", "q": "论文构思阶段不包括下列哪一项（ ）。", "o": ["构思论点（主张）和下过功夫的地方", "将构思的项目内容与论点相结合", "决定写入摘要的内容、划分章节并写简单草稿", "回头检查正文与摘要是否一致"], "a": 3, "e": "构思 5 项：构思论点和下过功夫的地方、项目内容与论点结合、决定写入摘要的内容、划分章节写简单草稿、大体字数分配。「回头检查摘要与正文一致」属写完后的复查动作。"},
+ {"tag": "解答步骤", "q": "检查纠正阶段的注意点不包括（ ）。", "o": ["卷面要保持整洁", "格式整齐、字迹工整", "力求写完论文，切忌有头无尾", "尽量把字数扩写到 4000 字以上"], "a": 3, "e": "检查纠正主要查有无遗漏、错字；注意卷面整洁、格式整齐、字迹工整、力求写完切忌有头无尾。教材批评练习时写 4000~8000 字的做法，实际考试没有时间。"},
+ {"tag": "解答实例", "q": "教材 20.2.2 给出的两个论文解答实例是（ ）。", "o": ["论软件系统建模方法及其应用、论软件架构风格", "论软件架构评估、论云原生架构设计", "论大数据架构设计、论信息系统安全架构", "论软件可靠性、论软件架构演化"], "a": 0, "e": "实例一「论软件系统建模方法及其应用」（三问：项目与角色 / 常用建模方法几类及特点适用范围 / 项目采用哪些方法及实施效果）；实例二「论软件架构风格」（三问：项目与角色 / 常用风格及具体含义 / 采用什么风格及原因）。"},
+ {"tag": "三段式", "q": "论文试题「依次从以下三个方面进行论述」的通用结构，第三问通常要求（ ）。", "o": ["概要叙述参与的项目及担任的主要工作", "说明常用方法有哪几类及其特点", "详细说明项目中采用了哪些方法/风格、原因及实施效果", "背诵教材目录"], "a": 2, "e": "两实例共有的三段式：① 项目概述 + 我的角色 ② 常用方法/风格的分类、特点或含义 ③ 本项目具体实践、采用原因与实施效果。第三问是经验总结的落点。"},
+ {"tag": "摘要写法", "q": "关于如何写好摘要，下列说法错误的是（ ）。", "o": ["摘要应概括反映正文全貌，标准是「读者不看正文就知道文章的全部内容」", "摘要中应简单包括正文的重点词句", "一般不要在摘要中「戴帽子」，若字数不够可适当加 50 字左右帽子", "摘要应只谈大道理，不必牵涉具体技术与方法"], "a": 3, "e": "教材明确「在写摘要时，千万不要只谈大道理，而不牵涉到具体内容」，否则就变成「摘要中没有实质性内容」；应把正文中每个方法（技术、工具、措施、手段）的要点用一两句话概括写进摘要。"},
+ {"tag": "正文技巧", "q": "「以自我为中心」的六条建议中，教材强调体现实力的是（ ）。", "o": ["所参加工程项目的规模与知名度", "考生做了些什么（明确我的工作任务、作用、贡献与努力）", "罗列课本上的理论内容", "使用的编程语言先进程度"], "a": 1, "e": "教材：不要炫耀自己所参加的工程项目，体现实力的是考生做了些什么；六条建议含体现实际经验不罗列课本内容、条理性说明经验、写明开发体制和规模、明确「我」的工作任务与作用、以贡献为重点、以努力为中心。"},
+ {"tag": "正文技巧", "q": "关于论文中的图形，教材的要求是（ ）。", "o": ["图形越详细越大越好", "图形不要画得太「草」，也不宜过大，线条、箭头要保持整洁", "论文中一律不要画图", "只需在摘要中画图"], "a": 1, "e": "系统架构设计总是离不开图形，紧要地方画个草图往往收到奇效（比文字更吸引注意力、更简洁明了，让评卷专家直观了解所设计的架构）；但图形不要画得太草、也不宜过大，线条与箭头要整洁。"},
+ {"tag": "正文技巧", "q": "教材指出「往往是大多数考生最容易出错的地方」是（ ）。", "o": ["字数不够", "没有画图", "阐述时不绝对服从论点、就试题的问题展开而节外生枝", "字迹不工整"], "a": 2, "e": "20.3.2 原文：阐述时要绝对服从论点，回答试题的问题，就试题的问题进行展开，不要节外生枝……根据作者参加阅卷和辅导的情况来看，这往往是大多数考生最容易出错的地方。"},
+ {"tag": "摘要正文关系", "q": "关于摘要和正文的关系，教材的核心结论是（ ）。", "o": ["正文是摘要的延伸，应接着摘要写", "摘要是正文的部分，正文是摘要的续写", "正文不是摘要的延伸而是摘要的扩展；摘要不是正文的部分而是正文的抽象", "两者互不相干，可各写各的"], "a": 2, "e": "20.3.3 原文：正文不是摘要的延伸，而是摘要的扩展；摘要不是正文的部分，而是正文的抽象。因此不要把正文「接」着摘要写。先写正文还是先写摘要没有固定法则，按写作速度与把握程度决定。"},
+ {"tag": "先写顺序", "q": "写作速度较慢、担心最后没时间写摘要的考生，教材建议（ ）。", "o": ["先写正文后写摘要", "先写摘要后写正文", "只写正文不写摘要", "先画架构图再决定"], "a": 1, "e": "写作速度慢者可先写摘要后写正文，在摘要指导下写正文，好处是万一后面时间不足可简单收尾正文、避免「有尾无头」；缺点是可能限制正文发挥。速度快且把握好的可先正文后摘要。"},
+ {"tag": "常见问题", "q": "针对「文章深度不够」，教材给出的解决办法是（ ）。", "o": ["面面俱到覆盖试题全部内涵", "选择自己觉得有特色的 2~3 个措施（方法、技术）深入展开讨论", "大量增加理论阐述", "把正文字数写到 4000 字以上"], "a": 1, "e": "20.4：在撰写论文时，选择自己觉得有特色的 2~3 个措施（方法、技术）进行深入展开讨论即可，不要企图面面俱到。"},
+ {"tag": "常见问题", "q": "针对「缺少特色，泛泛而谈」，教材指出的正确定位是（ ）。", "o": ["考试论文实际上就是经验总结，一般不需要讲理论，只要讲自己在某个项目中是如何做的", "应大量引用教材定义与公式", "应以专家姿态高谈阔论覆盖全部内涵", "应改用博客式口语化写作"], "a": 0, "e": "20.4 原文：系统架构设计师考试论文实际上就是经验总结，所以一般不需要讲理论，只要讲自己在某个项目中是如何做的就可以了。"},
+ {"tag": "常见问题", "q": "被教材明确称为「致命缺点」的论文问题是（ ）。", "o": ["走题", "字数不够", "摘要归纳欠妥", "文章缺乏主题项目"], "a": 3, "e": "20.4 原话：「文章缺乏主题项目。这是一个致命缺点，系统架构设计师考试论文一定要说明作者在某年某月参加的某个具体项目的开发情况，并指明作者在该项目中的角色」。"},
+ {"tag": "常见问题", "q": "针对「走题」，教材给出的解决办法是（ ）。", "o": ["按试题的 3 个问题来组织内容", "按固定三段论模板直接动笔", "只看论文标题即可", "尽量扩大论述范围"], "a": 0, "e": "有些考生一看到试题标题，不认真阅读试题的 3 个问题就按三段论写，导致走题；需要按照试题的问题来组织内容，因为考查侧重点不一样，同一篇文章一次考试高分、另一次可能不及格。"},
+ {"tag": "常见问题", "q": "关于「摘要归纳欠妥」，写摘要的标准是（ ）。", "o": ["读者不看正文，就知道文章的全部内容", "摘要越长越好", "摘要应独立提出新论点", "摘要应包含全部正文细节"], "a": 0, "e": "摘要是一篇文章的总结和归纳，用来检查考生概括、归纳和抽象能力；写摘要的标准是「读者不看正文，就知道文章的全部内容」，摘要中应简单包括正文的重点词句，尽量不要加「帽子性」语句，把正文内容直接压缩即可。"}
+];
+var quiz={order:[],idx:0,score:0,answered:false,wrong:[]};
+function bestScore(){try{return parseInt(localStorage.getItem(LS_BEST)||"-1",10)}catch(e){return -1}}
+function showBest(){
+  var b=bestScore();
+  $("#quizBest").textContent=b>=0?("最佳记录 "+b+" / "+QUESTIONS.length):"尚无记录";
+}
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+function startQuiz(){
+  quiz.order=shuffle(QUESTIONS.map(function(_,i){return i}));
+  quiz.idx=0;quiz.score=0;quiz.answered=false;quiz.wrong=[];
+  showBest();renderQ();
+}
+function renderQ(){
+  var q=QUESTIONS[quiz.order[quiz.idx]];
+  quiz.answered=false;
+  $("#quizNo").textContent="QUESTION "+String(quiz.idx+1).padStart(2,"0")+" / "+QUESTIONS.length;
+  $("#quizTrack").style.width=(quiz.idx/QUESTIONS.length*100)+"%";
+  var html='<div class="q-text"><span class="qtag">'+q.tag+'</span>'+q.q+'</div><div class="opts">';
+  q.o.forEach(function(opt,i){
+    html+='<button class="opt" data-i="'+i+'"><span class="ol">'+"ABCD"[i]+'</span><span>'+opt+'</span></button>';
+  });
+  html+='</div><div class="q-explain" id="qExplain"></div><button class="q-next" id="qNext">'+
+    (quiz.idx===QUESTIONS.length-1?"查看结果 →":"下一题 →")+'</button>';
+  $("#quizBox").innerHTML=html;
+}
+function renderResult(){
+  $("#quizNo").textContent="RESULT";
+  $("#quizTrack").style.width="100%";
+  var s=quiz.score,n=QUESTIONS.length,pct=Math.round(s/n*100);
+  if(s>bestScore()){try{localStorage.setItem(LS_BEST,String(s))}catch(e){}}
+  showBest();
+  var color=pct>=90?"var(--green)":pct>=70?"var(--cyan)":pct>=50?"var(--amber)":"var(--red)";
+  var msg=pct>=90?"<b>稳了！</b>本章考点已基本拿下，考前再扫一遍口诀即可。":
+          pct>=70?"<b>不错。</b>把错题对应的考点卡再过一遍，重点看易错点。":
+          pct>=50?"<b>及格边缘。</b>建议回到考点精讲，优先复习 ★★★ 卡片。":
+          "<b>需要回炉。</b>先通读考点精讲与两张必考图，再来一轮。";
+  var html='<div class="quiz-result"><div class="score" style="color:'+color+'">'+s+'<small> / '+n+'</small></div>'+
+    '<div class="rmsg">'+msg+'</div>';
+  if(quiz.wrong.length){
+    html+='<div class="rwrong">';
+    quiz.wrong.forEach(function(w){
+      html+='<div class="rw"><b>✗ '+w.tag+'</b> · '+w.q+'<br><span class="ca">正确答案：'+"ABCD"[w.a]+'. '+w.o[w.a]+'</span></div>';
+    });
+    html+='</div>';
+  }
+  html+='<button class="q-next show" id="qRestart">↻ 再练一轮（题目乱序）</button></div>';
+  $("#quizBox").innerHTML=html;
+}
+$("#quizBox").addEventListener("click",function(e){
+  var opt=e.target.closest(".opt");
+  if(opt&&!quiz.answered){
+    var q=QUESTIONS[quiz.order[quiz.idx]];
+    var pick=parseInt(opt.dataset.i,10);
+    quiz.answered=true;
+    var ok=pick===q.a;
+    if(ok)quiz.score++;else quiz.wrong.push(q);
+    $$("#quizBox .opt").forEach(function(b){
+      b.disabled=true;
+      var i=parseInt(b.dataset.i,10);
+      if(i===q.a)b.classList.add("correct");
+      else if(i===pick)b.classList.add("wrong");
+    });
+    var ex=$("#qExplain");
+    ex.innerHTML='<span class="verdict '+(ok?"ok":"no")+'">'+(ok?"✓ 回答正确":"✗ 回答错误")+'</span><b>解析：</b>'+q.e;
+    ex.classList.add("show");
+    $("#qNext").classList.add("show");
+    $("#quizTrack").style.width=((quiz.idx+1)/QUESTIONS.length*100)+"%";
+    return;
+  }
+  if(e.target.closest("#qNext")){
+    quiz.idx++;
+    if(quiz.idx>=QUESTIONS.length)renderResult();else renderQ();
+    return;
+  }
+  if(e.target.closest("#qRestart"))startQuiz();
+});
+startQuiz();
+applyFilters();
+/* ---------- 右侧笔记：仅负责展开/收起，内容直接写在 HTML 的 .np-note 里 ---------- */
+function setNotesOpen(on){document.body.classList.toggle("notes-open",on)}
+$("#noteToggle").addEventListener("click",function(){setNotesOpen(!document.body.classList.contains("notes-open"))});
+$("#npClose").addEventListener("click",function(){setNotesOpen(false)});
+setNotesOpen(window.innerWidth>=1400);
+
+})();
+</script>
+</body>
+</html>

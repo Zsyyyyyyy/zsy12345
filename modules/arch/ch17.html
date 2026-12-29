@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第17章 · 通信系统架构设计理论与实践考点手册 — 系统架构设计师</title>
+<meta name="description" content="系统架构设计师第17章通信系统架构设计理论与实践考点手册。">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+:root{
+  --bg:#070d1a; --surface:#0c1526; --surface2:#101c33; --overlay:#152441;
+  --line:#1c3054; --line2:#27406e;
+  --ink:#dce8ff; --muted:#8ba1c9; --faint:#5c7099;
+  --blue:#3f8cff; --cyan:#2fd4f5; --amber:#ffb224; --magenta:#f46bcb;
+  --green:#3ddc97; --red:#ff6b6b; --violet:#8f7bff;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --nav-h:58px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.75; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 12% -6%, rgba(63,140,255,.16), transparent 60%),
+    radial-gradient(760px 460px at 92% 4%, rgba(47,212,245,.10), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(143,123,255,.10), transparent 62%),
+    var(--bg);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background:
+    repeating-linear-gradient(0deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px);
+  mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+  -webkit-mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+}
+::selection{background:rgba(63,140,255,.4)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--surface)}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--surface)}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+section{scroll-margin-top:calc(var(--nav-h) + 18px)}
+
+/* ---------- 顶部导航 ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:100;
+  display:flex; align-items:center; gap:14px; padding:0 20px;
+  background:rgba(9,15,29,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  font-family:var(--mono);font-weight:700;font-size:13px;color:#fff;
+  box-shadow:0 0 18px rgba(63,140,255,.45);
+}
+.brand-txt{font-weight:700;font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.brand-txt small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:400;letter-spacing:1.5px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  padding:6px 12px;border-radius:7px;font-size:13px;color:var(--muted);
+  white-space:nowrap;transition:.18s;border:1px solid transparent;
+}
+.nav-links a:hover{color:var(--ink);background:var(--overlay)}
+.nav-links a.active{color:var(--cyan);background:rgba(47,212,245,.1);border-color:rgba(47,212,245,.3)}
+.nav-progress{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-progress .bar{width:86px;height:6px;border-radius:3px;background:var(--overlay);overflow:hidden}
+.nav-progress .bar i{display:block;height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .4s}
+.nav-progress span{font-family:var(--mono);font-size:11px;color:var(--green);min-width:38px;text-align:right}
+.nav-back{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+  padding:6px 10px;border-radius:7px;border:1px solid var(--line);
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  background:transparent;transition:.18s;white-space:nowrap;
+}
+.nav-back:hover{color:var(--cyan);border-color:rgba(47,212,245,.5);background:rgba(47,212,245,.08)}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:64px 0 8px;flex-wrap:wrap}
+.sec-head .no{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:2px}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:1px}
+.sec-head .sub{font-size:13px;color:var(--muted)}
+.sec-rule{height:2px;margin-bottom:24px;border-radius:1px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan) 30%,var(--violet) 60%,transparent)}
+
+/* ---------- Hero ---------- */
+header.hero{padding:calc(var(--nav-h) + 54px) 0 10px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:36px;align-items:center}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--amber)}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.22;font-weight:900;letter-spacing:1px}
+h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{margin-top:16px;color:var(--muted);font-size:15px;max-width:56ch}
+.hero-desc b{color:var(--ink)}
+.hero-tags{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.htag{
+  padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid;
+  display:flex;align-items:center;gap:8px;
+}
+.htag .dot{width:7px;height:7px;border-radius:50%}
+.htag.mc{color:var(--cyan);border-color:rgba(47,212,245,.35);background:rgba(47,212,245,.07)}
+.htag.mc .dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.htag.case{color:var(--amber);border-color:rgba(255,178,36,.35);background:rgba(255,178,36,.07)}
+.htag.case .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.htag.essay{color:var(--magenta);border-color:rgba(244,107,203,.35);background:rgba(244,107,203,.07)}
+.htag.essay .dot{background:var(--magenta);box-shadow:0 0 8px var(--magenta)}
+.hero-panel{
+  background:linear-gradient(160deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:16px;padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+  position:relative;overflow:hidden;
+}
+.hero-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green))}
+.ring-row{display:flex;align-items:center;gap:20px}
+.ring-box{position:relative;width:104px;height:104px;flex-shrink:0}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-box .ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-txt b{font-family:var(--mono);font-size:22px;color:var(--green)}
+.ring-txt small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
+.ring-info h3{font-size:15px;margin-bottom:4px}
+.ring-info p{font-size:12.5px;color:var(--muted)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.hstat{background:var(--overlay);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.hstat b{font-family:var(--mono);font-size:20px;display:block}
+.hstat:nth-child(1) b{color:var(--cyan)} .hstat:nth-child(2) b{color:var(--amber)} .hstat:nth-child(3) b{color:var(--magenta)} .hstat:nth-child(4) b{color:var(--violet)}
+.hstat span{font-size:11px;color:var(--muted)}
+.hero-note{margin-top:16px;font-size:12px;color:var(--faint);border-top:1px dashed var(--line2);padding-top:12px}
+.hero-note em{color:var(--amber);font-style:normal}
+
+/* 章节地图 */
+.chmap{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{
+  font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:99px;
+  border:1px solid var(--line2);color:var(--muted);background:var(--surface);
+  transition:.18s;cursor:pointer;
+}
+.chip:hover{border-color:var(--blue);color:var(--cyan);transform:translateY(-1px)}
+.chip b{color:var(--blue);margin-right:6px;font-weight:600}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  position:sticky;top:var(--nav-h);z-index:60;margin:26px 0 20px;
+  background:rgba(12,21,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line2);border-radius:12px;padding:12px 14px;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.search{
+  flex:1;min-width:180px;display:flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;
+}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,212,245,.12)}
+.search svg{flex-shrink:0;opacity:.6}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-size:13.5px;font-family:inherit;min-width:0}
+.search input::placeholder{color:var(--faint)}
+.fgroup{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px}
+.fbtn{border:none;background:none;color:var(--muted);font-size:12.5px;padding:5px 11px;border-radius:6px;transition:.15s;white-space:nowrap}
+.fbtn:hover{color:var(--ink)}
+.fbtn.on{background:var(--overlay);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(47,212,245,.35)}
+.fbtn.on.fa{color:var(--amber);box-shadow:inset 0 0 0 1px rgba(255,178,36,.35)}
+.tbtn{
+  border:1px solid var(--line2);background:var(--surface2);color:var(--muted);
+  font-size:12.5px;padding:7px 13px;border-radius:8px;transition:.15s;white-space:nowrap;
+}
+.tbtn:hover{color:var(--ink);border-color:var(--blue)}
+.tbtn.warn:hover{color:var(--red);border-color:var(--red)}
+.tbtn.armed{color:var(--red);border-color:var(--red);background:rgba(255,107,107,.1)}
+.count-note{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+
+/* ---------- 考点卡片 ---------- */
+.group-label{
+  display:flex;align-items:center;gap:12px;margin:30px 0 14px;
+  font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--violet);
+}
+.group-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px;align-items:stretch}
+.sec-block{display:flex;flex-direction:column;min-width:0}
+.sec-block.wide{grid-column:1/-1}
+.sec-block>.group-label{margin:0 0 12px}
+.sec-block>.cards{flex:1}
+.sec-block>.cards.single{grid-template-columns:1fr}
+.sec-block>.cards.single>.card{height:100%}
+.card{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));
+  border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+  transition:border-color .2s, transform .2s, box-shadow .2s;position:relative;overflow:hidden;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.card.wide{grid-column:1/-1}
+.card.mastered{border-color:rgba(61,220,151,.4)}
+.card.mastered::after{
+  content:"已掌握";position:absolute;top:10px;right:-30px;transform:rotate(38deg);
+  background:rgba(61,220,151,.16);color:var(--green);font-size:10.5px;font-family:var(--mono);
+  padding:2px 30px;border-top:1px solid rgba(61,220,151,.35);border-bottom:1px solid rgba(61,220,151,.35);
+  letter-spacing:2px;pointer-events:none;z-index:0;
+}
+.card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-no{
+  font-family:var(--mono);font-size:12px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:7px;padding:3px 8px;flex-shrink:0;margin-top:2px;
+}
+.card-title{flex:1;min-width:0}
+.card-title h3{font-size:17px;font-weight:800;letter-spacing:.5px}
+.card-title .ref{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:1px}
+.stars{font-size:12px;letter-spacing:2px;color:var(--amber);white-space:nowrap;margin-top:3px;position:relative;z-index:1}
+.stars .off{color:var(--line2)}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tag{font-size:10.5px;font-family:var(--mono);padding:2px 9px;border-radius:99px;border:1px solid;letter-spacing:1px}
+.tag.mc{color:var(--cyan);border-color:rgba(47,212,245,.4)}
+.tag.case{color:var(--amber);border-color:rgba(255,178,36,.4)}
+.tag.essay{color:var(--magenta);border-color:rgba(244,107,203,.4)}
+.mbtn{
+  margin-left:auto;font-size:11.5px;padding:4px 12px;border-radius:99px;
+  border:1px solid var(--line2);background:none;color:var(--muted);transition:.18s;
+}
+.mbtn:hover{border-color:var(--green);color:var(--green)}
+.card.mastered .mbtn{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.5);color:var(--green)}
+.card p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.card p b,.card li b{color:var(--ink)}
+.card p .hl,.card li .hl{color:var(--amber);font-weight:600}
+.card p .hc,.card li .hc{color:var(--cyan);font-weight:600}
+.card ul,.card ol{margin:0 0 10px 2px;list-style:none}
+.card li{font-size:13.5px;color:var(--muted);padding:3px 0 3px 20px;position:relative}
+.card li::before{content:"▸";position:absolute;left:4px;color:var(--blue)}
+.card ol{counter-reset:oli}
+.card ol li{counter-increment:oli;padding-left:26px}
+.card ol li::before{content:counter(oli,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--cyan);left:0;top:6px}
+.kbox{
+  border-left:3px solid var(--amber);background:rgba(255,178,36,.06);
+  border-radius:0 9px 9px 0;padding:9px 14px;margin:12px 0;font-size:13px;
+}
+.kbox .kl{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:2px;display:block;margin-bottom:2px}
+.kbox span{color:var(--ink)}
+details.trap{border:1px dashed rgba(255,107,107,.35);border-radius:9px;margin-top:10px;background:rgba(255,107,107,.04)}
+details.trap summary{
+  cursor:pointer;list-style:none;padding:8px 14px;font-size:12.5px;color:var(--red);
+  display:flex;align-items:center;gap:8px;user-select:none;
+}
+details.trap summary::-webkit-details-marker{display:none}
+details.trap summary::before{content:"▸";transition:transform .2s;font-size:11px}
+details.trap[open] summary::before{transform:rotate(90deg)}
+details.trap .trap-body{padding:0 14px 10px;font-size:12.8px;color:var(--muted)}
+details.trap .trap-body b{color:var(--red)}
+.tbl-scroll{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:420px}
+th{
+  font-family:var(--mono);font-size:11px;letter-spacing:1px;text-align:left;
+  background:var(--overlay);color:var(--cyan);padding:9px 13px;border-bottom:1px solid var(--line2);white-space:nowrap;
+}
+td{padding:8px 13px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)} td .c{color:var(--cyan)} td .a{color:var(--amber)} td .m{color:var(--magenta)}
+tbody tr:hover td{background:rgba(63,140,255,.045)}
+.code-ish{
+  font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:12px 15px;margin:10px 0;color:var(--muted);overflow-x:auto;line-height:1.9;white-space:pre;
+}
+.code-ish .t{color:var(--cyan)} .code-ish .at{color:var(--amber)} .code-ish .cm{color:var(--faint)}
+.empty-state{
+  display:none;text-align:center;padding:56px 20px;color:var(--faint);
+  border:1px dashed var(--line2);border-radius:14px;font-size:14px;
+}
+.empty-state b{color:var(--muted)}
+
+/* ---------- 图解 ---------- */
+.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dpanel{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);
+  border-radius:14px;padding:20px 22px;
+}
+.dpanel.wide{grid-column:1/-1}
+.dpanel h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.dpanel .dsub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.dpanel svg{width:100%;height:auto;display:block}
+.svg-label{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.svg-small{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.svg-tiny{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+
+/* ---------- 口诀 ---------- */
+.mn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mn{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  transition:.2s;position:relative;overflow:hidden;
+}
+.mn:hover{border-color:rgba(255,178,36,.45);transform:translateY(-2px)}
+.mn::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--magenta))}
+.mn h4{font-size:13px;color:var(--amber);margin-bottom:6px;font-family:var(--mono);letter-spacing:1px}
+.mn .verse{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:1px;margin-bottom:6px}
+.mn p{font-size:12px;color:var(--muted)}
+
+/* ---------- 自测 ---------- */
+.quiz-shell{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line2);
+  border-radius:16px;padding:26px 28px;position:relative;overflow:hidden;
+}
+.quiz-shell::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--magenta),var(--violet),var(--blue))}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.quiz-head .qno{font-family:var(--mono);font-size:12px;color:var(--violet);letter-spacing:2px}
+.quiz-track{flex:1;min-width:120px;height:6px;background:var(--overlay);border-radius:3px;overflow:hidden}
+.quiz-track i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--magenta));transition:width .35s;border-radius:3px}
+.quiz-best{font-family:var(--mono);font-size:11.5px;color:var(--amber)}
+.q-text{font-size:16.5px;font-weight:700;margin-bottom:18px;line-height:1.7}
+.q-text .qtag{font-size:10.5px;font-family:var(--mono);color:var(--cyan);border:1px solid rgba(47,212,245,.4);border-radius:99px;padding:2px 9px;vertical-align:3px;margin-right:10px;letter-spacing:1px}
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:var(--bg);border:1px solid var(--line2);border-radius:10px;
+  padding:11px 15px;color:var(--muted);font-size:14px;transition:.16s;line-height:1.6;
+}
+.opt .ol{font-family:var(--mono);font-weight:700;color:var(--blue);flex-shrink:0}
+.opt:not(:disabled):hover{border-color:var(--cyan);color:var(--ink);transform:translateX(4px)}
+.opt:disabled{cursor:default;opacity:.75}
+.opt.correct{border-color:var(--green);background:rgba(61,220,151,.1);color:var(--ink);opacity:1}
+.opt.correct .ol{color:var(--green)}
+.opt.wrong{border-color:var(--red);background:rgba(255,107,107,.1);color:var(--ink);opacity:1}
+.opt.wrong .ol{color:var(--red)}
+.q-explain{
+  display:none;margin-top:16px;border-left:3px solid var(--violet);background:rgba(143,123,255,.07);
+  border-radius:0 10px 10px 0;padding:12px 16px;font-size:13.5px;color:var(--muted);
+}
+.q-explain.show{display:block;animation:fadeUp .3s ease}
+.q-explain b{color:var(--ink)}
+.q-explain .verdict{font-weight:800;margin-right:8px}
+.q-explain .verdict.ok{color:var(--green)} .q-explain .verdict.no{color:var(--red)}
+.q-next{
+  display:none;margin-top:16px;background:linear-gradient(100deg,var(--blue),var(--violet));
+  border:none;color:#fff;font-size:14px;font-weight:700;padding:10px 26px;border-radius:9px;
+  transition:.18s;letter-spacing:1px;
+}
+.q-next.show{display:inline-block;animation:fadeUp .3s ease}
+.q-next:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(63,140,255,.4)}
+.quiz-result{text-align:center;padding:14px 0}
+.quiz-result .score{font-family:var(--mono);font-size:56px;font-weight:800;line-height:1.1}
+.quiz-result .score small{font-size:20px;color:var(--faint)}
+.quiz-result .rmsg{font-size:15px;color:var(--muted);margin:10px 0 18px}
+.quiz-result .rmsg b{color:var(--ink)}
+.rwrong{text-align:left;max-width:640px;margin:0 auto 18px;display:grid;gap:8px}
+.rwrong .rw{
+  font-size:12.8px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:9px 14px;
+}
+.rwrong .rw b{color:var(--red)} .rwrong .rw .ca{color:var(--green)}
+
+/* ---------- 论文 ---------- */
+.essay-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.epanel{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.epanel h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.epanel h3 .eb{width:8px;height:8px;border-radius:2px;background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
+.epanel li{font-size:13.5px;color:var(--muted);padding:4px 0 4px 20px;position:relative;list-style:none}
+.epanel li::before{content:"◆";position:absolute;left:2px;color:var(--magenta);font-size:9px;top:9px}
+.epanel li b{color:var(--ink)}
+.essay-frame{counter-reset:ef}
+.essay-frame li{counter-increment:ef;padding-left:34px;margin-bottom:8px}
+.essay-frame li::before{
+  content:counter(ef);font-family:var(--mono);font-size:11px;color:var(--magenta);
+  border:1px solid rgba(244,107,203,.45);border-radius:6px;width:20px;height:20px;
+  display:grid;place-items:center;top:6px;left:0;
+}
+
+/* ---------- 页脚 / 其他 ---------- */
+footer{margin:70px 0 40px;text-align:center;color:var(--faint);font-size:12px;font-family:var(--mono);letter-spacing:1px}
+footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);z-index:200;
+  background:var(--overlay);border:1px solid var(--green);color:var(--green);
+  font-size:13px;padding:10px 22px;border-radius:99px;transition:transform .3s;pointer-events:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-grid>*{animation:fadeUp .7s ease backwards}
+.hero-grid>*:nth-child(2){animation-delay:.15s}
+.chmap{animation:fadeUp .7s .3s ease backwards}
+/* ---------- 右侧笔记栏 ---------- */
+.note-panel{
+  position:fixed; top:calc(var(--nav-h) + 14px); right:14px; bottom:14px; z-index:90;
+  width:330px; max-height:calc(100vh - var(--nav-h) - 28px);
+  display:flex; flex-direction:column;
+  background:linear-gradient(170deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2); border-radius:14px;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);
+  transform:translateX(calc(100% + 24px)); opacity:0; pointer-events:none;
+  transition:transform .28s ease, opacity .28s ease;
+}
+body.notes-open .note-panel{transform:none;opacity:1;pointer-events:auto}
+.np-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.np-title{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.np-title b{font-size:13px;letter-spacing:1px;color:var(--ink)}
+.np-close{border:1px solid var(--line);background:none;color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;font-size:12px;flex-shrink:0}
+.np-close:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+.np-body{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:12px}
+.np-item{display:flex;flex-direction:column;flex:1;min-height:132px}
+.np-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.np-label b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.3)}
+.np-note{
+  flex:1;min-height:110px;overflow-y:auto;
+  background:var(--bg); border:1px solid var(--line); border-radius:9px;
+  padding:8px 10px; font-size:12.5px; line-height:1.7; color:var(--muted);
+}
+.np-note:empty{
+  border:1.5px dashed rgba(47,212,245,.55);
+  background:
+    repeating-linear-gradient(135deg, rgba(47,212,245,.05) 0 10px, transparent 10px 20px),
+    var(--bg);
+  display:grid; place-items:center; text-align:center; padding:14px 12px;
+}
+.np-note:empty::before{
+  content:"✎ 空白笔记\A在 HTML 里此 div 内填写";
+  white-space:pre-line;
+  color:rgba(47,212,245,.72);
+  font-family:var(--mono); font-size:11px; line-height:1.9; letter-spacing:.5px;
+}
+.np-note p{font-size:12.5px;margin:0 0 6px}
+.np-note p:last-child{margin-bottom:0}
+.np-note b{color:var(--ink)}
+.np-note ul{margin:0 0 6px 2px;list-style:none}
+.np-note li{font-size:12.5px;padding:2px 0 2px 16px;position:relative}
+.np-note li::before{content:"▸";position:absolute;left:2px;color:var(--blue)}
+.np-note a{color:var(--cyan)}
+.note-toggle{
+  position:fixed; top:50%; right:0; transform:translateY(-50%); z-index:91;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:12px 6px; border-radius:10px 0 0 10px;
+  border:1px solid var(--line2); border-right:none;
+  background:rgba(16,28,51,.92); color:var(--muted); font-size:12px; letter-spacing:2px;
+  transition:right .28s ease, color .18s, border-color .18s;
+}
+.note-toggle:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+body.notes-open .note-toggle{right:344px}
+.note-toggle span{writing-mode:vertical-rl}
+@media (min-width:1360px){
+  body.notes-open{padding-right:356px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-width:960px){
+  .hero-grid,.cards,.sec-grid,.diagrams,.essay-grid{grid-template-columns:1fr}
+  .mn-grid{grid-template-columns:1fr 1fr}
+  .brand-txt small{display:none}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 14px}
+  .mn-grid{grid-template-columns:1fr}
+  .nav-progress .bar{width:52px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .toolbar{position:static}
+  .count-note{margin-left:0;width:100%}
+  .card{padding:16px}
+  .quiz-shell{padding:18px 16px}
+}
+@media print{
+  body{background:#fff;color:#111;font-size:12px}
+  body::before,body::after,nav,.toolbar,.toast,.mbtn,.q-next,.quiz-shell,.hero-panel{display:none!important}
+  body.notes-open{padding-right:0}
+  .note-panel,.note-toggle{display:none!important}
+  .card,.dpanel,.epanel,.mn,.quiz-shell{break-inside:avoid;border-color:#ccc!important}
+  .card,.dpanel,.epanel{box-shadow:none}
+  .reveal{opacity:1!important;transform:none!important}
+  a{color:#111}
+}
+
+.card .sub-h{
+  display:flex;align-items:center;gap:8px;margin:16px 0 7px;padding-bottom:5px;
+  border-bottom:1px dashed var(--line2);font-family:var(--mono);font-size:11.5px;
+  letter-spacing:1.4px;color:var(--cyan);
+}
+.card .sub-h:first-child{margin-top:0}
+.card .sub-h i{
+  font-style:normal;font-size:10px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:4px;padding:1px 6px;letter-spacing:0;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="brand-mark">17</div>
+    <div class="brand-txt">通信系统架构考点手册<small>SYSTEM ARCHITECT · CH.17</small></div>
+  </div>
+  <a class="nav-back" href="arch.html" title="返回章节列表">← 目录</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#overview" class="active">考情</a>
+    <a href="#points">考点精讲</a>
+    <a href="#compare">对比汇总</a>
+    <a href="#diagrams">图解</a>
+    <a href="#mnemonics">口诀</a>
+    <a href="#quiz">自测</a>
+    <a href="#essay">论文</a>
+  </div>
+  <div class="nav-progress" title="考点掌握进度">
+    <div class="bar"><i id="navBar"></i></div>
+    <span id="navPct">0%</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 考情总览 ================= -->
+<header class="hero" id="overview">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
+      <h1>第17章<br><span class="grad">通信系统架构设计</span><br>理论与实践 · 考点全解</h1>
+      <p class="hero-desc">本章介绍通信系统的 <b>5 种常用网络架构</b>（局域网、广域网、移动通信网、存储网络、软件定义网络）与构建网络的相关技术，以及网络构建的分析和设计方法，最后给出高可用网络、园区网双栈、5G 网络应用三个案例。全章按 <b>17.1 – 17.5 目录顺序</b>罗列，对比表统一收在文末「对比汇总」。</p>
+      <div class="hero-tags">
+        <div class="htag mc"><span class="dot"></span>上午综合知识 · 约3~5分</div><div class="htag case"><span class="dot"></span>下午案例分析 · 25分</div><div class="htag essay"><span class="dot"></span>论文可用素材</div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="ring-row">
+        <div class="ring-box">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="45" fill="none" stroke="#152441" stroke-width="8"/>
+            <circle id="ringFg" cx="52" cy="52" r="45" fill="none" stroke="url(#ringGrad)" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#2fd4f5"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="ring-txt"><div><b id="ringPct">0%</b><small>已掌握</small></div></div>
+        </div>
+        <div class="ring-info">
+          <h3>复习进度</h3>
+          <p>点击每张考点卡右上角的「标记掌握」，进度自动保存在本机，下次打开继续。</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>17</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>3</b><span>对比汇总表</span></div>
+        <div class="hstat"><b>9</b><span>速记口诀</span></div>
+        <div class="hstat"><b>23</b><span>考点仿真题</span></div>
+      </div>
+      <div class="hero-note">考法提示：选择题最爱考 <em>LAN 四架构 / WAN 六架构及其优缺点</em>、<em>层次化网络模型从接入层开始设计</em>、<em>SDN 控制与转发分离 + 南向 OpenFlow</em>、<em>IPv4/IPv6 三种过渡技术与四种隧道</em>、<em>DAS/NAS/SAN 区别</em>、<em>网络高可用 A=MTBF/(MTBF+MTTR)</em>；案例题常给园区网/双栈改造场景要求选拓扑与技术；论文可用层次化模型与高可用设计做主体结构。</div>
+    </div>
+  </div>
+  <div class="chmap" id="chmap">
+    <button class="chip" data-go="c1"><b>17.1</b>通信系统概述</button>
+    <button class="chip" data-go="c2"><b>17.2.1</b>LAN 四架构</button>
+    <button class="chip" data-go="c3"><b>17.2.1</b>LAN 协议应用</button>
+    <button class="chip" data-go="c4"><b>17.2.2</b>WAN 六架构</button>
+    <button class="chip" data-go="c5"><b>17.2.3</b>5GS 与 DN</button>
+    <button class="chip" data-go="c6"><b>17.2.3</b>5G 边缘计算</button>
+    <button class="chip" data-go="c7"><b>17.2.4</b>DAS/NAS/SAN</button>
+    <button class="chip" data-go="c8"><b>17.2.5</b>SDN 架构</button>
+    <button class="chip" data-go="c9"><b>17.3.1</b>网络高可用</button>
+    <button class="chip" data-go="c10"><b>17.3.2</b>IPv4/IPv6 融合</button>
+    <button class="chip" data-go="c11"><b>17.3.3</b>SDN 关键技术</button>
+    <button class="chip" data-go="c12"><b>17.4.1</b>网络需求分析</button>
+    <button class="chip" data-go="c13"><b>17.4.2</b>技术遴选设计</button>
+    <button class="chip" data-go="c14"><b>17.4.3</b>网络安全</button>
+    <button class="chip" data-go="c15"><b>17.4.4</b>绿色网络</button>
+    <button class="chip" data-go="c16"><b>17.5.1</b>高可用构建案例</button>
+    <button class="chip" data-go="c17"><b>17.5.2</b>双栈与 5G 案例</button>
+    <button class="chip" data-go="compare"><b>汇总</b>C1–C3 对比表</button>
+  </div>
+</header>
+
+<!-- ================= 考点精讲 ================= -->
+<section id="points">
+  <div class="sec-head"><span class="no">SEC.01</span><h2>考点精讲</h2><span class="sub">按教程 17.1 – 17.5 展开 · ★ 表示考察频度</span></div>
+  <div class="sec-rule"></div>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8ba1c9" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索考点，如：单核心 / RPR / 双协议栈 / OpenFlow / DAS / 三角形 / 绿色网络 …">
+    </label>
+    <div class="fgroup" id="typeFilter">
+      <button class="fbtn on" data-v="all">全部题型</button>
+      <button class="fbtn" data-v="mc">选择题</button>
+      <button class="fbtn" data-v="case">案例</button>
+      <button class="fbtn" data-v="essay">论文</button>
+    </div>
+    <div class="fgroup" id="freqFilter">
+      <button class="fbtn on fa" data-v="all">全部</button>
+      <button class="fbtn fa" data-v="3">★★★</button>
+      <button class="fbtn fa" data-v="2">★★</button>
+      <button class="fbtn fa" data-v="1">★</button>
+    </div>
+    <button class="tbtn" id="unmasteredBtn">只看未掌握</button>
+    <button class="tbtn" id="expandBtn">展开全部易错点</button>
+    <button class="tbtn" id="printBtn">打印 / 存PDF</button>
+    <button class="tbtn warn" id="resetBtn">清空进度</button>
+    <span class="count-note" id="countNote">显示 17 / 17</span>
+  </div>
+
+  <div class="sec-grid">
+    <div class="sec-block wide">
+      <div class="group-label">17.1 · 通信系统概述</div>
+      <div class="cards single">
+      <article class="card reveal" id="c1" data-freq="1" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">01</span>
+    <div class="card-title"><h3>通信系统概述与网络演进</h3><span class="ref">17.1 通信系统概述</span></div>
+    <span class="stars">★<span class="off">★★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p><b>通信系统（也称为通信网络）</b>是利用各种通信线路将地理上分散的、具有独立功能的计算机系统和通信设备按不同的形式连接起来，依靠<span class="hl">网络软件及通信协议</span>实现资源共享和信息传递的系统。</p>
+<div class="sub-h"><i>01</i> 网络演进的三条主线</div>
+<div class="tbl-scroll"><table><thead><tr><th>维度</th><th>演进</th></tr></thead><tbody>
+<tr><td><b>接入侧 / 接入方式</b></td><td>早期 Modem 拨号上网 → 光纤路由器上网、光纤千兆接入 → 无线 Wi-Fi 千兆接入 → 移动终端 5G 高速接入</td></tr>
+<tr><td><b>通信线路 / 传输速率</b></td><td>电话线传输 → 光纤高速传输；核心层接口由 GE/10GE（1GE=1Gb/s）提升到 40GE/100GE 甚至 400GE</td></tr>
+<tr><td><b>网络结构 / 网元形态</b></td><td>简单总线网络 → 复杂异构多层次结构；5G 从基于物理设备的传统网元演进为基于虚拟化、服务化架构的灵活定制与便捷部署的网络功能元素</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>通信网络 = 通信线路 + 计算机系统/通信设备 + 网络软件及通信协议；资源共享与信息传递；400GE、5G 虚拟化服务化。</span></div>
+<details class="trap"><summary>易错点：把 2.5 计算机网络与 17 章通信系统混答</summary><div class="trap-body">第 2 章 2.5 是上篇综合知识（网络基本概念、通信技术、网络技术、组网技术、网络工程），本章是<b>下篇案例分析</b>的通信系统架构设计（5 种网络架构 + 网络构建技术 + 构建与设计方法）。「香农公式、OSI 七层、TCP/IP 四层」属 2.5，不要按本节背。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">17.2.1 · 局域网网络架构</div>
+      <div class="cards">
+      <article class="card reveal" id="c2" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">02</span>
+    <div class="card-title"><h3>局域网（园区网）四种典型架构</h3><span class="ref">17.2.1 局域网网络架构</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>局域网是<b>单一机构专用</b>的小范围高速专用计算机网络，由计算机、交换机、路由器等设备组成；特点是覆盖地理范围小、数据传输速率高、低误码率、可靠性高、支持多种传输介质、支持实时应用。局域网已从早期只提供二层交换发展到同时提供三层路由，现代通常用在园区网络构建中，某种意义上<b>局域网也称为园区网</b>。</p>
+<div class="sub-h"><i>01</i> 四种架构（详见 C1 对比表）</div>
+<div class="tbl-scroll"><table><thead><tr><th>架构</th><th>核心构成</th><th>优缺点速记</th></tr></thead><tbody>
+<tr><td><b>单核心</b></td><td>一台核心二层或三层交换设备 + 若干接入交换设备；经边界路由器/防火墙接入广域网</td><td>结构简单、投资节约；<b>核心单点故障</b>、地理范围受限、扩展有限、端口密度要求高</td></tr>
+<tr><td><b>双核心</b></td><td>两台三层及以上交换机；核心间互联实现<b>网关保护或负载均衡</b>；仅核心具备路由功能，接入设备仅二层转发</td><td>可靠性高、接入方便；投资较高、端口密度要求高</td></tr>
+<tr><td><b>环型</b></td><td>多台核心三层及以上交换机连接成<b>双 RPR 动态弹性分组环</b>；各 VLAN 通过 RPR 环互访</td><td>自愈保护、节省光纤、多等级可靠 QoS、带宽利用率高；投资高、易形成环路、多环只能通过业务接口互通</td></tr>
+<tr><td><b>层次型</b></td><td>核心层（高速数据转发）、汇聚层（充足接口与互访控制）、接入层（用户设备接入）</td><td>易扩展、分级排查故障便于维护；结构较复杂</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>LAN 四架构：单核心/双核心/环型（双 RPR）/层次型；按拓扑还可分总线型、环型、星型、树型、层次型，按介质分有线/无线局域网。</span></div>
+<details class="trap"><summary>易错点：环型架构的 RPR 细节</summary><div class="trap-body">环型局域网的核心交换设备<b>通常采用三层或以上交换机</b>，组成的是<b>双 RPR 动态弹性分组环</b>；<b>多环之间只能通过业务接口互通，不能实现网络直接互通</b>，这是高频判断点。双核心架构中「网络中仅核心交换设备具备路由功能」也常考。</div></details>
+</article>
+      <article class="card reveal" id="c3" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">03</span>
+    <div class="card-title"><h3>局域网中的协议应用</h3><span class="ref">17.2.1 局域网网络架构</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 三组协议（高频归类题）</div>
+<div class="tbl-scroll"><table><thead><tr><th>用途</th><th>协议</th></tr></thead><tbody>
+<tr><td><b>互为主备的交换设备/路由设备之间的保护协议</b></td><td><span class="hl">VRRP、HSRP、GLBP</span></td></tr>
+<tr><td><b>二层网络多链路机制（链路保护或带宽扩展）</b></td><td><span class="hl">STP、LACP</span></td></tr>
+<tr><td><b>三层设备实现网络动态路由控制</b></td><td><span class="hl">OSPF、RIP、BGP</span></td></tr>
+</tbody></table></div>
+<ul><li>双核心架构中核心交换设备之间互联实现网关保护或负载均衡，正对应第一组协议；接入层到汇聚层双归属连接时也依赖 VRRP 实现网关冗余保护。</li><li>三角形、矩形等有环路的接入组网模型需启用 <b>STP/MSTP</b> 防环，链路聚合用 <b>LACP</b>。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>主备保护 = VRRP/HSRP/GLBP；二层链路 = STP/LACP；三层动态路由 = OSPF/RIP/BGP。</span></div>
+<details class="trap"><summary>易错点：把 STP 归到三层、OSPF 归到二层</summary><div class="trap-body">STP（802.1D/802.1W/802.1S）与 LACP 属<b>二层</b>；OSPF、RIP、BGP 是<b>三层动态路由</b>。OSPF 是链路状态协议，适合半冗余/层次子域等网状广域网；RIP 是距离矢量协议。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">17.2.2 · 广域网网络架构</div>
+      <div class="cards single">
+      <article class="card reveal" id="c4" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">04</span>
+    <div class="card-title"><h3>广域网六种架构</h3><span class="ref">17.2.2 广域网网络架构</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>广域网由<b>通信子网与资源子网</b>组成：通信子网可利用公用分组交换网、卫星通信网和无线分组交换网构建，将分布在不同地区的局域网或计算机系统互连起来，实现资源子网的共享。广域网属于<b>多级网络</b>，通常由<span class="hl">骨干网、分布网、接入网</span>组成，网络规模较小时可仅由骨干网和接入网组成。</p>
+<div class="sub-h"><i>01</i> 六种架构（详见 C2 对比表）</div>
+<div class="tbl-scroll"><table><thead><tr><th>架构</th><th>关键特征</th></tr></thead><tbody>
+<tr><td><b>单核心</b></td><td>一台核心路由设备（三层及以上交换机）+ 各局域网；各局域网互访需经核心</td></tr>
+<tr><td><b>双核心</b></td><td>两台核心路由设备，网关保护或负载均衡；多条路径、路由层可热切换</td></tr>
+<tr><td><b>环型</b></td><td>三台以上核心路由器构成路由环路；具备网关保护/负载均衡与<b>环路控制</b>功能，无缝热切换</td></tr>
+<tr><td><b>半/全冗余</b></td><td>任意核心路由设备至少<b>两条以上</b>链路连接至其他路由设备；任意两台核心间均有链路则是全冗余（半冗余特例），适合部署 OSPF</td></tr>
+<tr><td><b>对等子域</b></td><td>划分两个独立子域，子域内半冗余、子域间一条或多条链路互连；可做路由汇总或明细路由匹配，<b>路由控制灵活</b></td></tr>
+<tr><td><b>层次子域</b></td><td>划分多个独立子域且有层次关系，高层次子域连接多个低层次子域；<b>低层次子域之间互访需通过高层次子域</b>完成</td></tr>
+</tbody></table></div>
+<ul><li>子域类架构的共性缺点：域间路由冗余设计实施难度较高、易形成环路或存在发布非法路由风险、域边界路由设备性能要求高；<b>子域之间链路带宽应高于子域内链路带宽</b>。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>骨干/分布/接入三级；通信子网 + 资源子网；单双环半 + 对等/层次子域；低层子域互访须经高层。</span></div>
+<details class="trap"><summary>易错点：半冗余与全冗余的定义</summary><div class="trap-body">教材：任意核心路由设备<b>至少存在两条以上连接至其他路由设备的链路</b>为半冗余；<b>半冗余广域网中任何两个核心路由设备之间均存在链接时是全冗余</b>（半冗余的特例）。别把「对等子域」的两个子域与「环型」的路由环路混淆。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">17.2.3 · 移动通信网网络架构</div>
+      <div class="cards">
+      <article class="card reveal" id="c5" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">05</span>
+    <div class="card-title"><h3>移动通信网：5GS 与 DN 互连</h3><span class="ref">17.2.3 移动通信网网络架构</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>5G 系统（5GS）在为移动终端用户 <b>UE（User Equipment）</b>提供服务时，通常需要与 <b>DN（Data Network）</b>互连，如 Internet、IMS（IP 媒体子系统）、专用网络等。5GS 和 DN 之间通过 <span class="hl">N6 接口</span>互连。</p>
+<div class="sub-h"><i>01</i> 两种接入方式</div>
+<div class="tbl-scroll"><table><thead><tr><th>模式</th><th>路径</th></tr></thead><tbody>
+<tr><td><b>透明模式</b></td><td>5GS 通过用户面接口接入运营商网络，再通过<b>防火墙或代理</b>连至 Internet（经 UPF 的 N6 连特定 IP 网络）</td></tr>
+<tr><td><b>非透明模式</b></td><td>5GS 可直接接入 Intranet/ISP，或通过其他 IP 网络（如 Internet）接入 Intranet/ISP；此时通常需在 <b>UPF 与 Intranet/ISP 之间建立专用隧道</b>转发 UE 业务，UE 被指派属于 Intranet/ISP 地址空间的 IP 地址</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>5GS ↔ DN 经 N6 接口；透明模式经防火墙/代理；非透明模式可直接/经其他 IP 网络接入并常用专用隧道；UPF 是 DN 的接入点。</span></div>
+<details class="trap"><summary>易错点：网络切片、SBA、NFV 不是本节教材要点</summary><div class="trap-body">5G 网络切片、服务化架构 SBA、AMF/SMF/UPF 控制面用户面分离等常见于辅导资料，<b>不是第2版 17.2.3 教材正文的考点口径</b>；本节重点是「5GS 与 DN 互连的透明/非透明模式」与「5G 网络边缘计算」。</div></details>
+</article>
+      <article class="card reveal" id="c6" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">06</span>
+    <div class="card-title"><h3>5G 网络边缘计算 MEC</h3><span class="ref">17.2.3 移动通信网网络架构</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>5G 网络边缘计算（MEC）支持在<b>靠近终端用户 UE 的移动网络边缘</b>部署 <b>5G UPF 网元</b>，并结合边缘计算平台 <b>MEP</b>，为垂直行业提供诸如以<span class="hl">时间敏感、高带宽</span>为特征的业务<b>就近分流服务</b>；既提供极佳服务体验，也降低移动网络后端处理压力。</p>
+<div class="sub-h"><i>01</i> 本地分流策略流程</div>
+<div class="tbl-scroll"><table><thead><tr><th>环节</th><th>网元 / 动作</th></tr></thead><tbody>
+<tr><td>1 触发</td><td>运营商自有应用或第三方应用 <b>AF</b> 通过 5GS 能力开放功能网元 <b>NEF</b> 触发，动态生成本地分流策略</td></tr>
+<tr><td>2 配置</td><td><b>PCF</b> 将策略配置给相关 <b>SMF</b></td></tr>
+<tr><td>3 执行</td><td><b>SMF</b> 根据终端用户位置信息或移动后的位置变化，动态实现 <b>UPF</b> 在用户会话中的插入或移除，并动态配置 UPF 分流规则</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>AF → NEF → PCF → SMF → UPF；UPF 下沉至边缘 + MEP 边缘计算平台；时间敏感、高带宽业务的就近分流。</span></div>
+<details class="trap"><summary>易错点：策略下发顺序</summary><div class="trap-body">顺序是 <b>AF 经 NEF 触发 → PCF 配置给 SMF → SMF 插入/移除 UPF</b>。PCF 只做策略配置，不直接控制 UPF；SMF 才根据用户位置动态调整 UPF。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">17.2.4 · 存储网络架构</div>
+      <div class="cards single">
+      <article class="card reveal" id="c7" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">07</span>
+    <div class="card-title"><h3>存储网络架构 DAS / NAS / SAN</h3><span class="ref">17.2.4 存储网络架构</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>一般来说，计算机访问磁盘存储有 <b>3 种方式</b>；网络存储采用面向网络的存储体系结构，使<b>数据处理和数据存储分离</b>。</p>
+<div class="sub-h"><i>01</i> 三种方式</div>
+<div class="tbl-scroll"><table><thead><tr><th>方式</th><th>访问方式</th><th>特点</th></tr></thead><tbody>
+<tr><td><b>DAS 直连式存储</b></td><td>计算机通过 <b>I/O 端口</b>直接访问存储设备（IDE/ATA/SCSI 或光纤通道挂接在单台计算机上）</td><td>硬件的堆叠、本身不带存储操作系统、存储操作依赖服务器；距离/连接数量/传输速率受限、容量难扩展、服务器异常会波及存储器；I/O 指令是对特定存储单元逻辑数据块的读写</td></tr>
+<tr><td><b>NAS 网络连接存储</b></td><td>计算机通过<b>分布式文件系统</b>访问（IP 局域网/WAN 上 TCP/UDP + RPC 接口；Windows CIFS/SMB、Linux NFS）</td><td>有自己的 OS，类似专用文件服务器，一般 RAID 管理、即插即用；<b>文件级共享存取</b>；注重易用性、易管理性、可扩展性、低 TCO；基于以太网</td></tr>
+<tr><td><b>SAN 存储区域网络</b></td><td>计算机通过<b>构建的独立存储网络</b>访问；专用高速网把磁盘阵列与服务器连接</td><td><b>块（block）级存储</b>，不采用文件共享存取；最大特点是把存储设备从传统以太网中分离出来成为独立存储区域网络；注重高性能、低延迟；主要用以太网（IP SAN）和光纤（FC SAN）两类环境</td></tr>
+</tbody></table></div>
+<ul><li><b>NAS 与 SAN 异同</b>：NAS 通常基于以太网，SAN 可使用以太网和光纤通道；NAS 注重易用易管理、可扩展性与更低 TCO，SAN 注重高性能与低延迟。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>DAS = I/O 总线（单机存储架构）；NAS = 文件级/以太网/分布式文件系统；SAN = 块级/独立专用网络/IP SAN 与 FC SAN。</span></div>
+<details class="trap"><summary>易错点：NAS 与 SAN 的访问粒度</summary><div class="trap-body"><b>NAS 是文件级共享存取、SAN 是块级存储</b>；SAN「没有采用文件共享存取方式」。对象存储、超融合 HCI 常见于辅导资料，<b>不是第2版 17.2.4 的三种方式</b>。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">17.2.5 · 软件定义网络架构</div>
+      <div class="cards single">
+      <article class="card reveal" id="c8" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">08</span>
+    <div class="card-title"><h3>软件定义网络 SDN 架构</h3><span class="ref">17.2.5 软件定义网络架构</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p><b>SDN（Software Defined Network）</b>核心思想是通过对网络设备的<span class="hl">控制面与数据面进行分离</span>：控制面集中化管控，同时对外提供开放的可编程接口，为网络应用创新提供能力开放平台；数据面则通用化、轻量化、高效转发，以提升网络整体运行效能。</p>
+<div class="sub-h"><i>01</i> 分层思想与三平面</div>
+<div class="tbl-scroll"><table><thead><tr><th>层 / 平面</th><th>内容</th></tr></thead><tbody>
+<tr><td><b>控制层</b></td><td>包括<b>可编程控制器</b>，是具有网络控制逻辑的中心，掌握网络全局信息，方便配置网络和部署新协议</td></tr>
+<tr><td><b>数据层</b></td><td>包括<b>哑交换机</b>（与传统二层交换机不同，专指用于转发数据的设备），仅提供简单数据转发功能，可快速处理匹配的数据包</td></tr>
+<tr><td><b>三平面架构（由下至上）</b></td><td><b>数据平面 → 控制平面 → 应用平面</b>；各层之间采用开放的统一接口交互</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 三类接口</div>
+<div class="tbl-scroll"><table><thead><tr><th>接口</th><th>作用</th></tr></thead><tbody>
+<tr><td><b>南向接口</b></td><td>控制器与数据平面通信，如 <b>OpenFlow</b>；控制器向转发设备下发统一标准的转发规则</td></tr>
+<tr><td><b>北向接口</b></td><td>控制器与应用平面通信（REST API）</td></tr>
+<tr><td><b>东西向接口</b></td><td>多控制器之间通信</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>控制与转发分离；数据/控制/应用三平面；南向 OpenFlow、北向 REST API、东西向多控制器；哑交换机只按规则转发。</span></div>
+<details class="trap"><summary>易错点：南北向接口方向</summary><div class="trap-body"><b>南向接口朝下连数据平面（OpenFlow）</b>，<b>北向接口朝上连应用平面</b>；控制层与数据层之间采用开放统一接口交互，转发设备仅需按规则执行动作。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">17.3.1 · 网络高可用设计</div>
+      <div class="cards single">
+      <article class="card reveal" id="c9" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">09</span>
+    <div class="card-title"><h3>网络高可用设计</h3><span class="ref">17.3.1 网络高可用设计</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>网络的高可用性是一个<b>系统级概念</b>。可用性可表示为 <span class="hl">A = MTBF / (MTBF + MTTR)</span>，其中 MTBF 为平均无故障时间，MTTR 为平均故障修复时间；<b>提高 MTBF、降低 MTTR</b> 都是行之有效的方法。</p>
+<div class="sub-h"><i>01</i> 网络可用性的三个方面</div>
+<div class="tbl-scroll"><table><thead><tr><th>方面</th><th>内容</th></tr></thead><tbody>
+<tr><td><b>网络部件</b></td><td>组成网络的基本要素（交换机、路由器等）；<b>网络部件的高可用性是网络高可用性的关键</b>。硬件靠冗余、热备（1+1 主备、热插拔、电源风扇冗余）；软件靠异常保护、热补丁、数据冗余备份</td></tr>
+<tr><td><b>网络连接模型</b></td><td>除部件本身外，物理拓扑连接形式也影响可用性；涉及<b>串并联系统的可靠性计算</b>：一对一、一对二、二对一、双一对一、双一对二（双归属可用性最高）</td></tr>
+<tr><td><b>网络协议及配置</b></td><td>离不开路由、链路检测等协议，如 OSPF/BGP、BFD/NQA；可部署链路检测协议发现故障</td></tr>
+</tbody></table></div>
+<ul><li>提高可用性 = <b>提高网络可靠性 + 缩短网络恢复时间</b>；核心是<b>适度冗余、成本与风险平衡</b>，具备冗余备份、自动检测、快速恢复；三层网络高可用要求中<b>核心层最高</b>。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>A=MTBF/(MTBF+MTTR)；可靠性=少出故障，可用性=坏了快修；网络部件/连接模型/协议及配置；适度冗余。</span></div>
+<details class="trap"><summary>易错点：可靠性与可用性的表述</summary><div class="trap-body">「提高可靠性」侧重少出故障，「提高可用性」= 提高可靠性 + 缩短恢复时间。教材补充指出<b>可靠性最大短板是软件 Bug</b>；不同网络服务业务场景的可靠性/可用性目标不同。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">17.3.2 · IPv4 与 IPv6 融合组网技术</div>
+      <div class="cards single">
+      <article class="card reveal" id="c10" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">10</span>
+    <div class="card-title"><h3>IPv4 与 IPv6 融合组网技术</h3><span class="ref">17.3.2 IPv4 与 IPv6 融合组网技术</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>IPv4 向 IPv6 演进存在较长的过渡期或共存期，现阶段主要有<b>三种过渡技术</b>。</p>
+<div class="sub-h"><i>01</i> 三种过渡技术与四种隧道</div>
+<div class="tbl-scroll"><table><thead><tr><th>技术</th><th>核心原理</th></tr></thead><tbody>
+<tr><td><b>双协议栈</b></td><td>使 IPv6 网络节点<b>同时具有一个 IPv6 协议栈和一个 IPv4 协议栈</b>；两者功能相近、均运行于同一物理平台、均可承载 TCP/UDP；既能与 IPv4 节点通信又能与 IPv6 节点通信</td></tr>
+<tr><td><b>隧道技术</b></td><td>保持现有 IPv4 成本基础上实现 IPv6 网络构建；包括 <b>ISATAP、6to4、4over6、6over4</b> 四种</td></tr>
+<tr><td><b>网络地址翻译</b></td><td>把 IPv4 地址和 IPv6 地址分别看作内部地址和外部地址（或相反）实现地址转换，NAT 服务器维护映射表，解决 IPv4 主机与 IPv6 主机互通；涉及 <b>NAT-PT（RFC2766）、SIIT（RFC2765）</b></td></tr>
+</tbody></table></div>
+<div class="tbl-scroll"><table><thead><tr><th>隧道</th><th>关键特点</th></tr></thead><tbody>
+<tr><td><b>ISATAP</b></td><td>主机间自动隧道，IPv4 地址嵌入 IPv6 地址；无需组播与专用设备，仅要求两端 IPv4 可达</td></tr>
+<tr><td><b>6to4</b></td><td>站点间隧道，前缀固定 <b>2002:</b>，路由器公网 IPv4 嵌入 IPv6 前缀；需全局公网 IPv4，无需申请独立 IPv6 前缀</td></tr>
+<tr><td><b>4over6</b></td><td>IPv4 业务承载在 IPv6 主干网络之上，保留传统 IPv4 应用、依托纯 IPv6 骨干</td></tr>
+<tr><td><b>6over4</b></td><td>在<b>开启组播的 IPv4 网络</b>上构建虚拟链路层承载 IPv6 报文，依赖 IPv4 组播能力</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>双协议栈 / 隧道 / NAT；ISATAP、6to4、4over6、6over4；NAT-PT 与 SIIT。</span></div>
+<details class="trap"><summary>易错点：4over6 与 6over4 方向</summary><div class="trap-body"><b>4over6 = IPv4 over IPv6</b>（IPv4 业务跑在 IPv6 骨干）；<b>6over4 = IPv6 over IPv4 组播网络</b>。6to4 的固定前缀 2002: 也是常考细节。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">17.3.3 · SDN 技术</div>
+      <div class="cards single">
+      <article class="card reveal" id="c11" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">11</span>
+    <div class="card-title"><h3>SDN 关键技术</h3><span class="ref">17.3.3 SDN 技术</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 控制平面技术（控制器是核心部件）</div>
+<div class="tbl-scroll"><table><thead><tr><th>分类</th><th>方案 / 说明</th></tr></thead><tbody>
+<tr><td rowspan="2"><b>单控制器扩展</b></td><td><b>NOX-MT</b>：多线程机制，提升单控制器并发处理能力</td></tr>
+<tr><td><b>Maestro</b>：多核并行架构，适配大规模网络，性能更优</td></tr>
+<tr><td rowspan="2"><b>多控制器扩展</b></td><td><b>扁平控制模型</b>：多控制器对等部署，横向扩展集群能力</td></tr>
+<tr><td><b>层次控制模型</b>：分层分级管控，适合大型、跨域复杂网络</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 数据平面与转发规则一致性更新</div>
+<div class="tbl-scroll"><table><thead><tr><th>类别</th><th>技术</th><th>特点</th></tr></thead><tbody>
+<tr><td rowspan="2">数据平面·硬件处理</td><td><b>RMT 可重配置匹配表</b></td><td>转发速度快；支持自定义流表流水线</td></tr>
+<tr><td><b>FlowAdapter</b></td><td>交换机分层设计，实现多表流水线业务转发</td></tr>
+<tr><td>数据平面·软件处理</td><td>CPU / NP 网络处理器</td><td>转发速度较低但灵活性强；NP 性能优于通用 CPU</td></tr>
+<tr><td rowspan="2">转发规则一致性更新</td><td><b>两段提交更新</b></td><td>确认所有交换机旧流处理完成 → 统一批量更新 → 全体成功则生效否则回滚；强一致性，但占用规则空间、更新时延高</td></tr>
+<tr><td><b>增量式一致性更新</b></td><td>分多轮、每轮对部分规则子集执行两段提交；平衡一致性与性能，节省表项空间、缩短耗时</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>NOX-MT / Maestro、扁平/层次控制模型；RMT / FlowAdapter、NP；两段提交 vs 增量式一致性更新。</span></div>
+<details class="trap"><summary>易错点：两段提交的语义</summary><div class="trap-body">两段提交是「控制器询问所有交换机、确认旧流处理完成后统一批量更新规则，<b>全体成功才生效、失败回滚</b>」，属强一致性但时延高；增量式是分多轮对规则子集执行两段提交，平衡一致性与性能。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">17.4.1 · 网络需求分析</div>
+      <div class="cards single">
+      <article class="card reveal" id="c12" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">12</span>
+    <div class="card-title"><h3>网络需求分析五类</h3><span class="ref">17.4.1 网络需求分析</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>网络需求分析是<b>网络构建及开发过程的起始环节</b>，也是极其重要的阶段：尽早明确客户使用网络的真实用途或痛点，为后续构建与设计打基础。五类需求完成后最终输出 <span class="hl">网络需求规格说明书</span>，约束后续网络设计工作。</p>
+<div class="tbl-scroll"><table><thead><tr><th>需求类型</th><th>核心工作与内容</th><th>输出成果</th></tr></thead><tbody>
+<tr><td><b>业务需求</b></td><td>调查理解业务本质；确定干系人、关键时间点、投资规模，明确业务活动与增长率，确定可靠性/可用性/安全性及远程访问要求</td><td>业务需求清单</td></tr>
+<tr><td><b>用户需求</b></td><td>从用户角度收集真实需求：观察、问卷、访谈、采访关键干系人；信息传输及时性、响应时间容忍度、可靠性、安全性、建网成本；需求归档</td><td><b>用户服务表</b>（设计规范编制依据）</td></tr>
+<tr><td><b>应用需求</b></td><td>应用类型与地点、使用方法（资源存取访问要求）、需求增长性、可靠性与可用性、网络响应时间</td><td>应用需求表（含量化指标）</td></tr>
+<tr><td><b>计算机平台需求</b></td><td>明晰网络接入的设备类型并统计：个人 PC、工作站、小型机、中型机、大型机</td><td>设备类型需求表</td></tr>
+<tr><td><b>网络需求</b></td><td>结合网络管理员需求：局域网功能、拓扑结构、性能、网络管理、网络安全、城域网/广域网连接方案</td><td>网络分项需求表</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>业务/用户/应用/计算机平台/网络 五类需求 → 网络需求规格说明书；用户服务表是设计规范编制依据。</span></div>
+<details class="trap"><summary>易错点：各类需求的输出物</summary><div class="trap-body">「用户服务表」出自<b>用户需求</b>，「应用需求表（含量化指标）」出自<b>应用需求</b>，「网络分项需求表」出自网络需求；最终汇总为网络需求规格说明书。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">17.4.2 · 网络技术遴选及设计</div>
+      <div class="cards single">
+      <article class="card reveal" id="c13" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">13</span>
+    <div class="card-title"><h3>网络技术遴选及设计</h3><span class="ref">17.4.2 网络技术遴选及设计</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>遴选工作通常分为<b>局域网技术、广域网技术、地址规划模型、路由协议、层次化网络模型设计、网络高可用设计方法</b>等方面。</p>
+<div class="sub-h"><i>01</i> 局域网与广域网技术遴选</div>
+<div class="tbl-scroll"><table><thead><tr><th>范围</th><th>技术要点</th></tr></thead><tbody>
+<tr><td><b>局域网</b></td><td>STP（解决二层冗余环路、防广播风暴，802.1D/802.1W/802.1S）、VLAN（隔离广播域）、WLAN（AP 点位/统一 SSID/冗余部署/无线 VLAN 规划）、线路冗余（备份模式靠 STP / 负荷分担）、交换设备功能优化（链路聚合、冗余网关、PoE）、服务器冗余与负载均衡（负载均衡器、地址转换负载调度、DNS 轮询、主备单活/双活高可用集群）</td></tr>
+<tr><td><b>广域网·远程接入</b></td><td>PSTN、综合业务数据网、电缆调制解调器、DSL、PON 无源光网络、无线宽带接入、小区宽带、PLC 电力通信</td></tr>
+<tr><td><b>广域网·互连</b></td><td>DDN 数字数据网、SDH 同步数字体系、MSTP 多业务传送平台、VPN 接入；性能优化：预留带宽、拨号线路、传输数据压缩、链路聚合、基于优先级排序、基于协议预留带宽</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 地址规划模型五原则与路由协议选择</div>
+<ul><li>地址规划：结构化网络层编址模型（层次化规划）、中心授权机构管理地址、编址授权下发、为终端用户设备指派<b>动态地址</b>、私有地址合理使用（访问外网需 NAT）。</li><li>路由协议选择：类型（距离矢量 / 链路状态）、度量值合理设置、协议顺序合理指定、层次化与非层次化、内部与外部、分类与无类、静态路由指定。</li></ul>
+<div class="sub-h"><i>03</i> 层次化网络模型设计原则（高频逆向选择）</div>
+<ul><li><b>控制网络层次</b>（避免过多层次导致性能下降）；<b>设计应首先从接入层开始</b>，通过对流量负荷分析完成各层设计（<span class="hl">不是从核心层开始</span>）；尽量采用<b>模块化</b>方式、边界清晰；在接入层严格控制网络结构，防止非法绕过；严格控制层次化结构。</li><li>三层职责：核心层少连接设备、采用冗余机制、高速数据转发（功能不宜多样性影响性能）；汇聚层提供资源访问控制（安全性）与对核心层流量的控制（性能）；接入层提供本地网段访问与互访、用户管理（认证、计费）、收集用户 IP/MAC 信息。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>STP 防环 / VLAN 隔离广播域；从接入层开始设计；核心层不做复杂功能；地址规划五原则；路由协议七项选择。</span></div>
+<details class="trap"><summary>易错点：设计顺序</summary><div class="trap-body">教材明确「<b>设计应首先从接入层开始</b>，通过对流量负荷分析来完成各层设计」；核心层「功能不宜多样性影响性能」。这两句最常作为错误选项被反向设置。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">17.4.3 · 网络安全</div>
+      <div class="cards single">
+      <article class="card reveal" id="c14" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">14</span>
+    <div class="card-title"><h3>网络安全控制技术</h3><span class="ref">17.4.3 网络安全</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 六类安全控制技术</div>
+<div class="tbl-scroll"><table><thead><tr><th>技术</th><th>关键分类 / 要点</th></tr></thead><tbody>
+<tr><td><b>防火墙布设</b></td><td>网络间的安全屏障，可允许/拒绝/重定向数据流并审计；形态：硬件/软件/嵌入式；技术：包过滤、应用层网关、代理服务；架构：<b>双重宿主机、被屏蔽主机、被屏蔽子网</b></td></tr>
+<tr><td><b>VPN 技术</b></td><td>利用公共网络建立私有专用网络，数据通过安全加密通道传送；成本低、易扩展、远程接入、集中管控；主流 IPSec、GRE、MPLS VPN、VPDN</td></tr>
+<tr><td><b>访问控制技术</b></td><td>三大环节：认证、控制策略、审计；实现：访问控制矩阵、访问控制表 ACL、能力表；模型：<b>DAC、MAC、RBAC、TBAC、OBAC</b></td></tr>
+<tr><td><b>网络安全隔离</b></td><td>将攻击隔离在可信网络之外并保证可信网络内信息不外泄；子网隔离、VLAN 逻辑隔离、物理隔离、逻辑隔离</td></tr>
+<tr><td><b>网络安全协议</b></td><td><b>SSL</b>（应用层与 TCP 之间，含记录/告警/握手协议）、<b>SET</b>（安全电子交易，保障在线支付）、<b>HTTPS</b>（基于 SSL/TLS 加密 HTTP、依赖数字证书）</td></tr>
+<tr><td><b>网络安全审计</b></td><td>对网络脆弱性测试评估与分析；含安全审计自动响应、数据生成、分析、浏览、事件存储、事件选择等功能</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>防火墙三架构；VPN IPSec/GRE/MPLS VPN/VPDN；访问控制五模型；SSL/SET/HTTPS；审计六功能。</span></div>
+<details class="trap"><summary>易错点：SET 不是 FTP</summary><div class="trap-body">教材网络安全协议举例是 <b>SSL、SET、HTTPS</b>；FTP 不属于网络安全协议（课后练习原题即考此项）。访问控制五模型中 DAC 自主、MAC 强制、RBAC 基于角色、TBAC 基于任务、OBAC 基于对象。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">17.4.4 · 绿色网络设计方法</div>
+      <div class="cards single">
+      <article class="card reveal" id="c15" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">15</span>
+    <div class="card-title"><h3>绿色网络设计方法</h3><span class="ref">17.4.4 绿色网络设计方法</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>网络设备作为网络设计方案的基础组成部分，应从<b>全生命周期</b>考虑绿色设计，即遵循<span class="hl">精简设计、重用设计和回收设计</span>方法，从节能、减排、可回收利用全方位进行设备绿色设计。</p>
+<div class="sub-h"><i>01</i> 设计原则</div>
+<div class="tbl-scroll"><table><thead><tr><th>原则</th><th>作用</th></tr></thead><tbody>
+<tr><td><b>标准化</b></td><td>统一架构与协议标准，兼容异构老旧资源；<b>大幅减少转换设备</b>，降低运维难度与能耗</td></tr>
+<tr><td><b>集成化</b></td><td>精简设备数量、扁平化组网、高密度集成板卡；减少机架/线缆/电源占用，整合安全/流量/负载功能，降低 TCO、节能减排</td></tr>
+<tr><td><b>虚拟化</b></td><td>端到端全网虚拟化（终端–接入–核心–DC–广域网），资源按需调度、弹性分配，推动 IT 资源池化共享</td></tr>
+<tr><td><b>智能化</b></td><td>统一集中管理平台，支持故障自愈、智能诊断、自动联动处置；业务智能分析、按需启停，节约人力与存储/电力资源</td></tr>
+<tr><td><b>安全性 / 可靠性</b></td><td>全域安全策略规划；合理冗余、分层高可用，规避安全事件带来的额外资源损耗与业务中断</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>精简/重用/回收设计；标准化、集成化、虚拟化、智能化（+安全性、可靠性）。</span></div>
+<details class="trap"><summary>易错点：四原则与六原则</summary><div class="trap-body">教材常考的四条原则是<b>标准化、集成化、虚拟化、智能化</b>；部分备考资料补充「安全性、可靠性」凑成六原则。设计思路三词「精简、重用、回收」别与原则混答。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">17.5.1 · 高可用网络构建分析</div>
+      <div class="cards single">
+      <article class="card reveal" id="c16" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">16</span>
+    <div class="card-title"><h3>高可用网络构建分析</h3><span class="ref">17.5.1 高可用网络构建分析</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 三层高可用设计要点</div>
+<div class="tbl-scroll"><table><thead><tr><th>层</th><th>设计要点</th></tr></thead><tbody>
+<tr><td><b>接入层</b></td><td>使用<b>冗余引擎和冗余电源</b>获得系统级冗余；与具备冗余系统的汇聚层采用<b>双归属连接</b>获得默认网关冗余，支持主备交换机间快速故障切换；通过<b>链路汇聚</b>提供带宽利用率同时降低复杂度；配置 <b>802.1x、动态 ARP 检查、IP 源地址保护</b>增加安全性、防止非法访问</td></tr>
+<tr><td><b>汇聚层</b></td><td>OSPF 动态路由；<b>三角形连接</b>全冗余链路与转发路径、故障收敛时间小但占用更多设备端口、成本高；<b>矩阵连接</b>非全冗余链路、故障时需通过路由协议计算到核心的其他路径</td></tr>
+<tr><td><b>核心层</b></td><td>双核心或多核心设备，主备或负荷分担方式工作；单台设备交换性能与可靠性高，支持主控与电源冗余设计、分布式转发特性；降低设备配置复杂度、减少出错几率</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 四种接入组网模型（详见 C3 对比表）</div>
+<ul><li><b>倒 U 形</b>：无环路不启用 STP、管理简单，但汇聚交换机故障会造成其同侧用户不可达。</li><li><b>U 形</b>：有冗余链路保护，但 VLAN 不能跨汇聚交换机、链路故障时 VRRP 心跳报文无法传递。</li><li><b>矩形</b>：有冗余链路、可跨汇聚，但有环路需启用 STP、链路故障时易拥塞。</li><li><b>三角形</b>：<span class="hl">提供最高可用性</span>接入能力与灵活扩展能力，有冗余链路/路径保护、可跨汇聚，但需启用 STP（MSTP）。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>冗余引擎/电源、双归属、链路汇聚、802.1x+动态 ARP+IP 源地址保护；三角形可用性最高；倒 U 形最不稳定。</span></div>
+<details class="trap"><summary>易错点：倒 U 形与三角形特性对调</summary><div class="trap-body"><b>倒 U 形无环路不启用 STP 但可用性最低</b>；<b>三角形有环路需启用 STP/MSTP 但可用性最高</b>。题目常把「不启用 STP」与「最高可用性」拼在一起做干扰项。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">17.5.2 · 园区网双栈构建分析 / 17.5.3 · 5G 网络应用</div>
+      <div class="cards single">
+      <article class="card reveal" id="c17" data-freq="2" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">17</span>
+    <div class="card-title"><h3>园区网双栈构建与 5G 网络应用</h3><span class="ref">17.5.2 园区网双栈构建分析 / 17.5.3 5G 网络应用</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 园区网双栈构建</div>
+<div class="tbl-scroll"><table><thead><tr><th>方面</th><th>要点</th></tr></thead><tbody>
+<tr><td><b>骨干网构建</b></td><td>采用<b>分层建网</b>模式；<b>核心层和汇聚层使用双栈交换机</b>；接入层使用现有二层交换机，或将不支持 IPv6 的三层交换机降为二层用（保护投资）；接入层与汇聚层均采用双归链路上联实现冗余保护；汇聚层运行 <b>VRRP</b> 实现网关冗余保护；核心层设备采用双活方式工作</td></tr>
+<tr><td><b>隧道技术选用</b></td><td>部署用户端到出口路由器自动隧道技术（如 <b>ISATAP</b>）完成 IPv6 用户对网络业务的访问；用户量大时可通过增加隧道端节点路由器数量解决</td></tr>
+<tr><td><b>IP 地址规划</b></td><td>地址资源<b>全网统一分配</b>；地址<b>分层划分</b>便于网络互联、简化路由表，每个物理区域分配连续地址空间；考虑网络演进要求与一定<b>预留量</b>，同时充分利用已申请地址空间、提高地址利用率</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 5G 网络应用</div>
+<ul><li>5G 的三大类典型特征常概括为<b>高带宽、大连接、低延时高可靠</b>；结合 17.2.3 的 MEC/UPF 就近分流支撑垂直行业的时间敏感、高带宽业务。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>分层建网、核心+汇聚双栈交换机、接入层降级为二层保护投资、VRRP 网关冗余、双活核心；ISATAP 自动隧道；地址统一分配+分层划分+预留量。</span></div>
+<details class="trap"><summary>易错点：双栈交换机部署层级</summary><div class="trap-body">教材是<b>核心层和汇聚层用双栈交换机，接入层用现有二层交换机或三层降级为二层</b>（保护投资）；不是全网所有层级都换新双栈设备。隧道选 ISATAP 这类用户端到出口路由器的自动隧道。</div></details>
+</article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 对比汇总 ================= -->
+<section id="compare">
+  <div class="sec-head"><span class="no">SEC.02</span><h2>对比汇总</h2><span class="sub">全章对比表集中区 · C1 – C3 · 架构优缺点、存储与接入组网必背</span></div>
+  <div class="sec-rule"></div>
+  <div class="cards">
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C1</span>
+        <div class="card-title"><h3>局域网四种典型架构 × 优缺点（17.2.1）</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>架构</th><th>组成/核心</th><th>优点</th><th>缺点</th></tr></thead>
+        <tbody><tr><td>单核心架构</td><td>一台核心二层或三层交换设备 + 若干接入交换设备</td><td>网络结构简单、成本低、设备投资节约、接入方便</td><td>地理范围受限、核心单点故障、扩展能力有限、核心端口密度要求高</td></tr><tr><td>双核心架构</td><td>两台三层及以上交换机作核心，核心间互联实现网关保护或负载均衡</td><td>拓扑可靠、可靠性高、支持热切换、接入方便</td><td>投资较单核心高、端口密度要求高、路由冗余设计难</td></tr><tr><td>环型架构</td><td>多台核心三层及以上交换机组成双 RPR 动态弹性分组环</td><td>自愈保护、节省光纤、提供多等级可靠 QoS、有效利用带宽</td><td>投资较高、易形成环路、核心路由冗余设计难、多环只能通过业务接口互通</td></tr><tr><td>层次型架构</td><td>核心层（高速数据转发）+ 汇聚层（充足接口/互访控制）+ 接入层（用户设备接入）</td><td>易扩展、分级排查故障便于维护</td><td>网络结构较复杂</td></tr></tbody>
+      </table></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C2</span>
+        <div class="card-title"><h3>广域网六种架构 × 关键特征（17.2.2）</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>架构</th><th>关键特征</th><th>主要缺点</th></tr></thead>
+        <tbody><tr><td>单核心广域网</td><td>一台核心路由设备（三层及以上交换机）+ 各局域网；各局域网互访必须经核心</td><td>核心单点故障、扩展欠佳、端口密度要求高</td></tr><tr><td>双核心广域网</td><td>两台核心路由设备；网关保护或负载均衡；路由层面可热切换</td><td>投资较高、易形成路由环路、端口密度要求高</td></tr><tr><td>环型广域网</td><td>三台以上核心路由器构成路由环路；具备网关保护/负载均衡与环路控制</td><td>投资高、冗余设计难、易成环路、环型拓扑占用较多端口</td></tr><tr><td>半/全冗余广域网</td><td>多台核心路由设备连接各局域网；任意核心至少两条以上链路至其他路由；任意两台之间均有链路则为全冗余</td><td>结构零散、不便管理与排障</td></tr><tr><td>对等子域广域网</td><td>划分为两个独立子域，子域内半冗余互连，子域间一条或多条链路互连；可路由汇总或明细匹配</td><td>域间冗余设计难、易形成环路或发布非法路由、边界设备性能要求高</td></tr><tr><td>层次子域广域网</td><td>划分多个独立子域、存在层次关系；高层次子域连接多个低层次子域；低层互访须经高层</td><td>域间冗余设计难、易形成环路或非法路由；扩展性较好</td></tr></tbody>
+      </table></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C3</span>
+        <div class="card-title"><h3>接入层到汇聚层四种组网模型 × 高可用（17.5.1 案例高频）</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>模型</th><th>冗余/环路</th><th>优点</th><th>缺点</th></tr></thead>
+        <tbody><tr><td>倒U形（模型一）</td><td>无环路，不启用 STP</td><td>网络管理简单；VLAN 可跨汇聚层交换机、二层扩展灵活</td><td>汇聚交换机故障会造成其同侧接入交换机下用户不可达</td></tr><tr><td>U形（模型二）</td><td>有冗余链路保护</td><td>链路冗余</td><td>VLAN 不能跨汇聚交换机；链路故障时 VRRP 心跳报文无法传递</td></tr><tr><td>矩形（模型三）</td><td>有冗余链路、可跨汇聚，但有环路需启用 STP</td><td>可跨汇聚</td><td>链路故障时网络容易拥塞</td></tr><tr><td>三角形（模型四）</td><td>有冗余链路/路径保护、可跨汇聚，但需启用 STP（MSTP）</td><td>提供最高可用性接入能力与灵活扩展能力</td><td>有环路需启用 STP；占用更多设备端口、成本高</td></tr></tbody>
+      </table></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 图解 ================= -->
+<section id="diagrams">
+  <div class="sec-head"><span class="no">SEC.03</span><h2>两张必考图</h2><span class="sub">SDN 三层架构 · 层次化网络模型</span></div>
+  <div class="sec-rule"></div>
+  <div class="diagrams">
+    <div class='dpanel reveal'><h3>SDN 三层网络架构</h3><p class='dsub'>控制面与数据面分离 · 北向接口 / 南向接口 OpenFlow / 东西向接口</p>
+      <svg viewBox='0 0 460 320' role='img' aria-label='SDN 三层网络架构'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+        <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
+        <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>应用平面</text>
+        <text x='230' y='65' text-anchor='middle' class='svg-small'>各种基于 SDN 的网络应用；北向接口（REST API）</text>
+        <line x1='230' y1='76' x2='230' y2='98' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='98' width='320' height='52' rx='10' fill='#101c33' stroke='#ffb224' stroke-width='1.5'/>
+        <text x='230' y='121' text-anchor='middle' class='svg-label' font-weight='700'>控制平面</text>
+        <text x='230' y='139' text-anchor='middle' class='svg-small'>逻辑上中心的 SDN 控制器，掌握全局信息、下发转发规则</text>
+        <line x1='230' y1='150' x2='230' y2='172' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='172' width='320' height='52' rx='10' fill='#101c33' stroke='#8f7bff' stroke-width='1.5'/>
+        <text x='230' y='195' text-anchor='middle' class='svg-label' font-weight='700'>数据平面</text>
+        <text x='230' y='213' text-anchor='middle' class='svg-small'>哑交换机与 SDN 数据通路，仅提供简单数据转发</text>
+      </svg>
+    </div>
+
+    <div class='dpanel reveal'><h3>层次化网络模型</h3><p class='dsub'>设计应首先从接入层开始 · 核心层功能不宜多样以免影响性能</p>
+      <svg viewBox='0 0 460 320' role='img' aria-label='层次化网络模型'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+        <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
+        <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>核心层</text>
+        <text x='230' y='65' text-anchor='middle' class='svg-small'>少连接设备、采用冗余机制、高速数据转发</text>
+        <line x1='230' y1='76' x2='230' y2='98' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='98' width='320' height='52' rx='10' fill='#101c33' stroke='#ffb224' stroke-width='1.5'/>
+        <text x='230' y='121' text-anchor='middle' class='svg-label' font-weight='700'>汇聚层</text>
+        <text x='230' y='139' text-anchor='middle' class='svg-small'>资源访问控制（安全性）+ 对核心层流量的控制（性能）</text>
+        <line x1='230' y1='150' x2='230' y2='172' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='172' width='320' height='52' rx='10' fill='#101c33' stroke='#8f7bff' stroke-width='1.5'/>
+        <text x='230' y='195' text-anchor='middle' class='svg-label' font-weight='700'>接入层</text>
+        <text x='230' y='213' text-anchor='middle' class='svg-small'>本地网段访问与互访；用户管理（认证/计费）、收集 IP/MAC</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 口诀 ================= -->
+<section id="mnemonics">
+  <div class="sec-head"><span class="no">SEC.04</span><h2>考前口诀速记</h2><span class="sub">进考场前 3 分钟扫一遍</span></div>
+  <div class="sec-rule"></div>
+  <div class="mn-grid">
+    <div class="mn reveal"><h4>LAN 四架构</h4><div class="verse">单双环层，核心汇聚接入</div><p>单核心、双核心、环型（双 RPR）、层次型（核心层高速转发 / 汇聚层充足接口与互访控制 / 接入层用户接入）。</p></div>
+    <div class="mn reveal"><h4>LAN 协议三组</h4><div class="verse">VRRP HSRP GLBP，STP LACP，OSPF RIP BGP</div><p>互为主备的交换/路由设备保护协议；二层多链路机制（防环/链路聚合）；三层动态路由协议。</p></div>
+    <div class="mn reveal"><h4>WAN 六架构</h4><div class="verse">单双环半，对等层次子</div><p>单核心、双核心、环型、半/全冗余、对等子域、层次子域；广域网由骨干网、分布网、接入网组成，分通信子网与资源子网。</p></div>
+    <div class="mn reveal"><h4>存储三方式</h4><div class="verse">DAS 直连 IO，NAS 文件，SAN 块级专网</div><p>DAS 通过 I/O 端口直接访问；NAS 通过分布式文件系统（NFS/CIFS）访问、基于以太网、易用易管理低 TCO；SAN 通过独立存储网络、块级、以太网或光纤通道、高性能低延迟。</p></div>
+    <div class="mn reveal"><h4>SDN 三平面</h4><div class="verse">应用北向，控制居中，数据南向 OpenFlow</div><p>控制面与数据面分离；数据平面/控制平面/应用平面；南向接口 OpenFlow 负责控制器与数据平面通信，北向接口连应用平面，东西向接口负责多控制器通信。</p></div>
+    <div class="mn reveal"><h4>高可用公式</h4><div class="verse">A 等于 MTBF 比 MTBF 加 MTTR</div><p>提高 MTBF、降低 MTTR 都有效；网络高可用含网络部件、网络连接模型、网络协议及配置三方面；适度冗余、成本与风险平衡。</p></div>
+    <div class="mn reveal"><h4>IPv6 过渡</h4><div class="verse">双栈隧道翻译，ISATAP 6to4 4over6 6over4</div><p>双协议栈、隧道技术（ISATAP/6to4/4over6/6over4）、网络地址翻译（NAT-PT、SIIT）。</p></div>
+    <div class="mn reveal"><h4>需求与遴选</h4><div class="verse">业用应机网五需求，接入起步三层设计</div><p>业务需求/用户需求/应用需求/计算机平台需求/网络需求 → 网络需求规格说明书；层次化设计原则：控制层次、从接入层开始、模块化、严格控制网络结构与层次化结构。</p></div>
+    <div class="mn reveal"><h4>绿色网络</h4><div class="verse">精简重用回收，标集虚智</div><p>全生命周期按精简设计、重用设计、回收设计；六原则常考四条：标准化、集成化、虚拟化、智能化（另有安全性、可靠性）。</p></div>
+  </div>
+</section>
+
+<!-- ================= 自测 ================= -->
+<section id="quiz">
+  <div class="sec-head"><span class="no">SEC.05</span><h2>考点自测 · 23 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
+  <div class="sec-rule"></div>
+  <div class="quiz-shell reveal">
+    <div class="quiz-head">
+      <span class="qno" id="quizNo">QUESTION 01 / 23</span>
+      <div class="quiz-track"><i id="quizTrack"></i></div>
+      <span class="quiz-best" id="quizBest"></span>
+    </div>
+    <div id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ================= 论文 ================= -->
+<section id="essay">
+  <div class="sec-head"><span class="no">SEC.06</span><h2>论文专题备考</h2><span class="sub">论题方向：「论通信网络架构设计及其应用」</span></div>
+  <div class="sec-rule"></div>
+  <div class="essay-grid">
+    <div class="epanel reveal"><h3><span class="eb"></span>本章与论文的关联</h3><ul><li>本章适合「论网络架构设计」「论信息系统高可用设计」类论题：用通信系统概述与网络演进交代项目背景，用 LAN/WAN 架构选型与层次化网络模型（核心/汇聚/接入）说明总体设计，用网络需求分析五类与技术遴选说明过程，用高可用设计、IPv4/IPv6 双栈过渡、网络安全与绿色网络说明关键决策，最后以园区网双栈或高可用网络构建案例给出量化效果与不足。</li></ul></div>
+    <div class="epanel reveal"><h3><span class="eb"></span>写作提分要点</h3><ul>
+        <li><b>项目要真实具体</b>：给出网络规模（园区/分支机构数量、终端数）、业务类型、带宽与时延要求、可用性目标（如 99.99%）、现有 IPv4 资产与改造预算。</li>
+        <li><b>术语要用教材口径</b>：单核心/双核心/环型/层次型、半冗余/全冗余/对等子域/层次子域、VRRP/HSRP/GLBP、STP/LACP、OSPF/RIP/BGP、双协议栈/ISATAP/6to4/4over6/6over4/NAT-PT、DAS/NAS/SAN、SDN 三平面，避免通篇只谈某厂商设备型号。</li>
+        <li><b>体现架构师权衡</b>：写清为何选双核心而非环型、核心层为何不做复杂功能、三角形接入为何可用性最高但要启用 MSTP、NAS 与 SAN 为何按文件级/块级访问取舍。</li>
+        <li><b>过程要可追溯</b>：按「网络需求分析 5 类 → 网络需求规格说明书 → 技术遴选（局域网/广域网/地址规划/路由协议/层次化模型/高可用）→ 网络安全与绿色设计」逐层展开，说明需求如何约束设计。</li>
+        <li><b>量化效果与反思</b>：给出可用性 A、MTBF/MTTR、故障收敛时间、链路带宽利用率、能耗下降等可信数字；坦承「适度冗余与成本/复杂度平衡」的取舍与 1~2 点不足。</li>
+      </ul></div>
+  </div>
+</section>
+
+<footer>
+  <div class="frule"></div>
+  CH.17 · COMMUNICATION SYSTEM ARCHITECTURE · 依据《系统架构设计师教程（第2版）》第17章整理 · 单文件离线可用 · 进度保存在本机浏览器
+</footer>
+</div>
+
+<!-- ================= 右侧笔记栏 ================= -->
+<button class="note-toggle" id="noteToggle" type="button" title="展开 / 收起笔记"><b>✎</b><span>笔记</span></button>
+<aside class="note-panel" id="notePanel" aria-label="考点笔记">
+  <div class="np-head">
+    <div class="np-title"><b>我的笔记</b></div>
+    <button class="np-close" id="npClose" type="button" title="收起">✕</button>
+  </div>
+  <div class="np-body">
+    <div class="np-item"><div class="np-label"><b>一</b></div><div class="np-note" data-note="n1"></div></div>
+    <div class="np-item"><div class="np-label"><b>二</b></div><div class="np-note" data-note="n2"></div></div>
+    <div class="np-item"><div class="np-label"><b>三</b></div><div class="np-note" data-note="n3"></div></div>
+    <div class="np-item"><div class="np-label"><b>四</b></div><div class="np-note" data-note="n4"></div></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* ---------- 掌握进度 ---------- */
+var LS_KEY="arch17-mastered", LS_BEST="arch17-quiz-best";
+function loadSet(){try{return new Set(JSON.parse(localStorage.getItem(LS_KEY)||"[]"))}catch(e){return new Set()}}
+var mastered=loadSet();
+var cards=$$("#points .card");
+function saveMastered(){try{localStorage.setItem(LS_KEY,JSON.stringify(Array.from(mastered)))}catch(e){}}
+function refreshProgress(){
+  var n=0;cards.forEach(function(c){if(mastered.has(c.id))n++});
+  var total=cards.length,pct=total?Math.round(n/total*100):0;
+  $("#navBar").style.width=pct+"%";
+  $("#navPct").textContent=pct+"%";
+  $("#ringPct").textContent=pct+"%";
+  $("#ringFg").style.strokeDashoffset=(282.7*(1-pct/100)).toFixed(1);
+}
+function syncCard(card){
+  var on=mastered.has(card.id);
+  card.classList.toggle("mastered",on);
+  var btn=card.querySelector(".mbtn");
+  if(btn)btn.textContent=on?"✓ 已掌握":"标记掌握";
+}
+cards.forEach(function(card){
+  syncCard(card);
+  var btn=card.querySelector(".mbtn");
+  btn.addEventListener("click",function(){
+    if(mastered.has(card.id)){mastered.delete(card.id)}
+    else{mastered.add(card.id);toast("已标记掌握："+card.querySelector("h3").textContent)}
+    saveMastered();syncCard(card);refreshProgress();applyFilters();
+  });
+});
+refreshProgress();
+
+/* ---------- Toast ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200);
+}
+
+/* ---------- 筛选 / 搜索 ---------- */
+var state={type:"all",freq:"all",q:"",unmastered:false};
+function applyFilters(){
+  var shown=0;
+  cards.forEach(function(c){
+    var ok=true;
+    if(state.type!=="all"&&c.dataset.type.indexOf(state.type)<0)ok=false;
+    if(ok&&state.freq!=="all"&&c.dataset.freq!==state.freq)ok=false;
+    if(ok&&state.unmastered&&mastered.has(c.id))ok=false;
+    if(ok&&state.q&&c.textContent.toLowerCase().indexOf(state.q)<0)ok=false;
+    c.style.display=ok?"":"none";
+    if(ok)shown++;
+  });
+  $$("#points .sec-block").forEach(function(b){
+    var any=Array.prototype.some.call(b.querySelectorAll(".card"),function(c){return c.style.display!=="none"});
+    b.style.display=any?"":"none";
+  });
+  $("#countNote").textContent="显示 "+shown+" / "+cards.length;
+  var es=$("#emptyState");if(es)es.style.display=shown?"none":"block";
+}
+$("#searchInput").addEventListener("input",function(e){
+  state.q=e.target.value.trim().toLowerCase();applyFilters();
+});
+function bindFilter(id,key){
+  $("#"+id).addEventListener("click",function(e){
+    var b=e.target.closest(".fbtn");if(!b)return;
+    state[key]=b.dataset.v;
+    $$("#"+id+" .fbtn").forEach(function(x){x.classList.toggle("on",x===b)});
+    applyFilters();
+  });
+}
+bindFilter("typeFilter","type");bindFilter("freqFilter","freq");
+$("#unmasteredBtn").addEventListener("click",function(){
+  state.unmastered=!state.unmastered;
+  this.classList.toggle("armed",false);
+  this.style.color=state.unmastered?"var(--cyan)":"";
+  this.style.borderColor=state.unmastered?"var(--cyan)":"";
+  this.textContent=state.unmastered?"✓ 只看未掌握":"只看未掌握";
+  applyFilters();
+});
+
+/* ---------- 展开/收起易错点 ---------- */
+var expanded=false;
+$("#expandBtn").addEventListener("click",function(){
+  expanded=!expanded;
+  $$("details.trap").forEach(function(d){d.open=expanded});
+  this.textContent=expanded?"收起全部易错点":"展开全部易错点";
+});
+
+/* ---------- 清空进度（两步确认） ---------- */
+var resetArmed=false,resetTimer=null;
+$("#resetBtn").addEventListener("click",function(){
+  var b=this;
+  if(!resetArmed){
+    resetArmed=true;b.classList.add("armed");b.textContent="确认清空？";
+    resetTimer=setTimeout(function(){resetArmed=false;b.classList.remove("armed");b.textContent="清空进度"},2600);
+    return;
+  }
+  clearTimeout(resetTimer);resetArmed=false;b.classList.remove("armed");b.textContent="清空进度";
+  mastered.clear();saveMastered();cards.forEach(syncCard);refreshProgress();applyFilters();
+  toast("复习进度已清空");
+});
+
+/* ---------- 打印 ---------- */
+var printOpenState=[];
+window.addEventListener("beforeprint",function(){
+  printOpenState=$$("details.trap").map(function(d){return d.open});
+  $$("details.trap").forEach(function(d){d.open=true});
+});
+window.addEventListener("afterprint",function(){
+  $$("details.trap").forEach(function(d,i){d.open=!!printOpenState[i]});
+});
+$("#printBtn").addEventListener("click",function(){window.print()});
+
+/* ---------- 章节地图跳转 ---------- */
+$("#chmap").addEventListener("click",function(e){
+  var chip=e.target.closest(".chip");if(!chip)return;
+  var card=document.getElementById(chip.dataset.go);if(!card)return;
+  if(card.classList.contains("card")&&card.style.display==="none"){
+    state={type:"all",freq:"all",q:"",unmastered:false};
+    $("#searchInput").value="";
+    $$("#typeFilter .fbtn,#freqFilter .fbtn").forEach(function(x){x.classList.toggle("on",x.dataset.v==="all")});
+    var ub=$("#unmasteredBtn");ub.textContent="只看未掌握";ub.style.color="";ub.style.borderColor="";
+    applyFilters();
+  }
+  card.classList.add("in");
+  var tb=document.querySelector(".toolbar"),tbH=(card.closest("#points")&&tb&&getComputedStyle(tb).position==="sticky")?tb.offsetHeight:0;
+  window.scrollTo({top:card.getBoundingClientRect().top+window.scrollY-document.querySelector("nav").offsetHeight-tbH-12,behavior:"smooth"});
+  if(card.classList.contains("card")){
+    card.style.borderColor="var(--cyan)";
+    setTimeout(function(){card.style.borderColor=""},1600);
+  }
+});
+
+/* ---------- 滚动显现 ---------- */
+if("IntersectionObserver" in window){
+  var ro=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}});
+  },{threshold:.08});
+  $$(".reveal").forEach(function(el){ro.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- 导航 scroll-spy ---------- */
+var navAs=$$("#navLinks a");
+var secs=navAs.map(function(a){return document.querySelector(a.getAttribute("href"))});
+function spy(){
+  var y=window.scrollY+90,idx=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)idx=secs.length-1;
+  navAs.forEach(function(a,i){a.classList.toggle("active",i===idx)});
+}
+window.addEventListener("scroll",spy,{passive:true});spy();
+
+/* ---------- 自测题库 ---------- */
+var QUESTIONS=[
+ {"tag": "通信系统概述", "q": "通信系统（通信网络）的定义强调依靠（ ）实现资源共享和信息传递。", "o": ["网络软件及通信协议", "高性能核心交换机", "统一的网络操作系统", "光纤传输线路"], "a": 0, "e": "17.1：利用各种通信线路将地理上分散的、具有独立功能的计算机系统和通信设备按不同形式连接起来，依靠网络软件及通信协议实现资源共享和信息传递的系统。"},
+ {"tag": "LAN 架构", "q": "关于局域网环型架构，下列说法正确的是（ ）。", "o": ["由一台核心二层交换设备构成", "多台核心交换设备组成双 RPR 动态弹性分组环，具备自愈保护且节省光纤", "多环之间可实现网络直接互通", "不需要三层及以上交换机"], "a": 1, "e": "环型局域网由多台核心三层及以上交换机连接成双 RPR 动态弹性分组环，具备自愈保护、节省光纤、提供多等级可靠 QoS；缺点是投资高、易形成环路、多环之间只能通过业务接口互通，不能直接互通。"},
+ {"tag": "LAN 架构", "q": "「地理范围受限、核心单点故障、扩展能力有限、接入交换设备较多时核心端口密度要求高」是哪种局域网架构的缺点（ ）。", "o": ["单核心架构", "双核心架构", "环型架构", "层次型架构"], "a": 0, "e": "单核心局域网由一台核心二层或三层交换设备充当核心，优点是结构简单、成本低、接入方便，缺点正是地理范围受限、核心单点故障、扩展能力有限、端口密度要求高。"},
+ {"tag": "LAN 协议", "q": "下列协议组合中，用于「互为主备的交换设备或路由设备之间保护」的是（ ）。", "o": ["VRRP、HSRP、GLBP", "STP、LACP", "OSPF、RIP、BGP", "IPSec、GRE、MPLS VPN"], "a": 0, "e": "17.2.1 三组协议：主备保护 VRRP/HSRP/GLBP；二层多链路机制 STP/LACP；三层动态路由 OSPF/RIP/BGP。IPSec/GRE/MPLS VPN 属 17.4.3 的 VPN 技术。"},
+ {"tag": "WAN 架构", "q": "广域网属于多级网络，通常由（ ）组成。", "o": ["核心层、汇聚层、接入层", "骨干网、分布网、接入网", "通信子网、资源子网、管理网", "应用层、控制平面、数据平面"], "a": 1, "e": "广域网通常由骨干网、分布网、接入网组成，规模较小时可仅由骨干网和接入网组成；从功能上看由通信子网与资源子网组成。核心/汇聚/接入是层次化网络模型（局域网架构/17.4.2）。"},
+ {"tag": "WAN 架构", "q": "「任意核心路由设备至少存在两条以上连接至其他路由设备的链路；若任何两个核心路由设备之间均存在链接，则为全冗余」描述的是（ ）。", "o": ["环型广域网", "半冗余广域网", "对等子域广域网", "层次子域广域网"], "a": 1, "e": "半冗余广域网由多台核心路由设备连接各局域网形成，任意核心至少两条以上链路至其他路由设备；任意两台核心间均有链路时是半冗余的特例即全冗余广域网。缺点是结构零散、不便管理与排障。"},
+ {"tag": "WAN 架构", "q": "关于层次子域广域网，下列说法正确的是（ ）。", "o": ["低层次子域之间互访必须通过高层次子域完成", "子域之间没有层次关系", "子域之间链路带宽应低于子域内链路带宽", "任意核心路由设备只需一条上联链路"], "a": 0, "e": "层次子域将大型广域网划分成多个独立子域、子域间存在层次关系，高层次子域连接多个低层次子域，低层次子域之间互访需通过高层次子域；子域之间链路带宽需高于子域内链路带宽，以动态路由为主（如 OSPF）。"},
+ {"tag": "5GS 与 DN", "q": "5GS 与 DN（数据网络）之间通过哪一接口互连（ ）。", "o": ["N6 接口", "N4 接口", "S1 接口", "X2 接口"], "a": 0, "e": "17.2.3：5GS 和 DN 之间通过 N6 接口互连；DN 可以是 Internet、IMS、专用网络。透明模式下 5GS 经用户面接口接入运营商网络再经防火墙或代理连至 Internet。"},
+ {"tag": "5G 边缘计算", "q": "5G 网络边缘计算中，本地分流策略的正确流转顺序是（ ）。", "o": ["SMF → PCF → NEF → AF → UPF", "AF 经 NEF 触发 → PCF 配置给 SMF → SMF 插入或移除 UPF", "PCF → AF → UPF → SMF", "UPF → MEP → NEF → PCF"], "a": 1, "e": "AF 通过 NEF 触发 5G 网络为边缘应用动态生成本地分流策略，PCF 将策略配置给相关 SMF，SMF 根据用户位置信息动态实现 UPF 在用户会话中的插入或移除及分流规则配置。"},
+ {"tag": "存储网络", "q": "关于 NAS 与 SAN，下列说法正确的是（ ）。", "o": ["NAS 采用块级存储，SAN 采用文件级共享存取", "NAS 通常基于以太网、注重易用易管理与低 TCO；SAN 可用以太网和光纤通道、注重高性能低延迟", "SAN 本身就是一台专用文件服务器", "DAS 属于网络存储架构"], "a": 1, "e": "NAS 基于以太网、通过分布式文件系统做文件级共享存取，注重易用性易管理性、可扩展性与更低 TCO；SAN 是独立存储网络、块级存储，可使用以太网与光纤通道，注重高性能低延迟。DAS 是单机存储架构（I/O 总线）。"},
+ {"tag": "存储网络", "q": "「通过专用高速网将一个或多个网络存储设备和服务器连接起来的专用存储系统，采用块级别存储」描述的是（ ）。", "o": ["DAS", "NAS", "SAN", "RAID"], "a": 2, "e": "SAN 通过专用交换机将磁盘阵列与服务器连接成高速专用子网，最大特点是将存储设备从传统以太网中分离出来成为独立的存储区域网络；没有采用文件共享存取方式而是块级存储，主要有 IP SAN 与 FC SAN 两类环境。"},
+ {"tag": "SDN 架构", "q": "SDN 的核心思想是（ ）。", "o": ["控制面与数据面分离，控制面集中化管控并提供开放可编程接口", "把路由功能下沉到每一台接入交换机", "用文件级共享替代块级存储", "以双协议栈取代所有隧道技术"], "a": 0, "e": "17.2.5：SDN 通过对网络设备的控制面与数据面进行分离，控制面集中化管控、对外提供开放可编程接口，数据面通用化轻量化高效转发；架构由下至上为数据平面、控制平面、应用平面。"},
+ {"tag": "SDN 架构", "q": "SDN 架构中负责控制器与数据平面通信的是（ ）。", "o": ["北向接口（REST API）", "南向接口（OpenFlow）", "东西向接口", "N6 接口"], "a": 1, "e": "南向接口负责控制器与数据平面通信（如 OpenFlow），控制器借此向转发设备下发统一标准的转发规则；北向接口连应用平面；东西向接口负责多控制器之间通信。"},
+ {"tag": "网络高可用", "q": "网络可用性 A 的正确表达式是（ ）。", "o": ["A = MTTR / (MTBF + MTTR)", "A = MTBF / (MTBF + MTTR)", "A = MTBF × MTTR", "A = 1 / (MTBF + MTTR)"], "a": 1, "e": "17.3.1：A=MTBF/(MTBF+MTTR)，MTBF 平均无故障时间、MTTR 平均故障修复时间；提高 MTBF、降低 MTTR 都有效。网络可用性含网络部件、网络连接模型、网络协议及配置三方面。"},
+ {"tag": "IPv4/IPv6", "q": "下列不属于教材列出的 IPv4/IPv6 融合组网三种过渡技术的是（ ）。", "o": ["双协议栈", "隧道技术", "网络地址翻译技术", "网络功能虚拟化 NFV"], "a": 3, "e": "三种过渡技术为双协议栈、隧道技术（ISATAP/6to4/4over6/6over4）、网络地址翻译技术（NAT-PT、SIIT）。NFV 属 5G 网元演进相关概念，不是本节三种过渡技术。"},
+ {"tag": "IPv4/IPv6", "q": "「在开启组播的 IPv4 网络上构建虚拟链路层，承载 IPv6 报文」描述的是（ ）。", "o": ["ISATAP 隧道", "6to4 隧道", "4over6 隧道", "6over4 隧道"], "a": 3, "e": "6over4 依赖 IPv4 网络组播能力，在开启组播的 IPv4 网络上构建虚拟链路层转发 IPv6 数据；6to4 前缀固定 2002:、需全局公网 IPv4；4over6 是 IPv4 业务承载在 IPv6 骨干上；ISATAP 是主机间自动隧道。"},
+ {"tag": "网络需求分析", "q": "网络需求分析最终形成的、用于约束后续网络设计工作的成果是（ ）。", "o": ["网络需求规格说明书", "用户服务表", "应用需求表", "网络分项需求表"], "a": 0, "e": "五类需求（业务、用户、应用、计算机平台、网络）分析完成后最终输出网络需求规格说明书，约束后续网络设计；用户服务表是用户需求阶段的输出、作为设计规范编制依据。"},
+ {"tag": "技术遴选", "q": "关于层次化网络模型设计原则，下列说法错误的是（ ）。", "o": ["尽量控制网络层次，避免过多层次导致性能下降", "设计应首先从核心层开始，向下规划各层", "尽量采用模块化方式实现各层功能，边界清晰", "在接入层严格控制网络结构，防止非法绕过"], "a": 1, "e": "教材明确「设计应首先从接入层开始」，通过对流量负荷分析完成各层设计；核心层少连接设备、采用冗余机制、高速数据转发且功能不宜多样性影响性能。从核心层开始是典型错误选项。"},
+ {"tag": "层次化模型", "q": "在三层层次化网络模型中，「提供对资源的访问控制功能（安全性）以及对核心层流量的控制功能（性能）」的是（ ）。", "o": ["核心层", "汇聚层", "接入层", "数据平面"], "a": 1, "e": "汇聚层提供对资源的访问控制功能（安全性）与对核心层流量的控制功能（性能）；核心层负责高速数据转发；接入层提供本地网段访问与互访、用户管理（认证计费）并收集用户 IP/MAC 信息。"},
+ {"tag": "网络安全", "q": "下列哪一项不属于教材 17.4.3 列举的网络安全协议（ ）。", "o": ["SSL", "SET", "HTTPS", "FTP"], "a": 3, "e": "教材网络安全协议举例为 SSL（应用层与 TCP 之间）、SET（安全电子交易）、HTTPS（基于 SSL/TLS 加密 HTTP）。FTP 是普通文件传输协议，课后练习原题即考此项。"},
+ {"tag": "绿色网络", "q": "绿色网络设备全生命周期设计遵循的思路是（ ）。", "o": ["精简设计、重用设计、回收设计", "标准化、集成化、虚拟化、智能化", "双协议栈、隧道、地址翻译", "预警、保护、检测、响应"], "a": 0, "e": "17.4.4：从全生命周期考虑绿色设计，遵循精简设计、重用设计和回收设计方法；标准化/集成化/虚拟化/智能化是「设计原则」，二者常互换出题。"},
+ {"tag": "高可用案例", "q": "在接入层到汇聚层的四种组网模型中，提供最高可用性接入能力、但有环路需启用 STP（MSTP）的是（ ）。", "o": ["倒 U 形", "U 形", "矩形", "三角形"], "a": 3, "e": "三角形（模型四）有冗余链路/路径保护、可跨汇聚，提供最高可用性接入能力和灵活扩展能力，但需启用 STP/MSTP；倒 U 形无环路不启用 STP 但汇聚交换机故障会造成同侧用户不可达。"},
+ {"tag": "园区网双栈", "q": "园区网双栈构建中，为保护投资，教材建议（ ）。", "o": ["全部层级更换为双栈交换机", "核心层和汇聚层使用双栈交换机，接入层使用现有二层交换机或将三层交换机降为二层", "只在接入层部署双栈", "直接启用 6to4 隧道替代双栈改造"], "a": 1, "e": "骨干网采用分层建网模式，核心层和汇聚层用双栈交换机，接入层使用现有二层交换机或将不支持 IPv6 的三层交换机降为二层用；接入层与汇聚层均采用双归链路上联，汇聚层运行 VRRP 实现网关冗余，核心层双活。"}
+];
+var quiz={order:[],idx:0,score:0,answered:false,wrong:[]};
+function bestScore(){try{return parseInt(localStorage.getItem(LS_BEST)||"-1",10)}catch(e){return -1}}
+function showBest(){
+  var b=bestScore();
+  $("#quizBest").textContent=b>=0?("最佳记录 "+b+" / "+QUESTIONS.length):"尚无记录";
+}
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+function startQuiz(){
+  quiz.order=shuffle(QUESTIONS.map(function(_,i){return i}));
+  quiz.idx=0;quiz.score=0;quiz.answered=false;quiz.wrong=[];
+  showBest();renderQ();
+}
+function renderQ(){
+  var q=QUESTIONS[quiz.order[quiz.idx]];
+  quiz.answered=false;
+  $("#quizNo").textContent="QUESTION "+String(quiz.idx+1).padStart(2,"0")+" / "+QUESTIONS.length;
+  $("#quizTrack").style.width=(quiz.idx/QUESTIONS.length*100)+"%";
+  var html='<div class="q-text"><span class="qtag">'+q.tag+'</span>'+q.q+'</div><div class="opts">';
+  q.o.forEach(function(opt,i){
+    html+='<button class="opt" data-i="'+i+'"><span class="ol">'+"ABCD"[i]+'</span><span>'+opt+'</span></button>';
+  });
+  html+='</div><div class="q-explain" id="qExplain"></div><button class="q-next" id="qNext">'+
+    (quiz.idx===QUESTIONS.length-1?"查看结果 →":"下一题 →")+'</button>';
+  $("#quizBox").innerHTML=html;
+}
+function renderResult(){
+  $("#quizNo").textContent="RESULT";
+  $("#quizTrack").style.width="100%";
+  var s=quiz.score,n=QUESTIONS.length,pct=Math.round(s/n*100);
+  if(s>bestScore()){try{localStorage.setItem(LS_BEST,String(s))}catch(e){}}
+  showBest();
+  var color=pct>=90?"var(--green)":pct>=70?"var(--cyan)":pct>=50?"var(--amber)":"var(--red)";
+  var msg=pct>=90?"<b>稳了！</b>本章考点已基本拿下，考前再扫一遍口诀即可。":
+          pct>=70?"<b>不错。</b>把错题对应的考点卡再过一遍，重点看易错点。":
+          pct>=50?"<b>及格边缘。</b>建议回到考点精讲，优先复习 ★★★ 卡片。":
+          "<b>需要回炉。</b>先通读考点精讲与两张必考图，再来一轮。";
+  var html='<div class="quiz-result"><div class="score" style="color:'+color+'">'+s+'<small> / '+n+'</small></div>'+
+    '<div class="rmsg">'+msg+'</div>';
+  if(quiz.wrong.length){
+    html+='<div class="rwrong">';
+    quiz.wrong.forEach(function(w){
+      html+='<div class="rw"><b>✗ '+w.tag+'</b> · '+w.q+'<br><span class="ca">正确答案：'+"ABCD"[w.a]+'. '+w.o[w.a]+'</span></div>';
+    });
+    html+='</div>';
+  }
+  html+='<button class="q-next show" id="qRestart">↻ 再练一轮（题目乱序）</button></div>';
+  $("#quizBox").innerHTML=html;
+}
+$("#quizBox").addEventListener("click",function(e){
+  var opt=e.target.closest(".opt");
+  if(opt&&!quiz.answered){
+    var q=QUESTIONS[quiz.order[quiz.idx]];
+    var pick=parseInt(opt.dataset.i,10);
+    quiz.answered=true;
+    var ok=pick===q.a;
+    if(ok)quiz.score++;else quiz.wrong.push(q);
+    $$("#quizBox .opt").forEach(function(b){
+      b.disabled=true;
+      var i=parseInt(b.dataset.i,10);
+      if(i===q.a)b.classList.add("correct");
+      else if(i===pick)b.classList.add("wrong");
+    });
+    var ex=$("#qExplain");
+    ex.innerHTML='<span class="verdict '+(ok?"ok":"no")+'">'+(ok?"✓ 回答正确":"✗ 回答错误")+'</span><b>解析：</b>'+q.e;
+    ex.classList.add("show");
+    $("#qNext").classList.add("show");
+    $("#quizTrack").style.width=((quiz.idx+1)/QUESTIONS.length*100)+"%";
+    return;
+  }
+  if(e.target.closest("#qNext")){
+    quiz.idx++;
+    if(quiz.idx>=QUESTIONS.length)renderResult();else renderQ();
+    return;
+  }
+  if(e.target.closest("#qRestart"))startQuiz();
+});
+startQuiz();
+applyFilters();
+/* ---------- 右侧笔记：仅负责展开/收起，内容直接写在 HTML 的 .np-note 里 ---------- */
+function setNotesOpen(on){document.body.classList.toggle("notes-open",on)}
+$("#noteToggle").addEventListener("click",function(){setNotesOpen(!document.body.classList.contains("notes-open"))});
+$("#npClose").addEventListener("click",function(){setNotesOpen(false)});
+setNotesOpen(window.innerWidth>=1400);
+
+})();
+</script>
+</body>
+</html>

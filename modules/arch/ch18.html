@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第18章 · 安全架构设计理论与实践考点手册 — 系统架构设计师</title>
+<meta name="description" content="系统架构设计师第18章安全架构设计理论与实践考点手册。">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+:root{
+  --bg:#070d1a; --surface:#0c1526; --surface2:#101c33; --overlay:#152441;
+  --line:#1c3054; --line2:#27406e;
+  --ink:#dce8ff; --muted:#8ba1c9; --faint:#5c7099;
+  --blue:#3f8cff; --cyan:#2fd4f5; --amber:#ffb224; --magenta:#f46bcb;
+  --green:#3ddc97; --red:#ff6b6b; --violet:#8f7bff;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --nav-h:58px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.75; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 12% -6%, rgba(63,140,255,.16), transparent 60%),
+    radial-gradient(760px 460px at 92% 4%, rgba(47,212,245,.10), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(143,123,255,.10), transparent 62%),
+    var(--bg);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background:
+    repeating-linear-gradient(0deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px);
+  mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+  -webkit-mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+}
+::selection{background:rgba(63,140,255,.4)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--surface)}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--surface)}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+section{scroll-margin-top:calc(var(--nav-h) + 18px)}
+
+/* ---------- 顶部导航 ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:100;
+  display:flex; align-items:center; gap:14px; padding:0 20px;
+  background:rgba(9,15,29,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  font-family:var(--mono);font-weight:700;font-size:13px;color:#fff;
+  box-shadow:0 0 18px rgba(63,140,255,.45);
+}
+.brand-txt{font-weight:700;font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.brand-txt small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:400;letter-spacing:1.5px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  padding:6px 12px;border-radius:7px;font-size:13px;color:var(--muted);
+  white-space:nowrap;transition:.18s;border:1px solid transparent;
+}
+.nav-links a:hover{color:var(--ink);background:var(--overlay)}
+.nav-links a.active{color:var(--cyan);background:rgba(47,212,245,.1);border-color:rgba(47,212,245,.3)}
+.nav-progress{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-progress .bar{width:86px;height:6px;border-radius:3px;background:var(--overlay);overflow:hidden}
+.nav-progress .bar i{display:block;height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .4s}
+.nav-progress span{font-family:var(--mono);font-size:11px;color:var(--green);min-width:38px;text-align:right}
+.nav-back{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+  padding:6px 10px;border-radius:7px;border:1px solid var(--line);
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  background:transparent;transition:.18s;white-space:nowrap;
+}
+.nav-back:hover{color:var(--cyan);border-color:rgba(47,212,245,.5);background:rgba(47,212,245,.08)}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:64px 0 8px;flex-wrap:wrap}
+.sec-head .no{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:2px}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:1px}
+.sec-head .sub{font-size:13px;color:var(--muted)}
+.sec-rule{height:2px;margin-bottom:24px;border-radius:1px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan) 30%,var(--violet) 60%,transparent)}
+
+/* ---------- Hero ---------- */
+header.hero{padding:calc(var(--nav-h) + 54px) 0 10px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:36px;align-items:center}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--amber)}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.22;font-weight:900;letter-spacing:1px}
+h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{margin-top:16px;color:var(--muted);font-size:15px;max-width:56ch}
+.hero-desc b{color:var(--ink)}
+.hero-tags{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.htag{
+  padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid;
+  display:flex;align-items:center;gap:8px;
+}
+.htag .dot{width:7px;height:7px;border-radius:50%}
+.htag.mc{color:var(--cyan);border-color:rgba(47,212,245,.35);background:rgba(47,212,245,.07)}
+.htag.mc .dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.htag.case{color:var(--amber);border-color:rgba(255,178,36,.35);background:rgba(255,178,36,.07)}
+.htag.case .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.htag.essay{color:var(--magenta);border-color:rgba(244,107,203,.35);background:rgba(244,107,203,.07)}
+.htag.essay .dot{background:var(--magenta);box-shadow:0 0 8px var(--magenta)}
+.hero-panel{
+  background:linear-gradient(160deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:16px;padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+  position:relative;overflow:hidden;
+}
+.hero-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green))}
+.ring-row{display:flex;align-items:center;gap:20px}
+.ring-box{position:relative;width:104px;height:104px;flex-shrink:0}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-box .ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-txt b{font-family:var(--mono);font-size:22px;color:var(--green)}
+.ring-txt small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
+.ring-info h3{font-size:15px;margin-bottom:4px}
+.ring-info p{font-size:12.5px;color:var(--muted)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.hstat{background:var(--overlay);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.hstat b{font-family:var(--mono);font-size:20px;display:block}
+.hstat:nth-child(1) b{color:var(--cyan)} .hstat:nth-child(2) b{color:var(--amber)} .hstat:nth-child(3) b{color:var(--magenta)} .hstat:nth-child(4) b{color:var(--violet)}
+.hstat span{font-size:11px;color:var(--muted)}
+.hero-note{margin-top:16px;font-size:12px;color:var(--faint);border-top:1px dashed var(--line2);padding-top:12px}
+.hero-note em{color:var(--amber);font-style:normal}
+
+/* 章节地图 */
+.chmap{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{
+  font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:99px;
+  border:1px solid var(--line2);color:var(--muted);background:var(--surface);
+  transition:.18s;cursor:pointer;
+}
+.chip:hover{border-color:var(--blue);color:var(--cyan);transform:translateY(-1px)}
+.chip b{color:var(--blue);margin-right:6px;font-weight:600}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  position:sticky;top:var(--nav-h);z-index:60;margin:26px 0 20px;
+  background:rgba(12,21,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line2);border-radius:12px;padding:12px 14px;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.search{
+  flex:1;min-width:180px;display:flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;
+}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,212,245,.12)}
+.search svg{flex-shrink:0;opacity:.6}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-size:13.5px;font-family:inherit;min-width:0}
+.search input::placeholder{color:var(--faint)}
+.fgroup{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px}
+.fbtn{border:none;background:none;color:var(--muted);font-size:12.5px;padding:5px 11px;border-radius:6px;transition:.15s;white-space:nowrap}
+.fbtn:hover{color:var(--ink)}
+.fbtn.on{background:var(--overlay);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(47,212,245,.35)}
+.fbtn.on.fa{color:var(--amber);box-shadow:inset 0 0 0 1px rgba(255,178,36,.35)}
+.tbtn{
+  border:1px solid var(--line2);background:var(--surface2);color:var(--muted);
+  font-size:12.5px;padding:7px 13px;border-radius:8px;transition:.15s;white-space:nowrap;
+}
+.tbtn:hover{color:var(--ink);border-color:var(--blue)}
+.tbtn.warn:hover{color:var(--red);border-color:var(--red)}
+.tbtn.armed{color:var(--red);border-color:var(--red);background:rgba(255,107,107,.1)}
+.count-note{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+
+/* ---------- 考点卡片 ---------- */
+.group-label{
+  display:flex;align-items:center;gap:12px;margin:30px 0 14px;
+  font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--violet);
+}
+.group-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px;align-items:stretch}
+.sec-block{display:flex;flex-direction:column;min-width:0}
+.sec-block.wide{grid-column:1/-1}
+.sec-block>.group-label{margin:0 0 12px}
+.sec-block>.cards{flex:1}
+.sec-block>.cards.single{grid-template-columns:1fr}
+.sec-block>.cards.single>.card{height:100%}
+.card{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));
+  border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+  transition:border-color .2s, transform .2s, box-shadow .2s;position:relative;overflow:hidden;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.card.wide{grid-column:1/-1}
+.card.mastered{border-color:rgba(61,220,151,.4)}
+.card.mastered::after{
+  content:"已掌握";position:absolute;top:10px;right:-30px;transform:rotate(38deg);
+  background:rgba(61,220,151,.16);color:var(--green);font-size:10.5px;font-family:var(--mono);
+  padding:2px 30px;border-top:1px solid rgba(61,220,151,.35);border-bottom:1px solid rgba(61,220,151,.35);
+  letter-spacing:2px;pointer-events:none;z-index:0;
+}
+.card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-no{
+  font-family:var(--mono);font-size:12px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:7px;padding:3px 8px;flex-shrink:0;margin-top:2px;
+}
+.card-title{flex:1;min-width:0}
+.card-title h3{font-size:17px;font-weight:800;letter-spacing:.5px}
+.card-title .ref{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:1px}
+.stars{font-size:12px;letter-spacing:2px;color:var(--amber);white-space:nowrap;margin-top:3px;position:relative;z-index:1}
+.stars .off{color:var(--line2)}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tag{font-size:10.5px;font-family:var(--mono);padding:2px 9px;border-radius:99px;border:1px solid;letter-spacing:1px}
+.tag.mc{color:var(--cyan);border-color:rgba(47,212,245,.4)}
+.tag.case{color:var(--amber);border-color:rgba(255,178,36,.4)}
+.tag.essay{color:var(--magenta);border-color:rgba(244,107,203,.4)}
+.mbtn{
+  margin-left:auto;font-size:11.5px;padding:4px 12px;border-radius:99px;
+  border:1px solid var(--line2);background:none;color:var(--muted);transition:.18s;
+}
+.mbtn:hover{border-color:var(--green);color:var(--green)}
+.card.mastered .mbtn{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.5);color:var(--green)}
+.card p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.card p b,.card li b{color:var(--ink)}
+.card p .hl,.card li .hl{color:var(--amber);font-weight:600}
+.card p .hc,.card li .hc{color:var(--cyan);font-weight:600}
+.card ul,.card ol{margin:0 0 10px 2px;list-style:none}
+.card li{font-size:13.5px;color:var(--muted);padding:3px 0 3px 20px;position:relative}
+.card li::before{content:"▸";position:absolute;left:4px;color:var(--blue)}
+.card ol{counter-reset:oli}
+.card ol li{counter-increment:oli;padding-left:26px}
+.card ol li::before{content:counter(oli,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--cyan);left:0;top:6px}
+.kbox{
+  border-left:3px solid var(--amber);background:rgba(255,178,36,.06);
+  border-radius:0 9px 9px 0;padding:9px 14px;margin:12px 0;font-size:13px;
+}
+.kbox .kl{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:2px;display:block;margin-bottom:2px}
+.kbox span{color:var(--ink)}
+details.trap{border:1px dashed rgba(255,107,107,.35);border-radius:9px;margin-top:10px;background:rgba(255,107,107,.04)}
+details.trap summary{
+  cursor:pointer;list-style:none;padding:8px 14px;font-size:12.5px;color:var(--red);
+  display:flex;align-items:center;gap:8px;user-select:none;
+}
+details.trap summary::-webkit-details-marker{display:none}
+details.trap summary::before{content:"▸";transition:transform .2s;font-size:11px}
+details.trap[open] summary::before{transform:rotate(90deg)}
+details.trap .trap-body{padding:0 14px 10px;font-size:12.8px;color:var(--muted)}
+details.trap .trap-body b{color:var(--red)}
+.tbl-scroll{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:420px}
+th{
+  font-family:var(--mono);font-size:11px;letter-spacing:1px;text-align:left;
+  background:var(--overlay);color:var(--cyan);padding:9px 13px;border-bottom:1px solid var(--line2);white-space:nowrap;
+}
+td{padding:8px 13px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)} td .c{color:var(--cyan)} td .a{color:var(--amber)} td .m{color:var(--magenta)}
+tbody tr:hover td{background:rgba(63,140,255,.045)}
+.code-ish{
+  font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:12px 15px;margin:10px 0;color:var(--muted);overflow-x:auto;line-height:1.9;white-space:pre;
+}
+.code-ish .t{color:var(--cyan)} .code-ish .at{color:var(--amber)} .code-ish .cm{color:var(--faint)}
+.empty-state{
+  display:none;text-align:center;padding:56px 20px;color:var(--faint);
+  border:1px dashed var(--line2);border-radius:14px;font-size:14px;
+}
+.empty-state b{color:var(--muted)}
+
+/* ---------- 图解 ---------- */
+.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dpanel{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);
+  border-radius:14px;padding:20px 22px;
+}
+.dpanel.wide{grid-column:1/-1}
+.dpanel h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.dpanel .dsub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.dpanel svg{width:100%;height:auto;display:block}
+.svg-label{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.svg-small{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.svg-tiny{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+
+/* ---------- 口诀 ---------- */
+.mn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mn{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  transition:.2s;position:relative;overflow:hidden;
+}
+.mn:hover{border-color:rgba(255,178,36,.45);transform:translateY(-2px)}
+.mn::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--magenta))}
+.mn h4{font-size:13px;color:var(--amber);margin-bottom:6px;font-family:var(--mono);letter-spacing:1px}
+.mn .verse{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:1px;margin-bottom:6px}
+.mn p{font-size:12px;color:var(--muted)}
+
+/* ---------- 自测 ---------- */
+.quiz-shell{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line2);
+  border-radius:16px;padding:26px 28px;position:relative;overflow:hidden;
+}
+.quiz-shell::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--magenta),var(--violet),var(--blue))}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.quiz-head .qno{font-family:var(--mono);font-size:12px;color:var(--violet);letter-spacing:2px}
+.quiz-track{flex:1;min-width:120px;height:6px;background:var(--overlay);border-radius:3px;overflow:hidden}
+.quiz-track i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--magenta));transition:width .35s;border-radius:3px}
+.quiz-best{font-family:var(--mono);font-size:11.5px;color:var(--amber)}
+.q-text{font-size:16.5px;font-weight:700;margin-bottom:18px;line-height:1.7}
+.q-text .qtag{font-size:10.5px;font-family:var(--mono);color:var(--cyan);border:1px solid rgba(47,212,245,.4);border-radius:99px;padding:2px 9px;vertical-align:3px;margin-right:10px;letter-spacing:1px}
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:var(--bg);border:1px solid var(--line2);border-radius:10px;
+  padding:11px 15px;color:var(--muted);font-size:14px;transition:.16s;line-height:1.6;
+}
+.opt .ol{font-family:var(--mono);font-weight:700;color:var(--blue);flex-shrink:0}
+.opt:not(:disabled):hover{border-color:var(--cyan);color:var(--ink);transform:translateX(4px)}
+.opt:disabled{cursor:default;opacity:.75}
+.opt.correct{border-color:var(--green);background:rgba(61,220,151,.1);color:var(--ink);opacity:1}
+.opt.correct .ol{color:var(--green)}
+.opt.wrong{border-color:var(--red);background:rgba(255,107,107,.1);color:var(--ink);opacity:1}
+.opt.wrong .ol{color:var(--red)}
+.q-explain{
+  display:none;margin-top:16px;border-left:3px solid var(--violet);background:rgba(143,123,255,.07);
+  border-radius:0 10px 10px 0;padding:12px 16px;font-size:13.5px;color:var(--muted);
+}
+.q-explain.show{display:block;animation:fadeUp .3s ease}
+.q-explain b{color:var(--ink)}
+.q-explain .verdict{font-weight:800;margin-right:8px}
+.q-explain .verdict.ok{color:var(--green)} .q-explain .verdict.no{color:var(--red)}
+.q-next{
+  display:none;margin-top:16px;background:linear-gradient(100deg,var(--blue),var(--violet));
+  border:none;color:#fff;font-size:14px;font-weight:700;padding:10px 26px;border-radius:9px;
+  transition:.18s;letter-spacing:1px;
+}
+.q-next.show{display:inline-block;animation:fadeUp .3s ease}
+.q-next:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(63,140,255,.4)}
+.quiz-result{text-align:center;padding:14px 0}
+.quiz-result .score{font-family:var(--mono);font-size:56px;font-weight:800;line-height:1.1}
+.quiz-result .score small{font-size:20px;color:var(--faint)}
+.quiz-result .rmsg{font-size:15px;color:var(--muted);margin:10px 0 18px}
+.quiz-result .rmsg b{color:var(--ink)}
+.rwrong{text-align:left;max-width:640px;margin:0 auto 18px;display:grid;gap:8px}
+.rwrong .rw{
+  font-size:12.8px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:9px 14px;
+}
+.rwrong .rw b{color:var(--red)} .rwrong .rw .ca{color:var(--green)}
+
+/* ---------- 论文 ---------- */
+.essay-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.epanel{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.epanel h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.epanel h3 .eb{width:8px;height:8px;border-radius:2px;background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
+.epanel li{font-size:13.5px;color:var(--muted);padding:4px 0 4px 20px;position:relative;list-style:none}
+.epanel li::before{content:"◆";position:absolute;left:2px;color:var(--magenta);font-size:9px;top:9px}
+.epanel li b{color:var(--ink)}
+.essay-frame{counter-reset:ef}
+.essay-frame li{counter-increment:ef;padding-left:34px;margin-bottom:8px}
+.essay-frame li::before{
+  content:counter(ef);font-family:var(--mono);font-size:11px;color:var(--magenta);
+  border:1px solid rgba(244,107,203,.45);border-radius:6px;width:20px;height:20px;
+  display:grid;place-items:center;top:6px;left:0;
+}
+
+/* ---------- 页脚 / 其他 ---------- */
+footer{margin:70px 0 40px;text-align:center;color:var(--faint);font-size:12px;font-family:var(--mono);letter-spacing:1px}
+footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);z-index:200;
+  background:var(--overlay);border:1px solid var(--green);color:var(--green);
+  font-size:13px;padding:10px 22px;border-radius:99px;transition:transform .3s;pointer-events:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-grid>*{animation:fadeUp .7s ease backwards}
+.hero-grid>*:nth-child(2){animation-delay:.15s}
+.chmap{animation:fadeUp .7s .3s ease backwards}
+/* ---------- 右侧笔记栏 ---------- */
+.note-panel{
+  position:fixed; top:calc(var(--nav-h) + 14px); right:14px; bottom:14px; z-index:90;
+  width:330px; max-height:calc(100vh - var(--nav-h) - 28px);
+  display:flex; flex-direction:column;
+  background:linear-gradient(170deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2); border-radius:14px;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);
+  transform:translateX(calc(100% + 24px)); opacity:0; pointer-events:none;
+  transition:transform .28s ease, opacity .28s ease;
+}
+body.notes-open .note-panel{transform:none;opacity:1;pointer-events:auto}
+.np-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.np-title{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.np-title b{font-size:13px;letter-spacing:1px;color:var(--ink)}
+.np-close{border:1px solid var(--line);background:none;color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;font-size:12px;flex-shrink:0}
+.np-close:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+.np-body{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:12px}
+.np-item{display:flex;flex-direction:column;flex:1;min-height:132px}
+.np-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.np-label b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.3)}
+.np-note{
+  flex:1;min-height:110px;overflow-y:auto;
+  background:var(--bg); border:1px solid var(--line); border-radius:9px;
+  padding:8px 10px; font-size:12.5px; line-height:1.7; color:var(--muted);
+}
+.np-note:empty{
+  border:1.5px dashed rgba(47,212,245,.55);
+  background:
+    repeating-linear-gradient(135deg, rgba(47,212,245,.05) 0 10px, transparent 10px 20px),
+    var(--bg);
+  display:grid; place-items:center; text-align:center; padding:14px 12px;
+}
+.np-note:empty::before{
+  content:"✎ 空白笔记\A在 HTML 里此 div 内填写";
+  white-space:pre-line;
+  color:rgba(47,212,245,.72);
+  font-family:var(--mono); font-size:11px; line-height:1.9; letter-spacing:.5px;
+}
+.np-note p{font-size:12.5px;margin:0 0 6px}
+.np-note p:last-child{margin-bottom:0}
+.np-note b{color:var(--ink)}
+.np-note ul{margin:0 0 6px 2px;list-style:none}
+.np-note li{font-size:12.5px;padding:2px 0 2px 16px;position:relative}
+.np-note li::before{content:"▸";position:absolute;left:2px;color:var(--blue)}
+.np-note a{color:var(--cyan)}
+.note-toggle{
+  position:fixed; top:50%; right:0; transform:translateY(-50%); z-index:91;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:12px 6px; border-radius:10px 0 0 10px;
+  border:1px solid var(--line2); border-right:none;
+  background:rgba(16,28,51,.92); color:var(--muted); font-size:12px; letter-spacing:2px;
+  transition:right .28s ease, color .18s, border-color .18s;
+}
+.note-toggle:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+body.notes-open .note-toggle{right:344px}
+.note-toggle span{writing-mode:vertical-rl}
+@media (min-width:1360px){
+  body.notes-open{padding-right:356px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-width:960px){
+  .hero-grid,.cards,.sec-grid,.diagrams,.essay-grid{grid-template-columns:1fr}
+  .mn-grid{grid-template-columns:1fr 1fr}
+  .brand-txt small{display:none}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 14px}
+  .mn-grid{grid-template-columns:1fr}
+  .nav-progress .bar{width:52px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .toolbar{position:static}
+  .count-note{margin-left:0;width:100%}
+  .card{padding:16px}
+  .quiz-shell{padding:18px 16px}
+}
+@media print{
+  body{background:#fff;color:#111;font-size:12px}
+  body::before,body::after,nav,.toolbar,.toast,.mbtn,.q-next,.quiz-shell,.hero-panel{display:none!important}
+  body.notes-open{padding-right:0}
+  .note-panel,.note-toggle{display:none!important}
+  .card,.dpanel,.epanel,.mn,.quiz-shell{break-inside:avoid;border-color:#ccc!important}
+  .card,.dpanel,.epanel{box-shadow:none}
+  .reveal{opacity:1!important;transform:none!important}
+  a{color:#111}
+}
+
+.card .sub-h{
+  display:flex;align-items:center;gap:8px;margin:16px 0 7px;padding-bottom:5px;
+  border-bottom:1px dashed var(--line2);font-family:var(--mono);font-size:11.5px;
+  letter-spacing:1.4px;color:var(--cyan);
+}
+.card .sub-h:first-child{margin-top:0}
+.card .sub-h i{
+  font-style:normal;font-size:10px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:4px;padding:1px 6px;letter-spacing:0;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="brand-mark">18</div>
+    <div class="brand-txt">安全架构考点手册<small>SYSTEM ARCHITECT · CH.18</small></div>
+  </div>
+  <a class="nav-back" href="arch.html" title="返回章节列表">← 目录</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#overview" class="active">考情</a>
+    <a href="#points">考点精讲</a>
+    <a href="#compare">对比汇总</a>
+    <a href="#diagrams">图解</a>
+    <a href="#mnemonics">口诀</a>
+    <a href="#quiz">自测</a>
+    <a href="#essay">论文</a>
+  </div>
+  <div class="nav-progress" title="考点掌握进度">
+    <div class="bar"><i id="navBar"></i></div>
+    <span id="navPct">0%</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 考情总览 ================= -->
+<header class="hero" id="overview">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
+      <h1>第18章<br><span class="grad">安全架构设计</span><br>理论与实践 · 考点全解</h1>
+      <p class="hero-desc">本章先<b>分析安全威胁</b>、介绍<b>安全模型</b>，在此基础上就系统、信息、网络和数据库的<b>安全框架及设计</b>进行介绍，最后说明系统架构的<b>脆弱性</b>问题并给出电子商务与混合云工业安全两个案例。全章按 <b>18.1 – 18.8 目录顺序</b>罗列，对比表统一收在文末「对比汇总」；是综合知识、案例、论文三题型全覆盖的 5 星重点章。</p>
+      <div class="hero-tags">
+        <div class="htag mc"><span class="dot"></span>上午综合知识 · 约4~6分</div><div class="htag case"><span class="dot"></span>下午案例分析 · 25分</div><div class="htag essay"><span class="dot"></span>论文热门素材</div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="ring-row">
+        <div class="ring-box">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="45" fill="none" stroke="#152441" stroke-width="8"/>
+            <circle id="ringFg" cx="52" cy="52" r="45" fill="none" stroke="url(#ringGrad)" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#2fd4f5"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="ring-txt"><div><b id="ringPct">0%</b><small>已掌握</small></div></div>
+        </div>
+        <div class="ring-info">
+          <h3>复习进度</h3>
+          <p>点击每张考点卡右上角的「标记掌握」，进度自动保存在本机，下次打开继续。</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>18</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>3</b><span>对比汇总表</span></div>
+        <div class="hstat"><b>9</b><span>速记口诀</span></div>
+        <div class="hstat"><b>29</b><span>考点仿真题</span></div>
+      </div>
+      <div class="hero-note">考法提示：选择题最爱考 <em>三道安全防线</em>、<em>BLP 不下读不上写 / Biba 完整性反向规则</em>、<em>Clark-Wilson 的 CDI/UDI/TP/IVP 与职责隔离</em>、<em>Chinese Wall 利益冲突类</em>、<em>WPDRRC 六环节三要素</em>、<em>OSI 五类安全服务与认证五方式</em>；案例题常给电商/工业混合云场景要求补全安全体系；论文可用 WPDRRC 闭环与 OSI 安全服务做主体结构。</div>
+    </div>
+  </div>
+  <div class="chmap" id="chmap">
+    <button class="chip" data-go="c1"><b>18.1.1</b>安全威胁</button>
+    <button class="chip" data-go="c2"><b>18.1.2</b>三道安全防线</button>
+    <button class="chip" data-go="c3"><b>18.1.3</b>标准与组织</button>
+    <button class="chip" data-go="c4"><b>18.2</b>安全模型总览</button>
+    <button class="chip" data-go="c5"><b>18.2.1</b>状态机模型</button>
+    <button class="chip" data-go="c6"><b>18.2.2</b>BLP 机密性</button>
+    <button class="chip" data-go="c7"><b>18.2.3</b>Biba 完整性</button>
+    <button class="chip" data-go="c8"><b>18.2.4</b>Clark-Wilson</button>
+    <button class="chip" data-go="c9"><b>18.2.5</b>Chinese Wall</button>
+    <button class="chip" data-go="c10"><b>18.3</b>安全规划框架</button>
+    <button class="chip" data-go="c11"><b>18.4.1</b>WPDRRC 模型</button>
+    <button class="chip" data-go="c12"><b>18.4.2</b>安全体系设计</button>
+    <button class="chip" data-go="c13"><b>18.5.1</b>OSI 安全体系</button>
+    <button class="chip" data-go="c14"><b>18.5.2</b>认证·访问控制</button>
+    <button class="chip" data-go="c15"><b>18.5.4</b>机密·完整·抗抵赖</button>
+    <button class="chip" data-go="c16"><b>18.6</b>数据库安全</button>
+    <button class="chip" data-go="c17"><b>18.7</b>脆弱性分析</button>
+    <button class="chip" data-go="c18"><b>18.8</b>AAA 与混合云</button>
+    <button class="chip" data-go="compare"><b>汇总</b>C1–C3 对比表</button>
+  </div>
+</header>
+
+<!-- ================= 考点精讲 ================= -->
+<section id="points">
+  <div class="sec-head"><span class="no">SEC.01</span><h2>考点精讲</h2><span class="sub">按教程 18.1 – 18.8 展开 · ★ 表示考察频度</span></div>
+  <div class="sec-rule"></div>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8ba1c9" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索考点，如：BLP / Biba / CDI / WPDRRC / 认证框架 / 抗抵赖 / AAA / 混合云五安全 …">
+    </label>
+    <div class="fgroup" id="typeFilter">
+      <button class="fbtn on" data-v="all">全部题型</button>
+      <button class="fbtn" data-v="mc">选择题</button>
+      <button class="fbtn" data-v="case">案例</button>
+      <button class="fbtn" data-v="essay">论文</button>
+    </div>
+    <div class="fgroup" id="freqFilter">
+      <button class="fbtn on fa" data-v="all">全部</button>
+      <button class="fbtn fa" data-v="3">★★★</button>
+      <button class="fbtn fa" data-v="2">★★</button>
+      <button class="fbtn fa" data-v="1">★</button>
+    </div>
+    <button class="tbtn" id="unmasteredBtn">只看未掌握</button>
+    <button class="tbtn" id="expandBtn">展开全部易错点</button>
+    <button class="tbtn" id="printBtn">打印 / 存PDF</button>
+    <button class="tbtn warn" id="resetBtn">清空进度</button>
+    <span class="count-note" id="countNote">显示 18 / 18</span>
+  </div>
+
+  <div class="sec-grid">
+    <div class="sec-block wide">
+      <div class="group-label">18.1.1 · 信息安全面临的威胁</div>
+      <div class="cards single">
+      <article class="card reveal" id="c1" data-freq="3" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">01</span>
+    <div class="card-title"><h3>信息安全面临的威胁</h3><span class="ref">18.1.1 信息安全面临的威胁</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>威胁可以来源于<b>物理环境、通信链路、网络系统、操作系统、应用系统、管理系统</b>等方面。网络与信息安全风险类别分为<span class="hl">人为蓄意破坏、灾害性攻击、系统故障、人员无意识行为</span>四大类，其中<b>主动攻击会对信息进行修改、伪造，被动攻击只非法获取信息不做任何修改</b>。</p>
+<div class="sub-h"><i>01</i> 风险类别</div>
+<div class="tbl-scroll"><table><thead><tr><th>类别</th><th>细目</th></tr></thead><tbody>
+<tr><td><b>人为蓄意破坏·被动型攻击</b></td><td>网络监听、非法登录、信息截取、业务流分析（破坏保密性）</td></tr>
+<tr><td><b>人为蓄意破坏·主动型攻击</b></td><td>数据篡改、假冒身份、拒绝服务、重放攻击、散播病毒、主观抵赖（中断破坏可用性、篡改破坏完整性、伪造破坏真实性）</td></tr>
+<tr><td><b>灾害性攻击</b></td><td>水灾、火灾、地震、雷击、战争</td></tr>
+<tr><td><b>系统故障</b></td><td>硬件故障、软件故障、链路故障、供电故障</td></tr>
+<tr><td><b>人员无意识行为</b></td><td>编程错误、操作错误、无意泄密</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 常见威胁术语（教材 19 条节选）</div>
+<ul><li><b>信息泄露</b>（泄露给非授权实体）、<b>破坏信息的完整性</b>（非授权增删修改破坏）、<b>拒绝服务</b>（合法访问被无条件阻止）、<b>非法使用/非授权访问</b>、<b>窃听</b>、<b>业务流分析</b>（长期监听+统计分析）、<b>假冒</b>、<b>旁路控制</b>、<b>授权侵犯</b>（内部攻击）、<b>特洛伊木马</b>、<b>陷阱门</b>、<b>抵赖</b>、<b>重放</b>、<b>计算机病毒</b>、<b>人员渎职</b>、<b>媒体废弃</b>、<b>物理侵入</b>、<b>窃取</b>、<b>业务欺骗</b>。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>被动攻击 = 只获取不修改（保密性）；主动攻击 = 中断/篡改/伪造（可用性/完整性/真实性）；业务流分析是被动攻击；重放、抵赖、假冒是主动攻击。</span></div>
+<details class="trap"><summary>易错点：业务流分析与非法登录的归类</summary><div class="trap-body">教材风险图把<b>网络监听、非法登录、信息截取</b>列在被动型攻击下（部分资料把非法登录另归类，但教材口径以本节风险图为准）；<b>业务流分析</b>明确是被动攻击。XSS、CSRF、SQL 注入、缓冲区溢出是辅导资料扩展举例，<b>不是本节的 19 条教材术语</b>。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.1.2 · 安全架构的定义和范围</div>
+      <div class="cards single">
+      <article class="card reveal" id="c2" data-freq="3" data-type="mc case essay">
+  <div class="card-top">
+    <span class="card-no">02</span>
+    <div class="card-title"><h3>安全架构的定义和范围：三道防线</h3><span class="ref">18.1.2 安全架构的定义和范围</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p><b>安全架构是架构面向安全性方向上的一种细分</b>（如同运维架构、数据库架构等细分领域）。如果安全性体现在产品上，通常<span class="hl">产品安全架构、安全技术体系架构和审计架构</span>可组成<b>三道安全防线</b>。信息的<b>可用性、完整性、机密性、可控性和不可抵赖性</b>等安全保障尤为重要。</p>
+<div class="tbl-scroll"><table><thead><tr><th>防线</th><th>目标与内容</th></tr></thead><tbody>
+<tr><td><b>产品安全架构</b></td><td>构建产品安全质量属性的主要组成部分以及它们之间的关系；目标是在<b>不依赖外部防御系统</b>的情况下，从源头打造自身安全的产品</td></tr>
+<tr><td><b>安全技术体系架构</b></td><td>任务是构建<b>安全技术基础设施</b>，增强产品的安全防御能力；目标是建立可持续改进的安全技术体系架构的能力</td></tr>
+<tr><td><b>审计架构</b></td><td>涉及<b>独立审计部门</b>或其风险发现能力；审计范围包括安全风险在内的所有风险</td></tr>
+</tbody></table></div>
+<ul><li>安全架构应具备<b>可用性、完整性和机密性</b>等特性。设计系统时要<b>识别潜在安全威胁 → 评价安全威胁与控制措施 → 提出安全技术 → 形成安全方案</b>，以提高信息系统安全性。</li><li>可从<b>身份鉴别、访问控制、内容安全、冗余恢复、审计响应、恶意代码防范和密码技术</b>等方面考虑。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>三道防线 = 产品安全架构 / 安全技术体系架构 / 审计架构；CIA + 可控性 + 不可抵赖性；安全技术体系架构目标 = 可持续改进的能力。</span></div>
+<details class="trap"><summary>易错点：把「运维架构」当成第四道防线</summary><div class="trap-body">教材只是把运维架构、数据库架构作为「架构面向安全性方向细分」的类比例子。三道防线固定为产品安全、安全技术体系、审计三个；「运维架构、数据库架构」不是防线。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.1.3 · 与信息安全相关的国内外标准及组织</div>
+      <div class="cards single">
+      <article class="card reveal" id="c3" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">03</span>
+    <div class="card-title"><h3>国内外标准及组织</h3><span class="ref">18.1.3 与信息安全相关的国内外标准及组织</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 国际标准 / 评估准则</div>
+<div class="tbl-scroll"><table><thead><tr><th>缩写</th><th>名称</th></tr></thead><tbody>
+<tr><td><b>TCSEC</b></td><td>可信计算机系统评估准则（安全级别从 D 至 A 逐渐增高）</td></tr>
+<tr><td><b>ITSEC</b></td><td>信息技术安全评估准则</td></tr>
+<tr><td><b>CTCPEC</b></td><td>加拿大可信计算机产品评估准则</td></tr>
+<tr><td><b>FC</b></td><td>美国联邦准则</td></tr>
+<tr><td><b>CC</b></td><td>信息技术安全性评价通用准则</td></tr>
+<tr><td><b>ISO/IEC 7498-2</b></td><td>信息处理系统 开放系统互联基本参考模型 安全结构</td></tr>
+<tr><td><b>IATF</b></td><td>信息保障技术框架</td></tr>
+<tr><td><b>IEC 61508-2010</b></td><td>电气/电子/可编程电子安全系统的功能安全</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 国内标准与组织</div>
+<ul><li><b>GA</b> 国家安全行业标准规范、<b>GB</b> 国家标准规范、<b>GJB</b> 国家军用标准规范；例如 GB 15834-1995、GB 17859-1999、GB/T 20269-2006。</li><li>组织：<b>ISO</b>（ISO/TC97 负责信息技术安全标准）、<b>IEC</b>（电气与电子安全标准）、<b>中国国家标准化管理委员会 SAC</b>（统一管理全国标准化工作）。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>国外 TCSEC/ITSEC/CTCPEC/FC/CC/ISO-IEC 7498-2/IATF/IEC 61508；国内 GA/GB/GJB；TCSEC 安全级别 D→A 递增。</span></div>
+<details class="trap"><summary>易错点：GA/GB/GJB 含义</summary><div class="trap-body">GA = <b>国家安全行业标准</b>（公安行业），GB = 国家标准，GJB = 国家军用标准。ISO/IEC 7498-2 与 18.5.1 的 OSI 安全体系结构直接对应；TCSEC 同时用于 18.6.1 数据库安全设计的评估标准。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.2 · 安全模型（总览与分类）</div>
+      <div class="cards single">
+      <article class="card reveal" id="c4" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">04</span>
+    <div class="card-title"><h3>安全模型总览与分类</h3><span class="ref">18.2 安全模型</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>信息系统安全目标是<b>控制和管理主体（用户和进程）对客体（数据和程序）的访问</b>。<b>安全模型</b>准确描述安全的重要方面及其与系统行为的关系；<b>安全策略</b>从安全角度为系统整体和组件提出基本目标，是系统的基础规范、使系统集成后评估它的基准。安全策略勾画的目标宽泛模糊抽象，而安全模型提供实现目标「应该做什么、不应该做什么」的形式。</p>
+<div class="sub-h"><i>01</i> 安全目标七条</div>
+<ul><li>保护信息系统的<b>可用性</b>；保护网络系统服务的<b>连续性</b>；防范资源的非法访问及非授权访问；防范入侵者的恶意攻击与破坏；保护信息通过网上传输过程中的<b>机密性、完整性</b>；防范病毒侵害；实现安全管理。</li></ul>
+<div class="sub-h"><i>02</i> 基本模型与公认模型</div>
+<div class="tbl-scroll"><table><thead><tr><th>类别</th><th>模型</th></tr></thead><tbody>
+<tr><td><b>基本模型</b></td><td>HRU 访问控制矩阵模型、MAC 强制访问控制、DAC 自主访问控制、RBAC 基于角色的访问控制</td></tr>
+<tr><td><b>当前公认模型</b></td><td><b>状态机模型、BLP、Biba、Clark-Wilson（CWM）、Chinese Wall</b>，以及信息流模型、非干涉模型、格子模型、Brewer and Nash 模型、Graham-Denning 模型</td></tr>
+<tr><td><b>按属性分类</b></td><td>机密性 → 访问控制（MAC: BLP、Chinese Wall；DAC；RBAC）→ 信息流模型；完整性 → <b>Biba、Clark-Wilson</b></td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>模型描述安全与系统行为关系，策略是基础规范与评估基准；基本模型 HRU/MAC/DAC/RBAC；五大公认模型 + 信息流/非干涉/格子等。</span></div>
+<details class="trap"><summary>易错点：BLP 与 Biba 的属性归属</summary><div class="trap-body"><b>BLP 与 Chinese Wall 属机密性</b>（Chinese Wall 同时含 DAC 与 MAC 属性）；<b>Biba 与 Clark-Wilson 属完整性</b>。别把 Biba 答成机密性模型或把 BLP 答成完整性模型。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.2.1 · 状态机模型</div>
+      <div class="cards single">
+      <article class="card reveal" id="c5" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">05</span>
+    <div class="card-title"><h3>状态机模型</h3><span class="ref">18.2.1 状态机模型</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>状态机模型描述了<b>一种无论处于何种状态都是安全的系统</b>：用状态语言将安全系统描述成抽象的状态机，用<span class="hl">状态变量表述系统的状态</span>，用<b>转换规则描述变量变化的过程</b>。如果一个状态满足安全策略的所有要求，则该状态被认为是安全的；系统总是从<b>一个安全状态开始</b>，并在所有迁移中保持安全状态，只允许主体以与安全策略一致的方式访问资源。</p>
+<div class="sub-h"><i>01</i> 状态改变的 6 步</div>
+<div class="tbl-scroll"><table><thead><tr><th>#</th><th>步骤</th></tr></thead><tbody>
+<tr><td>1</td><td><b>状态变量的默认值必须安全</b></td></tr>
+<tr><td>2</td><td>用户试图使用变量的默认值</td></tr>
+<tr><td>3</td><td>系统检查主体的身份验证</td></tr>
+<tr><td>4</td><td>系统确保变更不会使系统置于不安全状态</td></tr>
+<tr><td>5</td><td>系统允许变量值变更，发生<b>状态改变（STATE CHANGE）</b></td></tr>
+<tr><td>6</td><td>再重复执行 1~5 步，会导致另一次状态变化</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>状态变量 + 转换规则；默认值安全、检查主体身份验证、确保变更不置于不安全状态；状态改变循环。</span></div>
+<details class="trap"><summary>易错点：状态机模型不是某个具体访问控制规则</summary><div class="trap-body">状态机模型是<b>通用框架</b>（描述「任何状态都安全」），不含 BLP 的 No Read Up 等具体读写规则；具体规则属于 BLP/Biba 等模型。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.2.2 · Bell-LaPadula 模型</div>
+      <div class="cards single">
+      <article class="card reveal" id="c6" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">06</span>
+    <div class="card-title"><h3>Bell-LaPadula（BLP）机密性模型</h3><span class="ref">18.2.2 Bell-LaPadula 模型</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>BLP 模型由 David Bell 和 Len LaPadula 于 1973 年提出，是<span class="hl">第一个正式的安全模型</span>，属于<b>强制访问控制模型</b>，以敏感度划分安全级别；将数据划分为多级安全级别与敏感度的系统即<b>多级安全系统</b>。本模型为美国国防部多级安全策略形式化而开发，是第一个能提供分级别数据机密性保障的安全策略模型。</p>
+<div class="sub-h"><i>01</i> 四条安全规则（详见 C1）</div>
+<div class="tbl-scroll"><table><thead><tr><th>规则</th><th>含义</th></tr></thead><tbody>
+<tr><td><b>简单安全规则</b></td><td>安全级别低的主体<b>不能读</b>安全级别高的客体（<b>No Read Up</b>，不下读/不上读）</td></tr>
+<tr><td><b>星属性安全规则</b></td><td>安全级别高的主体<b>不能往低级别的客体写</b>（<b>No Write Down</b>，不上写/不下写）</td></tr>
+<tr><td><b>强星属性安全规则</b></td><td>不允许对另一级别进行读写</td></tr>
+<tr><td><b>自主安全规则</b></td><td>使用<b>访问控制矩阵</b>来定义说明自由存取控制；存取控制体现在内容相关和上下文相关</td></tr>
+</tbody></table></div>
+<ul><li>教材示例：安全级别「机密」的主体访问「绝密」客体时<b>可写不可读</b>；访问「机密」客体时<b>可写可读</b>；访问「秘密」客体时<b>可读不可写</b>。</li><li>模型使用<b>主体、客体、访问操作（读/写/读-写）以及安全级别</b>等概念；安全级别如 Top Secret 绝密、Secret 机密、Sensitive 秘密。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>1973 第一个正式安全模型；强制访问控制 MAC + 多级安全；机密性；No Read Up / No Write Down；访问控制矩阵。</span></div>
+<details class="trap"><summary>易错点：BLP 与 Biba 规则方向相反</summary><div class="trap-body">BLP 保<b>机密性</b>：低不能读高、高不能写低（防止高密级信息下泄）；Biba 保<b>完整性</b>：低不能写高、高不能读低、低不能调用高（防止低完整度数据污染高完整度数据）。题干出现「No Read Up / No Write Down」即 BLP。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.2.3 · Biba 模型</div>
+      <div class="cards single">
+      <article class="card reveal" id="c7" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">07</span>
+    <div class="card-title"><h3>Biba 完整性模型</h3><span class="ref">18.2.3 Biba 模型</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>Biba 模型在 BLP 之后开发，与之很相似，用于解决应用程序数据的<b>完整性</b>问题。<span class="hl">它不关心信息机密性的安全级别，访问控制不是建立在安全级别上，而是建立在完整性级别上</span>；能够防止数据从低完整性级别流向高完整性级别。</p>
+<div class="sub-h"><i>01</i> 完整性三目标与威胁来源</div>
+<ul><li>三目标：保护数据不被<b>未授权用户</b>更改；保护数据不被<b>授权用户越权修改</b>；维持数据<b>内部和外部的一致性</b>。</li><li>威胁分内部（子系统某组件恶意或不正确，可通过程序测试或检验解决）与外部（子系统企图通过错误数据或不正确调用修改另一子系统）；模型<b>主要针对外部威胁</b>，解决完整性的第一目标。</li></ul>
+<div class="sub-h"><i>02</i> 三条安全规则</div>
+<div class="tbl-scroll"><table><thead><tr><th>规则</th><th>含义</th></tr></thead><tbody>
+<tr><td><b>星完整性规则（*-integrity Axiom）</b></td><td>完整性级别<b>低</b>的主体不能对完整性级别<b>高</b>的客体<b>写</b>数据</td></tr>
+<tr><td><b>简单完整性规则</b></td><td>完整性级别<b>高</b>的主体不能从完整性级别<b>低</b>的客体<b>读</b>取数据</td></tr>
+<tr><td><b>调用属性规则</b></td><td>完整性级别<b>低</b>的主体不能从级别<b>高</b>的客体<b>调用</b>程序或服务</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>Biba = 完整性级别（不是安全级别）；星完整性/简单完整性/调用属性三规则；防低完整度数据污染高完整度数据。</span></div>
+<details class="trap"><summary>易错点：星完整性规则 vs 简单完整性规则</summary><div class="trap-body">「低不能写高」是<b>星</b>完整性规则，「高不能读低」是<b>简单</b>完整性规则，另有「低不能调用高」的<b>调用属性</b>规则。BLP 的简单安全规则是「低不能读高」，两者方向正好可对照记忆。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.2.4 · Clark-Wilson 模型</div>
+      <div class="cards single">
+      <article class="card reveal" id="c8" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">08</span>
+    <div class="card-title"><h3>Clark-Wilson 完整性模型</h3><span class="ref">18.2.4 Clark-Wilson 模型</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>CWM 由 David Clark 和 David Wilson 于 1987 年提出的<b>完整性模型</b>，实现了<span class="hl">成型的事务处理机制</span>，<b>常用于银行系统中以保证数据完整性</b>；是一种将<b>完整性目标、策略和机制融为一体</b>的模型。</p>
+<div class="sub-h"><i>01</i> 三类目标与核心概念</div>
+<div class="tbl-scroll"><table><thead><tr><th>概念</th><th>含义</th></tr></thead><tbody>
+<tr><td><b>职责隔离 Separation of Duty</b></td><td>为体现<b>用户完整性</b>提出的目标；把 TP 过程分为多个子过程，每个子过程授权给不同的 User，防止合法用户对 CDI 做非法或错误操作</td></tr>
+<tr><td><b>CDI / UDI</b></td><td>需要进行完整性保护的客体称 <b>CDI</b>（受约束数据项）；不需要进行完整性保护的客体称 <b>UDI</b>（非受约束数据项）</td></tr>
+<tr><td><b>IVP 完整性验证过程</b></td><td>确认限制数据项处于一种<b>有效状态</b>；若 IVP 检验 CDI 符合完整性约束，则系统处于有效状态（保证数据完整性）</td></tr>
+<tr><td><b>TP 转换过程</b></td><td>将数据项从<b>一种有效状态改变至另一种有效状态</b>；为确保对 CDI 的 TP 有效，需<b>授权 User 做 TP 的认证</b>（建立过程完整性）</td></tr>
+</tbody></table></div>
+<ul><li>教材示例流程：用户提交订单（UDI）→ TP 转换 UDI 为 CDI1 → IVP 验证 → TP 基于 CDI1 更新 CDI2（订单）与 CDI3（账单）→ 用户提交 CDI2、CDI3。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>1987 CWM；银行系统/成型事务处理；CDI/UDI、IVP、TP、职责隔离；应用相关的完整性验证进程。</span></div>
+<details class="trap"><summary>易错点：CWM 与 Biba 都是完整性但机制不同</summary><div class="trap-body">Biba 用<b>完整性级别与读写规则</b>；CWM 用<b>CDI/UDI + IVP + TP + 职责隔离</b>的事务处理机制。题干出现「职责隔离」「转换过程」「银行系统」即 CWM。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.2.5 · Chinese Wall 模型</div>
+      <div class="cards single">
+      <article class="card reveal" id="c9" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">09</span>
+    <div class="card-title"><h3>Chinese Wall 模型</h3><span class="ref">18.2.5 Chinese Wall 模型</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>Chinese Wall 模型（又名 <b>Brew and Nash 模型</b>，最初由 Brewer 和 Nash 提出）是应用在<b>多边安全系统</b>中的安全模型：通过行政规定和划分、内部监控、IT 系统等手段防止各部门之间出现<span class="hl">有损客户利益的利益冲突事件</span>。最初为投资银行设计，也可用于其他相似场合。它<b>同时包括 DAC 和 MAC 的属性</b>，是 MAC 的一种混合策略模型（银行家可选择为谁工作 = DAC，一旦选定就只能为该客户工作 = MAC）。</p>
+<div class="sub-h"><i>01</i> 三层结构与安全规则</div>
+<div class="tbl-scroll"><table><thead><tr><th>结构 / 规则</th><th>内容</th></tr></thead><tbody>
+<tr><td><b>C / CD / COI</b></td><td>C 某家企业的单位信息；CD 该企业的所有信息集合（公司数据集）；COI 该企业与互为竞争关系企业的全部信息集合（利益冲突类）。规定：每个 C 唯一对应一个 CD；每个 CD 唯一对应一个 COI；<b>一个 COI 类可同时包含多个 CD</b></td></tr>
+<tr><td><b>规则 1</b></td><td>与主体曾经访问过的信息属于<b>同一公司数据集</b>的信息（墙内信息）可以访问</td></tr>
+<tr><td><b>规则 2</b></td><td>属于一个<b>完全不同的利益冲突组</b>的可以访问</td></tr>
+<tr><td><b>规则 3</b></td><td>主体能够对一个客体<b>写</b>的前提是：主体<b>未对任何属于其他公司数据集进行过访问</b></td></tr>
+<tr><td><b>定理 1</b></td><td>一个主体一旦访问过一个客体，则该主体只能访问位于<b>同一公司数据集</b>的客体或<b>不同利益组</b>的客体</td></tr>
+<tr><td><b>定理 2</b></td><td>在一个利益冲突组中，一个主体<b>最多只能访问一个公司数据集</b></td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>多边安全 / 防利益冲突；Brew and Nash；DAC+MAC 混合；C/CD/COI；两个定理；咨询师/投资银行家场景。</span></div>
+<details class="trap"><summary>易错点：Chinese Wall 与 BLP 的类别</summary><div class="trap-body">Chinese Wall 是<b>机密性</b>方向的强制访问控制混合策略模型（含 DAC 属性），不是完整性模型；「一个 COI 可以包含多个 CD」但「一个 CD 只能唯一对应一个 COI」，方向别反。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.3 · 系统安全体系架构规划框架（18.3.1 – 18.3.3）</div>
+      <div class="cards single">
+      <article class="card reveal" id="c10" data-freq="2" data-type="mc essay">
+  <div class="card-top">
+    <span class="card-no">10</span>
+    <div class="card-title"><h3>系统安全体系架构规划框架</h3><span class="ref">18.3 系统安全体系架构规划框架</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 安全技术体系架构（18.3.1）</div>
+<ul><li>目标是建立<b>可持续改进的安全技术体系架构的能力</b>；层次覆盖<b>应用、存储、主机、网络、物理</b>五层。</li></ul>
+<div class="sub-h"><i>02</i> 信息系统安全体系规划（18.3.2）三体系</div>
+<div class="tbl-scroll"><table><thead><tr><th>体系</th><th>内容</th></tr></thead><tbody>
+<tr><td><b>技术体系</b></td><td>物理安全技术、系统安全技术</td></tr>
+<tr><td><b>组织体系</b></td><td>机构（决策层、日常管理层、执行层）、岗位、人事（素质教育、业绩考核、安全监管）</td></tr>
+<tr><td><b>管理体系</b></td><td>法律管理、制度管理、培训管理</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>03</i> 信息系统安全规划框架（18.3.3）</div>
+<ul><li>规划方法可不同、侧重点可不同，但都要围绕<b>技术安全、管理安全、组织安全</b>全面考虑；以<b>信息系统与信息资源的安全保护为核心</b>（蓝图、现状、需求、措施）。</li><li>规划内容基本应涵盖：确定信息系统安全的<b>任务、目标、战略以及战略部门和战略人员</b>，并在此基础上制定<b>物理安全、网络安全、系统安全、运营安全、人员安全</b>的信息系统安全总体规划；与企业信息化战略规划衔接。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>安全技术体系架构五层（应用/存储/主机/网络/物理）；技术+组织+管理三体系；五安全总体规划（物理/网络/系统/运营/人员）。</span></div>
+<details class="trap"><summary>易错点：三体系与五安全别混</summary><div class="trap-body">「技术体系/组织体系/管理体系」是 <b>18.3.2 的三体系</b>；「物理/网络/系统/运营/人员安全」是 <b>18.3.3 总体规划内容</b>；「物理/系统/网络/应用/管理安全」又是 18.4.2 的信息安全体系架构五维度，三处数字相近但口径不同。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.4.1 · WPDRRC 信息安全体系架构模型</div>
+      <div class="cards single">
+      <article class="card reveal" id="c11" data-freq="3" data-type="mc case essay">
+  <div class="card-top">
+    <span class="card-no">11</span>
+    <div class="card-title"><h3>WPDRRC 信息安全体系架构模型</h3><span class="ref">18.4.1 WPDRRC 信息安全体系架构模型</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>WPDRRC（Warning / Protect / Detect / React / Restore / Counterattack）信息安全模型是<span class="hl">我国「八六三」信息安全专家组</span>提出的、适合中国国情的信息系统安全保障体系建设模型。人、管理和技术手段是信息安全架构设计的三大要素，构成动态的信息与网络安全保障体系框架。</p>
+<div class="sub-h"><i>01</i> 六环节与三要素（详见 C3）</div>
+<div class="tbl-scroll"><table><thead><tr><th>环节</th><th>能力与主要内容</th></tr></thead><tbody>
+<tr><td><b>W 预警</b></td><td>预警能力；风险评估、漏洞排查、模拟攻击、风险分析与趋势预判</td></tr>
+<tr><td><b>P 保护</b></td><td>保护能力；加密、签名、访问控制、身份认证、信息隐藏、防火墙等静态防御技术</td></tr>
+<tr><td><b>D 检测</b></td><td>检测能力；入侵检测、系统脆弱性检测、数据完整性检测、攻击性检测；动态检测制度与报告协调机制</td></tr>
+<tr><td><b>R 响应</b></td><td>响应能力；报警、跟踪、封堵、隔离、报告；应急策略/机制/手段、入侵过程分析、安全状态评估</td></tr>
+<tr><td><b>R 恢复</b></td><td>恢复能力；容错、冗余、备份、替换、修复和恢复，尽快使系统恢复正常</td></tr>
+<tr><td><b>C 反击</b></td><td>反击能力；侦察提取作案线索与证据，形成取证能力与依法打击手段</td></tr>
+</tbody></table></div>
+<ul><li><b>6 个环节具有较强的时序性和动态性</b>，反映预警/保护/检测/响应/恢复/反击六种能力；<b>3 大要素 = 人员、策略和技术</b>，<span class="hl">人员是核心，策略是桥梁，技术是保证</span>，落实在 6 环节各个方面，将安全策略变为安全现实。</li><li>模型演进：网络安全体系模型有 <b>PDP、PPDR、PDRR、MPDRR 和 WPDRRC</b> 等（美国曾提出 PDRR、P2DR 等经典模型，WPDRRC 由中国提出）；差别主要在<b>预警、恢复、反击、管理</b>。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>我国八六三专家组；6 环节预保检响恢反；3 要素人员核心/策略桥梁/技术保证；与 PDRR/P2DR 之差在预警、恢复、反击、管理。</span></div>
+<details class="trap"><summary>易错点：三要素不是「人、管理、技术」在同处的两种表述</summary><div class="trap-body">18.4.1 的 3 大要素严谨表述是<b>人员、策略和技术</b>；章首概括性说法是「人、管理和技术手段」。<b>人员是核心、策略是桥梁、技术是保证</b>这句定位常被对调出题。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.4.2 · 信息安全体系架构设计</div>
+      <div class="cards single">
+      <article class="card reveal" id="c12" data-freq="2" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">12</span>
+    <div class="card-title"><h3>信息安全体系架构设计</h3><span class="ref">18.4.2 信息安全体系架构设计</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>对信息系统的安全需求是任何单一安全技术都无法解决的；设计信息安全体系架构应当选择合适的<b>安全体系结构模型</b>。信息安全设计重点考虑两方面：其一是<b>系统安全保障体系</b>，其二是<b>信息安全体系架构</b>。</p>
+<div class="sub-h"><i>01</i> 系统安全保障体系与三项设计工作</div>
+<div class="tbl-scroll"><table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
+<tr><td><b>三层组成</b></td><td><b>安全服务、协议层次、系统单元</b>，各层级均包含安全管理</td></tr>
+<tr><td><b>安全区域策略的确定</b></td><td>根据安全区域划分，主管部门制定针对性安全策略：定时审计评估、安装入侵检测系统、统一授权与认证等</td></tr>
+<tr><td><b>统一配置和管理防病毒系统</b></td><td>建立整体防御策略实现统一配置和管理；策略应满足<b>全面性、易用性、实时性、可扩展性</b></td></tr>
+<tr><td><b>网络安全管理</b></td><td>除技术措施外须加强管理、制定规章制度；遵循 <b>ISO 17799</b> 标准，兼顾有效性、经济性、全面性、普遍性、开放性</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 信息安全体系架构五维度（详见 C3）</div>
+<ul><li><b>物理安全</b>（环境/设备/媒体安全）、<b>系统安全</b>（网络结构/OS/应用系统安全）、<b>网络安全</b>（关键：访问控制、通信保密、入侵检测、安全扫描、全网防病毒）、<b>应用安全</b>（资源共享、信息存储）、<b>管理安全</b>（体制、平台、人员意识）。</li><li>防病毒三步：<b>预防 / 检测 / 查杀</b>；网络安全依托防火墙隔离域边界、IDS 实时监控告警。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>安全服务 + 协议层次 + 系统单元；三项设计工作；ISO 17799；五维度中「网络安全是安全方案关键」。</span></div>
+<details class="trap"><summary>易错点：安全保障体系三层 vs 五维度</summary><div class="trap-body">「安全服务、协议层次、系统单元」是<b>系统安全保障体系的三层组成</b>；「物理/系统/网络/应用/管理安全」是<b>信息安全体系架构的五个维度</b>，别混成一张表答题。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.5.1 · OSI 的安全体系架构概述</div>
+      <div class="cards single">
+      <article class="card reveal" id="c13" data-freq="3" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">13</span>
+    <div class="card-title"><h3>OSI 的安全体系架构概述</h3><span class="ref">18.5.1 OSI 的安全体系架构概述</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>OSI（Open System Interconnection / Reference Model）目的在于保证开放系统进程与进程之间远距离安全交换信息；在参考模型框架内建立指导原则与约束条件，提供解决开放互联系统中安全问题的一致性方法。OSI 安全体系结构提供「安全服务与有关安全机制在体系结构下的一般描述」。</p>
+<div class="sub-h"><i>01</i> 分层配置与 5 类安全服务</div>
+<ul><li>OSI 定义了 <b>7 层协议，其中除第 5 层（会话层）外，每一层均能提供相应的安全服务</b>；<span class="hl">最适合配置安全服务的是物理层、网络层、运输层及应用层</span>，其他层都不宜配置安全服务。</li><li><b>5 类安全服务</b>：<b>鉴别、访问控制、数据机密性、数据完整性、抗抵赖性</b>。</li></ul>
+<div class="sub-h"><i>02</i> 深度防御（分层多点）安全技术体系架构</div>
+<div class="tbl-scroll"><table><thead><tr><th>防御方式</th><th>内容</th></tr></thead><tbody>
+<tr><td><b>多点技术防御</b></td><td>网络和基础设施、边界、计算环境</td></tr>
+<tr><td><b>分层防御技术</b></td><td>外部和内部边界同时使用嵌套的防火墙并配合以入侵检测</td></tr>
+<tr><td><b>支撑性基础设施</b></td><td>公钥基础设施（PKI）、检测和响应基础设施</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>7 层中除会话层外均可提供安全服务；最适合 = 物理层/网络层/运输层/应用层；5 类安全服务；多点防御 + 分层防御 + 支撑性基础设施。</span></div>
+<details class="trap"><summary>易错点：「每一层都能提供」与「最适合配置」</summary><div class="trap-body">除会话层外每层<b>均能</b>提供相应安全服务，但<b>最适合配置</b>的只有物理层、网络层、运输层、应用层四层；其他层<b>不宜</b>配置。题干常把「能」与「最适合」偷换。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.5.2 · 认证框架 / 18.5.3 · 访问控制框架</div>
+      <div class="cards single">
+      <article class="card reveal" id="c14" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">14</span>
+    <div class="card-title"><h3>认证框架与访问控制框架</h3><span class="ref">18.5.2 认证框架 / 18.5.3 访问控制框架</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 认证（鉴别）框架</div>
+<ul><li>鉴别的基本目的是<b>防止其他实体占用和独立操作被鉴别实体的身份</b>；鉴别方式主要基于以下 <b>5 种</b>：</li></ul>
+<div class="tbl-scroll"><table><thead><tr><th>#</th><th>方式</th><th>例子</th></tr></thead><tbody>
+<tr><td>1</td><td><b>已知的</b></td><td>一个秘密的口令</td></tr>
+<tr><td>2</td><td><b>拥有的</b></td><td>IC 卡、令牌等</td></tr>
+<tr><td>3</td><td><b>不改变的特性</b></td><td>生物特征（指纹、人脸、声纹）</td></tr>
+<tr><td>4</td><td><b>相信可靠的第三方建立的鉴别（递推）</b></td><td>可信第三方 / CA</td></tr>
+<tr><td>5</td><td><b>环境</b></td><td>主机地址等</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 访问控制框架</div>
+<ul><li>访问控制<b>决定开放系统环境中允许使用哪些资源、在什么地方适合阻止未授权访问的过程</b>。</li><li>四要素：<b>ACI 访问控制信息</b>、<b>ADI 访问控制判决信息</b>、<b>ADF 访问控制判决功能</b>、<b>AEF 访问控制实施功能</b>。</li><li>三类 ADI：<b>发起者 ADI</b>（由绑定到发起者的 ACI 导出）、<b>目标 ADI</b>（绑定到目标的 ACI 导出）、<b>访问请求 ADI</b>（绑定到访问请求的 ACI 导出）。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>鉴别五方式「所知/所有/所是/第三方/环境」；ACI/ADI/ADF/AEF；发起者/目标/访问请求三类 ADI。</span></div>
+<details class="trap"><summary>易错点：认证方式与访问控制模型</summary><div class="trap-body">认证五方式是 18.5.2 的<b>鉴别方式</b>；DAC/MAC/RBAC/TBAC/OBAC 是 17.4.3 与 18.2 的<b>访问控制模型</b>，别混答。认证框架里「环境」指主机地址等，不是物理环境安全。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.5.4 – 18.5.6 · 机密性 / 完整性 / 抗抵赖框架</div>
+      <div class="cards single">
+      <article class="card reveal" id="c15" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">15</span>
+    <div class="card-title"><h3>机密性 / 完整性 / 抗抵赖框架</h3><span class="ref">18.5.4 – 18.5.6 三个框架</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 三大框架要点（详见 C2）</div>
+<div class="tbl-scroll"><table><thead><tr><th>框架</th><th>目的</th><th>机制 / 阶段</th></tr></thead><tbody>
+<tr><td><b>机密性 Confidentiality</b></td><td>确保信息<b>仅仅是对被授权者可用</b></td><td>① 通过<b>禁止访问</b>提供机密性；② 通过<b>加密</b>提供机密性（防止数据在传输或存储中泄露），加密机制分<b>基于对称</b>与<b>基于非对称</b>的机密机制</td></tr>
+<tr><td><b>完整性 Integrity</b></td><td>通过<b>阻止威胁或探测威胁</b>，保护可能遭到不同方式危害的数据完整性和数据相关属性完整性</td><td>数据不以未经授权方式改变或损毁；阻止对媒体访问的机制、探测对数据或数据项序列非授权修改的机制</td></tr>
+<tr><td><b>抗抵赖 Non-repudiation</b></td><td>提供有关特定事件或行为的证据，含<b>证据的生成、验证和记录</b>，以及解决纠纷时随即进行的<b>证据恢复和再次验证</b></td><td>证据生成 → 证据传输/存储及恢复 → 证据验证（可信第三方可辅助核验）→ 解决纠纷（仲裁机构依据有效证据判定权责）</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>机密性 = 禁止访问 + 加密（对称/非对称）；完整性 = 阻止或探测威胁；抗抵赖 = 证据生成/验证/记录 + 恢复与再次验证 + 解决纠纷。</span></div>
+<details class="trap"><summary>易错点：抗抵赖的阶段顺序</summary><div class="trap-body">抗抵赖四阶段是<b>证据生成 → 证据传输/存储及恢复 → 证据验证 → 解决纠纷</b>；「证据生成可由实体自身或可信第三方联合、独立完成」，验证由验证者依据使用者请求校验证据有效性与完整性。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.6 · 数据库系统的安全设计（18.6.1 – 18.6.2）</div>
+      <div class="cards single">
+      <article class="card reveal" id="c16" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">16</span>
+    <div class="card-title"><h3>数据库系统的安全设计</h3><span class="ref">18.6 数据库系统的安全设计</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>在数据库系统中，由于<b>数据的集中管理</b>随之而来多用户存取，数据库安全已成为信息系统最关键的问题。从 DBMS 角度要采取的安全策略一般为<span class="hl">用户管理、存取控制、数据加密、审计跟踪和攻击检测</span>，从而解决数据库系统的<b>运行安全和信息安全</b>。</p>
+<div class="sub-h"><i>01</i> 评估标准与完整性设计原则（18.6.1 / 18.6.2）</div>
+<div class="tbl-scroll"><table><thead><tr><th>项目</th><th>要点</th></tr></thead><tbody>
+<tr><td><b>评估标准</b></td><td><b>TCSEC</b>，安全级别从 <b>D 至 A 逐渐增高</b></td></tr>
+<tr><td rowspan="4"><b>完整性设计原则</b></td><td>根据完整性约束的<b>类型</b>确定其实现的系统层次和方式，并提前考虑对系统性能的影响；<b>实体完整性、引用完整性</b>是关系数据库最重要的完整性约束，在不影响关键性能前提下需尽量应用</td></tr>
+<tr><td>要<b>慎用触发器</b>（主流 DBMS 均支持）；在需求分析阶段就必须制定<b>完整性约束的命名规范</b></td></tr>
+<tr><td>要根据业务规则对数据库完整性进行<b>细致测试</b>，尽早排除隐含的完整性约束间冲突和对性能的影响；要有<b>专职数据库设计小组</b>自始至终负责分析、设计、测试、实施及早期维护</td></tr>
+<tr><td>应采用合适的 <b>CASE 工具</b>降低数据库设计各阶段工作量；概念结构设计阶段转换为独立于具体 DBMS 的概念模型（ER 图），逻辑结构设计阶段转换为某 DBMS 支持的数据模型并优化（含关系模型规范化）</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 数据库完整性的作用</div>
+<ul><li>完整性约束能<b>防止合法用户使用数据库时向数据库添加不合语义的数据</b>；利用基于 DBMS 的完整性控制机制实现业务规则，易于定义、容易理解，且可降低应用程序复杂性、提高运行效率；可灵活启停约束以平衡批量操作效率与完整性；辅助软件测试提前暴露应用逻辑缺陷。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>五策略 = 用户管理/存取控制/数据加密/审计跟踪/攻击检测；TCSEC D→A 递增；实体与引用完整性最重要；慎用触发器、命名规范、专职小组、CASE 工具。</span></div>
+<details class="trap"><summary>易错点：与第 6 章数据库设计混淆</summary><div class="trap-body">本节讲的是<b>安全视角</b>下的数据库完整性设计与评估标准；三级模式两级映像、范式分解、事务 ACID 属第 6 章。别把「分片透明」「NoSQL 四类」等第 6 章/辅导资料内容搬到这里。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.7 · 系统架构的脆弱性分析（18.7.1 – 18.7.3）</div>
+      <div class="cards single">
+      <article class="card reveal" id="c17" data-freq="2" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">17</span>
+    <div class="card-title"><h3>系统架构的脆弱性分析</h3><span class="ref">18.7 系统架构的脆弱性分析</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p>信息系统受到各种安全威胁的<b>根本原因就是系统存在的脆弱性</b>。漏洞来源包括：软件设计时的瑕疵、软件实现中的弱点、软件本身的瑕疵、系统和网络的错误配置。</p>
+<div class="sub-h"><i>01</i> 软件脆弱性定义与特点</div>
+<ul><li>定义：由<b>软件缺陷的客观存在</b>所形成的一个可以被攻击者利用的实例；每个脆弱性都由至少一个软件缺陷引起，但一个软件缺陷也可能不产生任何脆弱性，不同软件缺陷可能导致相同脆弱性。</li><li>特点：脆弱性是软件系统中<b>隐藏的一个弱点，本身不会引起危害，但被利用后会产生严重的安全后果</b>；开发过程中自觉或不自觉引入的<b>逻辑错误是大多数脆弱性的根本来源</b>；与具体系统环境密切相关；旧脆弱性修补的同时可能引入新脆弱性，因此<b>脆弱性问题会长期存在</b>。</li></ul>
+<div class="sub-h"><i>02</i> 典型软件架构的脆弱性（18.7.3）</div>
+<div class="tbl-scroll"><table><thead><tr><th>架构</th><th>脆弱性来源</th></tr></thead><tbody>
+<tr><td><b>分层架构</b></td><td>层间的访问异常、层间通信耗时的脆弱性</td></tr>
+<tr><td><b>C/S 架构</b></td><td>客户端软件、网络开放性、网络协议的脆弱性</td></tr>
+<tr><td><b>事件驱动架构</b></td><td>组件响应、数据交换、固定流程的脆弱性</td></tr>
+<tr><td><b>MVC</b></td><td>视图与控制器紧密连接、视图对模型数据访问的脆弱性</td></tr>
+<tr><td><b>微服务</b></td><td>开发人员处理分布式系统的复杂性、设计服务间通信机制、服务管理复杂</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>四类漏洞来源；逻辑错误是大多数脆弱性的根本来源；脆弱性长期存在；五类典型架构脆弱性对照。</span></div>
+<details class="trap"><summary>易错点：软件缺陷 ≠ 软件脆弱性</summary><div class="trap-body">每个脆弱性都由至少一个软件缺陷引起，但<b>一个软件缺陷也可能不产生任何脆弱性</b>；脆弱性本身不引起危害，被利用后才产生严重后果。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">18.8 · 安全架构设计案例分析（18.8.1 – 18.8.2）</div>
+      <div class="cards single">
+      <article class="card reveal" id="c18" data-freq="3" data-type="mc case essay">
+  <div class="card-top">
+    <span class="card-no">18</span>
+    <div class="card-title"><h3>案例分析：电子商务 AAA 与混合云工业安全</h3><span class="ref">18.8 安全架构设计案例分析</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 18.8.1 电子商务系统的安全性设计：AAA</div>
+<ul><li><b>AAA = 认证、授权和审计（Authentication, Authorization and Accounting）</b>，是运行于宽带网络接入服务器上的客户端程序；提供一个用来对认证、授权和审计三种安全功能进行配置的<b>一致的框架</b>，实际上是对网络安全的一种管理（这里的网络安全主要指<b>访问控制</b>）。</li><li><b>认证</b>：验证用户是否可以获得访问权，认证信息包括用户名、用户密码和认证结果等；<b>授权</b>：确定用户可以做什么；<b>审计/计费</b>：记录用户做了什么。软件架构设计用到 <b>RADIUS 软件的高性能与可扩展性</b>。</li></ul>
+<div class="sub-h"><i>02</i> 18.8.2 基于混合云的工业安全架构设计：五安全</div>
+<div class="tbl-scroll"><table><thead><tr><th>维度</th><th>要点</th></tr></thead><tbody>
+<tr><td><b>设备安全</b></td><td>维护、保养、检测</td></tr>
+<tr><td><b>网络安全</b></td><td>防火墙、入侵检测系统部署、漏洞扫描系统、网络版杀毒产品部署</td></tr>
+<tr><td><b>控制安全</b></td><td>减少和消除生产过程中事故与隐患，涉及计划、组织、监控、调节和改进等安全管理活动；保障技术包括<b>冗余、容错、降级、备份、容灾</b></td></tr>
+<tr><td><b>应用安全</b></td><td>服务器报警策略、用户密码策略、用户安全策略、访问控制策略、时间策略</td></tr>
+<tr><td><b>数据安全</b></td><td>数据本身的安全（数据保密、数据完整、双向强身份认证）；数据防护安全（磁盘阵列、数据备份、异地容灾）</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>AAA 认证/授权/审计，RADIUS 高性能可扩展；混合云五安全 = 设备/网络/控制/应用/数据；控制安全含冗余容错降级备份容灾。</span></div>
+<details class="trap"><summary>易错点：AAA 的 A 不是「Availability」</summary><div class="trap-body">AAA 三个 A 是 <b>Authentication / Authorization / Accounting</b>（认证、授权、审计/计费），与 CIA 的可用性无关。教材 18.8.1 讲的是<b>宽带网络接入服务器上的客户端程序</b>与 RADIUS 架构。</div></details>
+</article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 对比汇总 ================= -->
+<section id="compare">
+  <div class="sec-head"><span class="no">SEC.02</span><h2>对比汇总</h2><span class="sub">全章对比表集中区 · C1 – C3 · 安全模型、OSI 框架与 WPDRRC 必背</span></div>
+  <div class="sec-rule"></div>
+  <div class="cards">
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C1</span>
+        <div class="card-title"><h3>五大安全模型 × 规则与适用（18.2 最高频）</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>模型</th><th>属性/类别</th><th>核心规则或步骤</th><th>适用场景</th></tr></thead>
+        <tbody><tr><td>状态机模型</td><td>通用安全模型</td><td>用状态变量表述系统状态、转换规则描述变量变化；系统总是从安全状态开始并在所有迁移中保持安全；6 步循环（默认值安全 → 用户使用默认值 → 检查主体身份验证 → 确保变更不置于不安全状态 → 允许值变更发生状态改变 → 重复）</td><td>描述「无论处于何种状态都是安全的系统」</td></tr><tr><td>BLP（Bell-LaPadula）</td><td>机密性 · 强制访问控制 MAC</td><td>简单安全规则 No Read Up（低级别主体不能读高级别客体）；星属性 No Write Down（高级别主体不能往低级别客体写）；强星属性不允许对另一级别读写；自主安全规则用访问控制矩阵定义自由存取控制</td><td>多级安全系统、军事安全策略（1973 年第一个正式安全模型）</td></tr><tr><td>Biba</td><td>完整性</td><td>星完整性规则（低完整性主体不能写高完整性客体）；简单完整性规则（高完整性主体不能读低完整性客体）；调用属性规则（低完整性主体不能调用高级别客体的程序或服务）</td><td>防止非授权修改、防止数据从低完整性流向高完整性</td></tr><tr><td>Clark-Wilson（CWM）</td><td>完整性 · 成型事务处理机制</td><td>CDI 需完整性保护的客体 / UDI 不需保护的客体；IVP 完整性验证过程确认数据处于有效状态；TP 转换过程把数据项从一种有效状态变为另一种；TP 分多个子过程授权给不同 User（职责隔离）</td><td>常用于银行系统保证商业数据完整性（1987 年提出）</td></tr><tr><td>Chinese Wall（Brew and Nash）</td><td>机密性 · MAC 混合策略（含 DAC 与 MAC 属性）</td><td>墙内信息（同一公司数据集）可访问；完全不同的利益冲突组可访问；写客体前提是未访问过其他公司数据集；定理 1 只能访问同一公司数据集或不同利益组客体；定理 2 一个利益冲突组中最多访问一个公司数据集</td><td>多边安全系统，防止咨询师/投资银行家等利益冲突</td></tr></tbody>
+      </table></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C2</span>
+        <div class="card-title"><h3>OSI 五类安全服务 × 五大框架（18.5）</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>安全服务/框架</th><th>教材定义与目的</th><th>关键机制或阶段</th></tr></thead>
+        <tbody><tr><td>鉴别（认证框架）</td><td>基本目的是防止其他实体占用和独立操作被鉴别实体的身份</td><td>5 种鉴别方式：已知的（口令）、拥有的（IC 卡/令牌）、不改变的特性（生物特征）、相信可靠第三方建立的鉴别（递推）、环境（主机地址等）</td></tr><tr><td>访问控制框架</td><td>决定开放系统环境中允许使用哪些资源、在什么地方适合阻止未授权访问的过程</td><td>ACI 访问控制信息、ADI 访问控制判决信息、ADF 访问控制判决功能、AEF 访问控制实施功能；发起者 ADI / 目标 ADI / 访问请求 ADI</td></tr><tr><td>数据机密性框架</td><td>确保信息仅仅是对被授权者可用</td><td>通过禁止访问提供机密性；通过加密提供机密性（对称加密机制 / 非对称加密机制）</td></tr><tr><td>数据完整性框架</td><td>通过阻止威胁或探测威胁，保护可能遭到不同方式危害的数据完整性和数据相关属性完整性</td><td>数据不以未经授权方式改变或损毁；阻止对媒体访问的机制、探测对数据或数据项序列非授权修改的机制</td></tr><tr><td>抗抵赖性框架</td><td>提供有关特定事件或行为的证据，包括证据的生成、验证和记录，以及解决纠纷时随即进行的证据恢复和再次验证</td><td>证据生成 → 证据传输/存储及恢复 → 证据验证 → 解决纠纷（仲裁机构判定权责）</td></tr></tbody>
+      </table></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C3</span>
+        <div class="card-title"><h3>WPDRRC 六环节 × 三要素 × 信息安全体系架构（18.4）</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>维度</th><th>要素</th><th>核心内容</th></tr></thead>
+        <tbody><tr><td>6 环节</td><td>W 预警</td><td>风险评估、漏洞排查、模拟攻击、风险分析与趋势预判，提前规避隐患</td></tr><tr><td>6 环节</td><td>P 保护</td><td>加密、签名、访问控制、身份认证、信息隐藏、防火墙等静态防御技术</td></tr><tr><td>6 环节</td><td>D 检测</td><td>入侵检测、系统脆弱性检测、数据完整性检测、攻击性检测；形成动态检测制度与报告协调机制</td></tr><tr><td>6 环节</td><td>R 响应</td><td>报警、跟踪、封堵、隔离、报告；应急策略/机制/手段、入侵过程分析、安全状态评估</td></tr><tr><td>6 环节</td><td>R 恢复</td><td>容错、冗余、备份、替换、修复和恢复；尽可能短时间使系统恢复正常</td></tr><tr><td>6 环节</td><td>C 反击</td><td>侦察提取计算机犯罪线索与证据，形成取证能力和依法打击手段</td></tr><tr><td>3 要素</td><td>人员 / 策略 / 技术</td><td>人员是核心，策略是桥梁，技术是保证；落实在 6 环节的各个方面，把安全策略变为安全现实</td></tr><tr><td>体系架构</td><td>物理安全 / 系统安全 / 网络安全 / 应用安全 / 管理安全</td><td>物理：环境/设备/媒体安全；系统：网络结构/OS/应用系统安全；网络（关键）：访问控制/通信保密/入侵检测/安全扫描/防病毒；应用：资源共享与信息存储；管理：体制/平台/人员意识</td></tr></tbody>
+      </table></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 图解 ================= -->
+<section id="diagrams">
+  <div class="sec-head"><span class="no">SEC.03</span><h2>两张必考图</h2><span class="sub">三道安全防线 · WPDRRC 六环节闭环</span></div>
+  <div class="sec-rule"></div>
+  <div class="diagrams">
+    <div class='dpanel reveal'><h3>三道安全防线</h3><p class='dsub'>产品安全架构 + 安全技术体系架构 + 审计架构 · 安全架构应具备可用性、完整性、机密性</p>
+      <svg viewBox='0 0 460 320' role='img' aria-label='三道安全防线'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+        <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
+        <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>产品安全架构</text>
+        <text x='230' y='65' text-anchor='middle' class='svg-small'>不依赖外部防御系统，从源头打造自身安全的产品</text>
+        <line x1='230' y1='76' x2='230' y2='98' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='98' width='320' height='52' rx='10' fill='#101c33' stroke='#ffb224' stroke-width='1.5'/>
+        <text x='230' y='121' text-anchor='middle' class='svg-label' font-weight='700'>安全技术体系架构</text>
+        <text x='230' y='139' text-anchor='middle' class='svg-small'>构建安全技术基础设施，增强产品安全防御能力</text>
+        <line x1='230' y1='150' x2='230' y2='172' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='172' width='320' height='52' rx='10' fill='#101c33' stroke='#8f7bff' stroke-width='1.5'/>
+        <text x='230' y='195' text-anchor='middle' class='svg-label' font-weight='700'>审计架构</text>
+        <text x='230' y='213' text-anchor='middle' class='svg-small'>独立审计部门及风险发现能力，审计范围含安全风险在内所有风险</text>
+      </svg>
+    </div>
+
+    <div class='dpanel reveal'><h3>WPDRRC 六环节闭环</h3><p class='dsub'>我国「八六三」信息安全专家组提出 · 人员核心 / 策略桥梁 / 技术保证</p>
+      <svg viewBox='0 0 460 468' role='img' aria-label='WPDRRC 六环节闭环'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+        <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
+        <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>W 预警</text>
+        <text x='230' y='65' text-anchor='middle' class='svg-small'>风险评估、漏洞排查、模拟攻击、趋势预判</text>
+        <line x1='230' y1='76' x2='230' y2='98' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='98' width='320' height='52' rx='10' fill='#101c33' stroke='#ffb224' stroke-width='1.5'/>
+        <text x='230' y='121' text-anchor='middle' class='svg-label' font-weight='700'>P 保护</text>
+        <text x='230' y='139' text-anchor='middle' class='svg-small'>加密、签名、访问控制、认证、防火墙</text>
+        <line x1='230' y1='150' x2='230' y2='172' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='172' width='320' height='52' rx='10' fill='#101c33' stroke='#8f7bff' stroke-width='1.5'/>
+        <text x='230' y='195' text-anchor='middle' class='svg-label' font-weight='700'>D 检测</text>
+        <text x='230' y='213' text-anchor='middle' class='svg-small'>入侵检测、脆弱性扫描、完整性校验</text>
+        <line x1='230' y1='224' x2='230' y2='246' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='246' width='320' height='52' rx='10' fill='#101c33' stroke='#3ddc97' stroke-width='1.5'/>
+        <text x='230' y='269' text-anchor='middle' class='svg-label' font-weight='700'>R 响应</text>
+        <text x='230' y='287' text-anchor='middle' class='svg-small'>告警、跟踪、隔离封堵、应急处置</text>
+        <line x1='230' y1='298' x2='230' y2='320' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='320' width='320' height='52' rx='10' fill='#101c33' stroke='#f46bcb' stroke-width='1.5'/>
+        <text x='230' y='343' text-anchor='middle' class='svg-label' font-weight='700'>R 恢复</text>
+        <text x='230' y='361' text-anchor='middle' class='svg-small'>冗余容错、数据备份、系统修复、业务回迁</text>
+        <line x1='230' y1='372' x2='230' y2='394' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='394' width='320' height='52' rx='10' fill='#101c33' stroke='#2fd4f5' stroke-width='1.5'/>
+        <text x='230' y='417' text-anchor='middle' class='svg-label' font-weight='700'>C 反击</text>
+        <text x='230' y='435' text-anchor='middle' class='svg-small'>溯源取证、线索采集、留存证据、依法打击</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 口诀 ================= -->
+<section id="mnemonics">
+  <div class="sec-head"><span class="no">SEC.04</span><h2>考前口诀速记</h2><span class="sub">进考场前 3 分钟扫一遍</span></div>
+  <div class="sec-rule"></div>
+  <div class="mn-grid">
+    <div class="mn reveal"><h4>三道防线</h4><div class="verse">产品技术审计，自身硬中台防事后查</div><p>产品安全架构（不依赖外部防御系统、源头打造自身安全产品）、安全技术体系架构（构建安全技术基础设施增强防御能力）、审计架构（独立审计部门及风险发现能力，审计范围含安全风险在内所有风险）。</p></div>
+    <div class="mn reveal"><h4>CIA 与目标</h4><div class="verse">可用完整机密，可控不可抵赖</div><p>信息的可用性、完整性、机密性、可控性和不可抵赖性；安全目标：保护信息系统可用性、保护网络系统服务连续性、防范非法/非授权访问、防范恶意攻击破坏、保护传输中机密性完整性、防范病毒侵害、实现安全管理。</p></div>
+    <div class="mn reveal"><h4>BLP</h4><div class="verse">不下读不上写，强制多级机密</div><p>简单安全规则 No Read Up（低级主体不能读高级客体）；星属性 No Write Down（高级主体不能往低级客体写）；强星属性不允许对另一级别读写；自主安全规则用访问控制矩阵。</p></div>
+    <div class="mn reveal"><h4>Biba</h4><div class="verse">低不写高，高不读低，低不调高</div><p>星完整性规则、简单完整性规则、调用属性规则；访问控制建立在完整性级别而非安全级别上，防止数据从低完整性流向高完整性。</p></div>
+    <div class="mn reveal"><h4>CWM 与 CW</h4><div class="verse">CDI UDI，IVP TP 职责隔离；中国墙防冲突</div><p>Clark-Wilson：CDI/UDI、IVP 验证、TP 转换、职责隔离（TP 分子过程授权不同 User），常用于银行；Chinese Wall：C/CD/COI 三层、一个 COI 可含多个 CD、一个利益冲突组最多访问一个公司数据集。</p></div>
+    <div class="mn reveal"><h4>WPDRRC</h4><div class="verse">预保检响恢反，人策技三要素</div><p>6 环节预警/保护/检测/响应/恢复/反击，较强时序性与动态性；3 要素人员核心、策略桥梁、技术保证。PDRR/P2DR/MPDRR 与 WPDRRC 的差别在预警、恢复、反击、管理。</p></div>
+    <div class="mn reveal"><h4>OSI 五服务</h4><div class="verse">鉴别访问机密完整抗抵赖</div><p>OSI 7 层中除第 5 层会话层外每层均可提供安全服务；最适合配置的是物理层、网络层、运输层及应用层；认证五方式：所知/所有/所是/第三方/环境。</p></div>
+    <div class="mn reveal"><h4>数据库与脆弱性</h4><div class="verse">用户存取加密审计检测，五策略；设计瑕疵实现弱点错配置</div><p>DBMS 安全策略：用户管理、存取控制、数据加密、审计跟踪、攻击检测；漏洞四来源：软件设计时的瑕疵、实现中的弱点、软件本身瑕疵、系统和网络错误配置。</p></div>
+    <div class="mn reveal"><h4>混合云五安全</h4><div class="verse">设网控应数，AAA 认授审</div><p>18.8.2 设备/网络/控制/应用/数据五安全；18.8.1 AAA=认证、授权和审计，RADIUS 软件高性能与可扩展性。</p></div>
+  </div>
+</section>
+
+<!-- ================= 自测 ================= -->
+<section id="quiz">
+  <div class="sec-head"><span class="no">SEC.05</span><h2>考点自测 · 29 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
+  <div class="sec-rule"></div>
+  <div class="quiz-shell reveal">
+    <div class="quiz-head">
+      <span class="qno" id="quizNo">QUESTION 01 / 29</span>
+      <div class="quiz-track"><i id="quizTrack"></i></div>
+      <span class="quiz-best" id="quizBest"></span>
+    </div>
+    <div id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ================= 论文 ================= -->
+<section id="essay">
+  <div class="sec-head"><span class="no">SEC.06</span><h2>论文专题备考</h2><span class="sub">论题方向：「论信息系统的安全架构设计及其应用」</span></div>
+  <div class="sec-rule"></div>
+  <div class="essay-grid">
+    <div class="epanel reveal"><h3><span class="eb"></span>本章与论文的关联</h3><ul><li>本章是「论信息系统安全架构设计」「论软件安全性设计」类论题的优质素材：用安全威胁清单与 CIA 目标交代项目风险背景，用三道防线（产品安全架构/安全技术体系架构/审计架构）说明总体思路，用 BLP/Biba/Clark-Wilson 等模型说明访问控制与完整性策略选型，用 WPDRRC 六环节与三要素组织动态保障体系，用 OSI 五类安全服务与数据库安全设计说明落地措施，最后结合电子商务 AAA 或混合云五安全案例谈效果与不足。</li></ul></div>
+    <div class="epanel reveal"><h3><span class="eb"></span>写作提分要点</h3><ul>
+        <li><b>项目要真实具体</b>：给出行业与系统类型、资产与敏感数据等级、面临的主要威胁（如越权访问、抵赖、拒绝服务）、合规要求与等保级别。</li>
+        <li><b>术语要用教材口径</b>：三道防线、CIA（可用性/完整性/机密性）、BLP/Biba/CWM/Chinese Wall、CDI/UDI/TP/IVP、WPDRRC 六环节三要素、OSI 五类安全服务、认证五方式、TCSEC、混合云五安全，避免通篇只谈 WAF、零信任等辅导资料扩展概念。</li>
+        <li><b>体现架构师权衡</b>：写清为何以机密性模型还是完整性模型为主、认证采用「所知/所有/所是/第三方/环境」中的哪几类组合、何以用 WPDRRC 的动态闭环替代单点静态防御。</li>
+        <li><b>过程要可追溯</b>：按「识别安全威胁 → 评价安全威胁与控制措施 → 提出安全技术 → 形成安全方案」展开，并把技术体系、组织体系、管理体系三维规划与物理/网络/系统/运营/人员五类安全对应到项目动作。</li>
+        <li><b>量化效果与反思</b>：给出安全事件数、漏洞修复时长、审计覆盖率、故障恢复时间等可信数字；坦承 1~2 点不足（如软件脆弱性长期存在、微内核性能偏低类权衡）与改进方向。</li>
+      </ul></div>
+  </div>
+</section>
+
+<footer>
+  <div class="frule"></div>
+  CH.18 · SECURITY ARCHITECTURE DESIGN · 依据《系统架构设计师教程（第2版）》第18章整理 · 单文件离线可用 · 进度保存在本机浏览器
+</footer>
+</div>
+
+<!-- ================= 右侧笔记栏 ================= -->
+<button class="note-toggle" id="noteToggle" type="button" title="展开 / 收起笔记"><b>✎</b><span>笔记</span></button>
+<aside class="note-panel" id="notePanel" aria-label="考点笔记">
+  <div class="np-head">
+    <div class="np-title"><b>我的笔记</b></div>
+    <button class="np-close" id="npClose" type="button" title="收起">✕</button>
+  </div>
+  <div class="np-body">
+    <div class="np-item"><div class="np-label"><b>一</b></div><div class="np-note" data-note="n1"></div></div>
+    <div class="np-item"><div class="np-label"><b>二</b></div><div class="np-note" data-note="n2"></div></div>
+    <div class="np-item"><div class="np-label"><b>三</b></div><div class="np-note" data-note="n3"></div></div>
+    <div class="np-item"><div class="np-label"><b>四</b></div><div class="np-note" data-note="n4"></div></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* ---------- 掌握进度 ---------- */
+var LS_KEY="arch18-mastered", LS_BEST="arch18-quiz-best";
+function loadSet(){try{return new Set(JSON.parse(localStorage.getItem(LS_KEY)||"[]"))}catch(e){return new Set()}}
+var mastered=loadSet();
+var cards=$$("#points .card");
+function saveMastered(){try{localStorage.setItem(LS_KEY,JSON.stringify(Array.from(mastered)))}catch(e){}}
+function refreshProgress(){
+  var n=0;cards.forEach(function(c){if(mastered.has(c.id))n++});
+  var total=cards.length,pct=total?Math.round(n/total*100):0;
+  $("#navBar").style.width=pct+"%";
+  $("#navPct").textContent=pct+"%";
+  $("#ringPct").textContent=pct+"%";
+  $("#ringFg").style.strokeDashoffset=(282.7*(1-pct/100)).toFixed(1);
+}
+function syncCard(card){
+  var on=mastered.has(card.id);
+  card.classList.toggle("mastered",on);
+  var btn=card.querySelector(".mbtn");
+  if(btn)btn.textContent=on?"✓ 已掌握":"标记掌握";
+}
+cards.forEach(function(card){
+  syncCard(card);
+  var btn=card.querySelector(".mbtn");
+  btn.addEventListener("click",function(){
+    if(mastered.has(card.id)){mastered.delete(card.id)}
+    else{mastered.add(card.id);toast("已标记掌握："+card.querySelector("h3").textContent)}
+    saveMastered();syncCard(card);refreshProgress();applyFilters();
+  });
+});
+refreshProgress();
+
+/* ---------- Toast ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200);
+}
+
+/* ---------- 筛选 / 搜索 ---------- */
+var state={type:"all",freq:"all",q:"",unmastered:false};
+function applyFilters(){
+  var shown=0;
+  cards.forEach(function(c){
+    var ok=true;
+    if(state.type!=="all"&&c.dataset.type.indexOf(state.type)<0)ok=false;
+    if(ok&&state.freq!=="all"&&c.dataset.freq!==state.freq)ok=false;
+    if(ok&&state.unmastered&&mastered.has(c.id))ok=false;
+    if(ok&&state.q&&c.textContent.toLowerCase().indexOf(state.q)<0)ok=false;
+    c.style.display=ok?"":"none";
+    if(ok)shown++;
+  });
+  $$("#points .sec-block").forEach(function(b){
+    var any=Array.prototype.some.call(b.querySelectorAll(".card"),function(c){return c.style.display!=="none"});
+    b.style.display=any?"":"none";
+  });
+  $("#countNote").textContent="显示 "+shown+" / "+cards.length;
+  var es=$("#emptyState");if(es)es.style.display=shown?"none":"block";
+}
+$("#searchInput").addEventListener("input",function(e){
+  state.q=e.target.value.trim().toLowerCase();applyFilters();
+});
+function bindFilter(id,key){
+  $("#"+id).addEventListener("click",function(e){
+    var b=e.target.closest(".fbtn");if(!b)return;
+    state[key]=b.dataset.v;
+    $$("#"+id+" .fbtn").forEach(function(x){x.classList.toggle("on",x===b)});
+    applyFilters();
+  });
+}
+bindFilter("typeFilter","type");bindFilter("freqFilter","freq");
+$("#unmasteredBtn").addEventListener("click",function(){
+  state.unmastered=!state.unmastered;
+  this.classList.toggle("armed",false);
+  this.style.color=state.unmastered?"var(--cyan)":"";
+  this.style.borderColor=state.unmastered?"var(--cyan)":"";
+  this.textContent=state.unmastered?"✓ 只看未掌握":"只看未掌握";
+  applyFilters();
+});
+
+/* ---------- 展开/收起易错点 ---------- */
+var expanded=false;
+$("#expandBtn").addEventListener("click",function(){
+  expanded=!expanded;
+  $$("details.trap").forEach(function(d){d.open=expanded});
+  this.textContent=expanded?"收起全部易错点":"展开全部易错点";
+});
+
+/* ---------- 清空进度（两步确认） ---------- */
+var resetArmed=false,resetTimer=null;
+$("#resetBtn").addEventListener("click",function(){
+  var b=this;
+  if(!resetArmed){
+    resetArmed=true;b.classList.add("armed");b.textContent="确认清空？";
+    resetTimer=setTimeout(function(){resetArmed=false;b.classList.remove("armed");b.textContent="清空进度"},2600);
+    return;
+  }
+  clearTimeout(resetTimer);resetArmed=false;b.classList.remove("armed");b.textContent="清空进度";
+  mastered.clear();saveMastered();cards.forEach(syncCard);refreshProgress();applyFilters();
+  toast("复习进度已清空");
+});
+
+/* ---------- 打印 ---------- */
+var printOpenState=[];
+window.addEventListener("beforeprint",function(){
+  printOpenState=$$("details.trap").map(function(d){return d.open});
+  $$("details.trap").forEach(function(d){d.open=true});
+});
+window.addEventListener("afterprint",function(){
+  $$("details.trap").forEach(function(d,i){d.open=!!printOpenState[i]});
+});
+$("#printBtn").addEventListener("click",function(){window.print()});
+
+/* ---------- 章节地图跳转 ---------- */
+$("#chmap").addEventListener("click",function(e){
+  var chip=e.target.closest(".chip");if(!chip)return;
+  var card=document.getElementById(chip.dataset.go);if(!card)return;
+  if(card.classList.contains("card")&&card.style.display==="none"){
+    state={type:"all",freq:"all",q:"",unmastered:false};
+    $("#searchInput").value="";
+    $$("#typeFilter .fbtn,#freqFilter .fbtn").forEach(function(x){x.classList.toggle("on",x.dataset.v==="all")});
+    var ub=$("#unmasteredBtn");ub.textContent="只看未掌握";ub.style.color="";ub.style.borderColor="";
+    applyFilters();
+  }
+  card.classList.add("in");
+  var tb=document.querySelector(".toolbar"),tbH=(card.closest("#points")&&tb&&getComputedStyle(tb).position==="sticky")?tb.offsetHeight:0;
+  window.scrollTo({top:card.getBoundingClientRect().top+window.scrollY-document.querySelector("nav").offsetHeight-tbH-12,behavior:"smooth"});
+  if(card.classList.contains("card")){
+    card.style.borderColor="var(--cyan)";
+    setTimeout(function(){card.style.borderColor=""},1600);
+  }
+});
+
+/* ---------- 滚动显现 ---------- */
+if("IntersectionObserver" in window){
+  var ro=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}});
+  },{threshold:.08});
+  $$(".reveal").forEach(function(el){ro.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- 导航 scroll-spy ---------- */
+var navAs=$$("#navLinks a");
+var secs=navAs.map(function(a){return document.querySelector(a.getAttribute("href"))});
+function spy(){
+  var y=window.scrollY+90,idx=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)idx=secs.length-1;
+  navAs.forEach(function(a,i){a.classList.toggle("active",i===idx)});
+}
+window.addEventListener("scroll",spy,{passive:true});spy();
+
+/* ---------- 自测题库 ---------- */
+var QUESTIONS=[
+ {"tag": "三道防线", "q": "教材 18.1.2 中，可组成「三道安全防线」的是（ ）。", "o": ["产品安全架构、安全技术体系架构、审计架构", "物理安全、网络安全、应用安全", "运维架构、数据库架构、审计架构", "预警、保护、检测"], "a": 0, "e": "安全架构是架构面向安全性方向上的一种细分；产品安全架构（不依赖外部防御系统、源头打造自身安全产品）、安全技术体系架构（构建安全技术基础设施）、审计架构（独立审计部门及风险发现能力）组成三道安全防线。"},
+ {"tag": "三道防线", "q": "关于产品安全架构的目标，正确的是（ ）。", "o": ["建立可持续改进的安全技术体系架构的能力", "在不依赖外部防御系统的情况下，从源头打造自身安全的产品", "审计包括安全风险在内的所有风险", "统一管理网络设备与链路冗余"], "a": 1, "e": "产品安全架构构建产品安全质量属性的主要组成部分及关系，目标是不依赖外部防御系统、从源头打造自身安全的产品；「建立可持续改进的能力」是安全技术体系架构的目标；审计范围是审计架构的内容。"},
+ {"tag": "安全威胁", "q": "下列攻击中属于被动型攻击、只非法获取信息而不修改信息的是（ ）。", "o": ["数据篡改", "业务流分析", "重放攻击", "拒绝服务"], "a": 1, "e": "教材风险类别中被动型攻击包括网络监听、非法登录、信息截取、业务流分析（长期监听+统计分析发现有价值信息与规律）；主动型攻击包括数据篡改、假冒身份、拒绝服务、重放攻击、散播病毒、主观抵赖，会修改或伪造信息。"},
+ {"tag": "安全威胁", "q": "「对信息或其他资源的合法访问被无条件地阻止」描述的威胁是（ ）。", "o": ["信息泄露", "破坏信息的完整性", "拒绝服务", "授权侵犯"], "a": 2, "e": "常见威胁 19 条中，拒绝服务是对信息或其他资源的合法访问被无条件地阻止；信息泄露是泄露给非授权实体；破坏完整性是非授权增删修改破坏；授权侵犯是被授权者把权限用于其他非授权目的（内部攻击）。"},
+ {"tag": "标准与组织", "q": "国内标准规范中，GA、GB、GJB 分别指（ ）。", "o": ["国家安全行业标准、国家标准、国家军用标准", "国家标准、行业标准、军用标准", "国际标准、国家标准、行业标准", "公安标准、国际标准、国家军用标准"], "a": 0, "e": "18.1.3：GA 国家安全行业标准规范、GB 国家标准规范、GJB 国家军用标准规范；国外标准含 TCSEC、ITSEC、CTCPEC、FC、CC、ISO/IEC 7498-2、IATF、IEC 61508-2010。"},
+ {"tag": "安全模型总览", "q": "下列关于安全模型与安全策略的说法，正确的是（ ）。", "o": ["安全策略提供实现目标应该做什么、不应该做什么的形式", "安全模型是系统安全目标的基本规范与集成后评估基准", "安全模型准确描述安全的重要方面及其与系统行为的关系，安全策略是系统的基础规范", "二者含义相同，只是翻译不同"], "a": 2, "e": "安全模型准确描述安全的重要方面及其与系统行为的关系；安全策略从安全角度为系统整体和组件提出基本目标，是系统基础规范、使系统集成后评估它的基准。安全策略目标宽泛模糊抽象，安全模型给出实现目标的形式。"},
+ {"tag": "状态机模型", "q": "状态机模型用（ ）表述系统的状态，用（ ）描述变量变化的过程。", "o": ["状态变量；转换规则", "访问控制矩阵；安全级别", "完整性级别；调用属性", "安全服务；协议层次"], "a": 0, "e": "状态机模型用状态变量表述系统状态、转换规则描述变量变化过程；系统总从一个安全状态开始并在所有迁移中保持安全。6 步含默认值必须安全、检查主体身份验证、确保变更不置于不安全状态、发生状态改变并循环。"},
+ {"tag": "BLP", "q": "BLP 模型的简单安全规则与星属性安全规则分别是（ ）。", "o": ["低完整性主体不能写高完整性客体；高完整性主体不能读低完整性客体", "安全级别低的主体不能读高安全级别客体；安全级别高的主体不能往低级别客体写", "不允许对另一级别读写；使用访问控制矩阵定义自由存取控制", "一个利益冲突组中最多访问一个公司数据集；墙内信息可访问"], "a": 1, "e": "BLP：简单安全规则 No Read Up（低级别主体不能读高级别客体）、星属性安全规则 No Write Down（高级别主体不能往低级别客体写）；强星属性不允许对另一级别读写；自主安全规则用访问控制矩阵定义自由存取控制。"},
+ {"tag": "BLP", "q": "关于 BLP 模型，下列说法错误的是（ ）。", "o": ["由 David Bell 和 Len LaPadula 于 1973 年提出，是第一个正式的安全模型", "属于强制访问控制模型，以敏感度划分安全级别", "用于保证数据的完整性，常应用于银行系统", "是为美国国防部多级安全策略形式化而开发的机密性模型"], "a": 2, "e": "BLP 是机密性（多级安全）模型；「保证完整性、常用于银行系统」是 Clark-Wilson 模型的定位，Biba 也是完整性模型。教材示例：机密级主体访问绝密客体可写不可读、访问秘密客体可读不可写。"},
+ {"tag": "Biba", "q": "Biba 模型的三条规则中，「完整性级别高的主体不能从完整性级别低的客体读取数据」称为（ ）。", "o": ["星完整性规则", "简单完整性规则", "调用属性规则", "自主安全规则"], "a": 1, "e": "Biba：星完整性规则（低完整性主体不能写高完整性客体）、简单完整性规则（高完整性主体不能读低完整性客体）、调用属性规则（低完整性主体不能调用高级别客体的程序或服务）。"},
+ {"tag": "Biba", "q": "Biba 模型的访问控制建立在（ ）之上。", "o": ["安全级别（敏感度）", "完整性级别", "公司数据集 CD", "访问控制矩阵"], "a": 1, "e": "Biba 不关心信息机密性的安全级别，访问控制建立在完整性级别上；能防止数据从低完整性级别流向高完整性级别，主要针对外部威胁，解决「防止非授权用户篡改」这一完整性第一目标。"},
+ {"tag": "Clark-Wilson", "q": "「常用于银行系统以保证数据完整性，提出职责隔离目标，用 CDI/UDI、IVP、TP 等概念」描述的是（ ）。", "o": ["BLP 模型", "Biba 模型", "Clark-Wilson 模型", "Chinese Wall 模型"], "a": 2, "e": "CWM（1987）是完整性模型，实现成型的事务处理机制，常用于银行系统；CDI 需完整性保护的客体、UDI 不需保护的客体、IVP 完整性验证过程、TP 转换过程；TP 分多个子过程授权给不同 User 体现职责隔离。"},
+ {"tag": "Clark-Wilson", "q": "在 Clark-Wilson 模型中，负责「将数据项从一种有效状态改变至另一种有效状态」的是（ ）。", "o": ["IVP 完整性验证过程", "TP 转换过程", "CDI 受约束数据项", "UDI 非受约束数据项"], "a": 1, "e": "TP（Transformation Procedures）把数据项从一种有效状态改变至另一种有效状态；IVP 确认限制数据项处于有效状态；为确保对 CDI 的 TP 有效需授权 User 做 TP 的认证。"},
+ {"tag": "Chinese Wall", "q": "Chinese Wall 模型中，「一个利益冲突组中，一个主体最多只能访问一个公司数据集」是（ ）。", "o": ["定理 1", "定理 2", "自主安全规则", "调用属性规则"], "a": 1, "e": "定理 1：主体一旦访问过一个客体，只能访问同一公司数据集的客体或不同利益组的客体；定理 2：在一个利益冲突组中，一个主体最多只能访问一个公司数据集。模型含 C/CD/COI 三层结构。"},
+ {"tag": "Chinese Wall", "q": "关于 Chinese Wall 模型，下列说法正确的是（ ）。", "o": ["是纯粹的自主访问控制模型", "同时包括 DAC 和 MAC 的属性，是 MAC 的一种混合策略模型", "属于完整性模型，用于防止非授权篡改", "每个 COI 类只能包含一个 CD"], "a": 1, "e": "Chinese Wall（Brew and Nash）应用在多边安全系统，防利益冲突；同时含 DAC 与 MAC 属性、是 MAC 的一种混合策略模型（银行家可选为谁工作=DAC，选定后只能为该客户工作=MAC）；每个 CD 唯一对应一个 COI，但一个 COI 可包含多个 CD。"},
+ {"tag": "安全规划框架", "q": "信息系统安全体系规划的三体系是（ ）。", "o": ["技术体系、组织体系、管理体系", "物理安全、网络安全、系统安全", "安全服务、协议层次、系统单元", "预警、保护、检测"], "a": 0, "e": "18.3.2 三体系：技术体系（物理安全技术、系统安全技术）、组织体系（机构/岗位/人事）、管理体系（法律/制度/培训管理）；18.3.3 规划需围绕技术安全、管理安全、组织安全全面考虑，制定物理/网络/系统/运营/人员五安全总体规划。"},
+ {"tag": "WPDRRC", "q": "WPDRRC 模型的 6 个环节与 3 大要素分别是（ ）。", "o": ["预警/保护/检测/响应/恢复/反击；人员、策略、技术", "保护/检测/响应/恢复；人员、管理、技术", "鉴别/访问控制/机密性/完整性/抗抵赖；人员、策略、技术", "预警/保护/检测/响应/恢复/反击；技术、管理、组织"], "a": 0, "e": "WPDRRC 是我国「八六三」信息安全专家组提出的模型，6 环节为预警、保护、检测、响应、恢复、反击；3 大要素人员、策略、技术，其中人员是核心、策略是桥梁、技术是保证。"},
+ {"tag": "WPDRRC", "q": "在 WPDRRC 模型中，「入侵检测、系统脆弱性检测、数据完整性检测、攻击性检测」属于哪一环节（ ）。", "o": ["W 预警", "P 保护", "D 检测", "R 响应"], "a": 2, "e": "D 检测通过检测和监控网络及系统发现新威胁和弱点、强制执行安全策略，采用入侵检测、恶意代码过滤等技术，主要内容有入侵检测、系统脆弱性检测、数据完整性检测和攻击性检测。"},
+ {"tag": "安全体系设计", "q": "系统安全保障体系的三层组成是（ ）。", "o": ["安全服务、协议层次、系统单元", "物理安全、系统安全、网络安全", "产品安全架构、安全技术体系架构、审计架构", "应用平面、控制平面、数据平面"], "a": 0, "e": "18.4.2：系统安全保障体系由安全服务、协议层次、系统单元三层组成，各层级均包含安全管理；三项设计工作为安全区域策略的确定、统一配置和管理防病毒系统、网络安全管理（遵循 ISO 17799）。"},
+ {"tag": "OSI 安全体系", "q": "OSI 定义了 7 层协议，其中除哪一层外每一层均能提供相应安全服务（ ）。", "o": ["物理层", "网络层", "会话层", "应用层"], "a": 2, "e": "OSI 7 层中除第 5 层（会话层）外每层均能提供相应安全服务；最适合配置安全服务的是物理层、网络层、运输层及应用层，其他层都不宜配置安全服务。"},
+ {"tag": "OSI 安全服务", "q": "OSI 开放系统互联安全体系的 5 类安全服务是（ ）。", "o": ["鉴别、访问控制、数据机密性、数据完整性、抗抵赖性", "预警、保护、检测、响应、恢复", "认证、授权、审计、加密、备份", "机密性、完整性、可用性、可控性、不可抵赖性"], "a": 0, "e": "18.5.1：5 类安全服务 = 鉴别、访问控制、数据机密性、数据完整性、抗抵赖性。D 项是信息安全保障的五个性状（可用性、完整性、机密性、可控性、不可抵赖性），属于 18.1 概述而非 OSI 安全服务。"},
+ {"tag": "认证框架", "q": "鉴别方式「相信可靠的第三方建立的鉴别（递推）」属于认证五方式中的（ ）。", "o": ["已知的", "拥有的", "不改变的特性", "第三方递推"], "a": 3, "e": "认证（鉴别）五方式：已知的（口令）、拥有的（IC 卡/令牌）、不改变的特性（生物特征）、相信可靠的第三方建立的鉴别（递推）、环境（主机地址等）。鉴别的基本目的是防止其他实体占用和独立操作被鉴别实体的身份。"},
+ {"tag": "访问控制框架", "q": "访问控制框架中的 ACI、ADI、ADF、AEF 分别指（ ）。", "o": ["访问控制信息、访问控制判决信息、访问控制判决功能、访问控制实施功能", "认证信息、授权信息、审计信息、加密信息", "应用平面、控制平面、数据平面、转发平面", "安全服务、协议层次、系统单元、安全管理"], "a": 0, "e": "18.5.3：访问控制决定开放系统环境中允许使用哪些资源、在何处阻止未授权访问；四要素为 ACI 访问控制信息、ADI 访问控制判决信息、ADF 访问控制判决功能、AEF 访问控制实施功能；ADI 又分发起者/目标/访问请求三类。"},
+ {"tag": "机密性框架", "q": "关于机密性框架，下列说法正确的是（ ）。", "o": ["只能通过加密提供机密性", "通过禁止访问与通过加密两种方式提供机密性，加密机制分为对称与非对称两类", "目的是阻止或探测威胁以保护数据完整性", "包含证据生成、验证、记录与解决纠纷"], "a": 1, "e": "机密性服务目的是确保信息仅仅是对被授权者可用；机制为通过禁止访问提供机密性、通过加密提供机密性（防止数据在传输或存储中泄露，分基于对称与基于非对称加密机制）。C 是完整性框架，D 是抗抵赖框架。"},
+ {"tag": "抗抵赖框架", "q": "抗抵赖框架的四个阶段顺序是（ ）。", "o": ["证据验证 → 证据生成 → 证据传输 → 解决纠纷", "证据生成 → 证据传输/存储及恢复 → 证据验证 → 解决纠纷", "证据生成 → 解决纠纷 → 证据验证 → 证据传输", "解决纠纷 → 证据生成 → 证据验证 → 证据恢复"], "a": 1, "e": "抗抵赖服务包括证据的生成、验证和记录，以及解决纠纷时随即进行的证据恢复和再次验证；四阶段为证据生成（可由实体自身或可信第三方联合/独立完成）→ 证据传输/存储及恢复 → 证据验证 → 解决纠纷。"},
+ {"tag": "数据库安全", "q": "从 DBMS 角度，数据库安全设计要采取的策略一般不包括（ ）。", "o": ["用户管理、存取控制", "数据加密、审计跟踪、攻击检测", "数据库分片透明与分布式事务", "以上都属于"], "a": 2, "e": "18.6：五策略为用户管理、存取控制、数据加密、审计跟踪和攻击检测，解决运行安全和信息安全；分片透明、分布式事务属分布式数据库/第 6 章内容，不是本节教材口径。"},
+ {"tag": "数据库完整性", "q": "关于数据库完整性设计原则，下列说法错误的是（ ）。", "o": ["实体完整性约束、引用完整性约束是关系数据库最重要的完整性约束", "要慎用主流 DBMS 都支持的触发器功能", "在需求分析阶段就必须制定完整性约束的命名规范", "应尽量多用触发器以保证所有业务规则"], "a": 3, "e": "教材明确要「慎用触发器」，并在需求分析阶段制定完整性约束命名规范；实体完整性与引用完整性是最重要的完整性约束，在不影响关键性能前提下需尽量应用；还要有专职数据库设计小组与合适的 CASE 工具。"},
+ {"tag": "脆弱性分析", "q": "信息系统受到各种安全威胁的根本原因，以及大多数软件脆弱性的根本来源分别是（ ）。", "o": ["系统存在的脆弱性；开发过程中引入的逻辑错误", "防火墙配置错误；操作系统漏洞", "网络协议的开放性；硬件故障", "人员无意识行为；灾害性攻击"], "a": 0, "e": "18.7：信息系统受到各种安全威胁的根本原因是系统存在的脆弱性；开发过程中自觉或不自觉引入的逻辑错误是大多数脆弱性的根本来源。漏洞四来源为软件设计时的瑕疵、实现中的弱点、软件本身瑕疵、系统和网络错误配置。"},
+ {"tag": "混合云五安全", "q": "基于混合云的工业安全架构设计的「五安全」是（ ）。", "o": ["设备安全、网络安全、控制安全、应用安全、数据安全", "物理安全、系统安全、网络安全、应用安全、管理安全", "认证、授权、审计、加密、备份", "预警、保护、检测、响应、恢复"], "a": 0, "e": "18.8.2 五安全：设备安全（维护保养检测）、网络安全（防火墙/IDS/漏洞扫描/网络版杀毒）、控制安全（冗余/容错/降级/备份/容灾）、应用安全（服务器报警/密码/用户安全/访问控制/时间策略）、数据安全（数据保密/完整/双向强身份认证 + 磁盘阵列/备份/异地容灾）。"}
+];
+var quiz={order:[],idx:0,score:0,answered:false,wrong:[]};
+function bestScore(){try{return parseInt(localStorage.getItem(LS_BEST)||"-1",10)}catch(e){return -1}}
+function showBest(){
+  var b=bestScore();
+  $("#quizBest").textContent=b>=0?("最佳记录 "+b+" / "+QUESTIONS.length):"尚无记录";
+}
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+function startQuiz(){
+  quiz.order=shuffle(QUESTIONS.map(function(_,i){return i}));
+  quiz.idx=0;quiz.score=0;quiz.answered=false;quiz.wrong=[];
+  showBest();renderQ();
+}
+function renderQ(){
+  var q=QUESTIONS[quiz.order[quiz.idx]];
+  quiz.answered=false;
+  $("#quizNo").textContent="QUESTION "+String(quiz.idx+1).padStart(2,"0")+" / "+QUESTIONS.length;
+  $("#quizTrack").style.width=(quiz.idx/QUESTIONS.length*100)+"%";
+  var html='<div class="q-text"><span class="qtag">'+q.tag+'</span>'+q.q+'</div><div class="opts">';
+  q.o.forEach(function(opt,i){
+    html+='<button class="opt" data-i="'+i+'"><span class="ol">'+"ABCD"[i]+'</span><span>'+opt+'</span></button>';
+  });
+  html+='</div><div class="q-explain" id="qExplain"></div><button class="q-next" id="qNext">'+
+    (quiz.idx===QUESTIONS.length-1?"查看结果 →":"下一题 →")+'</button>';
+  $("#quizBox").innerHTML=html;
+}
+function renderResult(){
+  $("#quizNo").textContent="RESULT";
+  $("#quizTrack").style.width="100%";
+  var s=quiz.score,n=QUESTIONS.length,pct=Math.round(s/n*100);
+  if(s>bestScore()){try{localStorage.setItem(LS_BEST,String(s))}catch(e){}}
+  showBest();
+  var color=pct>=90?"var(--green)":pct>=70?"var(--cyan)":pct>=50?"var(--amber)":"var(--red)";
+  var msg=pct>=90?"<b>稳了！</b>本章考点已基本拿下，考前再扫一遍口诀即可。":
+          pct>=70?"<b>不错。</b>把错题对应的考点卡再过一遍，重点看易错点。":
+          pct>=50?"<b>及格边缘。</b>建议回到考点精讲，优先复习 ★★★ 卡片。":
+          "<b>需要回炉。</b>先通读考点精讲与两张必考图，再来一轮。";
+  var html='<div class="quiz-result"><div class="score" style="color:'+color+'">'+s+'<small> / '+n+'</small></div>'+
+    '<div class="rmsg">'+msg+'</div>';
+  if(quiz.wrong.length){
+    html+='<div class="rwrong">';
+    quiz.wrong.forEach(function(w){
+      html+='<div class="rw"><b>✗ '+w.tag+'</b> · '+w.q+'<br><span class="ca">正确答案：'+"ABCD"[w.a]+'. '+w.o[w.a]+'</span></div>';
+    });
+    html+='</div>';
+  }
+  html+='<button class="q-next show" id="qRestart">↻ 再练一轮（题目乱序）</button></div>';
+  $("#quizBox").innerHTML=html;
+}
+$("#quizBox").addEventListener("click",function(e){
+  var opt=e.target.closest(".opt");
+  if(opt&&!quiz.answered){
+    var q=QUESTIONS[quiz.order[quiz.idx]];
+    var pick=parseInt(opt.dataset.i,10);
+    quiz.answered=true;
+    var ok=pick===q.a;
+    if(ok)quiz.score++;else quiz.wrong.push(q);
+    $$("#quizBox .opt").forEach(function(b){
+      b.disabled=true;
+      var i=parseInt(b.dataset.i,10);
+      if(i===q.a)b.classList.add("correct");
+      else if(i===pick)b.classList.add("wrong");
+    });
+    var ex=$("#qExplain");
+    ex.innerHTML='<span class="verdict '+(ok?"ok":"no")+'">'+(ok?"✓ 回答正确":"✗ 回答错误")+'</span><b>解析：</b>'+q.e;
+    ex.classList.add("show");
+    $("#qNext").classList.add("show");
+    $("#quizTrack").style.width=((quiz.idx+1)/QUESTIONS.length*100)+"%";
+    return;
+  }
+  if(e.target.closest("#qNext")){
+    quiz.idx++;
+    if(quiz.idx>=QUESTIONS.length)renderResult();else renderQ();
+    return;
+  }
+  if(e.target.closest("#qRestart"))startQuiz();
+});
+startQuiz();
+applyFilters();
+/* ---------- 右侧笔记：仅负责展开/收起，内容直接写在 HTML 的 .np-note 里 ---------- */
+function setNotesOpen(on){document.body.classList.toggle("notes-open",on)}
+$("#noteToggle").addEventListener("click",function(){setNotesOpen(!document.body.classList.contains("notes-open"))});
+$("#npClose").addEventListener("click",function(){setNotesOpen(false)});
+setNotesOpen(window.innerWidth>=1400);
+
+})();
+</script>
+</body>
+</html>

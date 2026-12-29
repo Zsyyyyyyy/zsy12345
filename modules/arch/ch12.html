@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第12章 · 信息系统架构设计理论与实践考点手册 — 系统架构设计师</title>
+<meta name="description" content="系统架构设计师第12章信息系统架构设计理论与实践考点手册。">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+:root{
+  --bg:#070d1a; --surface:#0c1526; --surface2:#101c33; --overlay:#152441;
+  --line:#1c3054; --line2:#27406e;
+  --ink:#dce8ff; --muted:#8ba1c9; --faint:#5c7099;
+  --blue:#3f8cff; --cyan:#2fd4f5; --amber:#ffb224; --magenta:#f46bcb;
+  --green:#3ddc97; --red:#ff6b6b; --violet:#8f7bff;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --nav-h:58px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.75; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 12% -6%, rgba(63,140,255,.16), transparent 60%),
+    radial-gradient(760px 460px at 92% 4%, rgba(47,212,245,.10), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(143,123,255,.10), transparent 62%),
+    var(--bg);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background:
+    repeating-linear-gradient(0deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px);
+  mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+  -webkit-mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+}
+::selection{background:rgba(63,140,255,.4)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--surface)}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--surface)}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+section{scroll-margin-top:calc(var(--nav-h) + 18px)}
+
+/* ---------- 顶部导航 ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:100;
+  display:flex; align-items:center; gap:14px; padding:0 20px;
+  background:rgba(9,15,29,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  font-family:var(--mono);font-weight:700;font-size:13px;color:#fff;
+  box-shadow:0 0 18px rgba(63,140,255,.45);
+}
+.brand-txt{font-weight:700;font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.brand-txt small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:400;letter-spacing:1.5px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  padding:6px 12px;border-radius:7px;font-size:13px;color:var(--muted);
+  white-space:nowrap;transition:.18s;border:1px solid transparent;
+}
+.nav-links a:hover{color:var(--ink);background:var(--overlay)}
+.nav-links a.active{color:var(--cyan);background:rgba(47,212,245,.1);border-color:rgba(47,212,245,.3)}
+.nav-progress{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-progress .bar{width:86px;height:6px;border-radius:3px;background:var(--overlay);overflow:hidden}
+.nav-progress .bar i{display:block;height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .4s}
+.nav-progress span{font-family:var(--mono);font-size:11px;color:var(--green);min-width:38px;text-align:right}
+.nav-back{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+  padding:6px 10px;border-radius:7px;border:1px solid var(--line);
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  background:transparent;transition:.18s;white-space:nowrap;
+}
+.nav-back:hover{color:var(--cyan);border-color:rgba(47,212,245,.5);background:rgba(47,212,245,.08)}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:64px 0 8px;flex-wrap:wrap}
+.sec-head .no{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:2px}
+.sec-head h2{font-size:26px;font-weight:800;letter-spacing:1px}
+.sec-head .sub{font-size:13px;color:var(--muted)}
+.sec-rule{height:2px;margin-bottom:24px;border-radius:1px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan) 30%,var(--violet) 60%,transparent)}
+
+/* ---------- Hero ---------- */
+header.hero{padding:calc(var(--nav-h) + 54px) 0 10px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:36px;align-items:center}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--amber)}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.22;font-weight:900;letter-spacing:1px}
+h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{margin-top:16px;color:var(--muted);font-size:15px;max-width:56ch}
+.hero-desc b{color:var(--ink)}
+.hero-tags{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.htag{
+  padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid;
+  display:flex;align-items:center;gap:8px;
+}
+.htag .dot{width:7px;height:7px;border-radius:50%}
+.htag.mc{color:var(--cyan);border-color:rgba(47,212,245,.35);background:rgba(47,212,245,.07)}
+.htag.mc .dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.htag.case{color:var(--amber);border-color:rgba(255,178,36,.35);background:rgba(255,178,36,.07)}
+.htag.case .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.htag.essay{color:var(--magenta);border-color:rgba(244,107,203,.35);background:rgba(244,107,203,.07)}
+.htag.essay .dot{background:var(--magenta);box-shadow:0 0 8px var(--magenta)}
+.hero-panel{
+  background:linear-gradient(160deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2);border-radius:16px;padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+  position:relative;overflow:hidden;
+}
+.hero-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green))}
+.ring-row{display:flex;align-items:center;gap:20px}
+.ring-box{position:relative;width:104px;height:104px;flex-shrink:0}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-box .ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-txt b{font-family:var(--mono);font-size:22px;color:var(--green)}
+.ring-txt small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
+.ring-info h3{font-size:15px;margin-bottom:4px}
+.ring-info p{font-size:12.5px;color:var(--muted)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.hstat{background:var(--overlay);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.hstat b{font-family:var(--mono);font-size:20px;display:block}
+.hstat:nth-child(1) b{color:var(--cyan)} .hstat:nth-child(2) b{color:var(--amber)} .hstat:nth-child(3) b{color:var(--magenta)} .hstat:nth-child(4) b{color:var(--violet)}
+.hstat span{font-size:11px;color:var(--muted)}
+.hero-note{margin-top:16px;font-size:12px;color:var(--faint);border-top:1px dashed var(--line2);padding-top:12px}
+.hero-note em{color:var(--amber);font-style:normal}
+
+/* 章节地图 */
+.chmap{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{
+  font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:99px;
+  border:1px solid var(--line2);color:var(--muted);background:var(--surface);
+  transition:.18s;cursor:pointer;
+}
+.chip:hover{border-color:var(--blue);color:var(--cyan);transform:translateY(-1px)}
+.chip b{color:var(--blue);margin-right:6px;font-weight:600}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  position:sticky;top:var(--nav-h);z-index:60;margin:26px 0 20px;
+  background:rgba(12,21,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line2);border-radius:12px;padding:12px 14px;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.search{
+  flex:1;min-width:180px;display:flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;
+}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,212,245,.12)}
+.search svg{flex-shrink:0;opacity:.6}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-size:13.5px;font-family:inherit;min-width:0}
+.search input::placeholder{color:var(--faint)}
+.fgroup{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px}
+.fbtn{border:none;background:none;color:var(--muted);font-size:12.5px;padding:5px 11px;border-radius:6px;transition:.15s;white-space:nowrap}
+.fbtn:hover{color:var(--ink)}
+.fbtn.on{background:var(--overlay);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(47,212,245,.35)}
+.fbtn.on.fa{color:var(--amber);box-shadow:inset 0 0 0 1px rgba(255,178,36,.35)}
+.tbtn{
+  border:1px solid var(--line2);background:var(--surface2);color:var(--muted);
+  font-size:12.5px;padding:7px 13px;border-radius:8px;transition:.15s;white-space:nowrap;
+}
+.tbtn:hover{color:var(--ink);border-color:var(--blue)}
+.tbtn.warn:hover{color:var(--red);border-color:var(--red)}
+.tbtn.armed{color:var(--red);border-color:var(--red);background:rgba(255,107,107,.1)}
+.count-note{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+
+/* ---------- 考点卡片 ---------- */
+.group-label{
+  display:flex;align-items:center;gap:12px;margin:30px 0 14px;
+  font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--violet);
+}
+.group-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px;align-items:stretch}
+.sec-block{display:flex;flex-direction:column;min-width:0}
+.sec-block.wide{grid-column:1/-1}
+.sec-block>.group-label{margin:0 0 12px}
+.sec-block>.cards{flex:1}
+.sec-block>.cards.single{grid-template-columns:1fr}
+.sec-block>.cards.single>.card{height:100%}
+.card{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));
+  border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+  transition:border-color .2s, transform .2s, box-shadow .2s;position:relative;overflow:hidden;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.card.wide{grid-column:1/-1}
+.card.mastered{border-color:rgba(61,220,151,.4)}
+.card.mastered::after{
+  content:"已掌握";position:absolute;top:10px;right:-30px;transform:rotate(38deg);
+  background:rgba(61,220,151,.16);color:var(--green);font-size:10.5px;font-family:var(--mono);
+  padding:2px 30px;border-top:1px solid rgba(61,220,151,.35);border-bottom:1px solid rgba(61,220,151,.35);
+  letter-spacing:2px;pointer-events:none;z-index:0;
+}
+.card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-no{
+  font-family:var(--mono);font-size:12px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:7px;padding:3px 8px;flex-shrink:0;margin-top:2px;
+}
+.card-title{flex:1;min-width:0}
+.card-title h3{font-size:17px;font-weight:800;letter-spacing:.5px}
+.card-title .ref{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:1px}
+.stars{font-size:12px;letter-spacing:2px;color:var(--amber);white-space:nowrap;margin-top:3px;position:relative;z-index:1}
+.stars .off{color:var(--line2)}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tag{font-size:10.5px;font-family:var(--mono);padding:2px 9px;border-radius:99px;border:1px solid;letter-spacing:1px}
+.tag.mc{color:var(--cyan);border-color:rgba(47,212,245,.4)}
+.tag.case{color:var(--amber);border-color:rgba(255,178,36,.4)}
+.tag.essay{color:var(--magenta);border-color:rgba(244,107,203,.4)}
+.mbtn{
+  margin-left:auto;font-size:11.5px;padding:4px 12px;border-radius:99px;
+  border:1px solid var(--line2);background:none;color:var(--muted);transition:.18s;
+}
+.mbtn:hover{border-color:var(--green);color:var(--green)}
+.card.mastered .mbtn{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.5);color:var(--green)}
+.card p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.card p b,.card li b{color:var(--ink)}
+.card p .hl,.card li .hl{color:var(--amber);font-weight:600}
+.card p .hc,.card li .hc{color:var(--cyan);font-weight:600}
+.card ul,.card ol{margin:0 0 10px 2px;list-style:none}
+.card li{font-size:13.5px;color:var(--muted);padding:3px 0 3px 20px;position:relative}
+.card li::before{content:"▸";position:absolute;left:4px;color:var(--blue)}
+.card ol{counter-reset:oli}
+.card ol li{counter-increment:oli;padding-left:26px}
+.card ol li::before{content:counter(oli,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--cyan);left:0;top:6px}
+.kbox{
+  border-left:3px solid var(--amber);background:rgba(255,178,36,.06);
+  border-radius:0 9px 9px 0;padding:9px 14px;margin:12px 0;font-size:13px;
+}
+.kbox .kl{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:2px;display:block;margin-bottom:2px}
+.kbox span{color:var(--ink)}
+details.trap{border:1px dashed rgba(255,107,107,.35);border-radius:9px;margin-top:10px;background:rgba(255,107,107,.04)}
+details.trap summary{
+  cursor:pointer;list-style:none;padding:8px 14px;font-size:12.5px;color:var(--red);
+  display:flex;align-items:center;gap:8px;user-select:none;
+}
+details.trap summary::-webkit-details-marker{display:none}
+details.trap summary::before{content:"▸";transition:transform .2s;font-size:11px}
+details.trap[open] summary::before{transform:rotate(90deg)}
+details.trap .trap-body{padding:0 14px 10px;font-size:12.8px;color:var(--muted)}
+details.trap .trap-body b{color:var(--red)}
+.tbl-scroll{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:420px}
+th{
+  font-family:var(--mono);font-size:11px;letter-spacing:1px;text-align:left;
+  background:var(--overlay);color:var(--cyan);padding:9px 13px;border-bottom:1px solid var(--line2);white-space:nowrap;
+}
+td{padding:8px 13px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)} td .c{color:var(--cyan)} td .a{color:var(--amber)} td .m{color:var(--magenta)}
+tbody tr:hover td{background:rgba(63,140,255,.045)}
+.code-ish{
+  font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:12px 15px;margin:10px 0;color:var(--muted);overflow-x:auto;line-height:1.9;white-space:pre;
+}
+.code-ish .t{color:var(--cyan)} .code-ish .at{color:var(--amber)} .code-ish .cm{color:var(--faint)}
+.empty-state{
+  display:none;text-align:center;padding:56px 20px;color:var(--faint);
+  border:1px dashed var(--line2);border-radius:14px;font-size:14px;
+}
+.empty-state b{color:var(--muted)}
+
+/* ---------- 图解 ---------- */
+.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dpanel{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);
+  border-radius:14px;padding:20px 22px;
+}
+.dpanel.wide{grid-column:1/-1}
+.dpanel h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.dpanel .dsub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.dpanel svg{width:100%;height:auto;display:block}
+.svg-label{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.svg-small{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.svg-tiny{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+
+/* ---------- 口诀 ---------- */
+.mn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mn{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  transition:.2s;position:relative;overflow:hidden;
+}
+.mn:hover{border-color:rgba(255,178,36,.45);transform:translateY(-2px)}
+.mn::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--magenta))}
+.mn h4{font-size:13px;color:var(--amber);margin-bottom:6px;font-family:var(--mono);letter-spacing:1px}
+.mn .verse{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:1px;margin-bottom:6px}
+.mn p{font-size:12px;color:var(--muted)}
+
+/* ---------- 自测 ---------- */
+.quiz-shell{
+  background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line2);
+  border-radius:16px;padding:26px 28px;position:relative;overflow:hidden;
+}
+.quiz-shell::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--magenta),var(--violet),var(--blue))}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.quiz-head .qno{font-family:var(--mono);font-size:12px;color:var(--violet);letter-spacing:2px}
+.quiz-track{flex:1;min-width:120px;height:6px;background:var(--overlay);border-radius:3px;overflow:hidden}
+.quiz-track i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--magenta));transition:width .35s;border-radius:3px}
+.quiz-best{font-family:var(--mono);font-size:11.5px;color:var(--amber)}
+.q-text{font-size:16.5px;font-weight:700;margin-bottom:18px;line-height:1.7}
+.q-text .qtag{font-size:10.5px;font-family:var(--mono);color:var(--cyan);border:1px solid rgba(47,212,245,.4);border-radius:99px;padding:2px 9px;vertical-align:3px;margin-right:10px;letter-spacing:1px}
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:var(--bg);border:1px solid var(--line2);border-radius:10px;
+  padding:11px 15px;color:var(--muted);font-size:14px;transition:.16s;line-height:1.6;
+}
+.opt .ol{font-family:var(--mono);font-weight:700;color:var(--blue);flex-shrink:0}
+.opt:not(:disabled):hover{border-color:var(--cyan);color:var(--ink);transform:translateX(4px)}
+.opt:disabled{cursor:default;opacity:.75}
+.opt.correct{border-color:var(--green);background:rgba(61,220,151,.1);color:var(--ink);opacity:1}
+.opt.correct .ol{color:var(--green)}
+.opt.wrong{border-color:var(--red);background:rgba(255,107,107,.1);color:var(--ink);opacity:1}
+.opt.wrong .ol{color:var(--red)}
+.q-explain{
+  display:none;margin-top:16px;border-left:3px solid var(--violet);background:rgba(143,123,255,.07);
+  border-radius:0 10px 10px 0;padding:12px 16px;font-size:13.5px;color:var(--muted);
+}
+.q-explain.show{display:block;animation:fadeUp .3s ease}
+.q-explain b{color:var(--ink)}
+.q-explain .verdict{font-weight:800;margin-right:8px}
+.q-explain .verdict.ok{color:var(--green)} .q-explain .verdict.no{color:var(--red)}
+.q-next{
+  display:none;margin-top:16px;background:linear-gradient(100deg,var(--blue),var(--violet));
+  border:none;color:#fff;font-size:14px;font-weight:700;padding:10px 26px;border-radius:9px;
+  transition:.18s;letter-spacing:1px;
+}
+.q-next.show{display:inline-block;animation:fadeUp .3s ease}
+.q-next:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(63,140,255,.4)}
+.quiz-result{text-align:center;padding:14px 0}
+.quiz-result .score{font-family:var(--mono);font-size:56px;font-weight:800;line-height:1.1}
+.quiz-result .score small{font-size:20px;color:var(--faint)}
+.quiz-result .rmsg{font-size:15px;color:var(--muted);margin:10px 0 18px}
+.quiz-result .rmsg b{color:var(--ink)}
+.rwrong{text-align:left;max-width:640px;margin:0 auto 18px;display:grid;gap:8px}
+.rwrong .rw{
+  font-size:12.8px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:9px 14px;
+}
+.rwrong .rw b{color:var(--red)} .rwrong .rw .ca{color:var(--green)}
+
+/* ---------- 论文 ---------- */
+.essay-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.epanel{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.epanel h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.epanel h3 .eb{width:8px;height:8px;border-radius:2px;background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
+.epanel li{font-size:13.5px;color:var(--muted);padding:4px 0 4px 20px;position:relative;list-style:none}
+.epanel li::before{content:"◆";position:absolute;left:2px;color:var(--magenta);font-size:9px;top:9px}
+.epanel li b{color:var(--ink)}
+.essay-frame{counter-reset:ef}
+.essay-frame li{counter-increment:ef;padding-left:34px;margin-bottom:8px}
+.essay-frame li::before{
+  content:counter(ef);font-family:var(--mono);font-size:11px;color:var(--magenta);
+  border:1px solid rgba(244,107,203,.45);border-radius:6px;width:20px;height:20px;
+  display:grid;place-items:center;top:6px;left:0;
+}
+
+/* ---------- 页脚 / 其他 ---------- */
+footer{margin:70px 0 40px;text-align:center;color:var(--faint);font-size:12px;font-family:var(--mono);letter-spacing:1px}
+footer .frule{height:1px;max-width:420px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);z-index:200;
+  background:var(--overlay);border:1px solid var(--green);color:var(--green);
+  font-size:13px;padding:10px 22px;border-radius:99px;transition:transform .3s;pointer-events:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-grid>*{animation:fadeUp .7s ease backwards}
+.hero-grid>*:nth-child(2){animation-delay:.15s}
+.chmap{animation:fadeUp .7s .3s ease backwards}
+/* ---------- 右侧笔记栏 ---------- */
+.note-panel{
+  position:fixed; top:calc(var(--nav-h) + 14px); right:14px; bottom:14px; z-index:90;
+  width:330px; max-height:calc(100vh - var(--nav-h) - 28px);
+  display:flex; flex-direction:column;
+  background:linear-gradient(170deg,var(--surface2),var(--surface));
+  border:1px solid var(--line2); border-radius:14px;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);
+  transform:translateX(calc(100% + 24px)); opacity:0; pointer-events:none;
+  transition:transform .28s ease, opacity .28s ease;
+}
+body.notes-open .note-panel{transform:none;opacity:1;pointer-events:auto}
+.np-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-shrink:0}
+.np-title{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.np-title b{font-size:13px;letter-spacing:1px;color:var(--ink)}
+.np-close{border:1px solid var(--line);background:none;color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;font-size:12px;flex-shrink:0}
+.np-close:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+.np-body{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:12px}
+.np-item{display:flex;flex-direction:column;flex:1;min-height:132px}
+.np-label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.np-label b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);background:rgba(47,212,245,.08);border:1px solid rgba(47,212,245,.3)}
+.np-note{
+  flex:1;min-height:110px;overflow-y:auto;
+  background:var(--bg); border:1px solid var(--line); border-radius:9px;
+  padding:8px 10px; font-size:12.5px; line-height:1.7; color:var(--muted);
+}
+.np-note:empty{
+  border:1.5px dashed rgba(47,212,245,.55);
+  background:
+    repeating-linear-gradient(135deg, rgba(47,212,245,.05) 0 10px, transparent 10px 20px),
+    var(--bg);
+  display:grid; place-items:center; text-align:center; padding:14px 12px;
+}
+.np-note:empty::before{
+  content:"✎ 空白笔记\A在 HTML 里此 div 内填写";
+  white-space:pre-line;
+  color:rgba(47,212,245,.72);
+  font-family:var(--mono); font-size:11px; line-height:1.9; letter-spacing:.5px;
+}
+.np-note p{font-size:12.5px;margin:0 0 6px}
+.np-note p:last-child{margin-bottom:0}
+.np-note b{color:var(--ink)}
+.np-note ul{margin:0 0 6px 2px;list-style:none}
+.np-note li{font-size:12.5px;padding:2px 0 2px 16px;position:relative}
+.np-note li::before{content:"▸";position:absolute;left:2px;color:var(--blue)}
+.np-note a{color:var(--cyan)}
+.note-toggle{
+  position:fixed; top:50%; right:0; transform:translateY(-50%); z-index:91;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:12px 6px; border-radius:10px 0 0 10px;
+  border:1px solid var(--line2); border-right:none;
+  background:rgba(16,28,51,.92); color:var(--muted); font-size:12px; letter-spacing:2px;
+  transition:right .28s ease, color .18s, border-color .18s;
+}
+.note-toggle:hover{color:var(--cyan);border-color:rgba(47,212,245,.5)}
+body.notes-open .note-toggle{right:344px}
+.note-toggle span{writing-mode:vertical-rl}
+@media (min-width:1360px){
+  body.notes-open{padding-right:356px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-width:960px){
+  .hero-grid,.cards,.sec-grid,.diagrams,.essay-grid{grid-template-columns:1fr}
+  .mn-grid{grid-template-columns:1fr 1fr}
+  .brand-txt small{display:none}
+}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 14px}
+  .mn-grid{grid-template-columns:1fr}
+  .nav-progress .bar{width:52px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .toolbar{position:static}
+  .count-note{margin-left:0;width:100%}
+  .card{padding:16px}
+  .quiz-shell{padding:18px 16px}
+}
+@media print{
+  body{background:#fff;color:#111;font-size:12px}
+  body::before,body::after,nav,.toolbar,.toast,.mbtn,.q-next,.quiz-shell,.hero-panel{display:none!important}
+  body.notes-open{padding-right:0}
+  .note-panel,.note-toggle{display:none!important}
+  .card,.dpanel,.epanel,.mn,.quiz-shell{break-inside:avoid;border-color:#ccc!important}
+  .card,.dpanel,.epanel{box-shadow:none}
+  .reveal{opacity:1!important;transform:none!important}
+  a{color:#111}
+}
+
+.card .sub-h{
+  display:flex;align-items:center;gap:8px;margin:16px 0 7px;padding-bottom:5px;
+  border-bottom:1px dashed var(--line2);font-family:var(--mono);font-size:11.5px;
+  letter-spacing:1.4px;color:var(--cyan);
+}
+.card .sub-h:first-child{margin-top:0}
+.card .sub-h i{
+  font-style:normal;font-size:10px;color:var(--blue);background:rgba(63,140,255,.1);
+  border:1px solid rgba(63,140,255,.3);border-radius:4px;padding:1px 6px;letter-spacing:0;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="brand-mark">12</div>
+    <div class="brand-txt">信息系统架构考点手册<small>SYSTEM ARCHITECT · CH.12</small></div>
+  </div>
+  <a class="nav-back" href="arch.html" title="返回章节列表">← 目录</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#overview" class="active">考情</a>
+    <a href="#points">考点精讲</a>
+    <a href="#compare">对比汇总</a>
+    <a href="#diagrams">图解</a>
+    <a href="#mnemonics">口诀</a>
+    <a href="#quiz">自测</a>
+    <a href="#essay">论文</a>
+  </div>
+  <div class="nav-progress" title="考点掌握进度">
+    <div class="bar"><i id="navBar"></i></div>
+    <span id="navPct">0%</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 考情总览 ================= -->
+<header class="hero" id="overview">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
+      <h1>第12章<br><span class="grad">信息系统架构设计</span><br>理论与实践 · 考点全解</h1>
+      <p class="hero-desc">本章围绕 <b>信息系统架构（ISA）</b>展开：从 ISA 的概念、发展与三个权威定义，到架构风格、物理/逻辑结构分类、一般原理、常用 4 种架构模型与企业信息系统总体框架，再到 <b>TOGAF / ADM 架构开发方法</b>、信息化总体架构方法，最后落到价值驱动体系结构、HL7 Web 服务与以服务为中心的企业整合三个案例——是下篇案例分析的<b>开篇综合章</b>。全章考点按 <b>12.1 – 12.4 目录顺序</b>罗列，对比表统一收在文末「对比汇总」。</p>
+      <div class="hero-tags">
+        <div class="htag mc"><span class="dot"></span>上午综合知识 · 约3~5分</div><div class="htag case"><span class="dot"></span>下午案例分析 · 25分</div><div class="htag essay"><span class="dot"></span>论文热门素材</div>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="ring-row">
+        <div class="ring-box">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="45" fill="none" stroke="#152441" stroke-width="8"/>
+            <circle id="ringFg" cx="52" cy="52" r="45" fill="none" stroke="url(#ringGrad)" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#2fd4f5"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="ring-txt"><div><b id="ringPct">0%</b><small>已掌握</small></div></div>
+        </div>
+        <div class="ring-info">
+          <h3>复习进度</h3>
+          <p>点击每张考点卡右上角的「标记掌握」，进度自动保存在本机，下次打开继续。</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>17</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>3</b><span>对比汇总表</span></div>
+        <div class="hstat"><b>7</b><span>速记口诀</span></div>
+        <div class="hstat"><b>21</b><span>考点仿真题</span></div>
+      </div>
+      <div class="hero-note">考法提示：选择题最爱考 <em>ISA 三个权威定义与六点理解</em>、<em>物理/逻辑结构分类</em>、<em>4 种架构模型与 C/S 家族</em>、<em>TOGAF 六组件与 ADM 十阶段</em>、<em>信息化内涵与总体规划方法</em>；案例题常给企业集成场景要求选择架构模型与设计方法；论文可用 ISA 四层框架与 ADM 迭代作为主体结构。</div>
+    </div>
+  </div>
+  <div class="chmap" id="chmap">
+    <button class="chip" data-go="c1"><b>12.1.1</b>ISA 概述</button>
+    <button class="chip" data-go="c2"><b>12.1.2</b>发展与 6 视角</button>
+    <button class="chip" data-go="c3"><b>12.1.3</b>三个定义·六点</button>
+    <button class="chip" data-go="c4"><b>12.2.1</b>架构风格 5 类</button>
+    <button class="chip" data-go="c5"><b>12.2.2</b>物理·逻辑结构</button>
+    <button class="chip" data-go="c6"><b>12.2.3</b>一般原理·柔性</button>
+    <button class="chip" data-go="c7"><b>12.2.4</b>4 模型·C/S 家族</button>
+    <button class="chip" data-go="c8"><b>12.2.4</b>SOA·数据交换总线</button>
+    <button class="chip" data-go="c9"><b>12.2.5</b>战业应基框架</button>
+    <button class="chip" data-go="c10"><b>12.3.1</b>TOGAF 六组件</button>
+    <button class="chip" data-go="c11"><b>12.3.1</b>ADM 十阶段</button>
+    <button class="chip" data-go="c12"><b>12.3.1</b>ADM 各阶段活动</button>
+    <button class="chip" data-go="c13"><b>12.3.2</b>信息化内涵·2 模式</button>
+    <button class="chip" data-go="c14"><b>12.3.2</b>生命周期·CSF/SST/BSP</button>
+    <button class="chip" data-go="c15"><b>12.4.1</b>价值驱动体系结构</button>
+    <button class="chip" data-go="c16"><b>12.4.2</b>HL7 Web 服务</button>
+    <button class="chip" data-go="c17"><b>12.4.3</b>以服务为中心整合</button>
+    <button class="chip" data-go="compare"><b>汇总</b>C1–C3 对比表</button>
+  </div>
+</header>
+
+<!-- ================= 考点精讲 ================= -->
+<section id="points">
+  <div class="sec-head"><span class="no">SEC.01</span><h2>考点精讲</h2><span class="sub">按教程 12.1 – 12.4 展开 · ★ 表示考察频度</span></div>
+  <div class="sec-rule"></div>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8ba1c9" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="搜索考点，如：外部可见属性 / 纵横综合 / ADM / TOGAF / HL7 …">
+    </label>
+    <div class="fgroup" id="typeFilter">
+      <button class="fbtn on" data-v="all">全部题型</button>
+      <button class="fbtn" data-v="mc">选择题</button>
+      <button class="fbtn" data-v="case">案例</button>
+      <button class="fbtn" data-v="essay">论文</button>
+    </div>
+    <div class="fgroup" id="freqFilter">
+      <button class="fbtn on fa" data-v="all">全部</button>
+      <button class="fbtn fa" data-v="3">★★★</button>
+      <button class="fbtn fa" data-v="2">★★</button>
+      <button class="fbtn fa" data-v="1">★</button>
+    </div>
+    <button class="tbtn" id="unmasteredBtn">只看未掌握</button>
+    <button class="tbtn" id="expandBtn">展开全部易错点</button>
+    <button class="tbtn" id="printBtn">打印 / 存PDF</button>
+    <button class="tbtn warn" id="resetBtn">清空进度</button>
+    <span class="count-note" id="countNote">显示 17 / 17</span>
+  </div>
+
+  <div class="sec-grid">
+    <div class="sec-block wide">
+      <div class="group-label">12.1.1 · 信息系统架构的概述</div>
+      <div class="cards single">
+      <article class="card reveal" id="c1" data-freq="2" data-type="mc essay">
+  <div class="card-top">
+    <span class="card-no">01</span>
+    <div class="card-title"><h3>信息系统架构（ISA）概述</h3><span class="ref">12.1.1 信息系统架构的概述</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>信息是对客观事物的描述，是<b>用于传播和处理的对象</b>。信息系统架构（Information System Architecture, ISA）指对某一特定内容里的信息进行<span class="hl">统筹、规划、设计、安排</span>等一系列有机处理的活动，是关于软件系统的<b>结构、行为和属性的高级抽象</b>。</p>
+<div class="sub-h"><i>01</i> 两个层次与两个阶段</div>
+<div class="tbl-scroll"><table><thead><tr><th>维度</th><th>内容</th></tr></thead><tbody>
+<tr><td><b>概念层次</b></td><td>包含艺术、科学、方法和建设风格</td></tr>
+<tr><td><b>物理层次</b></td><td>架构工作之后产生的物理结构及相关结果</td></tr>
+<tr><td><b>描述阶段</b></td><td>对象是直接构成系统的抽象组件及组件间连接规则，须细致描述组件之间的通信</td></tr>
+<tr><td><b>实现阶段</b></td><td>抽象组件被细化为实际组件（如具体类或对象）</td></tr>
+</tbody></table></div>
+<ul><li>ISA 是<b>总体架构</b>：自顶向下体现政府、企（事）业单位信息系统的各组成部分及关系，展示信息、技术与企业及其业务之间关系的模型。</li><li>在企业中起到<b>管理和运营业务</b>的作用，帮助实现企业总体业务架构；已成为软件工程领域的研究热点和独立学科分支。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>ISA = Information System Architecture；统筹规划设计安排 + 结构/行为/属性高级抽象；概念层次 / 物理层次。</span></div>
+<details class="trap"><summary>易错点：别把 ISA 与软件架构、企业架构混为一谈</summary><div class="trap-body">教材 12.1 讲的是<b>信息系统架构</b>：定义软件系统结构、行为和属性，帮助实现企业总体业务架构；第 7 章的软件架构概念、第 1 章的 4+1 视图模型都不是本节内容。ISA 也不是「某一具体系统的详细设计」。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">12.1.2 · 信息系统架构的发展</div>
+      <div class="cards single">
+      <article class="card reveal" id="c2" data-freq="1" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">02</span>
+    <div class="card-title"><h3>信息系统架构的发展</h3><span class="ref">12.1.2 信息系统架构的发展</span></div>
+    <span class="stars">★<span class="off">★★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
+
+<p><b>企业架构</b>是一种逻辑的构造蓝图，用于定义和控制企业系统及其组件的集成。教材本节重点是「从 6 个视角分析企业、提供对应的 6 个模型」。</p>
+<div class="sub-h"><i>01</i> 6 视角 / 6 模型</div>
+<div class="tbl-scroll"><table><thead><tr><th>6 个视角</th><th>说明</th></tr></thead><tbody>
+<tr><td><b>信息 · 流程 · 网络</b></td><td>分别对应信息模型、流程模型、网络模型</td></tr>
+<tr><td><b>人员 · 时间 · 基本原理</b></td><td>分别对应人员模型、时间模型、基本原理模型</td></tr>
+</tbody></table></div>
+<ul><li>随着<b>政府、应用企业、咨询和研究机构</b>广泛参与，企业架构标准化越来越重要，产生研究团体和标准框架，教材点名的是 <span class="hc">TOGAF</span>。</li><li>架构师需按企业需求开发 ISA，以支持市场需求、环境要求、经营需要、技术发展、用户要求以及法律需求等各方面。</li><li>研究方向：ISA 描述语言、ISA 的描述与表示、ISA 的分析与验证、基于架构的软件维护与演化、ISA 的可靠性。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>逻辑构造蓝图；信息/流程/网络/人员/时间/基本原理 6 视角 → 6 模型；标准化 = TOGAF。</span></div>
+<details class="trap"><summary>易错点：辅导资料里的 Zachman、FEAF 不是本节教材点名的框架</summary><div class="trap-body">本节「发展」教材正文只点名 <b>TOGAF</b> 作为标准化框架的例子；Zachman 框架、FEAF、EAI 集成层次、SOA vs 微服务等常见于考纲辅导资料，<b>不是第2版第12章的教材内容</b>，别按教材小节去背。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">12.1.3 · 信息系统架构的定义</div>
+      <div class="cards single">
+      <article class="card reveal" id="c3" data-freq="3" data-type="mc case essay">
+  <div class="card-top">
+    <span class="card-no">03</span>
+    <div class="card-title"><h3>ISA 的三个权威定义与六点理解</h3><span class="ref">12.1.3 信息系统架构的定义</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 三个权威定义</div>
+<div class="tbl-scroll"><table><thead><tr><th>定义</th><th>表述</th></tr></thead><tbody>
+<tr><td><b>定义 1（本章采用）</b></td><td>ISA 是系统的一个（或多个）<b>结构</b>，由软件元素、元素的<span class="hl">外部可见属性</span>及它们之间的关系组成。软件元素比「构件」更一般；外部可见属性如提供的服务、性能特征</td></tr>
+<tr><td><b>定义 2</b></td><td>为软件系统提供<b>结构、行为和属性的高级抽象</b>，由构成系统元素的描述、元素相互作用、指导元素集成的模式及模式约束组成</td></tr>
+<tr><td><b>定义 3</b></td><td>系统的<b>基础组织</b>，体现为构件、构件间关系、构件与环境间关系、构件设计和演进的原则</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 对定义的 6 点理解（高频）</div>
+<div class="tbl-scroll"><table><thead><tr><th>#</th><th>要点</th><th>关键词</th></tr></thead><tbody>
+<tr><td>1</td><td><b>架构是系统的抽象</b>：通过元素、元素外部可见属性及元素间关系反映抽象</td><td>外部可见</td></tr>
+<tr><td>2</td><td><b>架构是结构的组合</b>：结构从功能角度描述元素间关系，个别结构一般不能代表大型 ISA</td><td>一个或多个结构</td></tr>
+<tr><td>3</td><td><b>系统必然存在架构</b>：无论是否有抽象、模型和具体描述文档</td><td>架构 ≠ 架构文档</td></tr>
+<tr><td>4</td><td><b>元素是集合</b>：元素及其行为构成架构内容；静态关注宏观总体结构，动态关注关键行为共同特征</td><td>静态 / 动态</td></tr>
+<tr><td>5</td><td><b>架构具有「基础」性</b>：涉及关键重复问题的通用方案（复用性）及影响深远的重要决策（架构敏感）</td><td>复用 · 架构敏感</td></tr>
+<tr><td>6</td><td><b>架构隐含「决策」</b>：由架构师根据关键功能与非功能需求（质量属性及项目约束）设计决策的结果</td><td>设计决策</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>「抽象 · 结构组合 · 必然存在 · 元素集合 · 基础性 · 隐含决策」；仅与内部具体实现有关的细节不属于架构。</span></div>
+<details class="trap"><summary>易错点：外部可见属性 / 文档 / 单个结构</summary><div class="trap-body">题干出现「仅与内部实现有关的细节」「某个结构就代表整个架构」「没有架构文档就没有架构」时，答案都指向<b>定义强调外部可见属性、架构由多个结构组成、架构独立于描述文档而存在</b>。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">12.2.1 · 架构风格</div>
+      <div class="cards single">
+      <article class="card reveal" id="c4" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">04</span>
+    <div class="card-title"><h3>架构风格与 5 大类通用风格</h3><span class="ref">12.2.1 架构风格</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>信息系统架构设计的<b>核心问题</b>是能否实现<span class="hl">架构级别的软件重用</span>，即在不同软件系统中使用同一架构。架构风格是描述特定应用领域中<b>系统组织方式的惯用模式</b>，它定义了一个系统家族（构件与连接件类型），并指导系统如何组合这些构件和连接件；反映领域中众多系统共有的结构和语义特性，为大粒度软件重用提供可能。</p>
+<div class="sub-h"><i>01</i> 5 大类通用架构风格（与第 7 章一致）</div>
+<div class="tbl-scroll"><table><thead><tr><th>风格</th><th>典型子风格</th></tr></thead><tbody>
+<tr><td><b>数据流风格</b></td><td>批处理、管道-过滤器</td></tr>
+<tr><td><b>调用/返回风格</b></td><td>主程序/子程序、面向对象、层次结构</td></tr>
+<tr><td><b>独立构件风格</b></td><td>进程通信、事件系统（隐式调用）</td></tr>
+<tr><td><b>虚拟机风格</b></td><td>解释器、规则系统</td></tr>
+<tr><td><b>仓库风格</b></td><td>数据库、超文本、黑板</td></tr>
+</tbody></table></div>
+<ul><li>选择适合特定项目的架构风格，需根据具体特点<b>分析比较</b>；架构设计师在应用架构风格上有很大选择余地。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>风格 = 惯用模式 = 系统家族（构件 + 连接件）；核心问题 = 架构级软件重用；5 大类：数据流 / 调用返回 / 独立构件 / 虚拟机 / 仓库。</span></div>
+<details class="trap"><summary>易错点：架构风格 ≠ 12.2.4 的 4 种架构模型</summary><div class="trap-body">风格是「惯用模式与系统家族」的抽象分类；4 种架构模型是具体的信息系统结构模式。<b>MVC、C/S、SOA 不是 5 大类风格里的子风格</b>，教材把它们放在 12.2.4 讲。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">12.2.2 · 信息系统架构分类</div>
+      <div class="cards single">
+      <article class="card reveal" id="c5" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">05</span>
+    <div class="card-title"><h3>ISA 分类：物理结构与逻辑结构</h3><span class="ref">12.2.2 信息系统架构分类</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p>ISA 分为<b>物理结构</b>与<b>逻辑结构</b>两个方面：物理结构不考虑系统各部分实际工作与功能结构，只抽象考察其硬件系统的空间分布；逻辑结构是信息系统各种功能子系统的综合体（功能综合体和概念性框架）。</p>
+<div class="sub-h"><i>01</i> 物理结构：集中式 vs 分布式</div>
+<div class="tbl-scroll"><table><thead><tr><th>类型</th><th>含义</th><th>优点</th><th>缺点</th></tr></thead><tbody>
+<tr><td><b>集中式</b></td><td>物理资源在空间上集中配置</td><td>资源集中、便于管理</td><td>维护和管理困难，不利于发挥用户积极性与主动性</td></tr>
+<tr><td><b>分布式</b></td><td>通过计算机网络把不同地点的硬件、软件、数据等资源联系在一起，实现不同地点资源共享</td><td>适应现代企业管理发展趋势，可按应用需求配置资源、扩展方便、安全性好</td><td>标准不易统一，协调困难</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 逻辑结构：三种综合</div>
+<div class="tbl-scroll"><table><thead><tr><th>综合方式</th><th>含义</th><th>典型例子</th></tr></thead><tbody>
+<tr><td><b>横向综合</b></td><td>同一管理层次的各种职能综合在一起，实现基层业务一体化</td><td>运行控制层的人事、工资等子系统综合</td></tr>
+<tr><td><b>纵向综合</b></td><td>同一职能、不同管理层次的业务综合，打通上下级联系</td><td>工厂会计系统与公司会计系统综合</td></tr>
+<tr><td><b>纵横综合</b></td><td>从<span class="hl">信息模型和处理模型</span>两方面全面综合：信息集中共享、程序尽量模块化、提取通用部分</td><td>建立公用数据库和统一的信息处理系统</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>物理 = 集中 / 分布；逻辑 = 横向 / 纵向 / 纵横；纵横综合抓手 = 信息模型 + 处理模型。</span></div>
+<details class="trap"><summary>易错点：两种结构别串台</summary><div class="trap-body">题干出现「硬件空间分布」「资源共享」「标准不易统一」→ 物理结构；出现「管理层次 / 职能 / 子系统统一规划」→ 逻辑结构。第 6 章数据库的<b>三级模式两级映像</b>是另一套概念，不要混进来。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">12.2.3 · 信息系统架构的一般原理</div>
+      <div class="cards single">
+      <article class="card reveal" id="c6" data-freq="2" data-type="mc essay">
+  <div class="card-top">
+    <span class="card-no">06</span>
+    <div class="card-title"><h3>信息系统架构的一般原理</h3><span class="ref">12.2.3 信息系统架构的一般原理</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>ISA 是在全面考虑企业<b>战略、业务、组织、管理和技术</b>的基础上，着重研究企业信息系统的<span class="hl">组成成分及成分之间的关系</span>，建立起多维度分层次的、集成的开放式体系结构，并为企业提供具有一定柔性的信息系统及灵活有效的实现方法。</p>
+<div class="sub-h"><i>01</i> 基本原理</div>
+<ul><li>架构包含<b>两个基本部分</b>：组成成分、组成成分之间的关系。</li><li>在信息系统中<b>析出相对稳定的组成成分与关系</b>，并在相对稳定部分的支持下，对<b>相对变化较多的部分重新组织</b>以满足变化的要求。</li><li>结果：使信息系统对环境变化具有一定的适应能力，即具有一定的<span class="hc">柔性</span>。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>稳定成分 + 成分关系；以「相对稳定」支撑「相对变化」→ 环境适应性 / 柔性；多维度、分层次、集成、开放式。</span></div>
+<details class="trap"><summary>易错点：辅导资料补充的现代设计原则不是教材原文</summary><div class="trap-body">有些笔记在此处列「用户中心、分层解耦、可扩展、容错高可用」等原则，属辅导资料扩展；教材 12.2.3 的核心表述是<b>组成成分 + 关系、稳定支撑变化、柔性</b>。案例答题时用教材措辞更稳。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">12.2.4 · 信息系统常用 4 种架构模型</div>
+      <div class="cards">
+      <article class="card reveal" id="c7" data-freq="3" data-type="mc case essay">
+  <div class="card-top">
+    <span class="card-no">07</span>
+    <div class="card-title"><h3>常用 4 种架构模型与 C/S 家族</h3><span class="ref">12.2.4 信息系统常用 4 种架构模型</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 四种模型总览</div>
+<div class="tbl-scroll"><table><thead><tr><th>模型</th><th>定位</th></tr></thead><tbody>
+<tr><td><b>单机应用模式（Standalone）</b></td><td>运行在一台物理机器上的独立应用程序，最简单的软件结构（可多进程/多线程），以数据处理为核心</td></tr>
+<tr><td><b>客户机/服务器模式</b></td><td>最常见；含两层 C/S、三层 C/S、B/S、多层 C/S/B/S、MVC</td></tr>
+<tr><td><b>面向服务架构（SOA）模式</b></td><td>含 Web Service 与多服务集合；本质是消息机制或 RPC</td></tr>
+<tr><td><b>企业数据交换总线</b></td><td>不同企业应用之间进行信息交换的公共通道</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> C/S 家族结构对照</div>
+<div class="tbl-scroll"><table><thead><tr><th>形式</th><th>结构</th><th>要点</th></tr></thead><tbody>
+<tr><td><b>两层 C/S</b></td><td>前台客户端（界面/服务）+ 数据库</td><td><b>胖客户端</b>，界面与业务逻辑集成在客户端，开发维护成本高</td></tr>
+<tr><td><b>三层 C/S</b></td><td>前台界面 + 后台服务 + 数据库</td><td><b>瘦客户端</b>，前台界面与业务逻辑分离</td></tr>
+<tr><td><b>三层 B/S</b></td><td>Web 浏览器 + Web 服务器 + 数据库</td><td>三层 C/S 的典型实现；通用浏览器、维护成本低，基于 HTTP</td></tr>
+<tr><td><b>多层 C/S / B/S</b></td><td>再加中间件/应用层（WebLogic、WebSphere 等）</td><td>三层以上；中间件层 3 作用：①提高并发性能与可伸缩性 ②请求转发与业务逻辑处理 ③增加数据安全性</td></tr>
+<tr><td><b>MVC</b></td><td>Model + View + Controller</td><td>多层架构的标准化模式；J2EE 下浏览器(View) + Web 服务器(Controller) + 数据库，Model 可与 View 同置 Web 服务器或单独置于应用层</td></tr>
+</tbody></table></div>
+<ul><li>前台客户端与后台服务端的通信协议：TCP/IP、基于 Socket 自定义协议、RPC、CORBA/IIOP、Java RMI、J2EE JMS、HTTP（HTTP 不是面向对象结构，面向对象应用数据需先平面化再传输）。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>「单机 · C/S · SOA · 总线」；B/S 属 C/S 家族；MVC 不是第 5 种模型；中间件层 3 作用。</span></div>
+<details class="trap"><summary>易错点：B/S、MVC 的归属</summary><div class="trap-body">教材把 B/S 视为<b>三层 C/S 的一种典型实现</b>，把 MVC 放在 C/S 模式内讲；题干问「4 种架构模型」时不要把 B/S 或 MVC 单列成独立模型。</div></details>
+</article>
+      <article class="card reveal" id="c8" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">08</span>
+    <div class="card-title"><h3>SOA 模式与企业数据交换总线</h3><span class="ref">12.2.4 信息系统常用 4 种架构模型</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 面向服务架构（SOA）模式</div>
+<ul><li><b>服务</b>：能提供一组整体功能的独立应用系统，去掉任何一层服务都将不能正常工作。</li><li><b>本质</b>：<span class="hl">消息机制或远程过程调用（RPC）</span>；两个多层 C/S 结构的应用系统之间需相互通信（多服务结构）。</li><li>实践中借助<b>消息中间件、交易中间件</b>实现；最典型最流行的应用模式是 <b>Web Service</b>——两个互联网应用互相开放一些功能模块、函数、过程等「服务」，开发协议主要有 <b>SOAP 与 WSDL</b>；Web Service 以 Web 应用为主、只开放部分内部服务，不像传统 SOA 有更丰富的应用类型。</li><li>主要实践：<b>异构系统集成、同构系统聚合、联邦体系结构</b>。</li></ul>
+<div class="sub-h"><i>02</i> 企业数据交换总线</div>
+<div class="tbl-scroll"><table><thead><tr><th>要点</th><th>内容</th></tr></thead><tbody>
+<tr><td><b>定义</b></td><td>不同的企业应用之间进行信息交换的<b>公共通道</b></td></tr>
+<tr><td><b>实质</b></td><td>称之为<b>连接器（Connector）</b>的软件系统：按预定义的配置或消息头定义，进行 data / request / response 的接收与分发</td></tr>
+<tr><td><b>功能</b></td><td>连接软件系统，主要提供服务代理功能和服务注册表</td></tr>
+<tr><td><b>适用/构建</b></td><td>大型企业；可基于消息中间件、事务中间件、CORBA/IIOP 协议开发构建</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>SOA 本质 = 消息机制 / RPC；最典型 = Web Service（SOAP + WSDL）；总线 = 公共通道 = Connector（接收分发数据/请求/回复）。</span></div>
+<details class="trap"><summary>易错点：别提前引入非教材对比</summary><div class="trap-body">「SOA vs 微服务」「ESB 与 API 网关」等对比不在第2版 12.2.4 教材正文内（SOA 系统讲解在第 15 章）；总线深入用法见 12.4.3 案例。<b>企业数据交换总线 ≠ 第 5 种架构模型</b>，它就是第 4 种。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">12.2.5 · 企业信息系统的总体框架</div>
+      <div class="cards single">
+      <article class="card reveal" id="c9" data-freq="3" data-type="mc case essay">
+  <div class="card-top">
+    <span class="card-no">09</span>
+    <div class="card-title"><h3>企业信息系统的总体框架</h3><span class="ref">12.2.5 企业信息系统的总体框架</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>ISA 中 Architecture 内涵丰富，单一性、片面性模型难以描述其全部，ISA 模型应是<span class="hl">多维度、分层次、高度集成化</span>的模型。要在企业中建立有效集成的 ISA，必须考虑四个方面：<b>战略系统、业务系统、应用系统和信息基础设施</b>。</p>
+<div class="sub-h"><i>01</i> 总体框架四层（图 12-7）</div>
+<div class="tbl-scroll"><table><thead><tr><th>层次</th><th>组成</th><th>主要内容</th><th>作用 / 定位</th></tr></thead><tbody>
+<tr><td>第一层</td><td><b>战略系统</b></td><td>与战略制定、高层决策有关的管理活动及计算机辅助系统；高层决策支持、长期/短期规划</td><td>战略管理层；向业务系统提重组要求，向应用系统提集成要求</td></tr>
+<tr><td>第二层</td><td><b>业务系统</b></td><td>由物质、能量、信息、人员组成；生产/销售/采购/人事/会计等；业务过程 → 业务活动</td><td>战术管理层；开展 <b>BPR</b> 流程优化重组，为应用开发确定稳定数据基础</td></tr>
+<tr><td>第二层</td><td><b>应用系统</b></td><td>应用软件部分：TPS、MIS、DSS、ES、OAS、CAD/CAPP/CAM、MRPⅡ 等；含界面与功能实现</td><td>战术管理层；为业务控制提供计算机实现手段</td></tr>
+<tr><td>第三层</td><td><b>企业信息基础设施 EII</b></td><td>技术基础设施、信息资源设施、管理基础设施</td><td>运行管理层；为上层提供数据支持，为业务重组提供技术与管理平台</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> EII 三类基础设施</div>
+<div class="tbl-scroll"><table><thead><tr><th>类别</th><th>内容</th></tr></thead><tbody>
+<tr><td><b>技术基础设施</b></td><td>计算机硬件、软件、网络等技术环境</td></tr>
+<tr><td><b>信息资源设施</b></td><td>数据与信息本身、数据交换的形式与标准、信息处理方法等</td></tr>
+<tr><td><b>管理基础设施</b></td><td>信息系统部门的组织结构、信息资源设施管理人员的分工、管理方法与规章制度</td></tr>
+</tbody></table></div>
+<ul><li>信息系统体系结构的总体框架还对应<b>管理金字塔</b>：战略管理、战术管理、运行管理。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>「战 · 业 · 应 · 基」；EII = 技术 / 信息资源 / 管理；BPR 由业务系统承担并输出稳定数据基础。</span></div>
+<details class="trap"><summary>易错点：业务系统 ≠ 应用系统</summary><div class="trap-body"><b>业务系统</b>是完成特定业务功能、由物质/能量/信息/人员组成的实体系统；<b>应用系统</b>只是信息系统中的应用软件部分。二者都处第二层、对应战术管理层，但职责不同，案例填图最易互换。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">12.3.1 · ADM 架构开发方法</div>
+      <div class="cards">
+      <article class="card reveal" id="c10" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">10</span>
+    <div class="card-title"><h3>TOGAF 概述：四目标、六组件、核心思想</h3><span class="ref">12.3.1 ADM 架构开发方法</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p><b>TOGAF</b>（The Open Group Architecture Framework）是一种开放式企业架构框架标准，为标准、方法论和企业架构专业人员之间的沟通提供一致性保障；基于迭代过程模型，支持最佳实践和一套可重用的现有架构资产。</p>
+<div class="sub-h"><i>01</i> 四个目标</div>
+<ul><li>确保从关键利益相关方到团队成员的所有用户都使用<b>相同的语言</b>；</li><li>避免被「<b>锁定</b>」到企业架构的专有解决方案；</li><li>节省时间、金钱，更有效地利用资源；</li><li>实现可观的<b>投资回报（ROI）</b>。</li></ul>
+<div class="sub-h"><i>02</i> 六个组件（2020 下真题考过）</div>
+<div class="tbl-scroll"><table><thead><tr><th>组件</th><th>内容</th></tr></thead><tbody>
+<tr><td><b>架构开发方法 ADM</b></td><td>TOGAF 的核心，开发企业架构的分步方法</td></tr>
+<tr><td><b>ADM 指南和技术</b></td><td>一系列可用于应用 ADM 的指南和技术</td></tr>
+<tr><td><b>架构内容框架</b></td><td>架构工件的结构化元模型、可重用架构构建块（ABB）的使用、典型架构可交付成果概述</td></tr>
+<tr><td><b>企业连续体和工具</b></td><td>分类法和工具，对企业内部架构活动的输出进行分类和存储</td></tr>
+<tr><td><b>TOGAF 参考模型</b></td><td>两个参考模型：技术参考模型（TRM）、集成信息基础设施参考模型（III-RM）</td></tr>
+<tr><td><b>架构能力框架</b></td><td>在企业内建立和运营架构实践所需的组织、流程、技能、角色和职责</td></tr>
+</tbody></table></div>
+<p><b>框架核心思想（4 条）</b>：模块化架构、内容框架、扩展指南、架构风格（可用于不同的架构风格）。</p>
+<div class="kbox"><span class="kl">答题关键词</span><span>六组件口诀「方法 · 指南 · 内容 · 连续 · 参考 · 能力」；核心是 ADM；核心思想四词「模块 / 内容 / 扩展 / 风格」。</span></div>
+<details class="trap"><summary>易错点：不属于六组件的干扰项</summary><div class="trap-body">2020 年下半年真题把<b>业务流程重组（BPR）方法</b>作为干扰项——它不是 TOGAF 六组件。教材印「TOGAF 9 版本包括六个组件」，考试按「六个组件」记即可。</div></details>
+</article>
+      <article class="card reveal" id="c11" data-freq="3" data-type="mc case essay">
+  <div class="card-top">
+    <span class="card-no">11</span>
+    <div class="card-title"><h3>ADM 十阶段与三个级别的迭代</h3><span class="ref">12.3.1 ADM 架构开发方法</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p><b>ADM</b>（Architecture Development Method）为开发企业架构所需执行的各个步骤及其关系进行详细定义，是 <b>TOGAF 规范中最核心的内容</b>；它由一组按架构开发顺序排列成<b>一个环</b>的多个阶段构成。</p>
+<div class="sub-h"><i>01</i> 全生命周期十阶段</div>
+<div class="tbl-scroll"><table><thead><tr><th>#</th><th>阶段</th><th>定位</th></tr></thead><tbody>
+<tr><td>1</td><td><b>准备阶段</b></td><td>为实施成功的企业架构项目做好准备</td></tr>
+<tr><td>2</td><td><b>需求管理</b></td><td>流程的中心，动态过程，适用于所有阶段</td></tr>
+<tr><td>3</td><td><b>A 架构愿景</b></td><td>启动一次架构开发过程迭代，设置范围、约束和期望</td></tr>
+<tr><td>4</td><td><b>B 业务架构</b></td><td>开发支持架构愿景的业务架构</td></tr>
+<tr><td>5</td><td><b>C 信息系统架构（应用和数据）</b></td><td>确定主要的信息类型和处理这些信息的应用系统</td></tr>
+<tr><td>6</td><td><b>D 技术架构</b></td><td>完成系统基础服务设施设计，定义架构解决方案的物理实现</td></tr>
+<tr><td>7</td><td><b>E 机会和解决方案</b></td><td>第一个直接关注实施的阶段</td></tr>
+<tr><td>8</td><td><b>F 迁移规划</b></td><td>制订详细实施与迁移计划，完成基线向目标架构转变</td></tr>
+<tr><td>9</td><td><b>G 实施治理</b></td><td>定义架构约束、提供架构监督、产生架构契约</td></tr>
+<tr><td>10</td><td><b>H 架构变更管理</b></td><td>以可控制方式管理架构的改变</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 3 个级别的迭代</div>
+<div class="tbl-scroll"><table><thead><tr><th>级别</th><th>含义</th></tr></thead><tbody>
+<tr><td><b>基于 ADM 整体的迭代</b></td><td>用环形方式应用 ADM，一个阶段完成后直接进入下一个阶段</td></tr>
+<tr><td><b>多个开发阶段间的迭代</b></td><td>如完成技术架构后又回到业务架构阶段</td></tr>
+<tr><td><b>阶段内部的迭代</b></td><td>一个阶段内部多个开发活动间的迭代</td></tr>
+</tbody></table></div>
+<ul><li><b>需求管理</b>完成对企业需求的识别、存储，并把它们插入或取出相应的 ADM 阶段；TOGAF 项目每个阶段都建立在业务需求之上并需对需求确认。</li><li><b>ADM 不能确定架构活动的范围</b>，范围必须由企业自己确定，取决于：团队具备的组织权力、需实现的目标与干系人诉求、可利用的资源。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>「准愿业信技，机迁实变」；需求管理居中且贯穿所有阶段；三级迭代 = 整体 / 阶段间 / 阶段内。</span></div>
+<details class="trap"><summary>易错点：需求管理不是「某个阶段」</summary><div class="trap-body">题干常把需求管理画成环上某一格或问「需求管理属于阶段几」——正确答案是<b>需求管理是 ADM 流程的中心，是适用于所有阶段的动态过程</b>；另有「架构活动范围由 ADM 决定」是错的，范围由企业自己确定。</div></details>
+</article>
+      <article class="card reveal" id="c12" data-freq="3" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">12</span>
+    <div class="card-title"><h3>ADM 各阶段主要活动</h3><span class="ref">12.3.1 ADM 架构开发方法</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 阶段内主要活动（表 12-? 必背）</div>
+<div class="tbl-scroll"><table><thead><tr><th>阶段</th><th>主要活动</th></tr></thead><tbody>
+<tr><td><b>准备</b></td><td>定义组织机构、特定的架构框架、架构原则和工具</td></tr>
+<tr><td><b>需求管理</b></td><td>完成需求的识别、保管和交付，相关联 ADM 阶段按优先级顺序处理需求</td></tr>
+<tr><td><b>A 架构愿景</b></td><td>设置项目范围、约束和期望；定义利益相关者、确认业务上下文环境、创建架构工作说明书、取得上级批准</td></tr>
+<tr><td><b>B / C / D</b></td><td>三阶段都各做：<span class="hl">开发基线架构描述 → 开发目标架构描述 → 执行差距分析</span></td></tr>
+<tr><td><b>E 机会和解决方案</b></td><td>初步实施规划并确认构建块交付物形式：确定主要实施项目、分组纳入过渡架构、决定途径（制造/购买/重用、外包、商用、开源）、评估优先顺序、识别相依性</td></tr>
+<tr><td><b>F 迁移规划</b></td><td>对 E 确定的项目做绩效分析和风险评估，制订详细实施和迁移计划</td></tr>
+<tr><td><b>G 实施治理</b></td><td>定义实施项目架构限制、提供架构监督、发布架构合同、监测符合架构要求</td></tr>
+<tr><td><b>H 架构变更管理</b></td><td>提供持续监测和变更管理流程，确保架构响应企业需求、最大化业务价值</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> B / C / D 阶段核心内容</div>
+<div class="tbl-scroll"><table><thead><tr><th>阶段</th><th>核心内容</th></tr></thead><tbody>
+<tr><td><b>B 业务架构</b></td><td>组织如何满足业务目标；静态特征（业务目标、组织结构、业务角色）、动态特征（流程、功能、服务）；技术含业务过程建模、业务目标建模、用例建模</td></tr>
+<tr><td><b>C 信息系统架构</b></td><td>两个主要步骤：<b>数据架构设计、应用架构设计</b>（可依次或并行）；关注信息系统如何满足业务目标、信息及应用之间的关系</td></tr>
+<tr><td><b>D 技术架构</b></td><td>完成系统基础服务设施设计，包括硬件、软件和通信技术，定义架构解决方案的物理实现</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>「基线 → 目标 → 差距」三板斧；E 第一个关注实施；G 产出架构契约；C 拆数据架构 + 应用架构。</span></div>
+<details class="trap"><summary>易错点：C 与 D 别颠倒</summary><div class="trap-body">C 是<b>信息系统架构（数据 + 应用）</b>，D 才是<b>技术架构（硬件/软件/通信技术，物理实现）</b>。案例题常给一张阶段-活动配对表，让补全 B/C/D 三阶段共同活动或 C 的两大步骤。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">12.3.2 · 信息化总体架构方法</div>
+      <div class="cards">
+      <article class="card reveal" id="c13" data-freq="2" data-type="mc essay">
+  <div class="card-top">
+    <span class="card-no">13</span>
+    <div class="card-title"><h3>信息化内涵、六要素与两种架构模式</h3><span class="ref">12.3.2 信息化总体架构方法</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p><b>信息化</b>是指培育、发展以智能化工具为代表的新的生产力并使之造福于社会的历史过程，是通讯现代化、计算机化和行为合理化的总称。</p>
+<div class="sub-h"><i>01</i> 信息化内涵四方面 / 体系六要素 / 六种特征</div>
+<div class="tbl-scroll"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td><b>信息化生产力四方面</b></td><td>①信息网络体系（信息资源、各种信息系统、公用通信网络平台）②信息产业基础（科研开发、信息装备制造、信息咨询服务）③社会运行环境（现代工农业、管理体制、政策法律、规章制度、文化教育、道德观念等）④效用积累过程（劳动者素质、国家现代化水平、人民生活质量、精神文明与物质文明建设）</td></tr>
+<tr><td><b>国家信息化体系六要素</b></td><td>开发利用信息资源、建设国家信息网络、推进信息技术应用、发展信息技术和产业、培育信息化人才、制定和完善信息化政策</td></tr>
+<tr><td><b>六种特征</b></td><td>易用性；健壮性；平台化/灵活性/拓展性；安全性；门户化/整合性；移动性</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 信息化架构两种模式</div>
+<div class="tbl-scroll"><table><thead><tr><th>模式</th><th>关注点</th><th>典型场景</th></tr></thead><tbody>
+<tr><td><b>数据导向架构</b></td><td>首要内容是数据对象及其关系，关注<b>数据模型和数据质量</b>；之后考虑数据产生/变更/废弃等生命周期与数据管理流程</td><td>数据中心、BI 商业智能</td></tr>
+<tr><td><b>流程导向架构</b></td><td>以 <b>SOA</b> 为关键方法与技术，关注<b>端到端流程整合</b>及架构对流程变化的适应度；切入点是价值链分析、流程分析分解、业务组件划分</td><td>跨系统流程编排、企业整合</td></tr>
+</tbody></table></div>
+<p>两种架构<b>没有严格边界</b>，而是相互配合和补充。信息化建设指利用现代信息技术支撑品牌管理的手段和过程。</p>
+<div class="kbox"><span class="kl">答题关键词</span><span>「4 内容 · 6 要素 · 6 特征 · 2 模式」；数据导向看数据模型/质量，流程导向看端到端整合 / SOA。</span></div>
+<details class="trap"><summary>易错点：辅导资料的「7 平台 / 9 特征」是展开说法</summary><div class="trap-body">教材笔记给的是<b>六种特征</b>（其中平台化/灵活性/拓展性、门户化/整合性各算一组）；部分辅导资料把 6 组拆成 9 个词，又加「7 大平台」，<b>不属于第2版 12.3.2 的教材口径</b>，案例答题按教材写法更稳。</div></details>
+</article>
+      <article class="card reveal" id="c14" data-freq="3" data-type="mc case essay">
+  <div class="card-top">
+    <span class="card-no">14</span>
+    <div class="card-title"><h3>信息化建设生命周期与总体规划方法论</h3><span class="ref">12.3.2 信息化总体架构方法</span></div>
+    <span class="stars">★★★<span class="off"></span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<div class="sub-h"><i>01</i> 信息系统生命周期五阶段</div>
+<div class="tbl-scroll"><table><thead><tr><th>阶段</th><th>核心任务 / 别名</th><th>主要产出</th></tr></thead><tbody>
+<tr><td><b>系统规划</b></td><td>初步调查环境、目标与现行系统状况，确定发展战略，需求分析与预测，研究必要性与可行性，给出备选方案</td><td>可行性分析报告、系统设计任务书</td></tr>
+<tr><td><b>系统分析</b></td><td>详细调查、描述现行系统业务流程、指出局限，确定新系统基本目标与逻辑功能、提出<b>逻辑模型</b>；又称<b>逻辑设计阶段</b>，是整个系统建设的关键阶段</td><td>系统说明书</td></tr>
+<tr><td><b>系统设计</b></td><td>设计实现逻辑模型的技术方案，构建<b>物理模型</b>，分总体设计与详细设计；又称<b>物理设计阶段</b></td><td>系统设计说明书</td></tr>
+<tr><td><b>系统实施</b></td><td>设备采购安装、程序编写调试、人员培训、数据转换、系统切换；多任务并行</td><td>实施进度报告、系统测试分析报告</td></tr>
+<tr><td><b>系统运行和维护</b></td><td>日常维护、运行评价、按需修改，评估工作质量与经济效益</td><td>运行记录、维护记录、系统评价报告</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> 信息化工程总体规划方法论</div>
+<div class="tbl-scroll"><table><thead><tr><th>方法</th><th>要点</th></tr></thead><tbody>
+<tr><td><b>CSF 关键成功因素法</b></td><td>识别对成功起关键作用的因素，找出实现目标所需的<b>关键信息集合</b>，从而确定系统开发的优先次序</td></tr>
+<tr><td><b>SST 战略目标集转化法</b></td><td>把整个战略目标看成由使命、目标、战略等组成的「信息集合」，规划过程即把组织战略目标<b>转变</b>为管理信息系统战略目标</td></tr>
+<tr><td><b>BSP 企业系统规划法</b></td><td>信息支持企业运行；<b>自上而下</b>识别系统目标、企业过程和数据，再<b>自下而上</b>设计信息系统</td></tr>
+</tbody></table></div>
+<ul><li>其他方法：企业信息分析与集成技术、产出/方法分析、投资回收法、征费法（chargout）、零线预算法、阶石法。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>「规 · 分 · 设 · 实 · 维」；系统分析=逻辑设计（关键阶段）、系统设计=物理设计；三法 CSF / SST / BSP。</span></div>
+<details class="trap"><summary>易错点：逻辑/物理设计对应阶段</summary><div class="trap-body">常考「提出逻辑模型」「系统说明书」属<b>系统分析阶段</b>，「物理模型」「系统设计说明书」属<b>系统设计阶段</b>；BSP 的方向是自上而下识别、自下而上设计，别只记一半。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">12.4.1 · 价值驱动的体系结构</div>
+      <div class="cards single">
+      <article class="card reveal" id="c15" data-freq="2" data-type="mc essay">
+  <div class="card-top">
+    <span class="card-no">15</span>
+    <div class="card-title"><h3>价值驱动的体系结构</h3><span class="ref">12.4.1 连接产品策略与体系结构</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>系统的存在是为了<b>为利益相关方创造价值</b>。传统开发方法未充分向利益相关方、架构师和开发人员提供信息，因此引入两个重要概念：<span class="hl">价值模型</span>与<b>体系结构策略</b>；价值模型包含软件体系结构的主要驱动因素。</p>
+<div class="sub-h"><i>01</i> 价值模型三要素（价值驱动因素）</div>
+<div class="tbl-scroll"><table><thead><tr><th>要素</th><th>含义</th></tr></thead><tbody>
+<tr><td><b>价值期望值</b></td><td>对某一特定功能的需求，包括内容（功能）、满意度（质量）和不同级别质量的实用性</td></tr>
+<tr><td><b>反作用力</b></td><td>系统部署实际环境中，实现某种价值期望值的难度；通常期望越高难度越大</td></tr>
+<tr><td><b>变革催化剂</b></td><td>导致价值期望值发生变化的事件</td></tr>
+</tbody></table></div>
+<ul><li>传统用例/需求方法的局限：重行为轻目标、角色固化忽略个体差异、忽略环境与限制因素差异、结果简单二元化（成功/失败）。</li><li><b>体系结构挑战</b>由限制因素引起，是制定架构策略的起点；架构决策按<b>重要性、程度、后果、隔离</b>四个标准做优先级权衡，评估影响程度（高/中/低）与影响是积极还是消极。</li><li><b>体系结构策略</b>四大指导领域：<b>组织</b>（子系统、组件、职责、部署、用户、外部系统、网络结构）、<b>操作</b>（交互、同步/异步、协调、配置、诊断、错误处理）、<b>可变性</b>（随环境变化的功能与选择时机：编译/安装/运行时）、<b>演变</b>（支持变更、预期重大变革与应对方法）。</li><li>9 点核心结论要点：系统为提供价值而存在；价值是多目标折中需权衡效用；价值分层次且上层驱动架构决策；不同价值背景有不同期望值与开发优先级；<b>优先解决最高优先级挑战 → 价值最大化</b>；架构策略是从最高优先级架构方法中综合出的共同规则、政策和原则。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>「价值期望值 · 反作用力 · 变革催化剂」；架构挑战来自限制因素；策略 = 规则 + 原则 + 组织/操作/可变/演化方案。</span></div>
+<details class="trap"><summary>易错点：价值模型 ≠ 需求列表</summary><div class="trap-body">案例若问「传统用例/需求方法为何不够」，落点是<b>重行为轻目标、忽略环境与限制因素、结果二元化</b>；价值模型描述的是系统中的<b>价值流</b>，不是把需求条目换个名字。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">12.4.2 · Web 服务在 HL7 上的应用</div>
+      <div class="cards single">
+      <article class="card reveal" id="c16" data-freq="2" data-type="mc case">
+  <div class="card-top">
+    <span class="card-no">16</span>
+    <div class="card-title"><h3>Web 服务在 HL7 上的应用</h3><span class="ref">12.4.2 Web 服务基础实现框架</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+
+<p><b>HL7</b> 是卫生保健行业的重要信息技术标准，定义卫生保健领域不同系统之间的<b>数据交换和通信规范</b>（Level 7 对应 OSI 应用层）；结合 Web Services、SOAP、HTTP/HTTPS，重点是 <b>HL7 Web Services Basic Profile（HL7 WSP）</b>，促进互操作性与信息共享。</p>
+<div class="sub-h"><i>01</i> HL7 概念模型五项</div>
+<div class="tbl-scroll"><table><thead><tr><th>概念</th><th>内容</th></tr></thead><tbody>
+<tr><td><b>参考信息模型 RIM</b></td><td>核心模型，系统交互靠消息交换；可基于 RIM 自动生成 XSD</td></tr>
+<tr><td><b>消息结构</b></td><td>使用 Wrapper（信封）封装，最终生成 XML 格式消息</td></tr>
+<tr><td><b>交互</b></td><td>一次交互 = 一次医疗信息传递，由触发事件启动（患者登记、检验申请、医嘱下达等）</td></tr>
+<tr><td><b>应用程序角色</b></td><td>每个系统对应特定角色，体现发送/接收、提供/消费服务的职责</td></tr>
+<tr><td><b>Storyboard</b></td><td>整合消息类型 + 交互 + 应用角色，描述医疗业务用例与交互流程</td></tr>
+</tbody></table></div>
+<div class="sub-h"><i>02</i> Web 服务基础实现框架与适配器开发</div>
+<ul><li>整体结构：发送端 ↔ Web 服务 ↔ 接收端，传输 SOAP + HTTP/HTTPS/TCP；内部两大模块：<b>业务逻辑</b>与<b>Web 服务适配器</b>。</li><li>适配器开发 5 步：①消息与数据类型设计（基于 RIM 生成 XSD）②选择适配器模式 ③开发 <b>WSDL 服务契约</b> ④生成 Stub / Proxy 代码 ⑤实现适配器业务逻辑。</li><li>典型案例 <b>HIS ↔ LIS</b>：HIS 开医嘱/看报告，经 Web 服务适配器以 SOAP 传输；LIS 接收、解析、验证后回传确认、执行结果与报告；HIS 接收并展示给客户端。</li></ul>
+<div class="kbox"><span class="kl">答题关键词</span><span>RIM 为核心；WSDL 定契约、SOAP 传消息；概念模型 = RIM / 消息结构 / 交互 / 应用程序角色 / Storyboard。</span></div>
+<details class="trap"><summary>易错点：RIM 不是关系数据模型，Storyboard 不是界面原型</summary><div class="trap-body">RIM 是 <b>Reference Information Model（参考信息模型）</b>，用于标准化消息与交互；Storyboard 整合消息类型、交互与应用角色以描述医疗业务用例与交互流程。案例常考「HL7 提供医疗系统互操作基础框架」这一结论。</div></details>
+</article>
+      </div>
+    </div>
+
+    <div class="sec-block wide">
+      <div class="group-label">12.4.3 · 以服务为中心的企业整合</div>
+      <div class="cards single">
+      <article class="card reveal" id="c17" data-freq="2" data-type="mc case essay">
+  <div class="card-top">
+    <span class="card-no">17</span>
+    <div class="card-title"><h3>以服务为中心的企业整合</h3><span class="ref">12.4.3 以服务为中心的企业整合</span></div>
+    <span class="stars">★★<span class="off">★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><span class="tag essay">论文</span><button class="mbtn">标记掌握</button></div>
+
+<p>案例背景：某航空公司遗留系统繁杂——主机 <b>TPF / IMS</b>、UNIX、.NET，汇编 / COBOL / PRO*C 等技术栈异构；已有集成为 <b>Information Hub + 点到点集成</b>。</p>
+<div class="sub-h"><i>01</i> 存在问题与目标</div>
+<ul><li>Hub 基于主机，开放系统难以使用；事件支持弱；点到点耦合高；业务协作<b>硬编码</b>，成本高、复用差。</li><li>目标：以 <b>Ramp Coordination</b>（协调飞机起降前后地面作业）流程实现 <b>SOA 集成</b>，把业务活动抽象为可重用服务，通过流程服务的编排能力降低流程集成成本。</li></ul>
+<div class="sub-h"><i>02</i> 案例四步与关键结论</div>
+<div class="tbl-scroll"><table><thead><tr><th>步骤</th><th>内容</th></tr></thead><tbody>
+<tr><td><b>业务环境分析</b></td><td>三类航班流程：Short Turn Around（短停往返）、Arrival Only（隔夜到达）、Departure Only（清晨始发）；流程相似、活动共享，适合服务化编排</td></tr>
+<tr><td><b>服务建模</b></td><td>方法 <span class="hl">CBM（组件化业务建模）+ SOMA（面向服务的建模与架构）</span>；确定服务模型与实现方式</td></tr>
+<tr><td><b>IT 环境分析</b></td><td>描绘流程与周围系统交互及现有系统取数方式；航班调度系统为事件源，通过<b>粗粒度业务对象 + 信息服务</b>统一访问遗留系统（订票 TPF、机务人员 IMS、机票管理 Oracle）</td></tr>
+<tr><td><b>高层架构设计</b></td><td>架构元素含<b>信息服务</b>、企业服务总线中的<b>事件服务</b>、<b>流程服务</b>、<b>传输服务</b>及其工作关系</td></tr>
+</tbody></table></div>
+<div class="kbox"><span class="kl">答题关键词</span><span>CBM + SOMA；服务抽象 + 流程编排 + ESB 事件解耦；四步：业务环境分析 → 服务建模 → IT 环境分析 → 高层架构设计。</span></div>
+<details class="trap"><summary>易错点：点到点集成与总线集成的取舍</summary><div class="trap-body">本案例的痛点正是点到点集成<b>耦合高、复用差、事件支持弱</b>，解法是用企业服务总线（事件服务、流程服务、传输服务）解耦。SOA 的完整定义与 ESB 技术细节在第 15 章，本章考的是<b>整合案例的步骤与思路</b>。</div></details>
+</article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 对比汇总 ================= -->
+<section id="compare">
+  <div class="sec-head"><span class="no">SEC.02</span><h2>对比汇总</h2><span class="sub">全章对比表集中区 · C1 – C3 · 模型、框架与 ADM 阶段必背</span></div>
+  <div class="sec-rule"></div>
+  <div class="cards">
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C1</span>
+        <div class="card-title"><h3>信息系统常用 4 种架构模型对照（必背表）</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>模型</th><th>典型结构</th><th>要点</th><th>适用场景</th></tr></thead>
+        <tbody><tr><td><b>单机应用模式</b></td><td>运行在一台物理机器上的独立应用程序</td><td>最简单的软件结构；可以是多进程/多线程；以数据处理为核心</td><td>单用户、本地数据处理</td></tr><tr><td><b>客户机/服务器模式</b></td><td>两层 C/S、三层 C/S、B/S、多层 C/S/B/S、MVC</td><td>信息系统中最常见；客户端与服务器间通过 TCP/UDP 请求应答；中间件层提升并发、转发、安全</td><td>绝大多数企业应用</td></tr><tr><td><b>面向服务架构 SOA 模式</b></td><td>两个多层 C/S 应用系统相互通信；Web Service</td><td>本质是消息机制或 RPC；服务是能提供一组整体功能的独立应用系统；实践含异构集成、同构聚合、联邦架构</td><td>跨系统互操作、异构集成</td></tr><tr><td><b>企业数据交换总线</b></td><td>各应用系统经数据交换总线交互</td><td>不同企业应用间信息交换的公共通道；实质是连接器 Connector；按配置/消息头接收分发数据、请求、回复</td><td>大型企业多系统互连</td></tr></tbody>
+      </table></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C2</span>
+        <div class="card-title"><h3>企业信息系统总体框架 × EII 三类基础设施</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>层次</th><th>组成部分</th><th>主要内容</th><th>作用与定位</th></tr></thead>
+        <tbody><tr><td>第一层</td><td><b>战略系统</b></td><td>与战略制定、高层决策有关的管理活动及计算机辅助系统；高层决策支持、长期/短期规划</td><td>对应战略管理层；向业务系统提重组要求，向应用系统提集成要求</td></tr><tr><td>第二层</td><td><b>业务系统</b></td><td>由物质、能量、信息、人员组成；生产/销售/采购/人事/会计等；业务过程 → 业务活动</td><td>对应战术管理层；开展 BPR 流程优化重组，为应用开发确定稳定数据基础</td></tr><tr><td>第二层</td><td><b>应用系统</b></td><td>应用软件部分：TPS、MIS、DSS、ES、OAS、CAD/CAPP/CAM、MRPⅡ 等；含界面与功能实现</td><td>对应战术管理层；为业务控制提供计算机实现手段</td></tr><tr><td>第三层</td><td><b>企业信息基础设施 EII</b></td><td>技术基础设施 / 信息资源设施 / 管理基础设施</td><td>对应运行管理层；为上层提供数据支持，为业务重组提供技术与管理平台</td></tr></tbody>
+      </table></div>
+    </article>
+
+    <article class="card wide reveal cmp">
+      <div class="card-top">
+        <span class="card-no">C3</span>
+        <div class="card-title"><h3>ADM 全生命周期十阶段 × 主要活动（案例填表套路）</h3></div>
+      </div>
+      <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span></div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>阶段</th><th>核心活动</th><th>答题关键词</th></tr></thead>
+        <tbody><tr><td>准备阶段</td><td>定义组织机构、特定的架构框架、架构原则和工具</td><td>定制框架与原则</td></tr><tr><td>需求管理</td><td>识别、保管和交付需求，相关联阶段按优先级处理需求</td><td>流程中心 · 贯穿所有阶段</td></tr><tr><td>A 架构愿景</td><td>设置范围/约束/期望；定义利益相关者、确认业务上下文、创建架构工作说明书、取得批准</td><td>架构工作说明书</td></tr><tr><td>B 业务架构</td><td>开发基线架构、目标架构，执行差距分析</td><td>静态特征 + 动态特征</td></tr><tr><td>C 信息系统架构</td><td>开发基线架构、目标架构，执行差距分析；含数据架构与应用架构设计</td><td>信息与应用及其关系</td></tr><tr><td>D 技术架构</td><td>开发基线架构、目标架构，执行差距分析；硬件、软件、通信技术</td><td>定义物理实现</td></tr><tr><td>E 机会和解决方案</td><td>确定主要实施项目、纳入过渡架构、决定途径、评估优先级、识别相依性</td><td>第一个关注实施</td></tr><tr><td>F 迁移规划</td><td>绩效分析与风险评估，制订详细实施和迁移计划</td><td>基线 → 目标</td></tr><tr><td>G 实施治理</td><td>定义架构限制、架构监督、发布架构合同、监测符合性</td><td>架构契约</td></tr><tr><td>H 架构变更管理</td><td>持续监测与变更管理流程，响应企业需求、最大化业务价值</td><td>受控变更</td></tr></tbody>
+      </table></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 图解 ================= -->
+<section id="diagrams">
+  <div class="sec-head"><span class="no">SEC.03</span><h2>两张必考图</h2><span class="sub">企业信息系统总体框架 · ADM 全生命周期迭代</span></div>
+  <div class="sec-rule"></div>
+  <div class="diagrams">
+    <div class='dpanel reveal'><h3>企业信息系统总体框架</h3><p class='dsub'>战 → 业/应 → 基 · 多维度、分层次、高度集成化的 ISA 模型</p>
+      <svg viewBox='0 0 460 320' role='img' aria-label='企业信息系统总体框架'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+        <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
+        <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>战略系统</text>
+        <text x='230' y='65' text-anchor='middle' class='svg-small'>战略制定与高层决策 · 提出重组与集成要求</text>
+        <line x1='230' y1='76' x2='230' y2='98' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='98' width='320' height='52' rx='10' fill='#101c33' stroke='#ffb224' stroke-width='1.5'/>
+        <text x='230' y='121' text-anchor='middle' class='svg-label' font-weight='700'>业务系统</text>
+        <text x='230' y='139' text-anchor='middle' class='svg-small'>生产销售采购人事 · BPR 输出稳定数据基础</text>
+        <line x1='230' y1='150' x2='230' y2='172' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='172' width='320' height='52' rx='10' fill='#101c33' stroke='#8f7bff' stroke-width='1.5'/>
+        <text x='230' y='195' text-anchor='middle' class='svg-label' font-weight='700'>应用系统</text>
+        <text x='230' y='213' text-anchor='middle' class='svg-small'>TPS / MIS / DSS / OAS 等应用软件部分</text>
+        <line x1='230' y1='224' x2='230' y2='246' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='246' width='320' height='52' rx='10' fill='#101c33' stroke='#3ddc97' stroke-width='1.5'/>
+        <text x='230' y='269' text-anchor='middle' class='svg-label' font-weight='700'>企业信息基础设施 EII</text>
+        <text x='230' y='287' text-anchor='middle' class='svg-small'>技术 / 信息资源 / 管理 三类基础设施</text>
+      </svg>
+    </div>
+
+    <div class='dpanel reveal'><h3>ADM 全生命周期迭代</h3><p class='dsub'>环形迭代 · 需求管理居中 · B/C/D 均为「基线 → 目标 → 差距」</p>
+      <svg viewBox='0 0 460 394' role='img' aria-label='ADM 全生命周期迭代'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+        <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
+        <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>准备 + 需求管理</text>
+        <text x='230' y='65' text-anchor='middle' class='svg-small'>定组织机构/框架/原则 · 需求识别保管交付</text>
+        <line x1='230' y1='76' x2='230' y2='98' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='98' width='320' height='52' rx='10' fill='#101c33' stroke='#ffb224' stroke-width='1.5'/>
+        <text x='230' y='121' text-anchor='middle' class='svg-label' font-weight='700'>A 架构愿景</text>
+        <text x='230' y='139' text-anchor='middle' class='svg-small'>范围约束期望 · 架构工作说明书</text>
+        <line x1='230' y1='150' x2='230' y2='172' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='172' width='320' height='52' rx='10' fill='#101c33' stroke='#8f7bff' stroke-width='1.5'/>
+        <text x='230' y='195' text-anchor='middle' class='svg-label' font-weight='700'>B / C / D 架构开发</text>
+        <text x='230' y='213' text-anchor='middle' class='svg-small'>业务 → 信息系统（数据+应用）→ 技术</text>
+        <line x1='230' y1='224' x2='230' y2='246' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='246' width='320' height='52' rx='10' fill='#101c33' stroke='#3ddc97' stroke-width='1.5'/>
+        <text x='230' y='269' text-anchor='middle' class='svg-label' font-weight='700'>E / F 机会与迁移</text>
+        <text x='230' y='287' text-anchor='middle' class='svg-small'>实施项目与过渡架构 · 详细迁移计划</text>
+        <line x1='230' y1='298' x2='230' y2='320' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='320' width='320' height='52' rx='10' fill='#101c33' stroke='#f46bcb' stroke-width='1.5'/>
+        <text x='230' y='343' text-anchor='middle' class='svg-label' font-weight='700'>G / H 治理与变更</text>
+        <text x='230' y='361' text-anchor='middle' class='svg-small'>架构合同与监督 · 受控变更管理</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 口诀 ================= -->
+<section id="mnemonics">
+  <div class="sec-head"><span class="no">SEC.04</span><h2>考前口诀速记</h2><span class="sub">进考场前 3 分钟扫一遍</span></div>
+  <div class="sec-rule"></div>
+  <div class="mn-grid">
+    <div class="mn reveal"><h4>ISA 定义六点</h4><div class="verse">抽象结构在，元素基础决</div><p>架构是抽象、是结构组合、系统必然存在架构、元素及行为集合构成内容、具有基础性（复用与深远影响）、隐含架构师的决策。</p></div>
+    <div class="mn reveal"><h4>物理 × 逻辑</h4><div class="verse">集中分布，横纵纵横</div><p>物理结构看硬件空间分布：集中式/分布式；逻辑结构是功能综合体，综合方式横向、纵向、纵横综合。</p></div>
+    <div class="mn reveal"><h4>4 种架构模型</h4><div class="verse">单机客服，服务总线</div><p>单机应用模式、客户机/服务器模式（含 B/S、MVC）、SOA 模式、企业数据交换总线；MVC 属于 C/S 家族不是第 5 种模型。</p></div>
+    <div class="mn reveal"><h4>总体框架</h4><div class="verse">战业应基，技资管</div><p>战略系统、业务系统、应用系统、企业信息基础设施；EII 又分技术、信息资源、管理三类基础设施。</p></div>
+    <div class="mn reveal"><h4>TOGAF 六组件</h4><div class="verse">方法指南内容，连续参考能力</div><p>ADM、ADM 指南和技术、架构内容框架、企业连续体和工具、TOGAF 参考模型、架构能力框架；核心思想是模块化架构、内容框架、扩展指南、架构风格。</p></div>
+    <div class="mn reveal"><h4>ADM 十阶段</h4><div class="verse">准愿业信技，机迁实变</div><p>准备/需求管理、架构愿景、业务架构、信息系统架构、技术架构、机会和解决方案、迁移规划、实施治理、架构变更管理；需求管理是中心，三级迭代。</p></div>
+    <div class="mn reveal"><h4>信息化与价值</h4><div class="verse">四内六素两模式，期望反作用催化</div><p>信息化内涵四方面、体系六要素、数据导向/流程导向两模式；价值模型三要素是价值期望值、反作用力、变革催化剂。</p></div>
+  </div>
+</section>
+
+<!-- ================= 自测 ================= -->
+<section id="quiz">
+  <div class="sec-head"><span class="no">SEC.05</span><h2>考点自测 · 21 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
+  <div class="sec-rule"></div>
+  <div class="quiz-shell reveal">
+    <div class="quiz-head">
+      <span class="qno" id="quizNo">QUESTION 01 / 21</span>
+      <div class="quiz-track"><i id="quizTrack"></i></div>
+      <span class="quiz-best" id="quizBest"></span>
+    </div>
+    <div id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ================= 论文 ================= -->
+<section id="essay">
+  <div class="sec-head"><span class="no">SEC.06</span><h2>论文专题备考</h2><span class="sub">论题方向：「论信息系统架构设计及其应用」</span></div>
+  <div class="sec-rule"></div>
+  <div class="essay-grid">
+    <div class="epanel reveal"><h3><span class="eb"></span>本章与论文的关联</h3><ul><li>本章理论性强，是论文写作的优质素材：可按「战略系统 → 业务系统 → 应用系统 → 企业信息基础设施」的 ISA 总体框架描述项目背景与架构全貌，用架构风格与 4 种架构模型说明选型，用 ADM 迭代（准备 → 愿景 → B/C/D → E/F → G/H）与 CSF/SST/BSP 总体规划方法说明设计过程，最后结合三个案例的思路谈落地效果。</li></ul></div>
+    <div class="epanel reveal"><h3><span class="eb"></span>写作提分要点</h3><ul>
+        <li><b>项目要真实具体</b>：给出行业、系统规模、遗留系统与集成痛点，说明为何需要做企业级信息系统架构设计，而不是只写某个模块的技术方案。</li>
+        <li><b>术语要用教材口径</b>：ISA 两个层次、三个权威定义与六点理解、物理/逻辑结构、架构风格 5 大类、4 种架构模型、战业应基总体框架、TOGAF 六组件、ADM 十阶段、CSF/SST/BSP，避免通篇只谈微服务等辅导资料扩展概念。</li>
+        <li><b>体现架构师权衡</b>：写清为何选集中式或分布式、C/S 还是 B/S、数据导向还是流程导向架构，以及架构级别软件重用与柔性（稳定成分支撑变化部分）的取舍依据。</li>
+        <li><b>过程要可追溯</b>：用 ADM「基线架构 → 目标架构 → 差距分析」三板斧与需求管理贯穿所有阶段，说明架构愿景、迁移规划、实施治理与变更管理在项目中的对应动作。</li>
+        <li><b>量化效果与反思</b>：给出复用率、集成成本、上线周期等可信数字；坦承 1~2 点不足（如点到点耦合、事件支持弱）与改进方向，呼应 12.4.3 案例结论。</li>
+      </ul></div>
+  </div>
+</section>
+
+<footer>
+  <div class="frule"></div>
+  CH.12 · INFORMATION SYSTEM ARCHITECTURE · 依据《系统架构设计师教程（第2版）》第12章整理 · 单文件离线可用 · 进度保存在本机浏览器
+</footer>
+</div>
+
+<!-- ================= 右侧笔记栏 ================= -->
+<button class="note-toggle" id="noteToggle" type="button" title="展开 / 收起笔记"><b>✎</b><span>笔记</span></button>
+<aside class="note-panel" id="notePanel" aria-label="考点笔记">
+  <div class="np-head">
+    <div class="np-title"><b>我的笔记</b></div>
+    <button class="np-close" id="npClose" type="button" title="收起">✕</button>
+  </div>
+  <div class="np-body">
+    <div class="np-item"><div class="np-label"><b>一</b></div><div class="np-note" data-note="n1"></div></div>
+    <div class="np-item"><div class="np-label"><b>二</b></div><div class="np-note" data-note="n2"></div></div>
+    <div class="np-item"><div class="np-label"><b>三</b></div><div class="np-note" data-note="n3"></div></div>
+    <div class="np-item"><div class="np-label"><b>四</b></div><div class="np-note" data-note="n4"></div></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* ---------- 掌握进度 ---------- */
+var LS_KEY="arch12-mastered", LS_BEST="arch12-quiz-best";
+function loadSet(){try{return new Set(JSON.parse(localStorage.getItem(LS_KEY)||"[]"))}catch(e){return new Set()}}
+var mastered=loadSet();
+var cards=$$("#points .card");
+function saveMastered(){try{localStorage.setItem(LS_KEY,JSON.stringify(Array.from(mastered)))}catch(e){}}
+function refreshProgress(){
+  var n=0;cards.forEach(function(c){if(mastered.has(c.id))n++});
+  var total=cards.length,pct=total?Math.round(n/total*100):0;
+  $("#navBar").style.width=pct+"%";
+  $("#navPct").textContent=pct+"%";
+  $("#ringPct").textContent=pct+"%";
+  $("#ringFg").style.strokeDashoffset=(282.7*(1-pct/100)).toFixed(1);
+}
+function syncCard(card){
+  var on=mastered.has(card.id);
+  card.classList.toggle("mastered",on);
+  var btn=card.querySelector(".mbtn");
+  if(btn)btn.textContent=on?"✓ 已掌握":"标记掌握";
+}
+cards.forEach(function(card){
+  syncCard(card);
+  var btn=card.querySelector(".mbtn");
+  btn.addEventListener("click",function(){
+    if(mastered.has(card.id)){mastered.delete(card.id)}
+    else{mastered.add(card.id);toast("已标记掌握："+card.querySelector("h3").textContent)}
+    saveMastered();syncCard(card);refreshProgress();applyFilters();
+  });
+});
+refreshProgress();
+
+/* ---------- Toast ---------- */
+var toastTimer=null;
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200);
+}
+
+/* ---------- 筛选 / 搜索 ---------- */
+var state={type:"all",freq:"all",q:"",unmastered:false};
+function applyFilters(){
+  var shown=0;
+  cards.forEach(function(c){
+    var ok=true;
+    if(state.type!=="all"&&c.dataset.type.indexOf(state.type)<0)ok=false;
+    if(ok&&state.freq!=="all"&&c.dataset.freq!==state.freq)ok=false;
+    if(ok&&state.unmastered&&mastered.has(c.id))ok=false;
+    if(ok&&state.q&&c.textContent.toLowerCase().indexOf(state.q)<0)ok=false;
+    c.style.display=ok?"":"none";
+    if(ok)shown++;
+  });
+  $$("#points .sec-block").forEach(function(b){
+    var any=Array.prototype.some.call(b.querySelectorAll(".card"),function(c){return c.style.display!=="none"});
+    b.style.display=any?"":"none";
+  });
+  $("#countNote").textContent="显示 "+shown+" / "+cards.length;
+  var es=$("#emptyState");if(es)es.style.display=shown?"none":"block";
+}
+$("#searchInput").addEventListener("input",function(e){
+  state.q=e.target.value.trim().toLowerCase();applyFilters();
+});
+function bindFilter(id,key){
+  $("#"+id).addEventListener("click",function(e){
+    var b=e.target.closest(".fbtn");if(!b)return;
+    state[key]=b.dataset.v;
+    $$("#"+id+" .fbtn").forEach(function(x){x.classList.toggle("on",x===b)});
+    applyFilters();
+  });
+}
+bindFilter("typeFilter","type");bindFilter("freqFilter","freq");
+$("#unmasteredBtn").addEventListener("click",function(){
+  state.unmastered=!state.unmastered;
+  this.classList.toggle("armed",false);
+  this.style.color=state.unmastered?"var(--cyan)":"";
+  this.style.borderColor=state.unmastered?"var(--cyan)":"";
+  this.textContent=state.unmastered?"✓ 只看未掌握":"只看未掌握";
+  applyFilters();
+});
+
+/* ---------- 展开/收起易错点 ---------- */
+var expanded=false;
+$("#expandBtn").addEventListener("click",function(){
+  expanded=!expanded;
+  $$("details.trap").forEach(function(d){d.open=expanded});
+  this.textContent=expanded?"收起全部易错点":"展开全部易错点";
+});
+
+/* ---------- 清空进度（两步确认） ---------- */
+var resetArmed=false,resetTimer=null;
+$("#resetBtn").addEventListener("click",function(){
+  var b=this;
+  if(!resetArmed){
+    resetArmed=true;b.classList.add("armed");b.textContent="确认清空？";
+    resetTimer=setTimeout(function(){resetArmed=false;b.classList.remove("armed");b.textContent="清空进度"},2600);
+    return;
+  }
+  clearTimeout(resetTimer);resetArmed=false;b.classList.remove("armed");b.textContent="清空进度";
+  mastered.clear();saveMastered();cards.forEach(syncCard);refreshProgress();applyFilters();
+  toast("复习进度已清空");
+});
+
+/* ---------- 打印 ---------- */
+var printOpenState=[];
+window.addEventListener("beforeprint",function(){
+  printOpenState=$$("details.trap").map(function(d){return d.open});
+  $$("details.trap").forEach(function(d){d.open=true});
+});
+window.addEventListener("afterprint",function(){
+  $$("details.trap").forEach(function(d,i){d.open=!!printOpenState[i]});
+});
+$("#printBtn").addEventListener("click",function(){window.print()});
+
+/* ---------- 章节地图跳转 ---------- */
+$("#chmap").addEventListener("click",function(e){
+  var chip=e.target.closest(".chip");if(!chip)return;
+  var card=document.getElementById(chip.dataset.go);if(!card)return;
+  if(card.classList.contains("card")&&card.style.display==="none"){
+    state={type:"all",freq:"all",q:"",unmastered:false};
+    $("#searchInput").value="";
+    $$("#typeFilter .fbtn,#freqFilter .fbtn").forEach(function(x){x.classList.toggle("on",x.dataset.v==="all")});
+    var ub=$("#unmasteredBtn");ub.textContent="只看未掌握";ub.style.color="";ub.style.borderColor="";
+    applyFilters();
+  }
+  card.classList.add("in");
+  var tb=document.querySelector(".toolbar"),tbH=(card.closest("#points")&&tb&&getComputedStyle(tb).position==="sticky")?tb.offsetHeight:0;
+  window.scrollTo({top:card.getBoundingClientRect().top+window.scrollY-document.querySelector("nav").offsetHeight-tbH-12,behavior:"smooth"});
+  if(card.classList.contains("card")){
+    card.style.borderColor="var(--cyan)";
+    setTimeout(function(){card.style.borderColor=""},1600);
+  }
+});
+
+/* ---------- 滚动显现 ---------- */
+if("IntersectionObserver" in window){
+  var ro=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}});
+  },{threshold:.08});
+  $$(".reveal").forEach(function(el){ro.observe(el)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- 导航 scroll-spy ---------- */
+var navAs=$$("#navLinks a");
+var secs=navAs.map(function(a){return document.querySelector(a.getAttribute("href"))});
+function spy(){
+  var y=window.scrollY+90,idx=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)idx=secs.length-1;
+  navAs.forEach(function(a,i){a.classList.toggle("active",i===idx)});
+}
+window.addEventListener("scroll",spy,{passive:true});spy();
+
+/* ---------- 自测题库 ---------- */
+var QUESTIONS=[
+ {"tag": "ISA 定义", "q": "按教材本章采用的定义，信息系统架构是系统的一个（或多个）结构，其组成不包括（ ）。", "o": ["软件元素", "元素的外部可见属性", "元素之间的关系", "元素内部具体实现细节"], "a": 3, "e": "定义 1：ISA 是系统的一个或多个结构，由软件元素、元素的外部可见属性及它们之间的关系组成。定义强调外部可见属性，仅与内部具体实现有关的细节不属于架构。"},
+ {"tag": "定义六点", "q": "关于「任何软件都存在架构，但不一定有对该架构的具体表达文档」，下列说法正确的是（ ）。", "o": ["没有架构文档的系统就没有架构", "架构独立于对架构的描述而存在", "一个结构即可代表大型信息系统架构", "架构文档是架构成立的必要条件"], "a": 1, "e": "六点理解之一：系统必然存在架构，无论是否存在抽象、模型和具体的描述文档；架构由多个结构组成，个别结构一般不能代表大型 ISA。"},
+ {"tag": "架构风格", "q": "信息系统架构设计的核心问题是（ ）。", "o": ["能否实现架构级别的软件重用", "能否缩短代码编写时间", "能否统一数据库选型", "能否消除所有需求变更"], "a": 0, "e": "12.2.1 明确：核心问题是能否使用重复的信息系统架构模式，即能否达到架构级别的软件重用；架构风格为这种大粒度重用提供可能。"},
+ {"tag": "物理结构", "q": "通过计算机网络把不同地点的硬件、软件、数据等资源联系在一起实现资源共享，且扩展方便、安全性好，但标准不易统一、协调困难的是（ ）。", "o": ["集中式结构", "分布式结构", "横向综合", "纵向综合"], "a": 1, "e": "物理结构分集中式与分布式：分布式适应现代企业管理发展趋势、可按应用需求配置资源、扩展方便、安全性好，缺点是标准不易统一、协调困难。横向/纵向综合属于逻辑结构。"},
+ {"tag": "逻辑结构", "q": "从信息模型和处理模型两方面着手，做到信息集中共享、程序尽量模块化，并建立公用数据库和统一信息处理系统，属于（ ）。", "o": ["横向综合", "纵向综合", "纵横综合", "集中式结构"], "a": 2, "e": "纵横综合：从信息模型和处理模型两方面全面综合，实现信息集中共享、程序模块化，提取通用部分建立公用数据库与统一信息处理系统。"},
+ {"tag": "一般原理", "q": "信息系统架构的一般原理可概括为（ ）。", "o": ["把所有组件都做成可替换的", "析出相对稳定的组成成分与关系，支撑相对变化较多部分的重新组织，使系统具有柔性", "尽量增加层次以提升性能", "由技术架构决定业务架构"], "a": 1, "e": "架构含组成成分与成分之间关系两个基本部分；在相对稳定部分支持下对变化较多部分重新组织，使信息系统对环境变化具有一定适应能力，即柔性。"},
+ {"tag": "4 种架构模型", "q": "下列哪一项不属于教材 12.2.4 列出的信息系统常用 4 种架构模型（ ）。", "o": ["单机应用模式", "客户机/服务器模式", "MVC 模式", "企业数据交换总线"], "a": 2, "e": "4 种模型为单机应用模式、客户机/服务器模式、SOA 模式、企业数据交换总线。MVC 归在客户机/服务器模式内讲，B/S 也是三层 C/S 的典型实现，都不是独立模型。"},
+ {"tag": "C/S 家族", "q": "关于 B/S 结构与多层 C/S 结构，下列说法正确的是（ ）。", "o": ["B/S 是独立于 C/S 的第 5 种架构模型", "B/S 是三层 C/S 的一种典型实现，多层结构中的中间件层可提高并发性能与可伸缩性、转发请求处理业务逻辑并增加数据安全性", "多层 C/S 中中间件层只负责界面渲染", "两层 C/S 属于瘦客户端"], "a": 1, "e": "三层 B/S 是 Web 浏览器 + Web 服务器 + 数据库，属三层 C/S 典型实现；中间件/应用层三作用为并发性能与可伸缩性、请求转发与业务逻辑处理、增加数据安全性。两层 C/S 是胖客户端。"},
+ {"tag": "SOA 模式", "q": "教材指出面向服务架构（SOA）的本质是（ ）。", "o": ["面向对象继承", "消息机制或远程过程调用（RPC）", "集中式数据库", "统一编程语言"], "a": 1, "e": "12.2.4：SOA 的本质是消息机制或远程过程调用（RPC），两个多层 C/S 应用系统之间需相互通信；实现可借助消息中间件、交易中间件，最典型应用模式是 Web Service（SOAP 与 WSDL）。"},
+ {"tag": "数据交换总线", "q": "企业数据交换总线的实质是（ ）。", "o": ["一台高性能数据库服务器", "称之为连接器（Connector）的软件系统，按预定义配置或消息头定义接收分发数据、请求与回复", "一种网络布线标准", "一个客户端界面框架"], "a": 1, "e": "总线是不同企业应用间信息交换的公共通道，实质为连接器软件系统，主要提供服务代理功能和服务注册表，可基于消息中间件、事务中间件、CORBA/IIOP 构建。"},
+ {"tag": "总体框架", "q": "建立有效集成的 ISA 必须考虑的四个方面是（ ）。", "o": ["战略系统、业务系统、应用系统、信息基础设施", "表现层、业务层、数据访问层、数据层", "数据、应用、技术、安全", "规划、分析、设计、实施"], "a": 0, "e": "12.2.5：战略系统、业务系统、应用系统和信息基础设施（口诀「战业应基」）。其中业务系统开展 BPR 流程优化重组，为应用开发确定稳定数据基础；EII 又分技术、信息资源、管理三类基础设施。"},
+ {"tag": "TOGAF 六组件", "q": "下列不属于 TOGAF 六个组件的是（ ）。", "o": ["架构开发方法（ADM）", "架构内容框架", "业务流程重组（BPR）方法", "企业连续体和工具"], "a": 2, "e": "六组件：ADM、ADM 指南和技术、架构内容框架、企业连续体和工具、TOGAF 参考模型、架构能力框架。BPR 是干扰项（2020 下半年真题考过）；框架核心思想为模块化架构、内容框架、扩展指南、架构风格。"},
+ {"tag": "ADM 十阶段", "q": "按 ADM 全生命周期顺序，排在「架构愿景」之后、「技术架构」之前的阶段依次是（ ）。", "o": ["业务架构、信息系统架构", "机会和解决方案、迁移规划", "实施治理、架构变更管理", "需求管理、准备阶段"], "a": 0, "e": "十阶段口诀「准愿业信技，机迁实变」：准备、需求管理、A 架构愿景、B 业务架构、C 信息系统架构（应用和数据）、D 技术架构、E 机会和解决方案、F 迁移规划、G 实施治理、H 架构变更管理。"},
+ {"tag": "需求管理", "q": "关于 ADM 中的需求管理，正确的是（ ）。", "o": ["它是阶段 A 的一个子活动", "它是 ADM 流程的中心，是适用于所有阶段的动态过程", "它只在阶段 H 执行", "它由 ADM 方法自动确定范围"], "a": 1, "e": "需求管理完成对企业需求的识别、存储并把它们插入或取出相应的 ADM 阶段，处于流程中心并贯穿所有阶段；TOGAF 项目每个阶段都建立在业务需求之上并需对需求确认。另：架构活动范围须由企业自己确定，ADM 不能确定。"},
+ {"tag": "ADM 阶段活动", "q": "阶段 B、C、D 各自都包含的三个活动是（ ）。", "o": ["定义组织机构、定义架构原则、定义工具", "开发基线架构描述、开发目标架构描述、执行差距分析", "创建架构工作说明书、取得上级批准、定义利益相关者", "绩效分析、风险评估、制订迁移计划"], "a": 1, "e": "B/C/D 从业务、信息系统和技术三个层面做架构开发，每层都做「基线架构 → 目标架构 → 差距分析」。其中阶段 C 含数据架构设计与应用架构设计，可依次或并行开发。"},
+ {"tag": "信息化架构模式", "q": "关注端到端流程整合及架构对流程变化的适应度，并以 SOA 为关键方法和技术的是（ ）。", "o": ["数据导向架构", "流程导向架构", "集中式结构", "单机应用模式"], "a": 1, "e": "信息化架构两模式：数据导向架构重点在数据中心、BI，关注数据模型和数据质量；流程导向架构以 SOA 为关键方法与技术，关注端到端流程整合及对流程变化的适应度。两者无严格边界，相互配合补充。"},
+ {"tag": "生命周期与方法论", "q": "提出新系统逻辑模型、输出系统说明书，且被称为逻辑设计阶段的是（ ）。", "o": ["系统规划阶段", "系统分析阶段", "系统设计阶段", "系统实施阶段"], "a": 1, "e": "五阶段为系统规划、系统分析、系统设计、系统实施、系统运行和维护。系统分析又称逻辑设计阶段，是整个系统建设的关键阶段；系统设计又称物理设计阶段。总体规划方法论主要是 CSF、SST、BSP。"},
+ {"tag": "总体规划方法", "q": "自上而下地识别系统目标、企业过程和数据，再自下而上地设计信息系统，这是（ ）。", "o": ["关键成功因素法 CSF", "战略目标集转化法 SST", "企业系统规划法 BSP", "征费法"], "a": 2, "e": "BSP：信息支持企业运行，自上而下识别、自下而上设计。CSF 通过识别关键成功因素找出实现目标所需关键信息集合以确定开发优先次序；SST 把组织战略目标转变为管理信息系统战略目标。"},
+ {"tag": "价值驱动", "q": "价值模型的三种基本形式（价值驱动因素）是（ ）。", "o": ["价值期望值、反作用力、变革催化剂", "功能需求、非功能需求、约束", "业务架构、应用架构、技术架构", "基线架构、目标架构、差距分析"], "a": 0, "e": "12.4.1：价值期望值（对特定功能的需求，含内容、满意度与不同级别质量实用性）、反作用力（实现期望值在实际环境中的难度）、变革催化剂（导致期望值变化的事件）。"},
+ {"tag": "HL7 案例", "q": "HL7 概念模型的核心、并可用于自动生成 XSD 的是（ ）。", "o": ["参考信息模型 RIM", "Storyboard", "应用程序角色", "SOAP 信封"], "a": 0, "e": "HL7 概念模型含 RIM、消息结构、交互、应用程序角色、Storyboard；以 RIM 为核心，标准化消息与交互。适配器开发 5 步：消息与数据类型设计（基于 RIM 生成 XSD）、选适配器模式、开发 WSDL 契约、生成 Stub/Proxy、实现业务逻辑。"},
+ {"tag": "企业整合案例", "q": "12.4.3 以服务为中心的企业整合案例中，服务建模采用的方法是（ ）。", "o": ["CSF + SST", "CBM + SOMA", "BSP + BPR", "RIM + WSDL"], "a": 1, "e": "案例四步：业务环境分析（Ramp Coordination 及三类航班流程）→ 服务建模（CBM 组件化业务建模 + SOMA 面向服务的建模与架构）→ IT 环境分析 → 高层架构设计（信息服务、事件服务、流程服务、传输服务）。"}
+];
+var quiz={order:[],idx:0,score:0,answered:false,wrong:[]};
+function bestScore(){try{return parseInt(localStorage.getItem(LS_BEST)||"-1",10)}catch(e){return -1}}
+function showBest(){
+  var b=bestScore();
+  $("#quizBest").textContent=b>=0?("最佳记录 "+b+" / "+QUESTIONS.length):"尚无记录";
+}
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+function startQuiz(){
+  quiz.order=shuffle(QUESTIONS.map(function(_,i){return i}));
+  quiz.idx=0;quiz.score=0;quiz.answered=false;quiz.wrong=[];
+  showBest();renderQ();
+}
+function renderQ(){
+  var q=QUESTIONS[quiz.order[quiz.idx]];
+  quiz.answered=false;
+  $("#quizNo").textContent="QUESTION "+String(quiz.idx+1).padStart(2,"0")+" / "+QUESTIONS.length;
+  $("#quizTrack").style.width=(quiz.idx/QUESTIONS.length*100)+"%";
+  var html='<div class="q-text"><span class="qtag">'+q.tag+'</span>'+q.q+'</div><div class="opts">';
+  q.o.forEach(function(opt,i){
+    html+='<button class="opt" data-i="'+i+'"><span class="ol">'+"ABCD"[i]+'</span><span>'+opt+'</span></button>';
+  });
+  html+='</div><div class="q-explain" id="qExplain"></div><button class="q-next" id="qNext">'+
+    (quiz.idx===QUESTIONS.length-1?"查看结果 →":"下一题 →")+'</button>';
+  $("#quizBox").innerHTML=html;
+}
+function renderResult(){
+  $("#quizNo").textContent="RESULT";
+  $("#quizTrack").style.width="100%";
+  var s=quiz.score,n=QUESTIONS.length,pct=Math.round(s/n*100);
+  if(s>bestScore()){try{localStorage.setItem(LS_BEST,String(s))}catch(e){}}
+  showBest();
+  var color=pct>=90?"var(--green)":pct>=70?"var(--cyan)":pct>=50?"var(--amber)":"var(--red)";
+  var msg=pct>=90?"<b>稳了！</b>本章考点已基本拿下，考前再扫一遍口诀即可。":
+          pct>=70?"<b>不错。</b>把错题对应的考点卡再过一遍，重点看易错点。":
+          pct>=50?"<b>及格边缘。</b>建议回到考点精讲，优先复习 ★★★ 卡片。":
+          "<b>需要回炉。</b>先通读考点精讲与两张必考图，再来一轮。";
+  var html='<div class="quiz-result"><div class="score" style="color:'+color+'">'+s+'<small> / '+n+'</small></div>'+
+    '<div class="rmsg">'+msg+'</div>';
+  if(quiz.wrong.length){
+    html+='<div class="rwrong">';
+    quiz.wrong.forEach(function(w){
+      html+='<div class="rw"><b>✗ '+w.tag+'</b> · '+w.q+'<br><span class="ca">正确答案：'+"ABCD"[w.a]+'. '+w.o[w.a]+'</span></div>';
+    });
+    html+='</div>';
+  }
+  html+='<button class="q-next show" id="qRestart">↻ 再练一轮（题目乱序）</button></div>';
+  $("#quizBox").innerHTML=html;
+}
+$("#quizBox").addEventListener("click",function(e){
+  var opt=e.target.closest(".opt");
+  if(opt&&!quiz.answered){
+    var q=QUESTIONS[quiz.order[quiz.idx]];
+    var pick=parseInt(opt.dataset.i,10);
+    quiz.answered=true;
+    var ok=pick===q.a;
+    if(ok)quiz.score++;else quiz.wrong.push(q);
+    $$("#quizBox .opt").forEach(function(b){
+      b.disabled=true;
+      var i=parseInt(b.dataset.i,10);
+      if(i===q.a)b.classList.add("correct");
+      else if(i===pick)b.classList.add("wrong");
+    });
+    var ex=$("#qExplain");
+    ex.innerHTML='<span class="verdict '+(ok?"ok":"no")+'">'+(ok?"✓ 回答正确":"✗ 回答错误")+'</span><b>解析：</b>'+q.e;
+    ex.classList.add("show");
+    $("#qNext").classList.add("show");
+    $("#quizTrack").style.width=((quiz.idx+1)/QUESTIONS.length*100)+"%";
+    return;
+  }
+  if(e.target.closest("#qNext")){
+    quiz.idx++;
+    if(quiz.idx>=QUESTIONS.length)renderResult();else renderQ();
+    return;
+  }
+  if(e.target.closest("#qRestart"))startQuiz();
+});
+startQuiz();
+applyFilters();
+/* ---------- 右侧笔记：仅负责展开/收起，内容直接写在 HTML 的 .np-note 里 ---------- */
+function setNotesOpen(on){document.body.classList.toggle("notes-open",on)}
+$("#noteToggle").addEventListener("click",function(){setNotesOpen(!document.body.classList.contains("notes-open"))});
+$("#npClose").addEventListener("click",function(){setNotesOpen(false)});
+setNotesOpen(window.innerWidth>=1400);
+
+})();
+</script>
+</body>
+</html>

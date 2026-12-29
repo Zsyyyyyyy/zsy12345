@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>目录结构导引 · 系统架构设计师教程（第2版）</title>
+<meta name="description" content="系统架构设计师教程（第2版）目录结构导引：上下篇划分逻辑、章节递进链条、各类架构风格与垂直领域、每章内部固定模板与复习路径。">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+:root{
+  --bg:#070d1a; --surface:#0c1526; --surface2:#101c33; --overlay:#152441;
+  --line:#1c3054; --line2:#27406e;
+  --ink:#dce8ff; --muted:#8ba1c9; --faint:#5c7099;
+  --blue:#3f8cff; --cyan:#2fd4f5; --amber:#ffb224; --magenta:#f46bcb;
+  --green:#3ddc97; --red:#ff6b6b; --violet:#8f7bff;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --nav-h:58px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(900px 520px at 12% -6%, rgba(63,140,255,.16), transparent 60%),
+  radial-gradient(760px 460px at 92% 4%, rgba(47,212,245,.10), transparent 60%),
+  radial-gradient(900px 600px at 50% 110%, rgba(143,123,255,.10), transparent 62%), var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background:
+  repeating-linear-gradient(0deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px),
+  repeating-linear-gradient(90deg, rgba(63,140,255,.045) 0 1px, transparent 1px 44px);
+  mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%);
+  -webkit-mask-image:radial-gradient(1200px 900px at 50% 20%, #000 30%, transparent 100%)}
+::selection{background:rgba(63,140,255,.4)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--surface)}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+a{color:var(--cyan);text-decoration:none}
+section{scroll-margin-top:calc(var(--nav-h) + 18px)}
+
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;display:flex;align-items:center;gap:14px;padding:0 20px;background:rgba(9,15,29,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--violet));font-family:var(--mono);font-weight:700;font-size:13px;color:#fff;box-shadow:0 0 18px rgba(63,140,255,.45)}
+.brand-txt{font-weight:700;font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.brand-txt small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:400;letter-spacing:1.5px}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{padding:6px 12px;border-radius:7px;font-size:13px;color:var(--muted);white-space:nowrap;transition:.18s;border:1px solid transparent}
+.nav-links a:hover{color:var(--ink);background:var(--overlay)}
+.nav-back{display:flex;align-items:center;gap:4px;flex-shrink:0;padding:6px 10px;border-radius:7px;border:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted);background:transparent;transition:.18s;white-space:nowrap}
+.nav-back:hover{color:var(--cyan);border-color:rgba(47,212,245,.5);background:rgba(47,212,245,.08)}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:60px 0 8px;flex-wrap:wrap}
+.sec-head .no{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:2px}
+.sec-head h2{font-size:25px;font-weight:800;letter-spacing:1px}
+.sec-head .sub{font-size:13px;color:var(--muted)}
+.sec-rule{height:2px;margin-bottom:22px;border-radius:1px;background:linear-gradient(90deg,var(--blue),var(--cyan) 30%,var(--violet) 60%,transparent)}
+
+header.hero{padding:calc(var(--nav-h) + 54px) 0 10px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--amber)}
+h1{font-size:clamp(28px,4.2vw,42px);line-height:1.22;font-weight:900;letter-spacing:1px}
+h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{margin-top:16px;color:var(--muted);font-size:15px;max-width:62ch}
+.hero-desc b{color:var(--ink)}
+.hero-tags{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.htag{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid;display:flex;align-items:center;gap:8px}
+.htag .dot{width:7px;height:7px;border-radius:50%}
+.htag.mc{color:var(--cyan);border-color:rgba(47,212,245,.35);background:rgba(47,212,245,.07)}
+.htag.mc .dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.htag.case{color:var(--amber);border-color:rgba(255,178,36,.35);background:rgba(255,178,36,.07)}
+.htag.case .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.htag.essay{color:var(--magenta);border-color:rgba(244,107,203,.35);background:rgba(244,107,203,.07)}
+.htag.essay .dot{background:var(--magenta);box-shadow:0 0 8px var(--magenta)}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.panel h3{font-size:15.5px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.panel h3 .tag{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:1px}
+.panel p,.panel li{font-size:13.5px;color:var(--muted)}
+.panel ul{list-style:none;margin-top:6px}
+.panel li{padding:4px 0 4px 18px;position:relative}
+.panel li::before{content:"▸";position:absolute;left:2px;color:var(--blue)}
+.panel li b{color:var(--ink)}
+
+.part-band{display:flex;align-items:center;gap:10px;margin:34px 0 14px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.5px}
+.part-band b{color:var(--green);font-weight:600;padding:2px 10px;border:1px solid rgba(61,220,151,.3);border-radius:4px;background:rgba(61,220,151,.07)}
+.part-band::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,#222 0 5px,transparent 5px 10px)}
+
+.ch-row{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.ch-row:last-child{border-bottom:none}
+.ch-num{font-family:var(--mono);font-size:12.5px;color:var(--blue);padding-top:2px}
+.ch-body{min-width:0}
+.ch-body .ch-title{font-weight:700;font-size:14px;color:var(--ink)}
+.ch-body .ch-title a{color:var(--ink)}
+.ch-body .ch-title a:hover{color:var(--cyan)}
+.ch-body .ch-note{font-size:12.8px;color:var(--muted);margin-top:2px}
+.ch-kind{display:inline-block;font-family:var(--mono);font-size:10px;border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:2px}
+.k-base{color:var(--cyan);border:1px solid rgba(47,212,245,.35);background:rgba(47,212,245,.07)}
+.k-theory{color:var(--violet);border:1px solid rgba(143,123,255,.35);background:rgba(143,123,255,.07)}
+.k-style{color:var(--amber);border:1px solid rgba(255,178,36,.35);background:rgba(255,178,36,.07)}
+.k-domain{color:var(--green);border:1px solid rgba(61,220,151,.35);background:rgba(61,220,151,.07)}
+
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.flow .node{background:var(--surface2);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;font-size:13px}
+.flow .node b{color:var(--ink)}
+.flow .node small{display:block;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.flow .arr{color:var(--blue);font-family:var(--mono)}
+
+.tbl-scroll{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:420px}
+th{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-align:left;background:var(--overlay);color:var(--cyan);padding:9px 13px;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:8px 13px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)}
+
+.kbox{border-left:3px solid var(--amber);background:rgba(255,178,36,.06);border-radius:0 9px 9px 0;padding:12px 16px;margin:16px 0;font-size:13.5px}
+.kbox .kl{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:2px;display:block;margin-bottom:4px}
+.kbox span{color:var(--ink)}
+
+.step-list{counter-reset:st;display:grid;gap:12px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.step .sn{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--overlay);font-family:var(--mono);font-size:12px;color:var(--cyan);border:1px solid var(--line2)}
+.step h4{font-size:14px;color:var(--ink);margin-bottom:2px}
+.step p{font-size:12.8px;color:var(--muted)}
+
+footer{margin:48px 0 30px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--faint);line-height:1.7}
+
+@media (max-width:820px){
+  .grid3{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .grid3{grid-template-columns:1fr}
+  .brand-txt small{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="brand-mark">⌁</div>
+    <div class="brand-txt">目录结构导引<small>SYSTEM ARCHITECT · GUIDE</small></div>
+  </div>
+  <a class="nav-back" href="arch.html" title="返回章节列表">← 目录</a>
+  <div class="nav-links">
+    <a href="#logic">整体逻辑</a>
+    <a href="#part1">上篇基础</a>
+    <a href="#part2">下篇实践</a>
+    <a href="#template">章内模板</a>
+    <a href="#path">复习路径</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= 导引总览 ================= -->
+<header class="hero" id="overview">
+  <div class="kicker">软考高级 · 系统架构设计师教程（第 2 版）</div>
+  <h1>这本书的目录，<br><span class="grad">是按考试试卷结构组织的</span></h1>
+  <p class="hero-desc">
+    全书 20 章并非按技术领域平铺罗列，而是先按<b>考试题型</b>切成上下两篇：上篇打底（上午选择题考点），下篇应用（下午案例题考点），末一章解决论文题。复习路径与做题路径基本一致：先补基础概念，再练各类架构设计，最后攻写作。
+  </p>
+  <div class="hero-tags">
+    <div class="htag mc"><span class="dot"></span>CH.01–11 上午综合知识</div>
+    <div class="htag case"><span class="dot"></span>CH.12–19 下午案例分析</div>
+    <div class="htag essay"><span class="dot"></span>CH.20 论文写作</div>
+  </div>
+</header>
+
+<!-- ================= 1. 整体逻辑 ================= -->
+<section id="logic">
+  <div class="sec-head"><span class="no">SEC.01</span><h2>整体目录逻辑</h2><span class="sub">先按试卷分块，再按知识体系递进</span></div>
+  <div class="sec-rule"></div>
+
+  <div class="grid3">
+    <div class="panel">
+      <h3>上篇 · 综合知识 <span class="tag">CH.01–11</span></h3>
+      <p>面向<b>上午选择题</b>，讲基础概念、原理与技术常识，按「平台基础 → 支撑专题 → 架构本体 → 质量与演化」递进。</p>
+    </div>
+    <div class="panel">
+      <h3>下篇 · 案例分析 <span class="tag">CH.12–19</span></h3>
+      <p>面向<b>下午案例大题</b>，先讲通用架构风格，再讲嵌入式、通信、安全、大数据等垂直领域的设计实践。</p>
+    </div>
+    <div class="panel">
+      <h3>论文写作 <span class="tag">CH.20</span></h3>
+      <p>单独一章解决<b>论文题</b>：答题结构、论题方向与写作提分要点；配套历年真题库收口练习。</p>
+    </div>
+  </div>
+
+  <div class="kbox">
+    <span class="kl">一句话思路</span>
+    <span>目录顺序 ≈ 复习顺序：<b>基础打底 → 理论建模 → 质量评估 → 风格与领域实践 → 论文写作</b>。上篇讲「是什么、为什么」，下篇讲「怎么设计、怎么落地」。</span>
+  </div>
+
+  <div class="flow">
+    <div class="node">基础平台<small>计算机/信息系统</small></div>
+    <span class="arr">→</span>
+    <div class="node">支撑专题<small>安全/工程/数据库</small></div>
+    <span class="arr">→</span>
+    <div class="node">架构理论<small>建模/质量/可靠性/演化</small></div>
+    <span class="arr">→</span>
+    <div class="node">风格实践<small>分层/云原生/SOA</small></div>
+    <span class="arr">→</span>
+    <div class="node">领域实践<small>嵌入式/通信/安全/大数据</small></div>
+  </div>
+</section>
+
+<!-- ================= 2. 上篇 ================= -->
+<section id="part1">
+  <div class="sec-head"><span class="no">SEC.02</span><h2>上篇 11 章：从基础到架构的递进链</h2><span class="sub">CH.01–11 · 选择题考点</span></div>
+  <div class="sec-rule"></div>
+
+  <div class="part-band"><b>基础平台层</b> 先把软件运行的底层与业务背景讲清</div>
+  <div class="ch-row"><div class="ch-num">CH.01</div><div class="ch-body"><div class="ch-title">绪论 <span class="ch-kind k-base">总起</span></div><div class="ch-note">架构与架构师的定义、发展历程、职责、素质与知识结构——全书总纲。</div></div></div>
+  <div class="ch-row"><div class="ch-num">CH.02</div><div class="ch-body"><div class="ch-title">计算机系统基础知识 <span class="ch-kind k-base">底层平台</span></div><div class="ch-note">处理器、存储层次、总线、操作系统、网络、嵌入式与性能等硬件平台常识。</div></div></div>
+  <div class="ch-row"><div class="ch-num">CH.03</div><div class="ch-body"><div class="ch-title">信息系统基础知识 <span class="ch-kind k-base">业务系统</span></div><div class="ch-note">信息系统组成与分类、生命周期、开发方法，以及 ERP / CRM / SCM、电子政务与电子商务。</div></div></div>
+
+  <div class="part-band"><b>支撑专题层</b> 安全、工程过程、数据等横向基础</div>
+  <div class="ch-row"><div class="ch-num">CH.04</div><div class="ch-body"><div class="ch-title">信息安全技术基础知识 <span class="ch-kind k-base">安全基础</span></div><div class="ch-note">CIA 三元组、对称/非对称加密、哈希、访问控制、数字签名与 PKI。</div></div></div>
+  <div class="ch-row"><div class="ch-num">CH.05</div><div class="ch-body"><div class="ch-title">软件工程基础知识 <span class="ch-kind k-base">开发过程</span></div><div class="ch-note">过程模型、需求工程、分析设计、白盒/黑盒测试、四类维护与配置管理。</div></div></div>
+  <div class="ch-row"><div class="ch-num">CH.06</div><div class="ch-body"><div class="ch-title">数据库设计基础知识 <span class="ch-kind k-base">数据层</span></div><div class="ch-note">数据模型、关系设计、规范化、事务与数据库建模等数据专门知识。</div></div></div>
+
+  <div class="part-band"><b>架构本体层</b> 正式进入架构师专业理论</div>
+  <div class="ch-row"><div class="ch-num">CH.07</div><div class="ch-body"><div class="ch-title">系统架构设计基础知识 <span class="ch-kind k-theory">核心理论</span></div><div class="ch-note">架构概念、建模方法、4+1 视图、架构风格与关注点分离——全书理论核心。</div></div></div>
+  <div class="ch-row"><div class="ch-num">CH.08</div><div class="ch-body"><div class="ch-title">系统质量属性与架构评估 <span class="ch-kind k-theory">质量评判</span></div><div class="ch-note">性能/可用性/安全性等质量属性，以及 ATAM、SAAM 等架构评估方法。</div></div></div>
+  <div class="ch-row"><div class="ch-num">CH.09</div><div class="ch-body"><div class="ch-title">软件可靠性基础知识 <span class="ch-kind k-theory">可靠性</span></div><div class="ch-note">可靠性模型、可用性指标与可靠性设计方法。</div></div></div>
+  <div class="ch-row"><div class="ch-num">CH.10</div><div class="ch-body"><div class="ch-title">软件架构的演化和维护 <span class="ch-kind k-theory">生命周期</span></div><div class="ch-note">架构上线后的演化、重构、维护与遗留系统改造。</div></div></div>
+  <div class="ch-row"><div class="ch-num">CH.11</div><div class="ch-body"><div class="ch-title">未来信息综合技术 <span class="ch-kind k-base">前沿拓展</span></div><div class="ch-note">新兴技术趋势，作为案例与论文的背景铺垫收尾。</div></div></div>
+
+  <div class="kbox">
+    <span class="kl">递进要点</span>
+    <span>CH.01–06 是「做软件的通用背景」，CH.07–10 才是架构师专业本体，CH.11 做前沿拓展；先有平台与工程常识，再理解架构设计与质量评估才不悬空。</span>
+  </div>
+</section>
+
+<!-- ================= 3. 下篇 ================= -->
+<section id="part2">
+  <div class="sec-head"><span class="no">SEC.03</span><h2>下篇 8 章：通用风格 → 垂直领域</h2><span class="sub">CH.12–19 · 案例题考点</span></div>
+  <div class="sec-rule"></div>
+
+  <div class="part-band"><b>通用架构风格</b> 先掌握可复用的主流架构模式</div>
+  <div class="ch-row"><div class="ch-num">CH.12</div><div class="ch-body"><div class="ch-title">信息系统架构设计 <span class="ch-kind k-style">总览</span></div><div class="ch-note">信息系统总体架构设计方法与实践，统领下篇各风格与领域。</div></div></div>
+  <div class="ch-row"><div class="ch-num">CH.13</div><div class="ch-body"><div class="ch-title">层次式架构设计 <span class="ch-kind k-style">经典风格</span></div><div class="ch-note">分层架构、关注分离、MVC/MVP/MVVM 表现层模式与数据访问模式。</div></div></div>
+  <div class="ch-row"><div class="ch-num">CH.14</div><div class="ch-body"><div class="ch-title">云原生架构设计 <span class="ch-kind k-style">现代风格</span></div><div class="ch-note">微服务、容器、Service Mesh、Serverless 与云原生演进路径。</div></div></div>
+  <div class="ch-row"><div class="ch-num">CH.15</div><div class="ch-body"><div class="ch-title">面向服务架构设计 <span class="ch-kind k-style">SOA 风格</span></div><div class="ch-note">SOA、ESB、WSDL/UDDI/SOAP、REST 与服务编排。</div></div></div>
+
+  <div class="part-band"><b>垂直领域架构</b> 再按行业/领域套方案，对应案例题场景</div>
+  <div class="ch-row"><div class="ch-num">CH.16</div><div class="ch-body"><div class="ch-title">嵌入式系统架构设计 <span class="ch-kind k-domain">领域</span></div><div class="ch-note">实时、资源受限场景下的嵌入式系统架构设计。</div></div></div>
+  <div class="ch-row"><div class="ch-num">CH.17</div><div class="ch-body"><div class="ch-title">通信系统架构设计 <span class="ch-kind k-domain">领域</span></div><div class="ch-note">通信与网络类系统的架构设计要点。</div></div></div>
+  <div class="ch-row"><div class="ch-num">CH.18</div><div class="ch-body"><div class="ch-title">安全架构设计 <span class="ch-kind k-domain">领域</span></div><div class="ch-note">把上篇 CH.04 的安全基础落到整体安全方案设计，与基础章前后呼应。</div></div></div>
+  <div class="ch-row"><div class="ch-num">CH.19</div><div class="ch-body"><div class="ch-title">大数据架构设计 <span class="ch-kind k-domain">领域</span></div><div class="ch-note">海量数据采集、存储、计算与分析的大数据架构。</div></div></div>
+
+  <div class="kbox">
+    <span class="kl">编排规律</span>
+    <span>下篇遵循「<b>通用风格（12/13/14/15）→ 垂直领域（16/17/18/19）</b>」：先学可迁移的架构模式，再按具体行业场景套用；上篇的安全等基础概念，在下篇以设计实践形式复现。</span>
+  </div>
+</section>
+
+<!-- ================= 4. 章内模板 ================= -->
+<section id="template">
+  <div class="sec-head"><span class="no">SEC.04</span><h2>每一章内部的固定编排</h2><span class="sub">统一模板 · 便于按频度和题型定位</span></div>
+  <div class="sec-rule"></div>
+
+  <p class="hero-desc" style="max-width:62ch">每一章都按同一套模块顺序展开，先给考情，再逐点精讲、横向对照、速记口诀，最后用自测题与论文专题收口。</p>
+
+  <div class="step-list" style="margin-top:18px">
+    <div class="step"><div class="sn">01</div><div><h4>考情 Hero</h4><p>考法标签（选择 / 案例 / 论文）、预估分值与本章统计，先判断这章值不值得重点投入。</p></div></div>
+    <div class="step"><div class="sn">02</div><div><h4>章节地图 chips</h4><p>按教程小节号（如 3.1、3.2）导航到各考点卡，可快速跳转到指定知识点。</p></div></div>
+    <div class="step"><div class="sn">03</div><div><h4>考点卡 cards</h4><p>定义、原理、算法逐条讲解，带考察频度星级、题型标记与「标记掌握」。</p></div></div>
+    <div class="step"><div class="sn">04</div><div><h4>对比表 comp</h4><p>易混概念横向对照（如对称 vs 非对称加密、四类维护、过程模型选型）。</p></div></div>
+    <div class="step"><div class="sn">05</div><div><h4>口诀 mn</h4><p>浓缩速记口诀，便于临场快速回忆要点。</p></div></div>
+    <div class="step"><div class="sn">06</div><div><h4>自测题 quiz</h4><p>选择题 + 答案解析，在线判分并本地保存最佳成绩。</p></div></div>
+    <div class="step"><div class="sn">07</div><div><h4>图解 diagrams</h4><p>两张结构图把抽象关系画成可视化结构，辅助理解架构脉络。</p></div></div>
+    <div class="step"><div class="sn">08</div><div><h4>论文专题 essay</h4><p>论题方向、与本章的关联及写作提分要点，衔接下午论文题。</p></div></div>
+  </div>
+
+  <div class="tbl-scroll" style="margin-top:18px">
+    <table>
+      <thead><tr><th>模块</th><th>作用</th><th>对应考试</th></tr></thead>
+      <tbody>
+        <tr><td><b>考点卡 + 对比表 + 口诀</b></td><td>概念精讲与易混辨析</td><td>上午选择题</td></tr>
+        <tr><td><b>图解 + 案例导向</b></td><td>把方案结构讲清，支撑场景分析</td><td>下午案例题</td></tr>
+        <tr><td><b>论文专题</b></td><td>论题方向与写作要点</td><td>下午论文题</td></tr>
+        <tr><td><b>自测题 + 真题库</b></td><td>检验掌握程度、留存进度</td><td>三科配套练习</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 5. 复习路径 ================= -->
+<section id="path">
+  <div class="sec-head"><span class="no">SEC.05</span><h2>建议复习路径</h2><span class="sub">顺着目录逻辑安排节奏</span></div>
+  <div class="sec-rule"></div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>第一轮 · 打底</h3>
+      <ul>
+        <li>按 <b>CH.01 → 06</b> 过基础概念，不求全背，先建立知识框架。</li>
+        <li>重点标记选择题高频考点，配合章节自测题查漏补缺。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>第二轮 · 攻理论</h3>
+      <ul>
+        <li>集中吃透 <b>CH.07–10</b>：架构建模、质量属性、评估与演化。</li>
+        <li>这部分是架构师专业本体，也是案例与论文的理论支撑。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>第三轮 · 练案例</h3>
+      <ul>
+        <li>先学 <b>CH.12–15</b> 通用风格，再刷 <b>CH.16–19</b> 领域方案。</li>
+        <li>结合真题案例，练习按场景选架构风格并说明权衡。</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>第四轮 · 写论文</h3>
+      <ul>
+        <li>对照 <b>CH.20</b> 掌握论文结构，从各章论文专题积累素材。</li>
+        <li>用历年真题限时成稿，量化效果并反思不足。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="kbox">
+    <span class="kl">提醒</span>
+    <span>目录只是骨架，复习时以<b>教材原文口径</b>为准，遇到参考架构与教材不一致的地方按真题口径核对；站点内章节与真题库可配合使用。</span>
+  </div>
+</section>
+
+<footer>
+  系统架构设计师教程（第 2 版）· 目录结构导引 · 本页为静态离线页，进度不做持久化记录。<br>
+  返回 <a href="arch.html">章节列表</a> · 进入 <a href="exams/index.html">历年真题库</a>
+</footer>
+
+</div>
+</body>
+</html>

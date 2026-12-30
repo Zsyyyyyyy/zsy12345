@@ -908,7 +908,7 @@ JAXR（Java ApI for XML Registries）：是一种Java客户机API，用于访问
   <div class="qhead"><span class="qno">第43题</span></div>
   <div class="stem"><p>给定关系R(A,B,C,D,E)与S(A,B,C,F,G)，那么与表达式</p>
 <blockquote>
-<p>$$\Pi_{1,2,4,6,7}\left(\sigma_{1&lt;6}(R \bowtie S)\right)$$</p>
+<p>Π(1,2,4,6,7) ( σ(1&lt;6) ( R ⋈ S ) )</p>
 </blockquote>
 <p>等价的SQL语句如下：</p>
 <p>SELECT（43）FROM R,S WHERE（44）；</p>
@@ -930,7 +930,7 @@ JAXR（Java ApI for XML Registries）：是一种Java客户机API，用于访问
   <div class="qhead"><span class="qno">第44题</span></div>
   <div class="stem"><p>给定关系R(A,B,C,D,E)与S(A,B,C,F,G)，那么与表达式</p>
 <blockquote>
-<p>$$\Pi_{1,2,4,6,7}\left(\sigma_{1&lt;6}(R \bowtie S)\right)$$</p>
+<p>Π(1,2,4,6,7) ( σ(1&lt;6) ( R ⋈ S ) )</p>
 </blockquote>
 <p>等价的SQL语句如下：</p>
 <p>SELECT（43）FROM R,S WHERE（44）；</p>
@@ -948,10 +948,10 @@ JAXR（Java ApI for XML Registries）：是一种Java客户机API，用于访问
 </section><section class="q" id="q45" data-i="44" data-a="B" data-judge="1">
   <div class="qhead"><span class="qno">第45题</span></div>
   <div class="stem"><p>在关系 R(A1, A2, A3) 和 S(A2, A3, A4) 上进行关系运算的 4 个等价表达式 E1、E2、E3 和 E4 如下所示：</p>
-<p>$$E_1=\pi_{A_1,A_4}\left(\sigma_{A_2&lt;&#39;2018&#39;\land A_4=&#39;95&#39;}(R\bowtie S)\right)$$</p>
-<p>$$E_2=\pi_{A_1,A_4}\left(\sigma_{A_2&lt;&#39;2018&#39;}(R)\bowtie\sigma_{A_4=&#39;95&#39;}(S)\right)$$</p>
-<p>$$E_3=\pi_{A_1,A_4}\left(\sigma_{A_2&lt;&#39;2018&#39;\land R.A_3=S.A_3\land A_4=&#39;95&#39;}(R\times S)\right)$$</p>
-<p>$$E_4=\pi_{A_1,A_4}\left(\sigma_{R.A_3=S.A_3}\left(\sigma_{A_2&lt;&#39;2018&#39;}(R)\times\sigma_{A_4=&#39;95&#39;}(S)\right)\right)$$</p>
+<p>E1 = π(A1,A4) ( σ(A2&lt;'2018' ∧ A4='95') ( R ⋈ S ) )</p>
+<p>E2 = π(A1,A4) ( σ(A2&lt;'2018')(R) ⋈ σ(A4='95')(S) )</p>
+<p>E3 = π(A1,A4) ( σ(A2&lt;'2018' ∧ R.A3=S.A3 ∧ A4='95') ( R × S ) )</p>
+<p>E4 = π(A1,A4) ( σ(R.A3=S.A3) ( σ(A2&lt;'2018')(R) × σ(A4='95')(S) ) )</p>
 <p>如果严格按照表达式运算顺序执行，则查询效率最高的是表达式（ ）。</p>
 </div>
   <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>E 1</span></button>

@@ -955,15 +955,15 @@ Singleton（单例模式）：保证一个类只有一个实例，并提供一�
   <div class="qhead"><span class="qno">第44题</span></div>
   <div class="stem"><p>给出关系R(U，F), U={A, B, C, D, E}，F={A→B, D→C, BC→E, AC→B}，求属性闭包的等式成立的是（44）。R的候选关键字为（45）。</p>
 </div>
-  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>$(A)^+_F=U$</span></button>
-<button type="button" class="opt" data-k="B"><b>B</b><span>$(B)^+_F=U$</span></button>
-<button type="button" class="opt" data-k="C"><b>C</b><span>$(AC)^+_F=U$</span></button>
-<button type="button" class="opt" data-k="D"><b>D</b><span>$(AD)^+_F=U$</span></button></div>
+  <div class="opts"><button type="button" class="opt" data-k="A"><b>A</b><span>(A)<sup>+F</sup> = U</span></button>
+<button type="button" class="opt" data-k="B"><b>B</b><span>(B)<sup>+F</sup> = U</span></button>
+<button type="button" class="opt" data-k="C"><b>C</b><span>(AC)<sup>+F</sup> = U</span></button>
+<button type="button" class="opt" data-k="D"><b>D</b><span>(AD)<sup>+F</sup> = U</span></button></div>
   <div class="ansbar">
     <button type="button" class="reveal-btn">查看答案</button>
     <span class="ansline">正确答案 <b class="ansval">D</b> </span>
   </div>
-  <div class="expl"><p>按题面函数依赖作编辑核算：$(A)^+_F={A,B}$，$(B)^+_F={B}$，$(AC)^+_F={A,B,C,E}$；而从 <code>AD</code> 出发，可依次由 <code>A→B</code>、<code>D→C</code>、<code>BC→E</code> 得到 $(AD)^+_F={A,B,C,D,E}=U$。该核算用于检查转录自洽性，不替代官方判卷依据。</p>
+  <div class="expl"><p>按题面函数依赖作编辑核算：(A)<sup>+F</sup> = {A,B}，(B)<sup>+F</sup> = {B}，(AC)<sup>+F</sup> = {A,B,C,E}；而从 <code>AD</code> 出发，可依次由 <code>A→B</code>、<code>D→C</code>、<code>BC→E</code> 得到 (AD)<sup>+F</sup> = {A,B,C,D,E} = U。该核算用于检查转录自洽性，不替代官方判卷依据。</p>
 </div>
 </section><section class="q" id="q45" data-i="44" data-a="A" data-judge="1">
   <div class="qhead"><span class="qno">第45题</span></div>
@@ -977,7 +977,7 @@ Singleton（单例模式）：保证一个类只有一个实例，并提供一�
     <button type="button" class="reveal-btn">查看答案</button>
     <span class="ansline">正确答案 <b class="ansval">A</b> </span>
   </div>
-  <div class="expl"><p><code>A</code> 和 <code>D</code> 都不能由其他属性推出，故候选关键字必须包含二者。由 <code>A→B</code>、<code>D→C</code> 和 <code>BC→E</code> 可得 $(AD)^+_F=U$；同时 <code>A</code>、<code>D</code> 任一真子集的闭包都不是 <code>U</code>，所以 <code>AD</code> 是候选关键字。</p>
+  <div class="expl"><p><code>A</code> 和 <code>D</code> 都不能由其他属性推出，故候选关键字必须包含二者。由 <code>A→B</code>、<code>D→C</code> 和 <code>BC→E</code> 可得 (AD)<sup>+F</sup> = U；同时 <code>A</code>、<code>D</code> 任一真子集的闭包都不是 <code>U</code>，所以 <code>AD</code> 是候选关键字。</p>
 </div>
 </section><section class="q" id="q46" data-i="45" data-a="C" data-judge="1">
   <div class="qhead"><span class="qno">第46题</span></div>

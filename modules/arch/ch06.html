@@ -511,7 +511,7 @@ body.notes-open .note-toggle{right:344px}
     <div>
       <div class="kicker">软考高级 · 系统架构设计师教程（第2版）</div>
       <h1>第06章<br><span class="grad">数据库设计</span><br>三级模式·规范化·E-R 建模 · 考点全解</h1>
-      <p class="hero-desc">本章围绕 <b>数据库设计</b>展开：数据模型与 DBMS、三级模式两级映像、关系概念与关系运算、函数依赖与范式（1NF/2NF/3NF/BCNF）、数据库设计步骤、E-R 模型转关系模式，以及完整性、事务与并发控制——是上午综合知识与案例设计的高频章。</p>
+      <p class="hero-desc">本章围绕 <b>数据库设计</b>展开：数据模型与 DBMS、三级模式两级映像、关系概念与关系运算、函数依赖与范式（1NF/2NF/3NF/BCNF/4NF）、多值依赖、数据库设计步骤、E-R 模型转关系模式，以及完整性、事务与并发控制——是上午综合知识与案例设计的高频章。</p>
       <div class="hero-tags">
         <div class="htag mc"><span class="dot"></span>上午综合知识 · 约2~3分</div><div class="htag case"><span class="dot"></span>案例常考 E-R 与规范化</div><div class="htag essay"><span class="dot"></span>论文数据模型铺垫</div>
       </div>
@@ -535,12 +535,12 @@ body.notes-open .note-toggle{right:344px}
         </div>
       </div>
       <div class="hero-stats">
-        <div class="hstat"><b>11</b><span>核心考点卡</span></div>
+        <div class="hstat"><b>12</b><span>核心考点卡</span></div>
         <div class="hstat"><b>3</b><span>对比汇总表</span></div>
-        <div class="hstat"><b>6</b><span>速记口诀</span></div>
-        <div class="hstat"><b>12</b><span>考点仿真题</span></div>
+        <div class="hstat"><b>7</b><span>速记口诀</span></div>
+        <div class="hstat"><b>14</b><span>考点仿真题</span></div>
       </div>
-      <div class="hero-note">考法提示：选择题常考<b>两级映像与数据独立性、关系运算（选择/投影/连接）、函数依赖与范式递进、E-R 联系转关系模式</b>；案例题常给关系模式判断范式并分解。</div>
+      <div class="hero-note">考法提示：选择题常考<b>两级映像与数据独立性、关系运算（选择/投影/连接）、函数依赖与范式递进（含多值依赖与 4NF）、E-R 联系转关系模式</b>；案例题常给关系模式判断范式并分解。</div>
     </div>
   </div>
   <div class="chmap" id="chmap">
@@ -551,6 +551,7 @@ body.notes-open .note-toggle{right:344px}
     <button class="chip" data-go="c5"><b>6.2</b>函数依赖</button>
     <button class="chip" data-go="c6"><b>6.2</b>1NF/2NF/3NF</button>
     <button class="chip" data-go="c7"><b>6.2</b>BCNF</button>
+    <button class="chip" data-go="c12"><b>6.2</b>4NF/多值依赖</button>
     <button class="chip" data-go="c8"><b>6.3</b>设计步骤</button>
     <button class="chip" data-go="c9"><b>6.3</b>E-R 转换</button>
     <button class="chip" data-go="c10"><b>6.1</b>完整性/事务</button>
@@ -652,7 +653,16 @@ body.notes-open .note-toggle{right:344px}
     <span class="stars">★★<span class="off">★</span></span>
   </div>
   <div class="card-meta"><span class="tag mc">选择</span><button class="mbtn">标记掌握</button></div>
-  <p><b>BCNF（巴斯-科德范式）</b>在 3NF 基础上进一步要求：每个决定因素都必须是候选码，连<b>主属性</b>对主码也不能存在部分/传递依赖。</p><ul><li>3NF 允许主属性对非码属性的依赖；BCNF 把这类依赖也排除，是函数依赖范畴内的最高范式。</li><li>实际设计常到 3NF/BCNF 之间权衡，不必一味追求最高范式。</li></ul>
+  <p><b>BCNF（巴斯-科德范式）</b>在 3NF 基础上进一步要求：每个决定因素都必须是候选码，连<b>主属性</b>对主码也不能存在部分/传递依赖。</p><ul><li>3NF 允许主属性对非码属性的依赖；BCNF 把这类依赖也排除，是<b>函数依赖范畴内</b>的最高范式。</li><li>实际设计常到 3NF/BCNF 之间权衡，不必一味追求最高范式。</li></ul>
+</article>
+      <article class="card reveal" id="c12" data-freq="1" data-type="mc">
+  <div class="card-top">
+    <span class="card-no">12</span>
+    <div class="card-title"><h3>范式（三）：4NF 与多值依赖</h3><span class="ref">6.2.3 规范化 · 拓展</span></div>
+    <span class="stars">★<span class="off">★★</span></span>
+  </div>
+  <div class="card-meta"><span class="tag mc">选择</span><span class="tag case">案例</span><button class="mbtn">标记掌握</button></div>
+  <p><b>多值依赖 X→→Y</b>：给定 X 的一个值，Y 有一组值与之对应，且这组值与 R 中其他属性<b>相互独立</b>。它是函数依赖的推广（X→Y 是 X→→Y 的特例），不由函数依赖推出。</p><ul><li><b>4NF</b>：在 BCNF 基础上，消除<b>非平凡且非函数依赖的多值依赖</b>——对每个非平凡 X→→Y，X 必须是超码（含候选码）。</li><li>典型例：<b>R(课程, 教师, 参考书)</b> 已是 BCNF（全码、无非平凡函数依赖），但 课程→→教师、课程→→参考书 造成大量冗余；分解为 <b>R1(课程, 教师)</b> 与 <b>R2(课程, 参考书)</b> 即达 4NF，且是无损连接分解。</li><li>易错：BCNF 只处理函数依赖，管不了多值依赖；4NF 属于<b>多值依赖范畴</b>，再往上的 5NF 才处理连接依赖（教程不要求）。</li><li>教材正文以 1NF–BCNF 为主，4NF 作为规范化递进的常考拓展，选择题常问「哪个范式消除多值依赖」。</li></ul>
 </article>
       <article class="card reveal" id="c8" data-freq="2" data-type="mc">
   <div class="card-top">
@@ -717,7 +727,7 @@ body.notes-open .note-toggle{right:344px}
   </div>
   <div class="tbl-scroll"><table>
     <thead><tr><th>范式</th><th>消除的依赖</th><th>要点</th></tr></thead>
-    <tbody><tr><td>1NF</td><td>属性不可再分</td><td>原子性，最基本要求</td></tr><tr><td>2NF</td><td>消除部分函数依赖</td><td>非主属性不依赖主码一部分</td></tr><tr><td>3NF</td><td>消除传递函数依赖</td><td>非主属性不传递依赖主码</td></tr><tr><td>BCNF</td><td>决定因素必为候选码</td><td>主属性也干净，函数依赖范畴最高</td></tr></tbody>
+    <tbody><tr><td>1NF</td><td>属性不可再分</td><td>原子性，最基本要求</td></tr><tr><td>2NF</td><td>消除部分函数依赖</td><td>非主属性不依赖主码一部分</td></tr><tr><td>3NF</td><td>消除传递函数依赖</td><td>非主属性不传递依赖主码</td></tr><tr><td>BCNF</td><td>决定因素必为候选码</td><td>主属性也干净，函数依赖范畴最高</td></tr><tr><td>4NF</td><td>消除非平凡多值依赖</td><td>BCNF 之后，X→→Y 时 X 必为超码</td></tr></tbody>
   </table></div>
 </article>
     <article class="card wide reveal cmp">
@@ -753,8 +763,8 @@ body.notes-open .note-toggle{right:344px}
         <text x='230' y='213' text-anchor='middle' class='svg-small'>存储结构、索引与存取方式</text>
       </svg>
     </div>
-    <div class='dpanel reveal'><h3>范式规范化递进</h3><p class='dsub'>1NF 原子 → 2NF 消部分 → 3NF 消传递 → BCNF 决定因素是码</p>
-      <svg viewBox='0 0 460 320' role='img' aria-label='范式规范化递进'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
+    <div class='dpanel reveal'><h3>范式规范化递进</h3><p class='dsub'>1NF 原子 → 2NF 消部分 → 3NF 消传递 → BCNF 决定因素是码 → 4NF 消多值依赖</p>
+      <svg viewBox='0 0 460 394' role='img' aria-label='范式规范化递进'><defs><marker id='arrD' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2fd4f5'/></marker></defs>
         <rect x='70' y='24' width='320' height='52' rx='10' fill='#101c33' stroke='#3f8cff' stroke-width='1.5'/>
         <text x='230' y='47' text-anchor='middle' class='svg-label' font-weight='700'>1NF</text>
         <text x='230' y='65' text-anchor='middle' class='svg-small'>属性原子不可再分</text>
@@ -769,7 +779,11 @@ body.notes-open .note-toggle{right:344px}
         <line x1='230' y1='224' x2='230' y2='246' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
         <rect x='70' y='246' width='320' height='52' rx='10' fill='#101c33' stroke='#3ddc97' stroke-width='1.5'/>
         <text x='230' y='269' text-anchor='middle' class='svg-label' font-weight='700'>BCNF</text>
-        <text x='230' y='287' text-anchor='middle' class='svg-small'>决定因素均为候选码</text>
+        <text x='230' y='287' text-anchor='middle' class='svg-small'>决定因素均为候选码（函数依赖范畴）</text>
+        <line x1='230' y1='298' x2='230' y2='320' stroke='#2fd4f5' stroke-width='2' marker-end='url(#arrD)'/>
+        <rect x='70' y='320' width='320' height='52' rx='10' fill='#101c33' stroke='#ff7a9c' stroke-width='1.5'/>
+        <text x='230' y='343' text-anchor='middle' class='svg-label' font-weight='700'>4NF</text>
+        <text x='230' y='361' text-anchor='middle' class='svg-small'>消除非平凡多值依赖，X→→Y 时 X 为超码</text>
       </svg>
     </div>
   </div>
@@ -783,7 +797,8 @@ body.notes-open .note-toggle{right:344px}
     <div class="mn reveal"><h4>三级模式</h4><div class="verse">外模 模式 内模；外模-模式保逻辑，模-内模保物理</div><p>外模式是视图、模式是全局逻辑、内模式是物理存储；两级映像对应两种数据独立性。</p></div>
     <div class="mn reveal"><h4>关系运算</h4><div class="verse">选择选行，投影选列，连接拼表</div><p>σ 选择水平取行，π 投影垂直取列，⋈ 连接按公共属性拼接两表。</p></div>
     <div class="mn reveal"><h4>函数依赖</h4><div class="verse">完全 部分 传递</div><p>完全依赖整码、部分只依赖一部分、传递经中间属性；规范化主要消除部分与传递。</p></div>
-    <div class="mn reveal"><h4>范式</h4><div class="verse">1NF 原子，2NF 消部分，3NF 消传递，BCNF 决定因素是码</div><p>逐级去冗余，实际在 3NF/BCNF 间权衡，不为最高范式牺牲性能。</p></div>
+    <div class="mn reveal"><h4>范式</h4><div class="verse">1NF 原子，2NF 消部分，3NF 消传递，BCNF 决定因素是码，4NF 消多值</div><p>逐级去冗余，实际在 3NF/BCNF 间权衡，不为最高范式牺牲性能；4NF 是规范化递进的拓展考点。</p></div>
+    <div class="mn reveal"><h4>多值依赖与 4NF</h4><div class="verse">一组值独立对应，X→→Y 要 X 是码；课程-教师-参考书拆两张</div><p>BCNF 只管函数依赖；4NF 在 BCNF 之上消除非平凡多值依赖，按「课程/教师」「课程/参考书」无损分解。</p></div>
     <div class="mn reveal"><h4>设计步骤</h4><div class="verse">需求 概念 逻辑 物理 实施 运维</div><p>需求分析→E-R 概念设计→逻辑模式规范化→物理设计→实施→运行维护。</p></div>
     <div class="mn reveal"><h4>E-R 转换</h4><div class="verse">1:1 并入，1:N 外码在 N，M:N 单建表</div><p>一对一并入一端，一对多外码放多端，多对多单独建联系表并联合主键。</p></div>
   </div>
@@ -791,11 +806,11 @@ body.notes-open .note-toggle{right:344px}
 
 <!-- ================= 自测 ================= -->
 <section id="quiz">
-  <div class="sec-head"><span class="no">SEC.05</span><h2>考点自测 · 12 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
+  <div class="sec-head"><span class="no">SEC.05</span><h2>考点自测 · 14 题</h2><span class="sub">仿真单选 · 非历年原题 · 即答即判 · 附解析</span></div>
   <div class="sec-rule"></div>
   <div class="quiz-shell reveal">
     <div class="quiz-head">
-      <span class="qno" id="quizNo">QUESTION 01 / 12</span>
+      <span class="qno" id="quizNo">QUESTION 01 / 14</span>
       <div class="quiz-track"><i id="quizTrack"></i></div>
       <span class="quiz-best" id="quizBest"></span>
     </div>
@@ -1008,7 +1023,9 @@ var QUESTIONS=[
   {tag:"函数依赖",q:"组合主码下，某非主属性只依赖主码中的一部分属性，属于（ ）。",o:["完全函数依赖","部分函数依赖","传递函数依赖","平凡依赖"],a:1,e:"部分函数依赖只依赖主码一部分；2NF 的目标正是消除这种依赖。"},
   {tag:"2NF",q:"第二范式（2NF）在 1NF 基础上主要消除了（ ）。",o:["非主属性对主码的部分函数依赖","传递函数依赖","主属性的依赖","多值依赖"],a:0,e:"2NF 消除部分函数依赖；3NF 进一步消除传递函数依赖。"},
   {tag:"3NF",q:"第三范式（3NF）要求消除非主属性对主码的（ ）。",o:["部分函数依赖","传递函数依赖","实体依赖","连接依赖"],a:1,e:"3NF 在 2NF 基础上消除传递函数依赖；BCNF 再要求每个决定因素都是候选码。"},
-  {tag:"BCNF",q:"BCNF 相对于 3NF 进一步要求（ ）。",o:["属性可再分","每个决定因素都必须是候选码","取消所有外码","取消索引"],a:1,e:"BCNF 要求决定因素都是候选码，主属性也不能对非码存在依赖，是函数依赖范畴最高范式。"},
+  {tag:"BCNF",q:"BCNF 相对于 3NF 进一步要求（ ）。",o:["属性可再分","每个决定因素都必须是候选码","取消所有外码","取消索引"],a:1,e:"BCNF 要求决定因素都是候选码，主属性也不能对非码存在依赖，是函数依赖范畴最高范式；多值依赖需由 4NF 处理。"},
+  {tag:"4NF",q:"第四范式（4NF）在 BCNF 基础上主要消除（ ）。",o:["非平凡且非函数依赖的多值依赖","非主属性对主码的部分函数依赖","非主属性对主码的传递函数依赖","连接依赖"],a:0,e:"1NF/2NF/3NF/BCNF 处理的都是函数依赖；4NF 处理多值依赖，要求非平凡 X→→Y 中 X 为超码。连接依赖属于 5NF 范畴。"},
+  {tag:"4NF",q:"R(课程, 教师, 参考书) 为全码、无非平凡函数依赖（已是 BCNF），但同一课程的教师集合与参考书集合相互独立且成对重复，要达到 4NF 应（ ）。",o:["无需处理，BCNF 已是最高范式","给表增加代理主键","对教师与参考书建立聚集索引","分解为 (课程, 教师) 与 (课程, 参考书) 两个关系"],a:3,e:"课程→→教师、课程→→参考书 是非平凡多值依赖，且课程不是超码，故不满足 4NF；按两个多值依赖分解可消除冗余，并且是无损连接分解。"},
   {tag:"设计步骤",q:"数据库设计中，绘制 E-R 图属于（ ）阶段。",o:["需求分析","概念结构设计","逻辑结构设计","物理结构设计"],a:1,e:"概念结构设计用 E-R 图描述实体与联系；逻辑设计把 E-R 图转关系模式并规范化。"},
   {tag:"E-R 转换",q:"学生与课程是 M:N 联系，转换为关系模式时应（ ）。",o:["外码放在学生表","外码放在课程表","单独建选课表并以双方主码为联合主键","合并成一张宽表"],a:2,e:"M:N 联系单独建联系表，主码由双方主码组成（联合主键）；1:N 外码放 N 端，1:1 可并入一端。"},
   {tag:"事务 ACID",q:"事务的 ACID 性质中，事务要么全部执行要么全部不回滚，指的是（ ）。",o:["一致性","隔离性","原子性","持久性"],a:2,e:"原子性保证事务不可分；一致性保证数据约束一致，隔离性防并发干扰，持久性保证结果不丢。"}
